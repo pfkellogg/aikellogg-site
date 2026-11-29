@@ -580,7 +580,7 @@
 "date": "2026-11-25T22:07:45Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/perf1-1.1.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/perf1-1.1.0-bigscreen.patch",
-"sha256": "bbccd11fb12420b318297eafe859a9c7c3614f646f0b0febc59700048c0babdf",
+"sha256": "3af56e466bf2ebcb3bb0c149b94bcde9586190bd5c6dea9553889371f7ae629b",
 "size": 611251,
 "built_version": "1.1.0",
 "commit": "81c2c4e8f43bea6510204770d33413ac84262280",
