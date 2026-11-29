@@ -5398,7 +5398,7 @@
 "kinds": [
 "synth"
 ],
-"parent": "Fm1-base",
+"parent": "fm1-base",
 "date": "2026-11-22",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.patch",
