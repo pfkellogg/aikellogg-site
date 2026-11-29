@@ -5402,7 +5402,7 @@
 "date": "2026-11-22",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.patch",
-"sha256": "1cdac5ebd2aeac834f25954b8b7e8860f3264e7c4ce89352646bc4fdae8da898",
+"sha256": "77bd523979e329e36361aee31d055f915930904bb2c207f88a4d7e6e9d230b90",
 "size": 612125,
 "built_version": "1.19.8",
 "commit": "59faccf8da638added839c959cde0bd3ea1e256f",
