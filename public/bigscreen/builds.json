@@ -6100,7 +6100,7 @@
 "groove",
 "synth"
 ],
-"what": "A generative instrument after a small modular setup: six freely assignable tracks, 15 engines (selected Plaits, Rings and Elements algorithms and voices of its own), 288 tones and 92 Biomes, 32-step phrases with live recording, chord journeys, a granular cloud and named User Banks. Plays and edits live in the browser.",
+"what": "A generative instrument after a small modular setup: six freely assignable tracks, 24 sound models (selected Plaits, Rings and Elements algorithms and voices of its own), 664 tones and 300 Biomes, 25 Dreams that play a whole piece from a four-character code, a Journey Arranger, a six-track Sequencer Grid, MIDI Learn, a granular cloud and named User Banks; six separate USB audio voices plus the stereo mix. Plays and edits live in the browser.",
 "state": "already",
 "why": "Already big, with Charles Vestal's fm1-base mirror on",
 "hub_pkg": "https://thefirmwarehub.com/fw/mutable-2.4.fwsc",
