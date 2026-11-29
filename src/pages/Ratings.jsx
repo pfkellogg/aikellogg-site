@@ -36,6 +36,7 @@ const FIXED = [
       ["tool:viewer-for-h5p", "Viewer for H5P"],
       ["tool:mark-complete-gate", "Mark Complete Gate"],
       ["tool:certificate-verifier", "Certificate ID & QR Verifier"],
+      ["tool:certificate-library", "Certificate Library for LearnDash"],
       ["tool:secure-answers", "Secure Answers for H5P"],
     ],
   },

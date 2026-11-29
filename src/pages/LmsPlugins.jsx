@@ -20,6 +20,10 @@ export default function LmsPlugins() {
           <h2>Mark Complete Gate</h2>
           <p>Free, for WordPress + LearnDash: Mark Complete stays locked until the learner has done the H5P.</p>
         </Link>
+        <Link to="/certificate-library" className="card">
+          <h2>Certificate Library</h2>
+          <p>For WordPress + LearnDash: every certificate saved the moment it's earned, emailed to the learner and copies, and verifiable. Every purchase supports the Foundation.</p>
+        </Link>
         <Link to="/certificate-verifier" className="card">
           <h2>Certificate Verifier</h2>
           <p>Free, for WordPress + LearnDash: a QR code on every certificate. Scan it: verified, expired or forged.</p>

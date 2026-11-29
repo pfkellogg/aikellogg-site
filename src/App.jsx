@@ -15,6 +15,7 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
 import Ratings from "./pages/Ratings.jsx";
+import CertificateLibrary from "./pages/CertificateLibrary.jsx";
 import Contact from "./components/Contact.jsx";
 
 // A static page outside the React app (public/...): go there.
@@ -63,6 +64,7 @@ export default function App() {
           <Route path="/certificate-verifier" element={<CertificateVerifier />} />
           <Route path="/secure-answers-for-h5p" element={<SecureAnswers />} />
           <Route path="/ratings" element={<Ratings />} />
+          <Route path="/certificate-library" element={<CertificateLibrary />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
