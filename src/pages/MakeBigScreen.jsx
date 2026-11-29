@@ -3,6 +3,7 @@
 // The builds are made ahead of time from each author's source (github.com/pfkellogg/fm1-big-screen-builds); the
 // button checks the author's original at the Hub, then fetches and checks the Big Screen build.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { RatingLine } from "./Ratings.jsx";
 import { LOOKS, SIDE, SCALE, fromImageData, paint, smooth, draw } from "../lab/bigscreen.js";
 
@@ -181,7 +182,13 @@ export default function MakeBigScreen() {
   const [parent, setParent] = useState("all");
   const [sort, setSort] = useState("downloads");
   const [readyOnly, setReadyOnly] = useState(false);
-  const [sel, setSel] = useState(null);
+  // A firmware's own link: aikellogg.com/#/make-big-screen?fw=<id> opens the page with it chosen (choosing one puts
+  // its id in the address, ready to copy)
+  const [params, setParams] = useSearchParams();
+  const [sel, setSel] = useState(() => params.get("fw"));
+  const chosen = useRef(null);
+  const [copied, setCopied] = useState(false);
+  const choose = (id) => { setSel(id); setCopied(false); setParams({ fw: id }, { replace: true }); };
   // Big Screen downloads, counted on this site (from 2026-11-25): {total, counts: {id: n}}
   const [dl, setDl] = useState({ total: 0, counts: {} });
   const dlOf = (id) => dl.counts[id] || 0;
@@ -218,6 +225,15 @@ export default function MakeBigScreen() {
     return [...out].sort(by);
   }, [data, q, kind, parent, sort, readyOnly, dl]);
   const fw = data && sel ? data.firmwares.find((f) => f.id === sel) : null;
+  // opened from a firmware's link: show it (once the list is in)
+  const linked = useRef(params.get("fw"));
+  useEffect(() => {
+    if (fw && linked.current === fw.id && chosen.current) {
+      linked.current = null;
+      setTimeout(() => chosen.current && chosen.current.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    }
+  }, [fw]);
+  const link = fw ? `https://aikellogg.com/#/make-big-screen?fw=${encodeURIComponent(fw.id)}` : "";
 
   return (
     <div className="detail bs">
@@ -296,7 +312,7 @@ export default function MakeBigScreen() {
           <div className="bs-list" role="listbox" aria-label="Firmwares">
             {list.map((f) => (
               <button key={f.id} role="option" aria-selected={f.id === sel}
-                className={`bs-item ${f.state}${f.id === sel ? " sel" : ""}`} onClick={() => setSel(f.id)}>
+                className={`bs-item ${f.state}${f.id === sel ? " sel" : ""}`} onClick={() => choose(f.id)}>
                 <b>{f.name}</b> <span className="by">by {f.author}</span>
                 <span className="meta">
                   {dlOf(f.id).toLocaleString()} Big Screen download{dlOf(f.id) === 1 ? "" : "s"} · {(f.installs || 0).toLocaleString()} on the Hub ·{" "}
@@ -310,8 +326,14 @@ export default function MakeBigScreen() {
       )}
 
       {fw && (
-        <section className="contest">
+        <section className="contest" ref={chosen}>
           <h2>2. {fw.name} {fw.version}</h2>
+          <p className="bs-link">
+            <button type="button" className="bs-copy" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(link); setCopied(true); }}>
+              {copied ? "✓ Link copied" : "🔗 Copy this firmware's link"}
+            </button>{" "}
+            <span className="status">{link}</span>
+          </p>
           <p>
             By <a href={`https://github.com/${fw.repo}`}>{fw.author}</a> · {fw.lic || "license: see its repository"} ·{" "}
             {fw.kind}

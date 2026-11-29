@@ -361,3 +361,7 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .rt-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rt-line { margin: 0.6em 0; }
 .sa .cl-narrow { max-width: 560px; display: block; margin-left: auto; margin-right: auto; }
+/* a firmware's own link (Big Screen FWs) */
+.bs-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -4px 0 10px; }
+.bs-copy { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 6px 12px; font-size: 14px; }
+.bs-link .status { font-size: 13px; overflow-wrap: anywhere; }
