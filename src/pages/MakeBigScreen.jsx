@@ -278,7 +278,16 @@ export default function MakeBigScreen() {
           </p>
           <div className="row">
             <input type="text" placeholder="Search by name, author, type or parent…" value={q}
-              onChange={(e) => setQ(e.target.value)} aria-label="Search the firmwares" />
+              onChange={(e) => setQ(e.target.value)} aria-label="Search the firmwares"
+              onKeyDown={(e) => {
+                // Enter opens the first match and scrolls to its download section
+                if (e.key !== "Enter" || !q.trim() || !list.length) return;
+                e.preventDefault();
+                const bare = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+                const exact = list.find((f) => bare(f.name) === bare(q));
+                choose((exact || list[0]).id);
+                setTimeout(() => chosen.current && chosen.current.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+              }} />
           </div>
           <div className="bs-kinds" role="group" aria-label="Type">
             <button className={kind === "all" ? "on" : ""} aria-pressed={kind === "all"} onClick={() => setKind("all")}>All types</button>
