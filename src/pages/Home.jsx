@@ -1,7 +1,13 @@
 // Home.jsx: aikellogg.com's front page (a first version: the user will shape it).
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function Home() {
+  const [n, setN] = useState(null);   // Big Screen builds ready, from the live list (never a stale number)
+  useEffect(() => {
+    fetch("bigscreen/builds.json", { cache: "no-cache" }).then((r) => r.json())
+      .then((d) => setN((d.counts.built || 0) + (d.counts.squeeze || 0))).catch(() => {});
+  }, []);
   return (
     <div className="home">
       <h1>AIKellogg</h1>
@@ -21,7 +27,7 @@ export default function Home() {
         </a>
         <Link to="/make-big-screen" className="card">
           <h2>Big Screen Firmwares</h2>
-          <p>173 FM-1 firmwares from The Firmware Hub, already built Big Screen, with Big Knobs and Key Lights: pick one, see it big, download it.</p>
+          <p>{n || "Over 180"} FM-1 firmwares, mostly from The Firmware Hub, already built Big Screen, with Big Knobs and Key Lights: pick one, see it big, download it.</p>
         </Link>
         <Link to="/ratings" className="card">
           <h2>Ratings &amp; comments</h2>
