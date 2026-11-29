@@ -365,3 +365,5 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .bs-link { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -4px 0 10px; }
 .bs-copy { background: transparent; color: var(--gold); border: 1px solid var(--gold); padding: 6px 12px; font-size: 14px; }
 .bs-link .status { font-size: 13px; overflow-wrap: anywhere; }
+.plugin-links { list-style: none; padding: 0; line-height: 1.9; }
+.plugin-links li { overflow-wrap: anywhere; }

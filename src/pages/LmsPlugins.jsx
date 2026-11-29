@@ -1,6 +1,17 @@
 // LmsPlugins.jsx: the WordPress (LearnDash) and Moodle plugins in one place; each has its own page.
 import { Link } from "react-router-dom";
 
+// [name, its page here, where to get it, what that link is]
+const LINKS = [
+  ["AIKellogg Viewer for H5P (WordPress)", "/viewer-for-h5p", "https://wordpress.org/plugins/aikellogg-viewer-for-h5p/", "WordPress.org"],
+  ["Viewer for H5P (Moodle)", "/viewer-for-h5p", "https://github.com/pfkellogg/moodle-viewer-for-h5p/releases/latest/download/moodle-local_viewerforh5p.zip", "zip"],
+  ["AIKellogg Mark Complete Gate (WordPress)", "/mark-complete-gate", "https://wordpress.org/plugins/aikellogg-mark-complete-gate/", "WordPress.org"],
+  ["Mark Complete Gate (Moodle)", "/mark-complete-gate", "https://github.com/pfkellogg/moodle-local_markcompletegate/releases/latest/download/moodle-local_markcompletegate.zip", "zip"],
+  ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],
+  ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
+  ["Certificate Library for LearnDash (WordPress)", "/certificate-library", "https://ko-fi.com/aikellogg", "buy"],
+];
+
 export default function LmsPlugins() {
   return (
     <div className="home">
@@ -29,6 +40,15 @@ export default function LmsPlugins() {
           <p>Free, for WordPress + LearnDash: a QR code on every certificate. Scan it: verified, expired or forged.</p>
         </Link>
       </div>
+
+      <h2>Direct links</h2>
+      <ul className="plugin-links">
+        {LINKS.map(([name, page, get, kind]) => (
+          <li key={name}>
+            <b>{name}</b>: <Link to={page}>aikellogg.com/#{page}</Link> · <a href={get} target="_blank" rel="noopener noreferrer">{kind === "buy" ? "Buy (Ko-fi)" : kind === "zip" ? "Download the zip" : "Get it on WordPress.org"}</a>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -3,6 +3,9 @@ import Video from "../components/Video.jsx";
 // (github.com/pfkellogg/mark-complete-gate-for-h5p).
 const GITHUB = "https://github.com/pfkellogg/mark-complete-gate-for-h5p";
 const ZIP = "https://github.com/pfkellogg/mark-complete-gate-for-h5p/releases/latest/download/mark-complete-gate-for-h5p.zip";
+const WPORG = "https://wordpress.org/plugins/aikellogg-mark-complete-gate/";
+const MOODLE = "https://github.com/pfkellogg/moodle-local_markcompletegate";
+const MOODLE_ZIP = MOODLE + "/releases/latest/download/moodle-local_markcompletegate.zip";
 
 function Mock() {
   return (
@@ -31,10 +34,14 @@ export default function MarkCompleteGate() {
         locked until every H5P activity on the lesson or topic is done.
       </p>
       <div className="actions">
-        <a className="btn" href={ZIP}>Download the plugin (zip)</a>
+        <a className="btn" href={WPORG}>Get it on WordPress.org</a>
+        <a className="btn ghost" href={ZIP}>Download the zip</a>
         <a className="btn ghost" href={GITHUB}>Source on GitHub</a>
       </div>
-      <p className="note">In review for the WordPress.org plugin directory now.</p>
+      <p className="note">
+        Using Moodle? <a href={MOODLE}>Mark Complete Gate for Moodle</a> (free): <a href={MOODLE_ZIP}>download the zip</a>.
+        In review for the Moodle plugins directory.
+      </p>
 
       <Mock />
 
@@ -79,7 +86,7 @@ export default function MarkCompleteGate() {
       <h2>Install</h2>
       <ol>
         <li>Install and activate <b>H5P</b> and <b>LearnDash</b>.</li>
-        <li>Download the zip above, then in WordPress: <b>Plugins → Add New → Upload Plugin</b>, choose it, and activate.</li>
+        <li>In WordPress: <b>Plugins → Add New</b>, search for <b>AIKellogg Mark Complete Gate</b>, Install, Activate. (Or upload the zip above.)</li>
         <li>That's all. Open a lesson with H5P as a learner: Mark Complete is locked until it's done.</li>
       </ol>
 

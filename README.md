@@ -7,3 +7,16 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
 - Every push to `main` publishes it on GitHub Pages at https://aikellogg.com (`.github/workflows/deploy.yml`).
 - The flute's engine: `src/lab/flute.js` (the v7 recipe of pfkellogg/fm1-mirror-spyglass-android's
   `tools/make_mellotron_flute.py`).
+
+## Pages (each has a direct link, aikellogg.com/#/<path>)
+
+- FM-1: `/bigscreen-fws` (= `/make-big-screen`; `?fw=<id>` opens one build), `/fix-your-firmware`, `/play`,
+  `/dashboard`, `/guide`, `/disassembler`, `/flute-lab`, `/grand-piano`, `/gobble`, `/fm1-v16-guide`.
+- Plugins: `/lms-plugins` (all of them, with a Direct links list: page + WordPress.org / zip / Ko-fi),
+  `/viewer-for-h5p`, `/mark-complete-gate`, `/certificate-verifier`, `/secure-answers-for-h5p`, `/certificate-library`.
+  Paid plugins ($129/yr) are bought on Ko-fi (ko-fi.com/aikellogg); every purchase supports the Foundation.
+- `/ratings` (`?item=` for one thing): ratings and comments, stored by the Worker at dl.aikellogg.com
+  (private repo pfkellogg/bigscreen-dl-counter).
+
+When a plugin's address changes (WordPress.org approval, a new release name), update its page and the `LINKS` list in
+`src/pages/LmsPlugins.jsx`.
