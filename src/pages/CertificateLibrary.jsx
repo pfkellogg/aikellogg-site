@@ -3,6 +3,7 @@
 // page); the plugin and its license key come by email.
 import { Link } from "react-router-dom";
 import Contact from "../components/Contact.jsx";
+import Video from "../components/Video.jsx";
 
 const BUY = "https://ko-fi.com/aikellogg";
 
@@ -43,6 +44,9 @@ export default function CertificateLibrary() {
       <img className="sa-hero" src="img/cl-lightbox.jpg" alt="The Certificate Library in WordPress, with Maria Lopez's Fire Safety Quiz certificate opened large" />
 
       <BuyCard />
+
+      <h2>Watch it work</h2>
+      <Video id="CM8WPFAOo1o" title="Certificate Library for LearnDash: Every Certificate Saved, Emailed and Verifiable" caption="A certificate earned, saved, emailed and verified, on a test site with made-up learners (1:42)." />
 
       <h2>What it does</h2>
       <div className="sa-steps">
