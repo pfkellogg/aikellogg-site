@@ -558,6 +558,38 @@
 "via": "Charles Vestal's fm1-base mirror, turned on"
 },
 {
+"id": "perf1",
+"name": "PERF-1",
+"author": "deamonSLINKY",
+"repo": "deamonSLINKY/PERF-1",
+"version": "1.1.0",
+"lic": "GPL-3.0",
+"kind": "groove",
+"what": "A groovebox that plays itself while you steer it: 22 genres and 220 pieces that play like tracks, with builds, breakdowns and fills. Pad, bass, 303-style acid and DX7 pluck voices, 21 drum kits plus your own samples, an auto-DJ, effects on the keys, chords from a MIDI keyboard and a web studio\u2026",
+"state": "built",
+"why": "",
+"hub_pkg": "https://thefirmwarehub.com/fw/perf1-1.1.0.fwsc",
+"hub_sha256": "3e15407ffdbc12b323cb9a81d77672aa57e0622f4f88157c795231e63c38ba47",
+"card": "https://thefirmwarehub.com/fw/cards/perf1-6f971f93.w640.webp",
+"installs": 794,
+"chip": "new",
+"kinds": [
+"groove"
+],
+"parent": "Felucca",
+"date": "2026-11-25T22:07:45Z",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/perf1-1.1.0-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/perf1-1.1.0-bigscreen.patch",
+"sha256": "f144e7a85b9087617c508e7283ca208dde8b8e141bdaa936aa69b4a7b0d848a3",
+"size": 611251,
+"built_version": "1.1.0",
+"commit": "81c2c4e8f43bea6510204770d33413ac84262280",
+"master": true,
+"redraw": false,
+"squeezed": [],
+"via": "our Big Screen code"
+},
+{
 "id": "choppah",
 "name": "CHOPPAH",
 "author": "Laurens Profittlich",
@@ -6534,28 +6566,6 @@
 "date": "2026-11-20T14:45:48Z"
 },
 {
-"id": "perf1",
-"name": "PERF-1",
-"author": "deamonSLINKY",
-"repo": "deamonSLINKY/PERF-1",
-"version": "1.1.0",
-"lic": "GPL-3.0",
-"kind": "groove",
-"what": "A groovebox that plays itself while you steer it: 22 genres and 220 pieces that play like tracks, with builds, breakdowns and fills. Pad, bass, 303-style acid and DX7 pluck voices, 21 drum kits plus your own samples, an auto-DJ, effects on the keys, chords from a MIDI keyboard and a web studio\u2026",
-"state": "unavailable",
-"why": "didn't build with our tools (too little memory left, or tools we don't have)",
-"hub_pkg": "https://thefirmwarehub.com/fw/perf1-1.1.0.fwsc",
-"hub_sha256": "3e15407ffdbc12b323cb9a81d77672aa57e0622f4f88157c795231e63c38ba47",
-"card": "https://thefirmwarehub.com/fw/cards/perf1-6f971f93.w640.webp",
-"installs": 794,
-"chip": "new",
-"kinds": [
-"groove"
-],
-"parent": "Felucca",
-"date": "2026-11-25T22:07:45Z"
-},
-{
 "id": "atek303",
 "name": "ATEK303",
 "author": "Animatek",
@@ -9461,9 +9471,9 @@
 }
 ],
 "counts": {
-"built": 178,
+"built": 179,
 "squeeze": 9,
 "already": 16,
-"unavailable": 138
+"unavailable": 137
 }
 }
