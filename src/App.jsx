@@ -14,6 +14,7 @@ import Play from "./pages/Play.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
+import Ratings from "./pages/Ratings.jsx";
 import Contact from "./components/Contact.jsx";
 
 // A static page outside the React app (public/...): go there.
@@ -36,6 +37,7 @@ export default function App() {
           <NavLink to="/play">Play</NavLink>
           <NavLink to="/flute-lab">Flute Lab</NavLink>
           <NavLink to="/lms-plugins">LMS Plugins</NavLink>
+          <NavLink to="/ratings">Ratings</NavLink>
           <Contact className="nav-contact" />
         </nav>
       </header>
@@ -60,6 +62,7 @@ export default function App() {
           <Route path="/mark-complete-gate" element={<MarkCompleteGate />} />
           <Route path="/certificate-verifier" element={<CertificateVerifier />} />
           <Route path="/secure-answers-for-h5p" element={<SecureAnswers />} />
+          <Route path="/ratings" element={<Ratings />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

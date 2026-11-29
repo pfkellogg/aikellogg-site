@@ -23,6 +23,10 @@ export default function Home() {
           <h2>Big Screen Firmwares</h2>
           <p>173 FM-1 firmwares from The Firmware Hub, already built Big Screen, with Big Knobs and Key Lights: pick one, see it big, download it.</p>
         </Link>
+        <Link to="/ratings" className="card">
+          <h2>Ratings &amp; comments</h2>
+          <p>Tried a Big Screen build, an app, a sound or a plugin? Rate it and tell everyone how it went.</p>
+        </Link>
         <Link to="/fix-your-firmware" className="card">
           <h2>Fix your firmware</h2>
           <p>For FM-1 firmware authors: the best-practice guide for FM-1 Big Screen, and a free fix for yours.</p>

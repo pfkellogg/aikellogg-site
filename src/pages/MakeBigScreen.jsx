@@ -3,6 +3,7 @@
 // The builds are made ahead of time from each author's source (github.com/pfkellogg/fm1-big-screen-builds); the
 // button checks the author's original at the Hub, then fetches and checks the Big Screen build.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { RatingLine } from "./Ratings.jsx";
 import { LOOKS, SIDE, SCALE, fromImageData, paint, smooth, draw } from "../lab/bigscreen.js";
 
 const BUILDS_REPO = "https://github.com/pfkellogg/fm1-big-screen-builds";
@@ -317,6 +318,7 @@ export default function MakeBigScreen() {
           </p>
           <p className="status">{fw.what}</p>
           <p className="status">⬇ {dlOf(fw.id).toLocaleString()} Big Screen download{dlOf(fw.id) === 1 ? "" : "s"} from this page · {(fw.installs || 0).toLocaleString()} downloads of the original on The Firmware Hub</p>
+          <RatingLine item={`fw:${fw.id}`} label={fw.state === "built" || fw.state === "squeeze" ? "this build" : fw.name} />
           {(fw.state === "built" || fw.state === "squeeze") && (
             <>
               {fw.state === "squeeze" ? <Squeeze fw={fw} onDownload={counted} /> : <Maker fw={fw} onDownload={counted} />}

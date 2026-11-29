@@ -340,3 +340,23 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .g-map-info{margin-top:10px;font-size:15.5px;min-height:48px}
 .g-key{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .g-code{background:#0d121a;border:1px solid #2f3a4d;border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}
+
+/* Ratings & comments (#/ratings) */
+.rt-stars { color: var(--gold); letter-spacing: 1px; white-space: nowrap; }
+.rt-stars .rt-off { color: #4a4a58; }
+.rt-pick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rt-pick button { background: #111; color: #4a4a58; border: 2px solid #444; font-size: 2.2rem; line-height: 1; padding: 6px 10px; border-radius: 12px; }
+.rt-pick button.on { color: var(--gold); border-color: var(--gold); }
+.rt-pick button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rt-word { margin-left: 10px; font-weight: 700; color: var(--dim); }
+.fyf-form select { font: inherit; padding: 0.6rem 0.7rem; border-radius: 8px; border: 1px solid #555; background: #111; color: inherit; }
+.rt-sum { list-style: none; padding: 0; display: grid; gap: 8px; }
+.rt-chip { width: 100%; text-align: left; background: var(--panel); color: var(--text); border: 1px solid var(--line); font-weight: 400; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rt-chip.on, .rt-chip:hover { border-color: var(--gold); }
+.rt-chip .rt-n { margin-left: auto; color: var(--dim); }
+.rt-all { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.rt-c { border-top: 1px solid var(--line); padding: 12px 0; }
+.rt-head { margin: 0 0 4px; color: var(--dim); }
+.rt-head b { color: var(--text); }
+.rt-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rt-line { margin: 0.6em 0; }
