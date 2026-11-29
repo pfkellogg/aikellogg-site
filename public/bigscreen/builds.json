@@ -5380,6 +5380,41 @@
 "via": "Charles Vestal's fm1-base mirror, turned on"
 },
 {
+"id": "infekt",
+"name": "InfeKt-FM1",
+"author": "J0KERPACK",
+"repo": "j0kerpack/InfeKt-FM1",
+"version": "1.19.8",
+"lic": "GPL-3.0-only",
+"kind": "synth",
+"what": "A virtual analog synthesizer: three oscillators per voice with sub, noise and ring modulator, two multimode filters, three LFOs, a modulation matrix, up to 16 voices with unison and two parts as layer or split; effects, an arpeggiator, a sequencer and an 11-instrument drum machine. Install its factory banks with its own installer.",
+"state": "built",
+"why": "",
+"hub_pkg": null,
+"hub_sha256": null,
+"card": null,
+"installs": 0,
+"chip": null,
+"kinds": [
+"synth"
+],
+"parent": "Fm1-base",
+"date": "2026-11-22",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.patch",
+"sha256": "1cdac5ebd2aeac834f25954b8b7e8860f3264e7c4ce89352646bc4fdae8da898",
+"size": 612125,
+"built_version": "1.19.8",
+"commit": "59faccf8da638added839c959cde0bd3ea1e256f",
+"master": true,
+"redraw": true,
+"squeezed": [
+"nothing switched off: Bluetooth's heap 22 KB (from 24), the menus and screen code compiled for size (-Oz), the mirror's buffers at their smallest, paced"
+],
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"preview": "bigscreen/previews/infekt.png"
+},
+{
 "id": "modularcompagnonfm1",
 "name": "Modular Compagnon FM-1",
 "author": "Alexis Arakis (Bungle Society)",
@@ -9426,7 +9461,7 @@
 }
 ],
 "counts": {
-"built": 177,
+"built": 178,
 "squeeze": 9,
 "already": 16,
 "unavailable": 138
