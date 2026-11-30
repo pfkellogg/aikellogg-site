@@ -1,4 +1,9 @@
 // Shrink.jsx: FM-1 Shrink, the tool that makes an FM-1 firmware fit its memory (public repo pfkellogg/fm1-shrink).
+// "Shrink my firmware": a builder sends their repository; it goes to dl.aikellogg.com/fix (kind "shrink", the same
+// Worker and table as Fix your firmware), and we run FM-1 Shrink on it here and email back the patch and a test build.
+import { useState } from "react";
+
+const API = "https://dl.aikellogg.com";
 const REPO = "https://github.com/pfkellogg/fm1-shrink";
 const RAW = "https://raw.githubusercontent.com/pfkellogg/fm1-shrink/main/fm1shrink.py";
 
@@ -18,6 +23,48 @@ function Bar({ label, used, total, over }) {
   );
 }
 
+function ShrinkForm() {
+  const [f, setF] = useState({ name: "", email: "", firmware: "", repo: "", what: "", website: "" });
+  const [state, setState] = useState(null); // null | "sending" | "sent" | error text
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  async function send(e) {
+    e.preventDefault();
+    setState("sending");
+    try {
+      const r = await fetch(`${API}/fix`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, kind: "shrink" }) });
+      const j = await r.json().catch(() => ({}));
+      setState(r.ok ? "sent" : j.error || "That didn't go through. Please try again.");
+    } catch {
+      setState("That didn't go through. Please try again.");
+    }
+  }
+  if (state === "sent")
+    return (
+      <p className="fyf-sent" role="status">
+        <b>Thank you!</b> We have it. We'll run FM-1 Shrink on {f.firmware || "your firmware"} and write back to {f.email} with
+        the report, the changes as a patch, and a test build to try, or what's in the way if it can't fit yet.
+      </p>
+    );
+  return (
+    <form className="fyf-form" onSubmit={send}>
+      <label>Your name<input value={f.name} onChange={set("name")} required maxLength={100} autoComplete="name" /></label>
+      <label>Your email (only to write back to you)<input type="email" value={f.email} onChange={set("email")} required maxLength={200} autoComplete="email" /></label>
+      <label>The firmware's name<input value={f.firmware} onChange={set("firmware")} required maxLength={100} placeholder="PERF-1, CHOPPAH, my synth…" /></label>
+      <label>Its source code (the repository)<input type="url" value={f.repo} onChange={set("repo")} required maxLength={300} placeholder="https://github.com/you/your-firmware" /></label>
+      <label>What doesn't fit, and which branch or tag (optional)<textarea value={f.what} onChange={set("what")} maxLength={2000} rows={4} placeholder="region 'XIP' overflowed by 1800 bytes when I add a second delay… (branch: dev)" /></label>
+      <input className="fyf-hp" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} aria-hidden="true" />
+      <div className="row">
+        <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Shrink my firmware"}</button>
+      </div>
+      {state && state !== "sending" && <p className="status" role="alert">{state}</p>}
+      <p className="status">
+        We need the source code (GitHub, GitLab or Codeberg), not the .fwsc file: shrinking means building it again.
+        Free. Your firmware stays yours: you choose whether to take the changes.
+      </p>
+    </form>
+  );
+}
+
 export default function Shrink() {
   return (
     <div className="detail shr">
@@ -33,6 +80,15 @@ export default function Shrink() {
         <a className="btn ghost" href={RAW} download>Download fm1shrink.py</a>
         <a className="btn ghost" href="https://youtu.be/WIYJnvlhR9w">Watch the video (2:55)</a>
       </div>
+
+      <section className="contest">
+        <h2>Shrink my firmware: we run it for you</h2>
+        <p>
+          No toolchain at hand? Send us where your firmware's source is. We run FM-1 Shrink on it and email you the
+          report, the changes as a patch, and a test build (.fwsc) to try on your FM-1.
+        </p>
+        <ShrinkForm />
+      </section>
 
       <section>
         <h2>The suitcase</h2>
