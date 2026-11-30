@@ -31,6 +31,7 @@ export default function Shrink() {
       <div className="row">
         <a className="btn" href={REPO}>Get FM-1 Shrink on GitHub</a>
         <a className="btn ghost" href={RAW} download>Download fm1shrink.py</a>
+        <a className="btn ghost" href="https://youtu.be/WIYJnvlhR9w">Watch the video (2:55)</a>
       </div>
 
       <section>
