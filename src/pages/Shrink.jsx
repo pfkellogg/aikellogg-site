@@ -1,0 +1,101 @@
+// Shrink.jsx: FM-1 Shrink, the tool that makes an FM-1 firmware fit its memory (public repo pfkellogg/fm1-shrink).
+const REPO = "https://github.com/pfkellogg/fm1-shrink";
+const RAW = "https://raw.githubusercontent.com/pfkellogg/fm1-shrink/main/fm1shrink.py";
+
+const SUITCASE = [
+  ["Code (flash)", 560, "KB", "your program, its tables and fonts"],
+  ["RAM", 96, "KB", "everything the program changes as it runs"],
+  ["Pool", 336, "KB", "big buffers: delay lines, sample memory, screens"],
+];
+
+function Bar({ label, used, total, over }) {
+  const f = Math.min(1, used / total);
+  return (
+    <div className="shr-bar">
+      <div className="shr-bar-top"><b>{label}</b><span>{over ? `over by ${over.toLocaleString()} B` : `${(100 * f).toFixed(1)}% full`}</span></div>
+      <div className="shr-track"><div className={over ? "shr-fill over" : "shr-fill"} style={{ width: `${over ? 100 : f * 100}%` }} /></div>
+    </div>
+  );
+}
+
+export default function Shrink() {
+  return (
+    <div className="detail shr">
+      <p className="kicker">M-VAVE FM-1 · for firmware authors · free and open source (MIT)</p>
+      <h1>FM-1 Shrink</h1>
+      <p className="lead">
+        <b>Make your FM-1 firmware fit.</b> The FM-1 is a small suitcase. Add a sound, a feature or a Big Screen and the
+        build stops: <code>region 'XIP' overflowed by 2132 bytes</code>. FM-1 Shrink measures every compartment, then
+        packs your firmware smaller, one safe step at a time, until it fits. It's the only tool we know of made for this.
+      </p>
+      <div className="row">
+        <a className="btn" href={REPO}>Get FM-1 Shrink on GitHub</a>
+        <a className="btn ghost" href={RAW} download>Download fm1shrink.py</a>
+      </div>
+
+      <section>
+        <h2>The suitcase</h2>
+        <ul>
+          {SUITCASE.map(([n, s, u, w]) => <li key={n}><b>{n}: about {s} {u}</b>, {w}</li>)}
+        </ul>
+        <p>
+          Of the FM-1 firmwares we tried to make Big Screen, about 30 didn't fit: some by tens of kilobytes, one by
+          8 bytes. Felucca-style firmwares and Charles Vestal's fm1-base apps pack differently, but hit the same walls.
+        </p>
+      </section>
+
+      <section className="contest">
+        <h2>Example: PERF-1 1.1.0 + Big Screen (Felucca family)</h2>
+        <p>Before:</p>
+        <Bar label="Code (flash)" used={575572} total={573440} over={2132} />
+        <p>After one step, code compiled for size (the sound engine untouched):</p>
+        <Bar label="Code (flash)" used={552276} total={573440} />
+        <Bar label="RAM" used={98200} total={98304} />
+        <Bar label="Pool" used={339660} total={344064} />
+        <p>From 2,132 bytes too big to 21 KB to spare. PERF-1 is by deamonSLINKY.</p>
+      </section>
+
+      <section className="contest">
+        <h2>Example: CHOPPAH 1.6 + Big Screen (fm1-base family)</h2>
+        <p>It fits, and the report shows where the room went:</p>
+        <Bar label="Code (flash)" used={572488} total={647100} />
+        <Bar label="RAM" used={94828} total={98304} />
+        <Bar label="Pool" used={322672} total={344064} />
+        <p>
+          Biggest in code: <b>CH_BANK, the break samples: 368 KB</b>, nearly two thirds of the code space. Biggest in
+          the pool: <b>pcm_a, 213 KB</b> of sample memory. Your sounds are what fill the suitcase, so that's where to
+          look first. CHOPPAH is by profikid.
+        </p>
+      </section>
+
+      <section>
+        <h2>How it packs</h2>
+        <ol>
+          <li><b>Weigh.</b> It builds your firmware with your own build, shows how full each part is, and lists what's biggest in it.</li>
+          <li><b>Fold small.</b> Code compiled for size (<code>-Oz</code>) wherever it was <code>-Os</code>. Your sound engine's <code>-O2</code> code is never touched.</li>
+          <li><b>Leave the developer's tools at home.</b> USB serial console, debug stats, crash history: the player never sees them.</li>
+          <li><b>Only if you say so</b> (<code>--deep</code>): features, such as multitrack USB recording or Bluetooth extras.</li>
+          <li><b>Rebuild after every step</b>, stop at the first build that fits, and give you the edits as a patch.</li>
+        </ol>
+        <p>
+          It never lowers your firmware's own safety checks. If nothing fits, your files are put back as they were. When
+          RAM is short but the pool has room, it tells you which big arrays could move there.
+        </p>
+      </section>
+
+      <section>
+        <h2>Use it</h2>
+        <p>Run it where your firmware already builds. Python 3, nothing to install.</p>
+        <pre><code>{`python3 fm1shrink.py report  my-firmware      # how full is it?
+python3 fm1shrink.py shrink  my-firmware      # make it fit
+python3 fm1shrink.py shrink  my-firmware --deep
+python3 fm1shrink.py shrink  . --build "sh build_ble.sh"`}</code></pre>
+        <p>
+          Works on Felucca-style firmwares (<code>tools/build.py</code> + <code>firmware/app.ld</code>) and fm1-base
+          apps (<code>fm1.toml</code>), Big Screen or not. Questions or a firmware it can't help yet: open an issue on{" "}
+          <a href={REPO}>GitHub</a>.
+        </p>
+      </section>
+    </div>
+  );
+}

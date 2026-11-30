@@ -367,3 +367,12 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .bs-link .status { font-size: 13px; overflow-wrap: anywhere; }
 .plugin-links { list-style: none; padding: 0; line-height: 1.9; }
 .plugin-links li { overflow-wrap: anywhere; }
+
+/* FM-1 Shrink */
+.shr .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 8px; }
+.shr-bar { margin: 10px 0 14px; max-width: 640px; }
+.shr-bar-top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.shr-track { height: 18px; border-radius: 9px; background: #2a3242; overflow: hidden; }
+.shr-fill { height: 100%; background: #6edc96; border-radius: 9px; }
+.shr-fill.over { background: #f05a5a; }
+.shr pre { background: #0c121c; padding: 14px; border-radius: 10px; overflow-x: auto; }

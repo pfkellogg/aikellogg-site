@@ -10,6 +10,7 @@ import SecureAnswers from "./pages/SecureAnswers.jsx";
 import LmsPlugins from "./pages/LmsPlugins.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
+import Shrink from "./pages/Shrink.jsx";
 import Play from "./pages/Play.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
@@ -35,6 +36,7 @@ export default function App() {
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/guide/1">Guide</NavLink>
           <NavLink to="/fix-your-firmware">Fix your firmware</NavLink>
+          <NavLink to="/shrink">FM-1 Shrink</NavLink>
           <NavLink to="/play">Play</NavLink>
           <NavLink to="/flute-lab">Flute Lab</NavLink>
           <NavLink to="/lms-plugins">LMS Plugins</NavLink>
@@ -48,6 +50,8 @@ export default function App() {
           <Route path="/make-big-screen" element={<MakeBigScreen />} />
           <Route path="/bigscreen-fws" element={<MakeBigScreen />} />
           <Route path="/fix-your-firmware" element={<FixYourFirmware />} />
+          <Route path="/shrink" element={<Shrink />} />
+          <Route path="/fm1-shrink" element={<Shrink />} />
           <Route path="/fm1-v16-guide" element={<GoTo href="/fm1-v16-guide/" />} />
           <Route path="/gobble" element={<GoTo href="/gobble/" />} />
           <Route path="/grand-piano" element={<GoTo href="/grand-piano/" />} />
