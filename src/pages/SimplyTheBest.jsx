@@ -4,6 +4,7 @@
 // play them with FM-1 Big Screen. Every action has a button too: dragging is never the only way.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchSlot, SlotSound, playPhrase, PHRASE_SECONDS } from "../lab/slotsound.js";
+import Contest from "../components/Contest.jsx";
 import { connect, look, presetPlan, install, backup, checkBackup, restore } from "../lab/sloopslots.js";
 
 const BASE = "simply-the-best/";
@@ -162,6 +163,8 @@ export default function SimplyTheBest() {
         slots (or press <b>＋ Add</b>), watch the FM-1's memory fill, then put them on your FM-1 with one click and play
         them big with FM-1 Big Screen.
       </p>
+
+      <Contest id="pianos" />
 
       {/* the four slots and the FM-1 memory map */}
       <section className="stb-board" aria-label="Your four slots">

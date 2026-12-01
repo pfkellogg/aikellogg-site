@@ -425,3 +425,15 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .stb-now { font-size: .9rem; color: var(--dim); margin-top: 4px; }
 .stb-now.out b { text-decoration: line-through; }
 .stb-restore { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
+.stb-contest { border-color: var(--gold); }
+.stb-entries { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.stb-entries li { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 10px; align-items: center; background: #12121a;
+  border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.stb-entries li.mine { border-color: var(--gold); }
+.stb-num { font: 800 1.5rem/1 var(--display, inherit); color: var(--gold); text-align: center; }
+.stb-entry { display: flex; flex-direction: column; min-width: 0; }
+.stb-entry small { color: var(--dim); }
+.stb-result { position: relative; height: 22px; margin-top: 4px; border-radius: 9px; background: #2a3242; overflow: hidden; }
+.stb-result span { display: block; height: 100%; background: var(--gold); transition: width .8s; }
+.stb-result em { position: absolute; left: 8px; top: 0; font-size: .85rem; font-weight: 700; line-height: 22px; color: #fff; mix-blend-mode: difference; font-style: normal; }
+@media (max-width: 560px) { .stb-entries li { grid-template-columns: 34px 1fr; } .stb-entries li .btn { grid-column: span 1; } }

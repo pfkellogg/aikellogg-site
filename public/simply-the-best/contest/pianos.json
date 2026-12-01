@@ -1,0 +1,51 @@
+{
+ "id": "pianos",
+ "title": "Which FM-1 piano is the best?",
+ "entries": [
+  {
+   "id": "aikgrand",
+   "name": "AIK GRAND",
+   "fw": "SLOOP (a user sample slot)"
+  },
+  {
+   "id": "sloop-grand",
+   "name": "GRAND PNO",
+   "fw": "SLOOP's own factory piano"
+  },
+  {
+   "id": "sloop-felt",
+   "name": "FELT PIANO",
+   "fw": "SLOOP (a shaped user preset)"
+  },
+  {
+   "id": "sloop-fmgrand",
+   "name": "FM GRAND",
+   "fw": "SLOOP (FM synthesis)"
+  },
+  {
+   "id": "erik37",
+   "name": "ERIK37",
+   "fw": "Erik37 by genkigenki"
+  },
+  {
+   "id": "grainpiano",
+   "name": "GRAIN PIANO",
+   "fw": "GRAIN PIANO by swtdr34mz"
+  },
+  {
+   "id": "clairpiano",
+   "name": "CLAIR PIANO",
+   "fw": "Clair Piano by Simon Tokumine"
+  },
+  {
+   "id": "melodee",
+   "name": "MELODEE CZ PIANO",
+   "fw": "Melodee by keremimo (CZ-1 PIANO 1)"
+  },
+  {
+   "id": "frodhes",
+   "name": "FRODHES EP",
+   "fw": "Frodhes by Leonardo Mirabal (electric)"
+  }
+ ]
+}
