@@ -1,0 +1,203 @@
+{
+ "slots": 4,
+ "slot_kb": 80,
+ "categories": [
+  {
+   "id": "pianos",
+   "title": "Pianos",
+   "sounds": [
+    {
+     "id": "aikgrand",
+     "name": "AIK GRAND",
+     "sample": "AIKGRAND",
+     "what": "The grand from your FM-1 Big Screen Lab: 8 notes, each with its hammer and a looped ring.",
+     "credit": "Salamander Grand Piano V3 by Alexander Holm (a Yamaha C5), CC-BY 3.0",
+     "kind": "piano",
+     "kb": 80.0
+    },
+    {
+     "id": "erik37-grand",
+     "name": "ERIK37 GRAND",
+     "sample": "ERIK37GR",
+     "what": "Erik37's concert grand (genkigenki's firmware, Concert tone, Hall room), recorded from the FM-1 and fitted into one slot. The full Erik37 is a whole firmware of its own.",
+     "credit": "Salamander Grand Piano V3 by Alexander Holm (a Yamaha C5), CC-BY 3.0; recorded from Erik37 by genkigenki (MPL-2.0)",
+     "kind": "piano",
+     "kb": 80.0
+    }
+   ]
+  },
+  {
+   "id": "tape",
+   "title": "Mellotron tapes",
+   "sounds": [
+    {
+     "id": "flute",
+     "name": "MEL FLUTE",
+     "sample": "MELFLUTE",
+     "what": "The Mellotron flute, v7: breathy, a reedy low end, a lively vibrato.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "strings",
+     "name": "MEL STRINGS",
+     "sample": "MELSTRNG",
+     "what": "The Mellotron string section: three violins on tape.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "choir",
+     "name": "MEL CHOIR",
+     "sample": "MELCHOIR",
+     "what": "The Mellotron choir: an eight-voice \"ahh\".",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    }
+   ]
+  },
+  {
+   "id": "winds",
+   "title": "Winds and brass",
+   "sounds": [
+    {
+     "id": "shakuhachi",
+     "name": "SHAKUHACHI",
+     "sample": "SHAKUHAC",
+     "what": "The Japanese bamboo flute, breathy, with its bends.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "flugelhorn",
+     "name": "FLUGELHORN",
+     "sample": "FLUGELHN",
+     "what": "A warm, dark brass.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "trumpet",
+     "name": "TRUMPET",
+     "sample": "TRUMPET",
+     "what": "A bright solo trumpet.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "brass",
+     "name": "BRASS",
+     "sample": "BRASS",
+     "what": "A brass section.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "frenchhorn",
+     "name": "FRENCH HORN",
+     "sample": "FRHORN",
+     "what": "A round, distant horn.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "altosax",
+     "name": "ALTO SAX",
+     "sample": "ALTOSAX",
+     "what": "A breathy alto saxophone.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "clarinet",
+     "name": "CLARINET",
+     "sample": "CLARINET",
+     "what": "A hollow, woody clarinet.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "oboe",
+     "name": "OBOE",
+     "sample": "OBOE",
+     "what": "A nasal, singing oboe.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "harmonica",
+     "name": "HARMONICA",
+     "sample": "HARMONCA",
+     "what": "A blues harmonica.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    }
+   ]
+  },
+  {
+   "id": "more",
+   "title": "Strings, keys and more",
+   "sounds": [
+    {
+     "id": "violin",
+     "name": "VIOLIN",
+     "sample": "VIOLIN",
+     "what": "A solo violin.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "sitar",
+     "name": "SITAR",
+     "sample": "SITAR",
+     "what": "A buzzing sitar.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "accordion",
+     "name": "ACCORDION",
+     "sample": "ACCORDN",
+     "what": "A musette accordion.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    },
+    {
+     "id": "vibraphone",
+     "name": "VIBRAPHONE",
+     "sample": "VIBES",
+     "what": "A vibraphone with its motor on.",
+     "credit": "Made from scratch by programs (no recordings) for FM-1 Big Screen; free to use",
+     "kind": "sustain",
+     "kb": 80.0
+    }
+   ]
+  }
+ ],
+ "too_big": [
+  {
+   "id": "erik37-full",
+   "name": "ERIK37 (full)",
+   "kb": 380,
+   "what": "Erik37's whole piano: 18 notes x 3 velocity layers, about 380 KB of samples. More than all four slots together: it is a firmware of its own (Big Screen build on this site).",
+   "credit": "Salamander Grand Piano V3 by Alexander Holm (a Yamaha C5), CC-BY 3.0; Erik37 by genkigenki (MPL-2.0)",
+   "too_big": true,
+   "link": "#/bigscreen-fws"
+  }
+ ]
+}

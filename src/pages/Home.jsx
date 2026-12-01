@@ -13,6 +13,10 @@ export default function Home() {
       <h1>AIKellogg</h1>
       <p className="lead">Free tools for the M-VAVE FM-1 and for musicians, especially those who find small screens hard to read, and for WordPress and Moodle course builders.</p>
       <div className="cards">
+        <Link to="/simply-the-best" className="card">
+          <h2>⭐ Simply The Best</h2>
+          <p>The best sounds for your FM-1, by category: hear each one, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37's grand), Mellotron tapes, winds and brass, and more.</p>
+        </Link>
         <Link to="/play" className="card">
           <h2>Play with your FM-1</h2>
           <p>Plug in your FM-1 and play 25 sounds right in your browser, nothing to install, one at a time or layered: a grand piano and 24 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, triangle, Tibetan bells and five FM sounds (an FM electric piano, tubular bells, a glass choir, crystal strings and a glass harmonica).</p>

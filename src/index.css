@@ -376,3 +376,46 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .shr-fill { height: 100%; background: #6edc96; border-radius: 9px; }
 .shr-fill.over { background: #f05a5a; }
 .shr pre { background: #0c121c; padding: 14px; border-radius: 10px; overflow-x: auto; }
+
+/* Simply The Best (#/simply-the-best): four slots, an FM-1 memory map that fills, sounds by category */
+.stb-board { position: sticky; top: 8px; z-index: 5; }
+.stb-mem { margin: 4px 0 14px; }
+.stb-mem-top { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--dim); }
+.stb-chip { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; height: 76px; padding: 6px; margin-top: 40px;
+  background: #101018; border: 2px solid #3a3a4c; border-radius: 10px; }
+.stb-cell { position: relative; border-radius: 6px; background: #1d1d28; overflow: hidden; }
+.stb-cell::before { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: calc(var(--f) * 100%);
+  background: var(--c); opacity: .85; transition: height .9s cubic-bezier(.2,.8,.2,1); }
+.stb-cell span { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; color: #fff; mix-blend-mode: difference; }
+.stb-chip-over { border-color: #f05a5a; animation: stb-shake .45s 3; }
+.stb-pour { position: absolute; left: 6px; right: 6px; top: 6px; height: calc(100% - 12px); border-radius: 6px; background: #f05a5a;
+  color: #fff; font-size: .8rem; line-height: 1.15; display: grid; place-items: center; text-align: center;
+  animation: stb-fill 1.4s ease-out forwards; transform-origin: bottom; }
+.stb-pour::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--over) * 100%);
+  background: repeating-linear-gradient(45deg, #f05a5a 0 8px, #b83a3a 8px 16px); border-radius: 6px 6px 0 0;
+  animation: stb-spill 1.4s .9s ease-out both; transform-origin: bottom; }
+@keyframes stb-fill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes stb-spill { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes stb-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.stb-memline { height: 6px; margin-top: 6px; border-radius: 3px; background: #2a3242; overflow: hidden; }
+.stb-memline span { display: block; height: 100%; background: var(--gold); transition: width .9s; }
+.stb-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stb-slot { min-height: 128px; border: 3px dashed var(--c); border-radius: 14px; padding: 10px 12px; background: #12121a; transition: background .2s, transform .2s; }
+.stb-slot.full { border-style: solid; }
+.stb-slot.hint { background: #22223a; transform: scale(1.03); }
+.stb-slot-name { font-weight: 800; color: var(--c); letter-spacing: .05em; }
+.stb-in { cursor: grab; display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.stb-in small, .stb-credit { color: var(--dim); }
+.stb-empty { color: var(--dim); margin-top: 26px; text-align: center; }
+.stb-say { min-height: 1.4em; color: var(--gold); margin: 10px 0 0; }
+.stb-cat h2 { color: var(--c); }
+.stb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.stb-card { background: #12121a; border: 2px solid var(--line); border-left: 6px solid var(--c); border-radius: 12px; padding: 12px 14px; cursor: grab;
+  display: flex; flex-direction: column; gap: 6px; }
+.stb-card p { margin: 0; color: var(--dim); font-size: .95rem; }
+.stb-card.chosen { border-color: var(--c); }
+.stb-card.big { border-left-color: #f05a5a; }
+.stb-at { color: var(--c); font-weight: 700; align-self: center; }
+.stb-agree { display: block; margin: 10px 0; color: var(--gold); }
+@media (max-width: 760px) { .stb-slots, .stb-chip { grid-template-columns: repeat(2, 1fr); } .stb-chip { height: 110px; } .stb-board { position: static; } }
+@media (prefers-reduced-motion: reduce) { .stb-cell::before, .stb-memline span { transition: none; } .stb-chip-over, .stb-pour, .stb-pour::after { animation: none; } }

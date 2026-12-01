@@ -12,6 +12,7 @@ import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
 import Shrink from "./pages/Shrink.jsx";
 import Play from "./pages/Play.jsx";
+import SimplyTheBest from "./pages/SimplyTheBest.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/gobble" element={<GoTo href="/gobble/" />} />
           <Route path="/grand-piano" element={<GoTo href="/grand-piano/" />} />
           <Route path="/play" element={<Play />} />
+          <Route path="/simply-the-best" element={<SimplyTheBest />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/disassembler" element={<Disasm />} />
           <Route path="/guide" element={<Guide />} />
