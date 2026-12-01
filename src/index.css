@@ -442,3 +442,7 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .fmmy-form label { display: grid; gap: 4px; color: var(--dim); }
 .fmmy-form input, .fmmy-form textarea { font: inherit; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--line); background: #0f0f16; color: var(--text); }
 .fmmy-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.fmmy-motto { color: var(--gold); font-weight: 700; font-size: 1.1rem; margin-top: -4px; }
+.fmmy-mem { position: relative; height: 20px; margin-top: 4px; border-radius: 6px; background: #1d2230; overflow: hidden; }
+.fmmy-mem span { display: block; height: 100%; opacity: .55; }
+.fmmy-mem em { position: absolute; left: 8px; top: 0; right: 8px; font-size: .8rem; line-height: 20px; color: #fff; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

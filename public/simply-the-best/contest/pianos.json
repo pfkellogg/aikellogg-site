@@ -5,47 +5,66 @@
   {
    "id": "aikgrand",
    "name": "AIK GRAND",
-   "fw": "SLOOP (a user sample slot)"
+   "fw": "SLOOP (a user sample slot)",
+   "kb": 80,
+   "how": "8 sampled notes in one SLOOP slot"
   },
   {
    "id": "sloop-grand",
    "name": "GRAND PNO",
-   "fw": "SLOOP's own factory piano"
+   "fw": "SLOOP's own factory piano",
+   "kb": 43,
+   "how": "4 sampled notes, built into SLOOP"
   },
   {
    "id": "sloop-felt",
    "name": "FELT PIANO",
-   "fw": "SLOOP (a shaped user preset)"
+   "fw": "SLOOP (a shaped user preset)",
+   "kb": 43,
+   "how": "the same 4 notes, shaped (shared with GRAND PNO)"
   },
   {
    "id": "sloop-fmgrand",
    "name": "FM GRAND",
-   "fw": "SLOOP (FM synthesis)"
+   "fw": "SLOOP (FM synthesis)",
+   "kb": 0,
+   "how": "FM synthesis: no samples"
   },
   {
    "id": "erik37",
    "name": "ERIK37",
-   "fw": "Erik37 by genkigenki"
+   "fw": "Erik37 by genkigenki",
+   "kb": 380,
+   "how": "18 notes x 3 velocity layers"
   },
   {
    "id": "grainpiano",
    "name": "GRAIN PIANO",
-   "fw": "GRAIN PIANO by swtdr34mz"
+   "fw": "GRAIN PIANO by swtdr34mz",
+   "kb": 266,
+   "how": "Salamander samples, played as grains"
   },
   {
    "id": "clairpiano",
    "name": "CLAIR PIANO",
-   "fw": "Clair Piano by Simon Tokumine"
+   "fw": "Clair Piano by Simon Tokumine",
+   "kb": 0,
+   "how": "synthesised note by note (both CPU cores): no samples"
   },
   {
    "id": "melodee",
    "name": "MELODEE CZ PIANO",
-   "fw": "Melodee by keremimo (CZ-1 PIANO 1)"
+   "fw": "Melodee by keremimo (CZ-1 PIANO 1)",
+   "kb": 0,
+   "how": "phase distortion synthesis: no samples"
   },
   {
    "id": "frodhes",
    "name": "FRODHES EP",
-   "fw": "Frodhes by Leonardo Mirabal (electric)"
+   "fw": "Frodhes by Leonardo Mirabal (electric)",
+   "kb": 0,
+   "how": "a physical model: no samples"
   }
- ]
+ ],
+ "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze."
 }

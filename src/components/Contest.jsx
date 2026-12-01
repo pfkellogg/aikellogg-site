@@ -40,10 +40,12 @@ export default function Contest({ id = "pianos" }) {
 
   if (!c) return null;
   const total = counts ? counts.total : 0;
+  const maxKb = Math.max(1, ...c.entries.map((e) => e.kb || 0));
   return (
     <section className="stb-contest">
       <p className="kicker">Announcing the FMMY Awards · the best FM-1 sound in every category</p>
       <h2>🏆 {c.title}</h2>
+      {c.motto && <p className="fmmy-motto">{c.motto}</p>}
       <p>Each one plays the same phrase on a real FM-1, all at the same loudness. Hear them all, then vote for your favorite
         {mine ? "" : " (the results show after you vote)"}. Have a better piano? <a href="#/simply-the-best" onClick={(e) => { e.preventDefault(); document.getElementById("fmmy-enter").scrollIntoView({ behavior: "smooth" }); }}>Enter it below.</a></p>
       <ol className="stb-entries">
@@ -54,6 +56,12 @@ export default function Contest({ id = "pianos" }) {
               <span className="stb-num">{k + 1}</span>
               <div className="stb-entry">
                 <b>{e.name}</b><small>{e.fw}</small>
+                {e.kb !== undefined && (
+                  <div className="fmmy-mem" title={e.how}>
+                    <span style={{ width: Math.max(2, (100 * e.kb) / maxKb) + "%", background: e.kb === 0 ? "#6edc96" : e.kb <= 80 ? "#ffd21f" : "#f08b5a" }} />
+                    <em>{e.kb === 0 ? "0 KB of samples" : `${e.kb} KB of samples`} · {e.how}</em>
+                  </div>
+                )}
                 {mine && counts && (
                   <div className="stb-result" aria-label={`${n} votes`}>
                     <span style={{ width: (total ? (100 * n) / total : 0) + "%" }} /><em>{n} {n === 1 ? "vote" : "votes"}</em>
@@ -80,6 +88,7 @@ function Enter({ contest }) {
   const send = async (ev) => {
     ev.preventDefault(); setBusy(true); setMsg("");
     const fd = new FormData(ev.target); fd.set("contest", contest); fd.set("agree", ev.target.agree.checked ? "yes" : "");
+    if (fd.get("memory")) fd.set("notes", `Memory: ${fd.get("memory")}. ${fd.get("notes") || ""}`.trim());
     try {
       const r = await fetch(`${API}/enter`, { method: "POST", body: fd });
       const j = await r.json().catch(() => ({}));
@@ -92,7 +101,8 @@ function Enter({ contest }) {
   return (
     <div className="fmmy-enter" id="fmmy-enter">
       <h3>Enter the FMMYs</h3>
-      <p>Made a great piano on your FM-1, in any firmware? Enter it:</p>
+      <p>Made a great piano on your FM-1, in any firmware? Enter it. The FMMYs reward sounding great <b>and</b> staying
+        lean: tell us how much memory it takes.</p>
       <ol>
         <li>Download the contest phrase: <a href={BASE + "fmmy-phrase.mid"} download>fmmy-phrase.mid</a> (8 seconds: a chord, a little melody, a low and a high note).</li>
         <li>Play it on your FM-1 with your sound (from a DAW or any MIDI player, into the FM-1 over USB) and record what the FM-1 plays: MP3 or WAV, up to 2 MB.</li>
@@ -104,7 +114,8 @@ function Enter({ contest }) {
           <label>Firmware (and preset) <input name="firmware" maxLength={100} placeholder="SLOOP 2.8.5, user preset U05" /></label>
           <label>Your name <input name="name" required maxLength={100} /></label>
           <label>Your email (only to tell you about your entry) <input name="email" type="email" required maxLength={200} /></label>
-          <label>Anything we should know <textarea name="notes" maxLength={1000} rows={2} /></label>
+          <label>How much memory does it use? (KB of samples, or "none: synthesis") <input name="memory" maxLength={60} placeholder="80 KB (one SLOOP slot)" /></label>
+          <label>Anything we should know <textarea name="notes" maxLength={900} rows={2} /></label>
           <label>The recording (MP3 or WAV) <input name="file" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" required /></label>
           <input name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
           <label className="stb-agree"><input type="checkbox" name="agree" required />{" "}
