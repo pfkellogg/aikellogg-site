@@ -1,6 +1,7 @@
 // Contest.jsx: the FMMY Awards (FM-1 + Grammy, said "Fammy") on Simply The Best: "Best FM-1 Piano 2026" first. Every entry is a real recording from an FM-1 (the
 // same phrase on each, all at the same loudness: the contest video's sound). One vote per visitor (dl.aikellogg.com
-// /vote, a salted hash of the address; voting again moves it); the results show after voting.
+// /vote, a salted hash of the address; voting again moves it). The list ranks itself by votes (most at the top; ties keep
+// the entries' order), refreshed every 30 s and after a vote; each entry keeps its own number (the video's).
 import { useEffect, useRef, useState } from "react";
 
 const API = "https://dl.aikellogg.com";
@@ -16,7 +17,8 @@ export default function Contest({ id = "pianos" }) {
 
   useEffect(() => { fetch(BASE + id + ".json").then((r) => r.json()).then(setC).catch(() => {}); }, [id]);
   const load = () => fetch(`${API}/votes?contest=${id}`).then((r) => r.json()).then(setCounts).catch(() => {});
-  useEffect(() => { if (mine) load(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); const t = setInterval(load, 30000); return () => clearInterval(t); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  const listRef = useRef(null), lastTops = useRef({});
   useEffect(() => () => { if (audio.current) audio.current.pause(); }, []);
 
   const hear = (e) => {
@@ -38,8 +40,23 @@ export default function Contest({ id = "pianos" }) {
     } catch { setMsg("Your vote didn't go through: please try again."); }
   };
 
+  // a smooth move when the order changes (each row slides from where it was)
+  useEffect(() => {
+    const ul = listRef.current; if (!ul) return;
+    const now = {};
+    ul.querySelectorAll("li[data-id]").forEach((li) => {
+      const id2 = li.dataset.id, top = li.offsetTop; now[id2] = top;
+      const was = lastTops.current[id2];
+      if (was !== undefined && was !== top && !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+        li.animate([{ transform: `translateY(${was - top}px)` }, { transform: "translateY(0)" }], { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
+    });
+    lastTops.current = now;
+  });
+
   if (!c) return null;
   const total = counts ? counts.total : 0;
+  const votes = (e) => (counts && counts.counts[e.id]) || 0;
+  const ranked = c.entries.map((e, k) => ({ e, k })).sort((a, b) => votes(b.e) - votes(a.e) || a.k - b.k);
   const maxKb = Math.max(1, ...c.entries.map((e) => e.kb || 0));
   return (
     <section className="stb-contest">
@@ -47,12 +64,12 @@ export default function Contest({ id = "pianos" }) {
       <h2>🏆 {c.title}</h2>
       {c.motto && <p className="fmmy-motto">{c.motto}</p>}
       <p>Each one plays the same phrase on a real FM-1, all at the same loudness. Hear them all, then vote for your favorite
-        {mine ? "" : " (the results show after you vote)"}. Have a better piano? <a href="#/simply-the-best" onClick={(e) => { e.preventDefault(); document.getElementById("fmmy-enter").scrollIntoView({ behavior: "smooth" }); }}>Enter it below.</a></p>
-      <ol className="stb-entries">
-        {c.entries.map((e, k) => {
-          const n = counts && counts.counts[e.id] ? counts.counts[e.id] : 0;
+        {total ? " (the list keeps itself in order: most votes at the top)" : ""}. Have a better piano? <a href="#/simply-the-best" onClick={(e) => { e.preventDefault(); document.getElementById("fmmy-enter").scrollIntoView({ behavior: "smooth" }); }}>Enter it below.</a></p>
+      <ol className="stb-entries" ref={listRef}>
+        {ranked.map(({ e, k }, place) => {
+          const n = votes(e);
           return (
-            <li key={e.id} className={mine === e.id ? "mine" : ""}>
+            <li key={e.id} data-id={e.id} className={mine === e.id ? "mine" : ""} aria-label={`${place + 1}. place: number ${k + 1}, ${e.name}, ${n} ${n === 1 ? "vote" : "votes"}`}>
               <span className="stb-num">{k + 1}</span>
               <div className="stb-entry">
                 <b>{e.name}</b><small>{e.fw}</small>
@@ -62,7 +79,7 @@ export default function Contest({ id = "pianos" }) {
                     <em>{e.kb === 0 ? "0 KB of samples" : `${e.kb} KB of samples`} · {e.how}</em>
                   </div>
                 )}
-                {mine && counts && (
+                {counts && total > 0 && (
                   <div className="stb-result" aria-label={`${n} votes`}>
                     <span style={{ width: (total ? (100 * n) / total : 0) + "%" }} /><em>{n} {n === 1 ? "vote" : "votes"}</em>
                   </div>
@@ -75,7 +92,7 @@ export default function Contest({ id = "pianos" }) {
           );
         })}
       </ol>
-      <p className="status" role="status" aria-live="polite">{msg}{mine && counts ? ` ${total} ${total === 1 ? "vote" : "votes"} so far.` : ""}</p>
+      <p className="status" role="status" aria-live="polite">{msg}{counts && total ? ` ${total} ${total === 1 ? "vote" : "votes"} so far.` : ""}</p>
       <Enter contest={id} />
     </section>
   );
