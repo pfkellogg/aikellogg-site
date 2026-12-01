@@ -4,6 +4,7 @@
 // play them with FM-1 Big Screen. Every action has a button too: dragging is never the only way.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { fetchSlot, SlotSound, playPhrase, PHRASE_SECONDS } from "../lab/slotsound.js";
+import { Link } from "react-router-dom";
 import Contest from "../components/Contest.jsx";
 import { connect, look, presetPlan, install, backup, checkBackup, restore } from "../lab/sloopslots.js";
 
@@ -165,6 +166,7 @@ export default function SimplyTheBest() {
       </p>
 
       <Contest id="pianos" />
+      <p className="fmmy-more">🏆 More FMMY categories (Mellotron and every new one): <Link to="/fmmy">the FMMY Awards page</Link>.</p>
 
       {/* the four slots and the FM-1 memory map */}
       <section className="stb-board" aria-label="Your four slots">

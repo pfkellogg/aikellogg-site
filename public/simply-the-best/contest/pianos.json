@@ -66,5 +66,8 @@
    "how": "a physical model: no samples"
   }
  ],
- "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze."
+ "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze.",
+ "category": "Piano",
+ "phrase": "fmmy-phrase.mid",
+ "phrase_about": "8 seconds: a chord, a little melody, a low and a high note"
 }

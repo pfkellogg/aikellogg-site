@@ -13,6 +13,7 @@ import FixYourFirmware from "./pages/FixYourFirmware.jsx";
 import Shrink from "./pages/Shrink.jsx";
 import Play from "./pages/Play.jsx";
 import SimplyTheBest from "./pages/SimplyTheBest.jsx";
+import Fmmy from "./pages/Fmmy.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
@@ -38,6 +39,7 @@ export default function App() {
           <NavLink to="/guide/1">Guide</NavLink>
           <NavLink to="/fix-your-firmware">Fix your firmware</NavLink>
           <NavLink to="/shrink">FM-1 Shrink</NavLink>
+          <NavLink to="/fmmy">FMMYs</NavLink>
           <NavLink to="/play">Play</NavLink>
           <NavLink to="/flute-lab">Flute Lab</NavLink>
           <NavLink to="/lms-plugins">LMS Plugins</NavLink>
@@ -58,6 +60,9 @@ export default function App() {
           <Route path="/grand-piano" element={<GoTo href="/grand-piano/" />} />
           <Route path="/play" element={<Play />} />
           <Route path="/simply-the-best" element={<SimplyTheBest />} />
+          <Route path="/fmmy" element={<Fmmy />} />
+          <Route path="/fmmy/:cat" element={<Fmmy />} />
+          <Route path="/fammy" element={<Fmmy />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/disassembler" element={<Disasm />} />
           <Route path="/guide" element={<Guide />} />

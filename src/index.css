@@ -446,3 +446,6 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .fmmy-mem { position: relative; height: 20px; margin-top: 4px; border-radius: 6px; background: #1d2230; overflow: hidden; }
 .fmmy-mem span { display: block; height: 100%; opacity: .55; }
 .fmmy-mem em { position: absolute; left: 8px; top: 0; right: 8px; font-size: .8rem; line-height: 20px; color: #fff; font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.fmmy-cats { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+.fmmy-cats .btn { font-size: 1.1rem; padding: 10px 18px; }
