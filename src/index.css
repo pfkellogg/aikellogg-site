@@ -437,3 +437,8 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .stb-result span { display: block; height: 100%; background: var(--gold); transition: width .8s; }
 .stb-result em { position: absolute; left: 8px; top: 0; font-size: .85rem; font-weight: 700; line-height: 22px; color: #fff; mix-blend-mode: difference; font-style: normal; }
 @media (max-width: 560px) { .stb-entries li { grid-template-columns: 34px 1fr; } .stb-entries li .btn { grid-column: span 1; } }
+.fmmy-enter { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; }
+.fmmy-form { display: grid; gap: 10px; max-width: 560px; }
+.fmmy-form label { display: grid; gap: 4px; color: var(--dim); }
+.fmmy-form input, .fmmy-form textarea { font: inherit; padding: 8px 10px; border-radius: 8px; border: 2px solid var(--line); background: #0f0f16; color: var(--text); }
+.fmmy-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }

@@ -1,4 +1,4 @@
-// Contest.jsx: "Which FM-1 piano is the best?" on Simply The Best. Every entry is a real recording from an FM-1 (the
+// Contest.jsx: the FMMY Awards (FM-1 + Grammy, said "Fammy") on Simply The Best: "Best FM-1 Piano 2026" first. Every entry is a real recording from an FM-1 (the
 // same phrase on each, all at the same loudness: the contest video's sound). One vote per visitor (dl.aikellogg.com
 // /vote, a salted hash of the address; voting again moves it); the results show after voting.
 import { useEffect, useRef, useState } from "react";
@@ -42,9 +42,10 @@ export default function Contest({ id = "pianos" }) {
   const total = counts ? counts.total : 0;
   return (
     <section className="stb-contest">
+      <p className="kicker">Announcing the FMMY Awards · the best FM-1 sound in every category</p>
       <h2>🏆 {c.title}</h2>
       <p>Each one plays the same phrase on a real FM-1, all at the same loudness. Hear them all, then vote for your favorite
-        {mine ? "" : " (the results show after you vote)"}.</p>
+        {mine ? "" : " (the results show after you vote)"}. Have a better piano? <a href="#/simply-the-best" onClick={(e) => { e.preventDefault(); document.getElementById("fmmy-enter").scrollIntoView({ behavior: "smooth" }); }}>Enter it below.</a></p>
       <ol className="stb-entries">
         {c.entries.map((e, k) => {
           const n = counts && counts.counts[e.id] ? counts.counts[e.id] : 0;
@@ -67,6 +68,51 @@ export default function Contest({ id = "pianos" }) {
         })}
       </ol>
       <p className="status" role="status" aria-live="polite">{msg}{mine && counts ? ` ${total} ${total === 1 ? "vote" : "votes"} so far.` : ""}</p>
+      <Enter contest={id} />
     </section>
+  );
+}
+
+/** "Enter the FMMYs": anyone sends a recording of the contest phrase played with their own sound on their FM-1. It waits
+ *  for the site's owner, who listens and adds it to the vote. */
+function Enter({ contest }) {
+  const [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [msg, setMsg] = useState("");
+  const send = async (ev) => {
+    ev.preventDefault(); setBusy(true); setMsg("");
+    const fd = new FormData(ev.target); fd.set("contest", contest); fd.set("agree", ev.target.agree.checked ? "yes" : "");
+    try {
+      const r = await fetch(`${API}/enter`, { method: "POST", body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || "It didn't go through: please try again.");
+      ev.target.reset();
+      setMsg("Thank you! Your sound is in. We listen to every entry and add it to the vote, usually within a few days.");
+    } catch (err) { setMsg(err.message); }
+    setBusy(false);
+  };
+  return (
+    <div className="fmmy-enter" id="fmmy-enter">
+      <h3>Enter the FMMYs</h3>
+      <p>Made a great piano on your FM-1, in any firmware? Enter it:</p>
+      <ol>
+        <li>Download the contest phrase: <a href={BASE + "fmmy-phrase.mid"} download>fmmy-phrase.mid</a> (8 seconds: a chord, a little melody, a low and a high note).</li>
+        <li>Play it on your FM-1 with your sound (from a DAW or any MIDI player, into the FM-1 over USB) and record what the FM-1 plays: MP3 or WAV, up to 2 MB.</li>
+        <li>Send it here. Every entry is played at the same loudness as the others.</li>
+      </ol>
+      {!open ? <button className="btn" onClick={() => setOpen(true)}>Enter my sound</button> : (
+        <form onSubmit={send} className="fmmy-form">
+          <label>The sound's name <input name="sound" required maxLength={60} placeholder="MY GRAND" /></label>
+          <label>Firmware (and preset) <input name="firmware" maxLength={100} placeholder="SLOOP 2.8.5, user preset U05" /></label>
+          <label>Your name <input name="name" required maxLength={100} /></label>
+          <label>Your email (only to tell you about your entry) <input name="email" type="email" required maxLength={200} /></label>
+          <label>Anything we should know <textarea name="notes" maxLength={1000} rows={2} /></label>
+          <label>The recording (MP3 or WAV) <input name="file" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" required /></label>
+          <input name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+          <label className="stb-agree"><input type="checkbox" name="agree" required />{" "}
+            It's my own sound (or I may share it), and aikellogg.com may play it on this page and in videos about the FMMYs.</label>
+          <button className="btn" disabled={busy}>{busy ? "Sending…" : "Send my entry"}</button>
+        </form>
+      )}
+      <p className="status" role="status" aria-live="polite">{msg}</p>
+    </div>
   );
 }

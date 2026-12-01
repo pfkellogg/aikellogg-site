@@ -14,8 +14,8 @@ export default function Home() {
       <p className="lead">Free tools for the M-VAVE FM-1 and for musicians, especially those who find small screens hard to read, and for WordPress and Moodle course builders.</p>
       <div className="cards">
         <Link to="/simply-the-best" className="card">
-          <h2>⭐ Simply The Best</h2>
-          <p>The best sounds for your FM-1, by category: hear each one, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37, GRAIN PIANO, Clair Piano, Melodee's CZ piano), electric pianos, Mellotron tapes, winds and brass, and more.</p>
+          <h2>🏆 The FMMY Awards · Simply The Best</h2>
+          <p>Announcing the FMMY Awards: vote for the best FM-1 piano, or enter your own sound. Then hear the best sounds by category, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37, GRAIN PIANO, Clair Piano, Melodee's CZ piano), electric pianos, Mellotron tapes, winds and brass, and more.</p>
         </Link>
         <Link to="/play" className="card">
           <h2>Play with your FM-1</h2>
