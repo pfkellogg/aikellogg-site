@@ -15,7 +15,7 @@ export default function Home() {
       <div className="cards">
         <Link to="/simply-the-best" className="card">
           <h2>⭐ Simply The Best</h2>
-          <p>The best sounds for your FM-1, by category: hear each one, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37's grand), Mellotron tapes, winds and brass, and more.</p>
+          <p>The best sounds for your FM-1, by category: hear each one, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37, GRAIN PIANO, Clair Piano, Melodee's CZ piano), electric pianos, Mellotron tapes, winds and brass, and more.</p>
         </Link>
         <Link to="/play" className="card">
           <h2>Play with your FM-1</h2>

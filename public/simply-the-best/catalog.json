@@ -16,11 +16,53 @@
      "kb": 80.0
     },
     {
+     "id": "grainpiano",
+     "name": "GRAIN PIANO",
+     "sample": "GRAINPNO",
+     "what": "swtdr34mz's granular grand (the Salamander piano broken into grains), its first preset, recorded from the FM-1 and fitted into one slot.",
+     "credit": "Salamander Grand Piano V3 by Alexander Holm (a Yamaha C5), CC-BY 3.0; recorded from GRAIN PIANO by swtdr34mz (GPL-3.0)",
+     "kind": "piano",
+     "kb": 80.0
+    },
+    {
+     "id": "clairpiano",
+     "name": "CLAIR PIANO",
+     "sample": "CLAIRPNO",
+     "what": "Simon Tokumine's Clair Piano (Pianola): a grand synthesised note by note, no samples at all, recorded from the FM-1 and fitted into one slot.",
+     "credit": "Recorded from Clair Piano (Pianola) by Simon Tokumine (MPL-2.0)",
+     "kind": "piano",
+     "kb": 80.0
+    },
+    {
+     "id": "melodee",
+     "name": "MELODEE CZ PIANO",
+     "sample": "CZPIANO",
+     "what": "Melodee's Casio CZ-1 PIANO 1: the 1980s phase-distortion piano, recorded from the FM-1 and fitted into one slot.",
+     "credit": "Recorded from Melodee by keremimo (GPL-3.0), CZ-1 engine preset PIANO 1",
+     "kind": "piano",
+     "kb": 80.0
+    },
+    {
      "id": "erik37-grand",
      "name": "ERIK37 GRAND",
      "sample": "ERIK37GR",
      "what": "Erik37's concert grand (genkigenki's firmware, Concert tone, Hall room), recorded from the FM-1 and fitted into one slot. The full Erik37 is a whole firmware of its own.",
      "credit": "Salamander Grand Piano V3 by Alexander Holm (a Yamaha C5), CC-BY 3.0; recorded from Erik37 by genkigenki (MPL-2.0)",
+     "kind": "piano",
+     "kb": 80.0
+    }
+   ]
+  },
+  {
+   "id": "epianos",
+   "title": "Electric pianos",
+   "sounds": [
+    {
+     "id": "frodhes",
+     "name": "FRODHES EP",
+     "sample": "FRODHSEP",
+     "what": "Leonardo Mirabal's physically modelled electric piano (tines and reeds, no samples), its first preset, recorded from the FM-1 and fitted into one slot.",
+     "credit": "Recorded from Frodhes by Leonardo Mirabal (GPL-3.0)",
      "kind": "piano",
      "kb": 80.0
     }

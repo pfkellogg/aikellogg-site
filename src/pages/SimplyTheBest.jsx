@@ -8,7 +8,7 @@ import { connect, look, presetPlan, install, backup, checkBackup, restore } from
 
 const BASE = "simply-the-best/";
 const SLOOP_BS = "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sloop-2.8.5-bigscreen.fwsc";
-const CAT_COLOR = { pianos: "#ffd21f", tape: "#6edc96", winds: "#7cc4ff", more: "#ff9b6b" };
+const CAT_COLOR = { pianos: "#ffd21f", epianos: "#d79bff", tape: "#6edc96", winds: "#7cc4ff", more: "#ff9b6b" };
 
 export default function SimplyTheBest() {
   const [cat, setCat] = useState(null);
