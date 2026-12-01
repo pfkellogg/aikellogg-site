@@ -20,6 +20,12 @@ export default function Contest({ id = "pianos" }) {
   const load = () => fetch(`${API}/votes?contest=${id}`).then((r) => r.json()).then(setCounts).catch(() => {});
   useEffect(() => { load(); const t = setInterval(load, 30000); return () => clearInterval(t); }, [id]);   // eslint-disable-line react-hooks/exhaustive-deps
   const listRef = useRef(null), lastTops = useRef({});
+  const [shown, setShown] = useState(false);          // the meters fill up once the list is on screen
+  useEffect(() => {
+    const ul = listRef.current; if (!ul || shown) return;
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { setShown(true); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(ul); return () => io.disconnect();
+  });
   useEffect(() => () => { if (audio.current) audio.current.pause(); }, []);
 
   const hear = (e) => {
@@ -82,6 +88,7 @@ export default function Contest({ id = "pianos" }) {
                     <em>{kbText(e)} · {e.how}</em>
                   </div>
                 )}
+                {(e.cpu !== undefined || e.offboard) && <Cpu e={e} shown={shown} live={playing === e.id} />}
                 {counts && total > 0 && (
                   <div className="stb-result" aria-label={`${n} votes`}>
                     <span style={{ width: (total ? (100 * n) / total : 0) + "%" }} /><em>{n} {n === 1 ? "vote" : "votes"}</em>
@@ -98,6 +105,22 @@ export default function Contest({ id = "pianos" }) {
       <p className="status" role="status" aria-live="polite">{msg}{counts && total ? ` ${total} ${total === 1 ? "vote" : "votes"} so far.` : ""}</p>
       <Enter contest={id} word={word} phrase={c.phrase || "fmmy-phrase.mid"} about={c.phrase_about} />
     </section>
+  );
+}
+
+/** The processor meter: how much of the FM-1's processor the sound takes to hold a 6-note chord (measured in the FM-1
+ *  emulator at the chip's real instruction timings). It fills up when the list comes on screen, and while the sound
+ *  plays it runs like a live load meter. A sound the computer plays (offboard) takes none of the FM-1's processor. */
+function Cpu({ e, shown, live }) {
+  const pct = e.offboard ? 0 : e.cpu;
+  const col = pct <= 25 ? "#6edc96" : pct <= 60 ? "#ffd21f" : "#f08b5a";
+  const text = e.offboard ? "0% of the FM-1's processor: the computer plays it"
+    : `${pct}% of the FM-1's processor for a 6-note chord`;
+  return (
+    <div className={"fmmy-cpu" + (live ? " live" : "")} title="Measured in the FM-1 emulator: the lowest clock that still plays a 6-note chord without breaking up, out of the FM-1's 240 MHz">
+      <span style={{ width: (shown ? Math.max(1.5, pct) : 0) + "%", background: col }} />
+      <em>⚙ {text}</em>
+    </div>
   );
 }
 

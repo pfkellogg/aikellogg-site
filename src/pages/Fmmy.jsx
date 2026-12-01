@@ -17,6 +17,11 @@ export default function Fmmy() {
       <h1>🏆 The FMMY Awards</h1>
       <p className="lead">Say "Fammy", like Grammy. The best sound on the M-VAVE FM-1, in every category. The rule: the best sound
         with the least resources. The leaner, the better. It pays to squeeze.</p>
+      <p>Two costs count: <b>memory</b> (the KB of samples a sound takes) and <b>processor</b> (how much of the FM-1's 240 MHz
+        chip it needs to hold a 6-note chord, measured in Joakim Eriksson's FM-1 emulator, which times every instruction as the
+        chip does: we lower the clock until the chord breaks up). A synthesized sound takes no memory but pays in processor
+        time; a sampled one is the other way round. A sound the computer or tablet plays (the FM-1 Big Screen app) costs the
+        FM-1 neither.</p>
       <nav className="fmmy-cats" aria-label="FMMY categories">
         {CATEGORIES.map((c) => (
           <NavLink key={c.id} to={"/fmmy/" + c.id} className={() => "btn" + (c.id === cur.id ? "" : " ghost")}

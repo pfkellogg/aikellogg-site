@@ -7,67 +7,86 @@
    "name": "AIK GRAND",
    "fw": "SLOOP (a user sample slot)",
    "kb": 80,
-   "how": "8 sampled notes in one SLOOP slot"
+   "how": "8 sampled notes in one SLOOP slot",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "sloop-grand",
    "name": "GRAND PNO",
    "fw": "SLOOP's own factory piano",
    "kb": 43,
-   "how": "4 sampled notes, built into SLOOP"
+   "how": "4 sampled notes, built into SLOOP",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "sloop-felt",
    "name": "FELT PIANO",
    "fw": "SLOOP (a shaped user preset)",
    "kb": 43,
-   "how": "the same 4 notes, shaped (shared with GRAND PNO)"
+   "how": "the same 4 notes, shaped (shared with GRAND PNO)",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "sloop-fmgrand",
    "name": "FM GRAND",
    "fw": "SLOOP (FM synthesis)",
    "kb": 0,
-   "how": "FM synthesis: no samples"
+   "how": "FM synthesis: no samples",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "erik37",
    "name": "ERIK37",
    "fw": "Erik37 by genkigenki",
    "kb": 380,
-   "how": "18 notes x 3 velocity layers"
+   "how": "18 notes x 3 velocity layers",
+   "cpu": 30,
+   "cpu_mhz": 71
   },
   {
    "id": "grainpiano",
    "name": "GRAIN PIANO",
    "fw": "GRAIN PIANO by swtdr34mz",
    "kb": 266,
-   "how": "Salamander samples, played as grains"
+   "how": "Salamander samples, played as grains",
+   "cpu": 57,
+   "cpu_mhz": 136
   },
   {
    "id": "clairpiano",
    "name": "CLAIR PIANO",
    "fw": "Clair Piano by Simon Tokumine",
    "kb": 0,
-   "how": "synthesised note by note (both CPU cores): no samples"
+   "how": "synthesised note by note (both CPU cores): no samples",
+   "cpu": 84,
+   "cpu_mhz": 201
   },
   {
    "id": "melodee",
    "name": "MELODEE CZ PIANO",
    "fw": "Melodee by keremimo (CZ-1 PIANO 1)",
    "kb": 0,
-   "how": "phase distortion synthesis: no samples"
+   "how": "phase distortion synthesis: no samples",
+   "cpu": 71,
+   "cpu_mhz": 171
   },
   {
    "id": "frodhes",
    "name": "FRODHES EP",
    "fw": "Frodhes by Leonardo Mirabal (electric)",
    "kb": 0,
-   "how": "a physical model: no samples"
+   "how": "a physical model: no samples",
+   "cpu": 35,
+   "cpu_mhz": 84
   }
  ],
  "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze.",
  "category": "Piano",
  "phrase": "fmmy-phrase.mid",
- "phrase_about": "8 seconds: a chord, a little melody, a low and a high note"
+ "phrase_about": "8 seconds: a chord, a little melody, a low and a high note",
+ "intro": "Each one plays the same phrase on a real FM-1, all at the same loudness. Each shows its two costs: the memory its samples take, and how much of the FM-1's processor it needs to hold a 6-note chord (synthesis takes no memory, but it pays in processor time)."
 }
