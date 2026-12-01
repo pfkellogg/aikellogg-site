@@ -1,0 +1,139 @@
+{
+ "id": "winds",
+ "title": "FMMY Award: Best FM-1 Winds & Brass 2026",
+ "category": "Wind or brass sound",
+ "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze.",
+ "phrase": "fmmy-winds-phrase.mid",
+ "phrase_about": "9 seconds: a melody, a held top note, a falling answer, then a 3-note chord",
+ "intro": "Each one plays the same phrase on a real FM-1, all at the same loudness. Winds sing one line at a time, so this phrase is a melody, with a chord at the end for the brass sections. Each shows its two costs: memory and the FM-1's processor.",
+ "entries": [
+  {
+   "id": "aik-shakuhachi",
+   "name": "AIK SHAKUHACHI",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "the Japanese bamboo flute, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-flugelhorn",
+   "name": "AIK FLUGELHORN",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a mellow horn, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-trumpet",
+   "name": "AIK TRUMPET",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a bright trumpet, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-brass",
+   "name": "AIK BRASS",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a whole brass section, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-frenchhorn",
+   "name": "AIK FRENCH HORN",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a round French horn, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-altosax",
+   "name": "AIK ALTO SAX",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "an alto saxophone, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-clarinet",
+   "name": "AIK CLARINET",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a woody clarinet, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-oboe",
+   "name": "AIK OBOE",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a reedy oboe, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "aik-harmonica",
+   "name": "AIK HARMONICA",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "cpu": 27,
+   "how": "a blues harmonica, made by our own program, squeezed into one slot"
+  },
+  {
+   "id": "syn-brass",
+   "name": "SYN BRASS",
+   "fw": "SLOOP's own (ANALOG engine)",
+   "kb": 0,
+   "cpu": 27,
+   "how": "analog-style synthesis: no samples"
+  },
+  {
+   "id": "brass-sect",
+   "name": "BRASS SECT",
+   "fw": "SLOOP's own (FM6 engine)",
+   "kb": 0,
+   "cpu": 27,
+   "how": "six-operator FM: no samples"
+  },
+  {
+   "id": "cz-brass",
+   "name": "CZ BRASS",
+   "fw": "SLOOP's own (PHASE engine)",
+   "kb": 0,
+   "cpu": 27,
+   "how": "Casio-style phase distortion: no samples"
+  },
+  {
+   "id": "horn-stab",
+   "name": "HORN STAB",
+   "fw": "SLOOP's own (SAMPLE engine)",
+   "kb": 26,
+   "cpu": 27,
+   "how": "real horns, sampled, built into SLOOP"
+  },
+  {
+   "id": "pan-flute",
+   "name": "PAN FLUTE",
+   "fw": "SLOOP's own (ANALOG engine)",
+   "kb": 0,
+   "cpu": 27,
+   "how": "synthesized: no samples"
+  },
+  {
+   "id": "sloop-harmonica",
+   "name": "HARMONICA",
+   "fw": "SLOOP's own (VOICE engine)",
+   "kb": 0,
+   "cpu": 27,
+   "how": "a voice synthesizer: no samples"
+  },
+  {
+   "id": "fmel-sax",
+   "name": "FMEL-1 SAX",
+   "fw": "FMEL-1 by Antonio Altea",
+   "kb": 104,
+   "cpu": 37,
+   "how": "9 real M400S tenor sax tapes (Taijiguy's 1973 Mellotron)"
+  }
+ ]
+}

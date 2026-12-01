@@ -35,15 +35,26 @@ P.update({
     'fmel-choir': dict(fw=FMEL, setup=['F07D46530406' + '01F7']),
     'fmel-cello': dict(fw=FMEL, setup=['F07D46530406' + '02F7']),
 })
+# Winds & Brass (FMMY 2026): SLOOP's own, and FMEL-1's SAX (tape E: knob 6, 4 clicks); the AIK winds are the SAMPLE
+# engine in a slot like the Mellotron slots (aik-flute-slot)
+P.update({
+    'syn-brass': dict(SLOOP, setup=[SX(0x1B, 0), SX(8, 0, 11)]),
+    'brass-sect': dict(SLOOP, setup=[SX(0x1B, 0), SX(8, 9, 3)]),
+    'cz-brass': dict(SLOOP, setup=[SX(0x1B, 0), SX(8, 2, 4)]),
+    'horn-stab': dict(SLOOP, setup=[SX(0x1B, 0), SX(8, 4, 3)]),
+    'pan-flute': dict(SLOOP, setup=[SX(0x1B, 0), SX(8, 0, 16)]),
+    'sloop-harmonica': dict(SLOOP, setup=[SX(0x1B, 0), SX(8, 5, 4)]),
+    'fmel-sax': dict(fw=FMEL, setup=['F07D46530406' + '04F7']),
+})
 CHORD = [48, 52, 55, 60, 64, 67]
 MS = 6000
 
-def run(p, mhz, chord):
+def run(p, mhz, chord, ms=None):
     with tempfile.TemporaryDirectory() as tmp:
         sends = [f'{2500 + 40 * i}:{h}' for i, h in enumerate(p.get('setup', []))]
         if chord:
             sends += [f'3500:90{n:02X}64' for n in CHORD]
-        args = [str(EMU), '--fwsc', str(p['fw']), '--mhz', str(mhz), '--usb', '--shot', str(MS)]
+        args = [str(EMU), '--fwsc', str(p['fw']), '--mhz', str(mhz), '--usb', '--shot', str(ms or MS)]
         if p.get('flash'):
             shutil.copy(p['flash'], f'{tmp}/f.bin'); args += ['--flash', f'{tmp}/f.bin']
         env = dict(os.environ, FM1_STRICT='1', FM1_NO_PLAY='1', FM1_USB_SEND=';'.join(sends) or '0:FE', FM1_USB_WAV=f'{tmp}/u.raw')
@@ -56,6 +67,23 @@ def run(p, mhz, chord):
         a = array.array('h', open(f'{tmp}/u.raw', 'rb').read() if os.path.exists(f'{tmp}/u.raw') else b'')
         w = a[int(3.6 * 44100) * 2:int(4.6 * 44100) * 2]          # the chord's first second
         return (int(m[1]) if m else None), (max(map(abs, w)) if w else 0)
+
+def held(p, mhz):
+    """Breakups while the chord holds: the run to 6.5 s minus the run to 4.0 s (the note-on burst, the first half second
+    after the keys go down at 3.5 s, is left out: that is the firmware starting notes, not the sound's own cost)."""
+    a, _ = run(p, mhz, True, 4000); b, _ = run(p, mhz, True, 6500)
+    return None if a is None or b is None else b - a
+
+def cost_held(pid):
+    p = P[pid]; lo, hi = 10, 240
+    s, peak = run(p, 240, True)
+    if s is None or peak < 50:
+        return pid, dict(error=f'240 MHz: starved {s}, peak {peak}')
+    while hi - lo > 3:
+        mid = (lo + hi) // 2
+        h = held(p, mid)
+        hi, lo = (mid, lo) if h is not None and h < 3 else (hi, mid)
+    return pid, dict(held_mhz=hi, held_pct=round(100 * hi / 240))
 
 def cost(pid):
     p = P[pid]; lo, hi = 20, 240                     # hi keeps up (checked), lo is the floor tried
@@ -74,7 +102,7 @@ def cost(pid):
 ids = sys.argv[1:] or list(P)
 res = {}
 with concurrent.futures.ThreadPoolExecutor(4) as ex:
-    for pid, r in ex.map(cost, ids):
+    for pid, r in ex.map(cost_held if os.environ.get('HELD') else cost, ids):
         print(pid, r, flush=True); res[pid] = r
 f = Path(__file__).with_name('cpu.json'); old = json.loads(f.read_text()) if f.exists() else {}
-old.update(res); f.write_text(json.dumps(old, indent=1))
+for k, v in res.items(): old.setdefault(k, {}).update(v); f.write_text(json.dumps(old, indent=1))

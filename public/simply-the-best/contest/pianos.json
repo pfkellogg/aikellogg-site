@@ -8,8 +8,8 @@
    "fw": "SLOOP (a user sample slot)",
    "kb": 80,
    "how": "8 sampled notes in one SLOOP slot",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "sloop-grand",
@@ -17,8 +17,8 @@
    "fw": "SLOOP's own factory piano",
    "kb": 43,
    "how": "4 sampled notes, built into SLOOP",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "sloop-felt",
@@ -26,8 +26,8 @@
    "fw": "SLOOP (a shaped user preset)",
    "kb": 43,
    "how": "the same 4 notes, shaped (shared with GRAND PNO)",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "sloop-fmgrand",
@@ -35,8 +35,8 @@
    "fw": "SLOOP (FM synthesis)",
    "kb": 0,
    "how": "FM synthesis: no samples",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "erik37",
@@ -44,8 +44,8 @@
    "fw": "Erik37 by genkigenki",
    "kb": 380,
    "how": "18 notes x 3 velocity layers",
-   "cpu": 30,
-   "cpu_mhz": 71
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "grainpiano",
@@ -53,8 +53,8 @@
    "fw": "GRAIN PIANO by swtdr34mz",
    "kb": 266,
    "how": "Salamander samples, played as grains",
-   "cpu": 57,
-   "cpu_mhz": 136
+   "cpu": 54,
+   "cpu_mhz": 130
   },
   {
    "id": "clairpiano",
@@ -62,8 +62,8 @@
    "fw": "Clair Piano by Simon Tokumine",
    "kb": 0,
    "how": "synthesised note by note (both CPU cores): no samples",
-   "cpu": 84,
-   "cpu_mhz": 201
+   "cpu": 77,
+   "cpu_mhz": 185
   },
   {
    "id": "melodee",
@@ -72,7 +72,7 @@
    "kb": 0,
    "how": "phase distortion synthesis: no samples",
    "cpu": 71,
-   "cpu_mhz": 171
+   "cpu_mhz": 170
   },
   {
    "id": "frodhes",
@@ -80,8 +80,8 @@
    "fw": "Frodhes by Leonardo Mirabal (electric)",
    "kb": 0,
    "how": "a physical model: no samples",
-   "cpu": 35,
-   "cpu_mhz": 84
+   "cpu": 29,
+   "cpu_mhz": 70
   }
  ],
  "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze.",

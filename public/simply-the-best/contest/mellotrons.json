@@ -36,8 +36,8 @@
    "fw": "SLOOP (one user sample slot)",
    "kb": 80,
    "how": "the AIK FLUTE squeezed into one SLOOP slot",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "aik-strings-slot",
@@ -45,8 +45,8 @@
    "fw": "SLOOP (one user sample slot)",
    "kb": 80,
    "how": "the AIK STRINGS squeezed into one SLOOP slot",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "aik-choir-slot",
@@ -54,8 +54,8 @@
    "fw": "SLOOP (one user sample slot)",
    "kb": 80,
    "how": "the AIK CHOIR squeezed into one SLOOP slot",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "sloop-lofi-flute",
@@ -63,8 +63,8 @@
    "fw": "SLOOP's own factory flute",
    "kb": 31,
    "how": "3 sampled notes, built into SLOOP",
-   "cpu": 37,
-   "cpu_mhz": 88
+   "cpu": 27,
+   "cpu_mhz": 65
   },
   {
    "id": "fmel-flute",
