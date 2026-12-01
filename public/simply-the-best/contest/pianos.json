@@ -88,5 +88,6 @@
  "category": "Piano",
  "phrase": "fmmy-phrase.mid",
  "phrase_about": "8 seconds: a chord, a little melody, a low and a high note",
- "intro": "Each one plays the same phrase on a real FM-1, all at the same loudness. Each shows its two costs: the memory its samples take, and how much of the FM-1's processor it needs to hold a 6-note chord (synthesis takes no memory, but it pays in processor time)."
+ "intro": "Each one plays the same phrase on a real FM-1, all at the same loudness. Each shows its two costs: the memory its samples take, and how much of the FM-1's processor it needs to hold a 6-note chord (synthesis takes no memory, but it pays in processor time).",
+ "video": "AsWzQikYqjA"
 }

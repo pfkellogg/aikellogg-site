@@ -72,6 +72,7 @@ export default function Contest({ id = "pianos" }) {
       <p className="kicker">Announcing the FMMY Awards · the best FM-1 sound in every category</p>
       <h2>🏆 {c.title}</h2>
       {c.motto && <p className="fmmy-motto">{c.motto}</p>}
+      {c.video && <p className="fmmy-video">▶ <a href={"https://youtu.be/" + c.video}>Watch the video of this category</a> (all of them, played and explained)</p>}
       <p>{c.intro || "Each one plays the same phrase on a real FM-1, all at the same loudness."} Hear them all, then vote for your favorite
         {total ? " (the list keeps itself in order: most votes at the top)" : ""}. Have a better {word}? <a href="#/simply-the-best" onClick={(e) => { e.preventDefault(); document.getElementById("fmmy-enter").scrollIntoView({ behavior: "smooth" }); }}>Enter it below.</a></p>
       <ol className="stb-entries" ref={listRef}>
