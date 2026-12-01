@@ -35,50 +35,64 @@
    "name": "AIK FLUTE (SLOT)",
    "fw": "SLOOP (one user sample slot)",
    "kb": 80,
-   "how": "the AIK FLUTE squeezed into one SLOOP slot"
+   "how": "the AIK FLUTE squeezed into one SLOOP slot",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "aik-strings-slot",
    "name": "AIK STRINGS (SLOT)",
    "fw": "SLOOP (one user sample slot)",
    "kb": 80,
-   "how": "the AIK STRINGS squeezed into one SLOOP slot"
+   "how": "the AIK STRINGS squeezed into one SLOOP slot",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "aik-choir-slot",
    "name": "AIK CHOIR (SLOT)",
    "fw": "SLOOP (one user sample slot)",
    "kb": 80,
-   "how": "the AIK CHOIR squeezed into one SLOOP slot"
+   "how": "the AIK CHOIR squeezed into one SLOOP slot",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "sloop-lofi-flute",
    "name": "LOFI FLUTE",
    "fw": "SLOOP's own factory flute",
    "kb": 31,
-   "how": "3 sampled notes, built into SLOOP"
+   "how": "3 sampled notes, built into SLOOP",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "fmel-flute",
    "name": "FMEL-1 FLUTE",
    "fw": "FMEL-1 by Antonio Altea",
    "kb": 111,
-   "how": "12 real M400S tapes (Taijiguy's 1973 Mellotron)"
+   "how": "12 real M400S tapes (Taijiguy's 1973 Mellotron)",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "fmel-choir",
    "name": "FMEL-1 CHOIR",
    "fw": "FMEL-1 by Antonio Altea",
    "kb": 94,
-   "how": "12 real M400S tapes (Taijiguy's 1973 Mellotron)"
+   "how": "12 real M400S tapes (Taijiguy's 1973 Mellotron)",
+   "cpu": 37,
+   "cpu_mhz": 88
   },
   {
    "id": "fmel-cello",
    "name": "FMEL-1 CELLO",
    "fw": "FMEL-1 by Antonio Altea",
    "kb": 71,
-   "how": "9 real M400S tapes (Taijiguy's 1973 Mellotron)"
+   "how": "9 real M400S tapes (Taijiguy's 1973 Mellotron)",
+   "cpu": 37,
+   "cpu_mhz": 88
   }
  ],
- "intro": "Each one plays the same phrase, all at the same loudness: on a real FM-1, or (the three full-tape AIK sounds) through the FM-1 Big Screen app, where the computer plays the tapes for the FM-1's keys."
+ "intro": "Each one plays the same phrase, all at the same loudness: on a real FM-1, or (the three full-tape AIK sounds) through the FM-1 Big Screen app, where the computer plays the tapes for the FM-1's keys. Each shows its two costs: memory and the FM-1's processor."
 }

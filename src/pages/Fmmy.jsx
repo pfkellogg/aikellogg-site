@@ -19,7 +19,7 @@ export default function Fmmy() {
         with the least resources. The leaner, the better. It pays to squeeze.</p>
       <p>Two costs count: <b>memory</b> (the KB of samples a sound takes) and <b>processor</b> (how much of the FM-1's 240 MHz
         chip it needs to hold a 6-note chord, measured in Joakim Eriksson's FM-1 emulator, which times every instruction as the
-        chip does: we lower the clock until the chord breaks up). A synthesized sound takes no memory but pays in processor
+        chip does: we lower the clock until the chord breaks up, in steps of about 4 MHz, so 2% apart is a tie). A synthesized sound takes no memory but pays in processor
         time; a sampled one is the other way round. A sound the computer or tablet plays (the FM-1 Big Screen app) costs the
         FM-1 neither.</p>
       <nav className="fmmy-cats" aria-label="FMMY categories">
