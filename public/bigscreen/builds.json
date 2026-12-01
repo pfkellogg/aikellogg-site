@@ -5932,6 +5932,39 @@
 "via": "our Big Screen code"
 },
 {
+"id": "tono",
+"name": "Tono",
+"author": "Pietro Bolcato (Infinite Traces)",
+"repo": "pietrobolcato/tono",
+"version": "0.74.5",
+"lic": "GPL-3.0-only",
+"kind": "synth",
+"what": "Generative ambient firmware: a four-layer instrument (drums, bass, pad and drone) for music that evolves as you play. Start with one sound, bring in another, and choose how much to play yourself and how much to leave to Tono.",
+"state": "built",
+"why": "",
+"hub_pkg": null,
+"hub_sha256": null,
+"card": null,
+"installs": 0,
+"chip": null,
+"kinds": [
+"synth"
+],
+"parent": "JIANT FM",
+"date": "2026-11-24",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/tono-0.74.5-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/tono-0.74.5-bigscreen.patch",
+"sha256": "270653e1654b10c3ee56a8faee1d72d3ec159ece9de5165ac88153d0d36a2ac6",
+"size": 610113,
+"built_version": "0.74.5",
+"commit": "5cb905ae6d791a8b4bf813c03472e9e3f943c2ab",
+"master": true,
+"redraw": true,
+"squeezed": [],
+"via": "our Big Screen code",
+"preview": "bigscreen/previews/tono.png"
+},
+{
 "id": "u0u",
 "name": "U0U",
 "author": "@Y_oulisse",
@@ -9749,7 +9782,7 @@
 }
 ],
 "counts": {
-"built": 185,
+"built": 186,
 "squeeze": 9,
 "already": 19,
 "unavailable": 138
