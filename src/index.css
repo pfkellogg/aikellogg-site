@@ -419,3 +419,9 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .stb-agree { display: block; margin: 10px 0; color: var(--gold); }
 @media (max-width: 760px) { .stb-slots, .stb-chip { grid-template-columns: repeat(2, 1fr); } .stb-chip { height: 110px; } .stb-board { position: static; } }
 @media (prefers-reduced-motion: reduce) { .stb-cell::before, .stb-memline span { transition: none; } .stb-chip-over, .stb-pour, .stb-pour::after { animation: none; } }
+.stb-conn { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; color: var(--dim); }
+.stb-conn b { color: var(--text); }
+.stb-cell.own::before { background: repeating-linear-gradient(45deg, #6a6a80 0 6px, #50506a 6px 12px); }
+.stb-now { font-size: .9rem; color: var(--dim); margin-top: 4px; }
+.stb-now.out b { text-decoration: line-through; }
+.stb-restore { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }

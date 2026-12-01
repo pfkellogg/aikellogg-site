@@ -102,3 +102,96 @@ export async function install(link, files, name, smp, pre, progress = () => {}) 
   if (r[1] !== 0) throw new Error("The FM-1 did not save the sound (" + r[1] + ")");
   progress(1);
 }
+
+// ---- backup and restore (SLOOP's editor protocol v6, SLOOP 2.3+): every object the FM-1 keeps (the working project,
+// the settings, projects 1..4, the user preset banks, and since 2.4 the four sample slots USR1..USR4, ids 32..35), in
+// the SLOOP web editor's own file format, so either can restore it.
+
+const u35 = (x) => [0, 7, 14, 21, 28].map((s) => Math.floor(x / 2 ** s) & 0x7f);
+const rd35 = (a, i) => a[i] + a[i + 1] * 128 + a[i + 2] * 16384 + a[i + 3] * 2097152 + a[i + 4] * 268435456;
+export function unpack7(a) {
+  const out = [];
+  for (let i = 0; i < a.length; i += 8) {
+    const hi = a[i];
+    for (let j = 1; j < 8 && i + j < a.length; j++) out.push(a[i + j] | (((hi >> (j - 1)) & 1) << 7));
+  }
+  return out;
+}
+let CRC_T = null;
+export function crc32(b) {
+  if (!CRC_T) { CRC_T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+  let c = 0xffffffff;
+  for (let i = 0; i < b.length; i++) c = CRC_T[(c ^ b[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+/** Reads everything the FM-1 keeps; resolves with the backup object (JSON-ready). Each object's CRC is checked. */
+export async function backup(link, firmware, progress = () => {}) {
+  const l = await link.req(34, []);
+  if (l[0] !== 0) throw new Error("The FM-1 has no backup (rc " + l[0] + "): it needs SLOOP 2.3 or later");
+  const list = [];
+  for (let n = 0, p = 2; n < l[1]; n++, p += 11) list.push({ id: l[p], len: rd35(l, p + 1), crc: rd35(l, p + 6) });
+  const total = list.reduce((a, o) => a + o.len, 0) || 1;
+  let done = 0;
+  const objects = [];
+  for (const o of list) {
+    const data = new Uint8Array(o.len);
+    for (let off = 0; off < o.len; off += 256) {
+      const cnt = Math.min(256, o.len - off);
+      const r = await link.req(35, [o.id, ...u35(off), cnt & 0x7f, cnt >> 7]);
+      if (r[1] !== 0) throw new Error("Reading the backup failed (object " + o.id + ", rc " + r[1] + ")");
+      const bytes = unpack7(r.slice(9)).slice(0, cnt);
+      data.set(bytes, off);
+      done += cnt; progress(done / total);
+    }
+    if (o.len && crc32(data) !== o.crc) throw new Error("The backup of object " + o.id + " did not check out (CRC): nothing was changed");
+    objects.push({ id: o.id, len: o.len, crc: o.crc, data: b64(data) });
+  }
+  return { format: "sloop-backup", version: 1, firmware, date: new Date().toISOString(), objects };
+}
+
+/** Checks a backup file (format, lengths, CRCs); throws with the reason when it can't be used. */
+export function checkBackup(bk) {
+  if (!bk || bk.format !== "sloop-backup" || !Array.isArray(bk.objects)) throw new Error("This is not a SLOOP backup file");
+  return bk.objects.map((o) => {
+    const data = unb64(o.data || "");
+    if (data.length !== o.len || (o.len && crc32(data) !== o.crc)) throw new Error("The backup file is damaged (object " + o.id + "): nothing was changed");
+    return { id: o.id, data };
+  });
+}
+
+/** Writes a checked backup back: samples with SMP_*, everything else with BK_PUT (the song must be stopped). */
+export async function restore(link, bk, progress = () => {}) {
+  const objs = checkBackup(bk);
+  const total = objs.reduce((a, o) => a + o.data.length, 0) || 1;
+  let done = 0;
+  for (const { id, data } of objs) {
+    if (id >= 32 && id <= 35) {
+      const smp = id - 32;
+      if (!data.length) { const r = await link.req(14, [smp]); if (r[1] !== 0) throw new Error("Emptying USR" + (smp + 1) + " failed"); continue; }
+      let r = await link.req(11, [smp]);
+      if (r[1] !== 0) throw new Error("The FM-1 would not open USR" + (smp + 1));
+      for (let off = 512; off < data.length; off += 256) {
+        r = await link.req(12, [smp, off & 0x7f, (off >> 7) & 0x7f, (off >> 14) & 0x7f, ...pack7(data.slice(off, off + 256))]);
+        if (r[4] !== 0) throw new Error("Writing USR" + (smp + 1) + " failed at " + off);
+        done += 256; progress(done / total);
+      }
+      r = await link.req(13, [smp, ...pack7(data.slice(0, 480))]);
+      if (r[1] !== 0) throw new Error("The FM-1 did not accept USR" + (smp + 1) + " back (" + r[1] + ")");
+    } else {
+      let r = await link.req(36, [0, id, ...u35(data.length), ...u35(crc32(data))]);
+      if (r[2] !== 0) { if (r[2] === 1) continue; throw new Error("Restoring object " + id + " failed to start (" + r[2] + ")"); }   // 1: this firmware has no such object
+      for (let off = 0; off < data.length; off += 256) {
+        r = await link.req(36, [1, id, ...u35(off), ...pack7(data.slice(off, off + 256))]);
+        if (r[2] !== 0) throw new Error("Restoring object " + id + " failed (" + r[2] + ")");
+        done += Math.min(256, data.length - off); progress(done / total);
+      }
+      r = await link.req(36, [2, id]);
+      if (r[2] === 3) throw new Error("Stop the song on the FM-1 (press STOP), then restore again");
+      if (r[2] !== 0) throw new Error("The FM-1 did not take object " + id + " back (" + r[2] + ")");
+    }
+  }
+  progress(1);
+}
