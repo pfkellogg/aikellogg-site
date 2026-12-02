@@ -262,8 +262,9 @@ export default function MakeBigScreen() {
         <b>New in the app</b> (<a href={APP}>Mac, Windows, Linux 1.3.41</a> · <a href={ANDROID}>Android and Fire TV 1.6.23</a>; on a Fire TV,
         type <b>dl.aikellogg.com/tv</b> in Downloader): <b>The Lookout</b>, nobody waits: with no synth plugged in, the built-in
         AIK Piano plays at once; with no MIDI keyboard, there's one on the screen; plug something in later and a big notice says so{" "}
-        (<a href="https://youtu.be/iMVbKmeWJhE">video</a>). And <b>three AIK Piano flavors</b>: Regular, Stretched, and Rick's
-        flavor, quarter-comma meantone (<a href="https://youtu.be/MuuqBqdE2Kc">video</a>).
+        (<a href="https://youtu.be/iMVbKmeWJhE">video</a>). And <b>four AIK Piano flavors</b> for the AIK Piano and the AIK Grand
+        Piano: Regular, Stretched, Rick's flavor (quarter-comma meantone, <a href="https://youtu.be/MuuqBqdE2Kc">video</a>) and
+        Adaptive, pure in every key: it follows what you play.
       </p>
 
       {data === null && <p className="status">Loading the list…</p>}
