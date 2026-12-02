@@ -1,17 +1,16 @@
-// Dashboard.jsx: the FM-1 Big Screen Dashboard: several FM-1s on one screen (FM-1 Big Screen 1.3.33, pre-release):
+// Dashboard.jsx: the FM-1 Big Screen Dashboard: several FM-1s on one screen (FM-1 Big Screen 1.3.33 and later; in the main release since 1.3.41 / Android 1.6.23):
 // side by side, a tab for each, and the lock. Here as a playable picture: the screens of the 200 firmwares that have
 // Big Screen, captured in Joakim Eriksson's FM-1 emulator (fm1-emu), public/dashboard/{list.json,screens/<id>.png}.
 import { useEffect, useMemo, useState } from "react";
 import Video from "../components/Video.jsx";
 
-const MAC = "https://github.com/pfkellogg/fm1-mirror/releases/tag/v1.3.33";
-const ANDROID = "https://github.com/pfkellogg/fm1-mirror-spyglass-android/releases/tag/v1.6.20";
-const STABLE = "https://github.com/pfkellogg/fm1-mirror/releases/latest";
+const MAC = "https://github.com/pfkellogg/fm1-mirror/releases/latest";
+const ANDROID = "https://github.com/pfkellogg/fm1-mirror-spyglass-android/releases/latest";
 const EMU = "https://joakimeriksson.github.io/fm1-emu/";
 const VIDEO = "nPMg6kCL4t4";
 const SHUTTLE_VIDEO = "mReQ0qHMnH4";
-const MAC34 = "https://github.com/pfkellogg/fm1-mirror/releases/tag/v1.3.34";
-const ANDROID21 = "https://github.com/pfkellogg/fm1-mirror-spyglass-android/releases/tag/v1.6.21";
+const MAC34 = MAC;
+const ANDROID21 = ANDROID;
 
 export default function Dashboard() {
   const [list, setList] = useState([]);
@@ -46,12 +45,12 @@ export default function Dashboard() {
       <p className="lead">
         Plug in several M-VAVE FM-1s and see them all on one screen: <b>side by side</b>, or <b>one at a time</b> with a tab for each,
         and a <b>lock</b> so one knob in the app turns them all. Each one can run its own firmware: {list.length || 199} firmwares
-        have Big Screen. In <a href={MAC}>FM-1 Big Screen 1.3.33</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.20</a>, free.
+        have Big Screen. In <a href={MAC}>FM-1 Big Screen 1.3.41</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.23</a>, free.
       </p>
       <p className="note dash-warn">
-        Pre-release, <b>not thoroughly tested</b>: I have only one FM-1, so the others in the video and below are virtual
+        Now in the main release, but <b>tried with one FM-1 only</b>: I have only one, so the others in the video and below are virtual
         (pretend FM-1s on the computer showing each firmware's real screen). It should work the same with real ones: who wants
-        to give it a spin? With one FM-1, the <a href={STABLE}>latest stable version</a> is the one to use.
+        to give it a spin? Tell me how it goes.
       </p>
 
       {VIDEO && <Video id={VIDEO} title="FM-1 Big Screen Dashboard" caption="200 FM-1s on one screen (199 of them virtual): side by side, tabs, and the lock." />}
@@ -97,8 +96,8 @@ export default function Dashboard() {
 
       <h2>Turn the knobs with a dial: the ShuttleXpress</h2>
       <p>
-        A Contour ShuttleXpress (or ShuttlePRO) works as a knob remote in <a href={MAC34}>FM-1 Big Screen 1.3.34</a> and{" "}
-        <a href={ANDROID21}>Android 1.6.21</a> (pre-releases): plug it in and the app finds it, no Contour software needed.
+        A Contour ShuttleXpress (or ShuttlePRO) works as a knob remote in <a href={MAC34}>FM-1 Big Screen 1.3.41</a> and{" "}
+        <a href={ANDROID21}>Android 1.6.23</a>: plug it in and the app finds it, no Contour software needed.
         Tested on a Mac; Windows, Linux and Android are built but not yet tried.
       </p>
       <ul>
