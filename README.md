@@ -11,7 +11,8 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
 ## Pages (each has a direct link, aikellogg.com/#/<path>)
 
 - FM-1: `/bigscreen-fws` (= `/make-big-screen`; `?fw=<id>` opens one build), `/fix-your-firmware`, `/play`,
-  `/dashboard`, `/guide`, `/disassembler`, `/flute-lab`, `/grand-piano`, `/gobble`, `/fm1-v16-guide`.
+  `/dashboard`, `/guide`, `/disassembler`, `/flute-lab`, `/grand-piano`, `/gobble`, `/classical` (BIG SCREEN CLASSICAL:
+  video, printable PDF guide, firmware + instruments downloads; static page in `public/classical/`), `/fm1-v16-guide`.
 - Plugins: `/lms-plugins` (all of them, with a Direct links list: page + WordPress.org / zip / Ko-fi),
   `/viewer-for-h5p`, `/mark-complete-gate`, `/certificate-verifier`, `/secure-answers-for-h5p`, `/certificate-library`.
   Paid plugins ($129/yr) are bought on Ko-fi (ko-fi.com/aikellogg); every purchase supports the Foundation.
