@@ -11,7 +11,7 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
 ## Pages (each has a direct link, aikellogg.com/#/<path>)
 
 - FM-1: `/bigscreen-fws` (= `/make-big-screen`; `?fw=<id>` opens one build), `/fix-your-firmware`, `/play`,
-  `/dashboard`, `/guide`, `/disassembler`, `/flute-lab`, `/grand-piano`, `/gobble`, `/classical` (BIG SCREEN CLASSICAL:
+  `/dashboard`, `/guide`, `/disassembler`, `/flute-lab`, `/grand-piano`, `/gobble`, `/birds` (BIG SCREEN Birds of the World: a preview, no download; static page from fm1-birds' tools/make_page.py in `public/birds/`), `/classical` (BIG SCREEN CLASSICAL:
   video, printable PDF guide, Basic vs Rich, one-click install pages `classical/basic/install/` and
   `classical/rich/install/` made by fm1-classical's tools/make_editions.sh; static page in `public/classical/`), `/fm1-v16-guide`.
 - Plugins: `/lms-plugins` (all of them, with a Direct links list: page + WordPress.org / zip / Ko-fi),

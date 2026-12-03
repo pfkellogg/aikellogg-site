@@ -21,6 +21,10 @@ export default function Home() {
           <h2>Play with your FM-1</h2>
           <p>Plug in your FM-1 and play 25 sounds right in your browser, nothing to install, one at a time or layered: a grand piano and 24 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, triangle, Tibetan bells and five FM sounds (an FM electric piano, tubular bells, a glass choir, crystal strings and a glass harmonica).</p>
         </Link>
+        <a className="card" href="/birds/">
+          <h2>🐦 BIG SCREEN Birds of the World</h2>
+          <p>A preview: 27 of the world's most beautiful bird songs on the FM-1, ranked from the most exotic, each traced from a real recording. Hear the real song and the FM-1's side by side, with what a birdwatcher wants to know.</p>
+        </a>
         <a className="card" href="/classical/">
           <h2>🎻 BIG SCREEN CLASSICAL</h2>
           <p>New and free: a classical FM-1 firmware with a real grand piano, harpsichord, organ, strings, harp and choir, Bach's tunings, concert halls, and eight classics to hear or learn. Video and a printable guide.</p>
