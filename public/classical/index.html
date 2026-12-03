@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIG SCREEN CLASSICAL: Free Classical Firmware for the FM-1</title>
+<meta name="description" content="BIG SCREEN CLASSICAL: a free firmware for the M-VAVE FM-1 with recorded orchestral instruments, seven historical tunings, concert halls, Double to Quadruple tracking and eight classics to hear or learn. Video, printable guide and download.">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* Layout: one column; a hero with the screen and the guide download, then the video, controls, install */
+:root{
+  --bg:#faf5ee; --panel:#fffdf9; --fg:#1e1418; --muted:#5e4c52; --line:#e6d9c6;
+  --accent:#7a1c34; --accent-fg:#fff8ec; --deep:#7a1c34; --ok:#2f7a3c;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#160e11; --panel:#22161a; --fg:#f5ebdc; --muted:#c4adb2; --line:#3b2a2f;
+  --accent:#e8c478; --accent-fg:#1e0d12; --deep:#e8c478; --ok:#7bd28a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#160e11; --panel:#22161a; --fg:#f5ebdc; --muted:#c4adb2; --line:#3b2a2f;
+  --accent:#e8c478; --accent-fg:#1e0d12; --deep:#e8c478; --ok:#7bd28a; color-scheme:dark}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body)}
+img{max-width:100%}
+.wrap{max-width:980px;margin:0 auto;padding-block:2rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;color:var(--accent)}
+h2{font-size:1.8rem;font-weight:700}
+p{margin:0;max-width:66ch}
+.home{font-family:var(--display);font-size:.95rem;text-decoration:none;color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:center;padding-block:1.5rem 2rem}
+.hero img{width:100%;height:auto;image-rendering:pixelated;border-radius:14px;border:4px solid var(--accent);display:block}
+.hero .txt{display:grid;gap:1rem;min-width:0}
+.lede{font-size:1.2rem;color:var(--muted)}
+.dl{display:grid;gap:.6rem;background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:1.1rem 1.2rem}
+.dl a.big{display:inline-block;text-align:center;background:var(--accent);color:var(--accent-fg);font-family:var(--display);font-weight:800;font-size:1.8rem;text-decoration:none;padding:.75rem 1.4rem;border-radius:12px}
+.dl a.big:hover,.dl a.big:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.dl small{color:var(--muted);font-size:.95rem}
+audio{width:100%}
+section{display:grid;gap:1rem;padding-block:2rem;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+figure{margin:0;display:grid;gap:.3rem}
+figure img{width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;border-radius:8px;border:1px solid var(--line);display:block}
+figcaption{font-size:.9rem;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;min-width:440px;font-size:1rem}
+th,td{text-align:left;padding:.45rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:1.05rem}
+td:first-child{font-family:var(--display);font-weight:700;white-space:nowrap;color:var(--deep)}
+ol,ul{margin:0;padding-left:1.3rem;display:grid;gap:.4rem;max-width:66ch}
+.note{color:var(--muted);font-size:.95rem}
+a{color:var(--accent)}
+.lyric{font-family:var(--display);font-size:1.25rem;line-height:1.35;color:var(--deep);border-left:4px solid var(--accent);padding-left:1rem}
+@media (max-width:700px){.hero{grid-template-columns:1fr}}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.row a.alt{display:inline-block;padding:.5rem .9rem;border:2px solid var(--accent);border-radius:10px;text-decoration:none;font-family:var(--display);font-weight:700}
+pre{background:#1e1418;color:#f3e7d3;padding:.9rem 1rem;border-radius:10px;overflow-x:auto;font:.9rem/1.5 Menlo,monospace;margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="home" href="/">← aikellogg.com</a>
+  <div class="hero">
+    <div class="txt">
+      <h1>BIG SCREEN CLASSICAL</h1>
+      <p class="lede">The best classical sounds we could fit in an M-VAVE FM-1: a real grand piano, harpsichord, pipe organ, strings, harp, flute, horn, choir and bells; the tunings Bach knew; rooms up to a cathedral; and eight classics to hear or learn with the key lights. Free.</p>
+      <div class="dl">
+        <a class="big" href="big-screen-classical-guide.pdf" download>⬇ The printable guide (PDF)</a>
+        <small>4 pages, large print: every control and why, the instruments, how to install</small>
+      </div>
+      <div class="row">
+        <a class="alt" href="big-screen-classical.fwsc" download>⬇ Firmware (.fwsc, 859 KB)</a>
+        <a class="alt" href="big-screen-classical-res.bin" download>⬇ Instruments file (.bin, 255 KB)</a>
+      </div>
+    </div>
+    <img src="img/screen-playing.png" alt="BIG SCREEN CLASSICAL on the FM-1's screen: a harpsichord playing Bach's Prelude in C on a grand staff" width="480" height="480">
+  </div>
+
+  <section>
+    <h2>Watch it, step by step</h2>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/n0A4yAGm9Ks" title="Big Screen Classical, step by step" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>
+    <p class="note">6:51, one control at a time. <a href="https://youtu.be/n0A4yAGm9Ks">Open it on YouTube</a> for the chapters.</p>
+  </section>
+
+  <section>
+    <h2>What you will see</h2>
+    <div class="shots">
+      <figure><img src="img/s_play.png" alt="PLAY: the Prelude in C on the staff with a playhead" width="480" height="480"><figcaption>PLAY: a piece on the staff</figcaption></figure>
+      <figure><img src="img/s_learn.png" alt="LEARN: the next note lit in green" width="480" height="480"><figcaption>LEARN: the next notes light up</figcaption></figure>
+      <figure><img src="img/s_inst.png" alt="Strings in Werckmeister III with Triple tracking" width="480" height="480"><figcaption>Strings, Werckmeister III, Triple</figcaption></figure>
+      <figure><img src="img/s_big.png" alt="BIG SCREEN SOUND shown under the instrument name" width="480" height="480"><figcaption>GLO: BIG SCREEN sound</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Every control</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Keys</td><td>Play, pianissimo to fortissimo.</td></tr>
+        <tr><td>OCT− / OCT+</td><td>The octave, three each way.</td></tr>
+        <tr><td>PRESETS</td><td>The instrument: 21 of them.</td></tr>
+        <tr><td>ALGORITHM</td><td>The tuning: Equal, Werckmeister III, Kirnberger III, Vallotti, Meantone, Pythagorean, Just.</td></tr>
+        <tr><td>SELECT · PLAY</td><td>Pick a piece · hear it played, both hands, on the staff.</td></tr>
+        <tr><td>REC</td><td>LEARN: the keys light the next notes and the left hand answers you.</td></tr>
+        <tr><td>KNOB 1 – 4</td><td>How much room · which room (Dry to Cathedral) · tone · tempo (Largo to Presto).</td></tr>
+        <tr><td>FX</td><td>Solo, Double, Triple, Quadruple: one player becomes a section.</td></tr>
+        <tr><td>ENV · LFO</td><td>Sustain pedal · vibrato.</td></tr>
+        <tr><td>EDIT · SEL</td><td>A layer under every note · a bass below middle C.</td></tr>
+        <tr><td>ARP</td><td>Alberti, Arpeggio or Harp.</td></tr>
+        <tr><td>GLO</td><td>The FM-1's own sound, or BIG SCREEN sound. Hold it: concert pitch, 415 to 466.</td></tr>
+        <tr><td>SEQ · HOME · SAVE</td><td>Metronome · the controls on screen · keep your settings.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>Install it</h2>
+    <ol>
+      <li>Download the <b>firmware</b> and the <b>instruments file</b> above.</li>
+      <li>Open <a href="https://github.com/jvitkauskas/m-flasher">M-Flasher</a>, plug in the FM-1, click <b>Download mode</b> (SLOOP: hold OCT− and OCT+ for 5 seconds).</li>
+      <li><b>Backup full flash › Save full backup</b> first. It's your way back.</li>
+      <li><b>Flash firmware › big-screen-classical.fwsc › Write.</b></li>
+      <li>Write the instruments file (the harpsichord, harp, organ, bells, pizzicato and choir live there), then restart:</li>
+    </ol>
+<pre>python3 base/tools/fm1_resources.py big-screen-classical-res.bin --port "CLASSICAL FM-1"
+M-Flasher download-mode &amp;&amp; M-Flasher restart</pre>
+    <p class="note">The tool is in <a href="https://github.com/pfkellogg/fm1-classical">the firmware's repository</a>; its README has every step. Without the instruments file, six instruments are silent and the screen says so. Going back: M-Flasher › Restore full flash › your backup. Unofficial: use it at your own risk.</p>
+  </section>
+
+  <section>
+    <h2>Credits</h2>
+    <p>BIG SCREEN CLASSICAL by Patrick Kellogg (MIT, <a href="https://github.com/pfkellogg/fm1-classical">source on GitHub</a>), built on <a href="https://github.com/charlesvestal/fm1-base">fm1-base</a> by Charles Vestal (MPL-2.0). Piano: the Salamander Grand Piano by Alexander Holm (CC-BY 3.0). Strings, harp, flute, horn: VSCO 2 Community Edition; harpsichord, organ, bells: VCSL; both by Versilian Studios (CC0). Choir: GeneralUser GS by S. Christian Collins. The pieces are in the public domain. Support the Patrick Kellogg Foundation for the Performing Arts: <a href="https://ko-fi.com/aikellogg">ko-fi.com/aikellogg</a></p>
+  </section>
+</div>
+</body>
+</html>
