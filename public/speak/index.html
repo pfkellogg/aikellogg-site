@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hear your FM-1 on iPhone: FM-1 Speak</title>
+<meta name="description" content="Hear what the M-VAVE FM-1's screen says with VoiceOver on your iPhone, or NVDA and JAWS on Windows. One page, one button.">
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root { color-scheme: dark; --bg: #0d0f12; --fg: #f4f4f0; --dim: #b9bcc2; --accent: #ffd23f; --ok: #6ee7a0; --bad: #ff8a80; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 20px/1.5 -apple-system, system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: .4rem 0 .6rem; }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+  a { color: var(--accent); }
+  .big { display: block; width: 100%; min-height: 4.5rem; margin: .6rem 0; border: 0; border-radius: 1rem;
+         font-family: inherit; font-weight: 700; font-size: 1.4rem; line-height: 1.2; cursor: pointer; }
+  #start { background: var(--accent); color: #111; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .row .big { background: #262a31; color: var(--fg); min-height: 4rem; font-size: 1.15rem; margin: 0; }
+  .big:disabled { opacity: .4; cursor: default; }
+  .big:focus-visible, input:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+  #status { font-size: 1.1rem; padding: .7rem .9rem; border-radius: .7rem; background: #1b1e23; margin: .4rem 0; }
+  #status[data-s="listening"] { border-left: 6px solid var(--ok); }
+  #status[data-s="lost"], #status[data-s="error"] { border-left: 6px solid var(--bad); }
+  #now { font-size: 1.6rem; font-weight: 700; min-height: 2.4rem; margin: .8rem 0; }
+  ol, ul { padding-left: 1.4rem; }
+  li { margin: .35rem 0; }
+  #log { color: var(--dim); font-size: 1rem; max-height: 16rem; overflow: auto; }
+  label.opt { display: flex; gap: .7rem; align-items: center; padding: .5rem 0; font-size: 1.1rem; }
+  label.opt input { width: 1.6rem; height: 1.6rem; }
+  footer { color: var(--dim); font-size: .95rem; margin-top: 2.5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hear your FM-1 on iPhone</h1>
+  <p>This page reads the M-VAVE FM-1's screen out loud with VoiceOver: the sound you chose, the knob you turn, the page you're on.</p>
+
+  <button id="start" class="big">Start listening</button>
+  <p id="status" role="status" data-s="wait">Plug in the FM-1, then tap Start listening.</p>
+  <p id="error" role="alert"></p>
+
+  <p id="now" aria-hidden="true"></p>
+
+  <div class="row">
+    <button id="where" class="big" disabled>Read the whole screen</button>
+    <button id="again" class="big" disabled>Say it again</button>
+  </div>
+
+  <label class="opt"><input type="checkbox" id="voice"> Use the iPhone's voice instead of VoiceOver</label>
+
+  <h2 id="h-steps">Set up once</h2>
+  <ol aria-labelledby="h-steps">
+    <li>On the iPhone, get the free app <strong>MIDIWeb Browser</strong> from the App Store. Safari can't talk to MIDI devices; this browser can.</li>
+    <li>Plug the FM-1 into the iPhone: with a USB-C cable on an iPhone 15 or newer, or with Apple's Lightning to USB Camera Adapter on an older iPhone.</li>
+    <li>In MIDIWeb Browser, go to <strong>aikellogg.com/speak</strong> and tap Start listening. If it asks to use MIDI devices, allow it.</li>
+  </ol>
+  <p>Keep the iPhone unlocked while you play: a locked iPhone stops the page.</p>
+
+  <h2 id="h-fw">Which FM-1 firmwares speak</h2>
+  <p>Every firmware with FM-1 screen reader support, more than 50 of them, including BIG SCREEN CLASSICAL, X0X, Polly, LOOM-8, Shrub and NACHTFAHRT. Each one sends its own words. <a href="https://github.com/charlesvestal/fm1-reader#readme">The full list</a>.</p>
+  <p>Firmwares made for FM-1 Big Screen also tell this page their sound's name, and the page says it when it changes.</p>
+
+  <h2>On a Windows PC or a Mac</h2>
+  <p>Open this page in Chrome or Edge, with NVDA, JAWS or VoiceOver running. Keys: W reads the whole screen, A says it again.</p>
+
+  <h2 id="h-log">What it said</h2>
+  <ol id="log" aria-labelledby="h-log" tabindex="0"></ol>
+
+  <div id="live-a1" class="sr" aria-live="assertive" aria-atomic="true"></div>
+  <div id="live-a2" class="sr" aria-live="assertive" aria-atomic="true"></div>
+  <div id="live-p1" class="sr" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-p2" class="sr" aria-live="polite" aria-atomic="true"></div>
+
+  <footer>
+    <p>Built on the <a href="https://github.com/charlesvestal/fm1-reader">FM-1 Screen Reader</a> by Charles Vestal (MIT; the port finder MPL-2.0),
+      the protocol the firmwares speak. Thanks to Robert, who asked for it on his iPhone.</p>
+    <p><a href="/">aikellogg.com</a></p>
+  </footer>
+</main>
+<script type="module">
+import { findReaders } from './reader.js';
+import { spoken, wordsOf } from './words.js';
+
+const $ = (id) => document.getElementById(id);
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
+
+let reader = null, midi = null, lastText = '', lastKeep = false, wakeLock = null;
+const soundName = new Map();               // input id -> the last sound name it sent (FM-1 Big Screen's F0 7D 'F' 'S' 02 name F7)
+
+$('voice').checked = store.get('fm1-speak-voice') === '1';
+$('voice').onchange = () => { store.set('fm1-speak-voice', $('voice').checked ? '1' : '0'); if (!$('voice').checked) speechSynthesis?.cancel(); };
+
+function setStatus(s, text) {
+  $('error').textContent = s === 'error' ? text : '';
+  $('status').dataset.s = s;
+  const t = s === 'error' ? '' : text;
+  if ($('status').textContent !== t) $('status').textContent = t;
+}
+
+// VoiceOver: two live regions of each kind, used in turn, so the same words twice in a row are read again
+const flip = { a: false, p: false };
+function announce(text, urgent) {
+  const k = urgent ? 'a' : 'p';
+  flip[k] = !flip[k];
+  const [on, off] = flip[k] ? [k + '1', k + '2'] : [k + '2', k + '1'];
+  $('live-' + off).textContent = '';
+  $('live-' + on).textContent = text;
+}
+// or the iPhone's own voice
+let keeping = false;
+function voice(text, now, keep) {
+  if (!('speechSynthesis' in window)) return;
+  if (now && !keeping) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  if (keep) { keeping = true; u.onend = u.onerror = () => { keeping = false; }; }
+  speechSynthesis.speak(u);
+}
+
+function say(text, now, keep) {
+  lastText = text; lastKeep = keep;
+  $('now').textContent = text;
+  const li = document.createElement('li');
+  li.textContent = (keep ? 'Warning: ' : '') + text;
+  $('log').prepend(li);
+  while ($('log').children.length > 100) $('log').lastChild.remove();
+  $('again').disabled = false;
+  if ($('voice').checked) voice(text, now, keep); else announce(text, now || keep);
+}
+
+// a firmware's words file, from the link its HELLO gives; kept, since a link never changes
+async function loadWords(url) {
+  if (!url) return [];
+  const key = 'fm1-words ' + url;
+  const kept = store.get(key);
+  if (kept) { try { return wordsOf(JSON.parse(kept)); } catch (e) { /* bad copy: fetch again */ } }
+  try {
+    const r = await fetch(url, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!r.ok) throw new Error(r.status);
+    const body = await r.text();
+    if (body.length > 512 * 1024) throw new Error('too big');
+    const json = JSON.parse(body);
+    const w = wordsOf(json);
+    store.set(key, JSON.stringify(json));
+    return w;
+  } catch (e) { return []; }                 // offline: the screen's text as it is, with the common rules
+}
+
+function showFound() {
+  const names = reader ? reader.readers.map((f) => f.name) : [];
+  const named = [...soundName.keys()].length;
+  if (names.length) setStatus('listening', `Listening to ${names.join(' and ')}.` + (named ? ' And to sound names.' : ''));
+  else if (named) setStatus('listening', 'Listening to the FM-1: it says its sound names.');
+  else setStatus('lost', 'No FM-1 is answering yet. Check the cable. Its firmware needs screen reader support, or FM-1 Big Screen support.');
+  $('where').disabled = !names.length;
+}
+
+// the sound's name, from firmwares made for FM-1 Big Screen; not from one that already speaks its own screen
+function onRaw(e) {
+  const d = e.data;
+  if (!(d && d.length > 6 && d[0] === 0xF0 && d[1] === 0x7D && d[2] === 0x46 && d[3] === 0x53 && d[4] === 0x02)) return;
+  const inp = e.target;
+  if (reader && reader.readers.some((f) => f.inp === inp)) return;
+  const name = String.fromCharCode(...d.slice(5, d.length - 1).filter((b) => b >= 32 && b < 127)).trim();
+  if (!name || soundName.get(inp.id) === name) return;
+  const first = !soundName.has(inp.id);
+  soundName.set(inp.id, name);
+  if (first) showFound();
+  say('Sound: ' + spoken(name, []), true, false);
+}
+function watchNames() {
+  for (const inp of midi.inputs.values())
+    if (!inp._fm1speak) { inp._fm1speak = true; inp.addEventListener('midimessage', onRaw); }
+}
+
+async function keepAwake() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.onrelease = () => { wakeLock = null; }; } }
+  catch (e) { /* not offered here */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && reader) keepAwake(); });
+
+async function start() {
+  // the iPhone's voice opens only inside a tap
+  if ('speechSynthesis' in window) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+  if (!navigator.requestMIDIAccess) {
+    setStatus('error', 'This browser can\'t talk to the FM-1. On iPhone, open this page in the free app MIDIWeb Browser. On a computer, use Chrome or Edge.');
+    return;
+  }
+  try {
+    if (!reader) {
+      midi = await navigator.requestMIDIAccess({ sysex: true });
+      setStatus('wait', 'Looking for the FM-1…');
+      reader = findReaders(midi, {
+        onFound: (name, f) => { f.ready = loadWords(f.words).then((l) => { f.list = l; showFound(); }); },
+        onLost: (name) => { showFound(); announce(name + ' is gone.', true); },
+        onSay: (name, text, now, keep) => {
+          const f = reader.readers.find((r) => r.name === name);
+          const go = () => say(spoken(text, (f && f.list) || []), now, keep);
+          if (f && !f.list && f.ready) f.ready = f.ready.then(go); else go();
+        },
+      });
+      watchNames();
+      midi.addEventListener('statechange', watchNames);
+      $('start').textContent = 'Look again';
+    } else {
+      setStatus('wait', 'Looking for the FM-1…');
+      reader.rescan();
+    }
+    keepAwake();
+    setTimeout(showFound, 6000);
+  } catch (e) {
+    setStatus('error', 'MIDI access was not allowed. Allow it in the browser\'s settings, then tap Start listening again.');
+  }
+}
+
+$('start').onclick = start;
+$('where').onclick = () => reader && reader.where();
+$('again').onclick = () => lastText && say(lastText, true, lastKeep);
+addEventListener('keydown', (e) => {
+  if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
+  const k = e.key.toLowerCase();
+  if (k === 'w' && reader) reader.where();
+  else if (k === 'a' && lastText) say(lastText, true, lastKeep);
+  else return;
+  e.preventDefault();
+});
+</script>
+</body>
+</html>
