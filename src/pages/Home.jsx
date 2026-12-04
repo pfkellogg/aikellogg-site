@@ -65,6 +65,10 @@ export default function Home() {
           <h2>FM-1 Big Screen for Android</h2>
           <p>Tablets, phones and Fire TV: the big screen, Big Knobs, Key Lights, the spyglass, the piano and the Mellotron.</p>
         </a>
+        <div className="card">
+          <h2>FM-1 Live (iPhone, iPad, Mac, Android)</h2>
+          <p>Steve Nilsen's free app, built on the Big Screen protocol: the FM-1's screen big on an iPhone or iPad, too. <a href="https://apps.apple.com/app/fm-1-live/id6836087409">App Store</a> · <a href="https://play.google.com/store/apps/details?id=no.polarpatch.polarsignal">Google Play</a></p>
+        </div>
         <Link to="/lms-plugins" className="card">
           <h2>LMS plugins</h2>
           <p>For WordPress (LearnDash) and Moodle: Viewer for H5P, Secure Answers for H5P, Mark Complete Gate and Certificate Verifier.</p>

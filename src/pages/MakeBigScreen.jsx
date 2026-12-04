@@ -16,6 +16,7 @@ function countDownload(id, done) {
 }
 const APP = "https://github.com/pfkellogg/fm1-mirror/releases/latest";
 const ANDROID = "https://github.com/pfkellogg/fm1-mirror-spyglass-android/releases/latest";
+const FM1LIVE = "https://apps.apple.com/app/fm-1-live/id6836087409";
 const MFLASHER = "https://github.com/jvitkauskas/m-flasher/releases/latest";
 const HUB = "https://thefirmwarehub.com";
 
@@ -408,7 +409,7 @@ export default function MakeBigScreen() {
         <ol>
           <li><b>Back up your FM-1 first</b> with <a href={MFLASHER}>M-Flasher</a> (free, Mac, Windows, Linux): it saves everything, and puts it all back.</li>
           <li>In M-Flasher, install the <code>.fwsc</code> file you downloaded.</li>
-          <li>Open the free <a href={APP}>FM-1 Big Screen</a> app (Mac, Windows, Linux) or <a href={ANDROID}>FM-1 Big Screen + Spyglass</a> (Android, Fire TV) and plug the FM-1 in with USB. The screen shows by itself; the <b>Knobs</b> and <b>Lights</b> buttons on the app's bar show the big knobs and the key lights.</li>
+          <li>Open the free <a href={APP}>FM-1 Big Screen</a> app (Mac, Windows, Linux) or <a href={ANDROID}>FM-1 Big Screen + Spyglass</a> (Android, Fire TV) and plug the FM-1 in with USB. The screen shows by itself; the <b>Knobs</b> and <b>Lights</b> buttons on the app's bar show the big knobs and the key lights. On an iPhone or iPad, use Steve Nilsen's free <a href={FM1LIVE}>FM-1 Live</a> (also for Mac and Android).</li>
         </ol>
         <p className="status">
           Going back is easy: install the original from The Firmware Hub, or restore your M-Flasher backup.
