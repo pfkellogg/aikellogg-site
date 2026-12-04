@@ -5,6 +5,7 @@ const GITHUB = "https://github.com/pfkellogg/mark-complete-gate-for-h5p";
 const ZIP = "https://github.com/pfkellogg/mark-complete-gate-for-h5p/releases/latest/download/mark-complete-gate-for-h5p.zip";
 const WPORG = "https://wordpress.org/plugins/aikellogg-mark-complete-gate/";
 const MOODLE = "https://github.com/pfkellogg/moodle-local_markcompletegate";
+const MOODLE_MARKET = "https://marketplace.moodle.com/plugins/local_markcompletegate";
 const MOODLE_ZIP = MOODLE + "/releases/latest/download/moodle-local_markcompletegate.zip";
 
 function Mock() {
@@ -39,8 +40,8 @@ export default function MarkCompleteGate() {
         <a className="btn ghost" href={GITHUB}>Source on GitHub</a>
       </div>
       <p className="note">
-        Using Moodle™? <a href={MOODLE}>Mark Complete Gate for Moodle</a> (free): <a href={MOODLE_ZIP}>download the zip</a>.
-        Passed review for the Moodle plugins directory.
+        Using Moodle™? <a href={MOODLE_MARKET}>Mark Complete Gate on the Moodle Marketplace</a> (free),
+        or <a href={MOODLE_ZIP}>download the zip</a> (<a href={MOODLE}>source</a>).
       </p>
 
       <Mock />
