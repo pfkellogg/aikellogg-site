@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="home">
       <h1>AIKellogg</h1>
-      <p className="lead">Free tools for the M-VAVE FM-1 and for musicians, especially those who find small screens hard to read, and for WordPress and Moodle course builders.</p>
+      <p className="lead">Free tools for the M-VAVE FM-1 and for musicians, especially those who find small screens hard to read, and for WordPress and Moodle™ course builders.</p>
       <div className="cards">
         <Link to="/simply-the-best" className="card">
           <h2>🏆 The FMMY Awards · Simply The Best</h2>

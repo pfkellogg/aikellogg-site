@@ -88,6 +88,7 @@ export default function App() {
         <a href="https://www.youtube.com/@AIKellogg">YouTube</a>
         <span className="footer-sep">·</span>
         <a href="https://ko-fi.com/aikellogg">Support the Patrick Kellogg Foundation for the Performing Arts</a>
+        <p className="footer-tm">Moodle™ is a registered trademark of Moodle Pty Ltd. These plugins are not affiliated with or endorsed by Moodle Pty Ltd.</p>
       </footer>
     </HashRouter>
   );

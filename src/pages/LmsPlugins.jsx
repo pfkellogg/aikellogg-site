@@ -15,7 +15,7 @@ const LINKS = [
 export default function LmsPlugins() {
   return (
     <div className="home">
-      <p className="kicker">WordPress · LearnDash · Moodle · H5P</p>
+      <p className="kicker">WordPress · LearnDash · Moodle™ · H5P</p>
       <h1>LMS plugins</h1>
       <p className="lead">Plugins for course builders on WordPress (LearnDash) and Moodle: H5P you can trust, and certificates anyone can check.</p>
       <div className="cards">

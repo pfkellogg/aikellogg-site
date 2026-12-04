@@ -162,6 +162,7 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .site-footer a { color: var(--gold); }
 .site-footer .footer-contact { color: #052e1c; background: #ffd60a; padding: 6px 14px; border-radius: 999px; font-weight: 800; text-decoration: none; }
 .footer-sep { opacity: .5; }
+.footer-tm { flex-basis: 100%; margin: 6px 0 0; text-align: center; font-size: 13px; opacity: .75; }
 
 /* Contact me: the button looks like a link unless styled; the panel */
 .contact-btn { font: inherit; color: var(--gold); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }

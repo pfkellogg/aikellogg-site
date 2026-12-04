@@ -39,8 +39,8 @@ export default function MarkCompleteGate() {
         <a className="btn ghost" href={GITHUB}>Source on GitHub</a>
       </div>
       <p className="note">
-        Using Moodle? <a href={MOODLE}>Mark Complete Gate for Moodle</a> (free): <a href={MOODLE_ZIP}>download the zip</a>.
-        In review for the Moodle plugins directory.
+        Using Moodle™? <a href={MOODLE}>Mark Complete Gate for Moodle</a> (free): <a href={MOODLE_ZIP}>download the zip</a>.
+        Passed review for the Moodle plugins directory.
       </p>
 
       <Mock />

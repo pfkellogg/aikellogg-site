@@ -90,7 +90,7 @@ export default function SecureAnswers() {
       </ul>
 
       <div className="fix">
-        <p className="kicker">New · for Moodle too</p>
+        <p className="kicker">New · for Moodle™ too</p>
         <h3>Secure Answers for H5P, Moodle edition</h3>
         <p>
           Moodle builds its H5P the same way: every answer is in the H5P frame. The Moodle edition secures the frame, checks
