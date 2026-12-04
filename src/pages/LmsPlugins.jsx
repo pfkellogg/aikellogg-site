@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 // [name, its page here, where to get it, what that link is]
 const LINKS = [
   ["AIKellogg Viewer for H5P (WordPress)", "/viewer-for-h5p", "https://wordpress.org/plugins/aikellogg-viewer-for-h5p/", "WordPress.org"],
-  ["Viewer for H5P (Moodle)", "/viewer-for-h5p", "https://github.com/pfkellogg/moodle-viewer-for-h5p/releases/latest/download/moodle-local_viewerforh5p.zip", "zip"],
+  ["Viewer for H5P (Moodle)", "/viewer-for-h5p", "https://github.com/pfkellogg/moodle-local_viewerforh5p/releases/latest/download/moodle-local_viewerforh5p.zip", "zip"],
   ["AIKellogg Mark Complete Gate (WordPress)", "/mark-complete-gate", "https://wordpress.org/plugins/aikellogg-mark-complete-gate/", "WordPress.org"],
   ["Mark Complete Gate (Moodle)", "/mark-complete-gate", "https://github.com/pfkellogg/moodle-local_markcompletegate/releases/latest/download/moodle-local_markcompletegate.zip", "zip"],
   ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],

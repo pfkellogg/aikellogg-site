@@ -63,8 +63,8 @@ export default function ViewerForH5P() {
       </p>
 
       <p className="note">
-        Using Moodle™? <a href="https://github.com/pfkellogg/moodle-viewer-for-h5p">Viewer for H5P for Moodle</a> (free):{" "}
-        <a href="https://github.com/pfkellogg/moodle-viewer-for-h5p/releases/latest/download/moodle-local_viewerforh5p.zip">download the zip</a>.
+        Using Moodle™? <a href="https://github.com/pfkellogg/moodle-local_viewerforh5p">Viewer for H5P for Moodle</a> (free):{" "}
+        <a href="https://github.com/pfkellogg/moodle-local_viewerforh5p/releases/latest/download/moodle-local_viewerforh5p.zip">download the zip</a>.
       </p>
 
       <h2>What it shows</h2>
