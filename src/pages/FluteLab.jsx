@@ -32,7 +32,7 @@ export default function FluteLab() {
   const [params, setParams] = useSearchParams();
   const [s, setS] = useState(() => initial(params));
   const [sweet, setSweet] = useState(() => localStorage.getItem("sweeten") === "1");
-  const { code, noteOn, noteOff, busy, sounding, midiStatus, connectMidi, renderAll } = useFlute(s, sweet);
+  const { code, noteOn, noteOff, allOff, busy, sounding, midiStatus, connectMidi, renderAll } = useFlute(s, sweet);
   useEffect(() => { localStorage.setItem("sweeten", sweet ? "1" : "0"); }, [sweet]);
   const [paste, setPaste] = useState("");
   const [msg, setMsg] = useState("");
@@ -41,18 +41,33 @@ export default function FluteLab() {
   // the code in the address, so the page's link is this flute
   useEffect(() => { setParams((p) => { const n = new URLSearchParams(p); n.set("code", code); return n; }, { replace: true }); }, [code, setParams]);
 
-  // the computer's keys
+  // the computer's keys, each remembered by its physical key (e.code): Shift or Caps Lock can't strand a note; a keyup
+  // that never comes (another window took the focus, ⌘ pressed) can't either: those let everything go
   useEffect(() => {
-    const down = new Set();
+    const held = new Map();                                     // e.code -> midi
+    const release = () => { held.clear(); allOff(); };
     const kd = (e) => {
-      if (e.target.closest?.("input, textarea") || e.metaKey || e.ctrlKey) return;
-      const m = KEYMAP[e.key.toLowerCase()];
-      if (m && !down.has(m)) { down.add(m); noteOn(m); e.preventDefault(); }
+      if (e.key === "Escape" || e.key === "Meta" || e.key === "Control") { release(); return; }
+      if (e.target.closest?.("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+      const m = KEYMAP[(e.key || "").toLowerCase()];
+      if (m && !held.has(e.code)) { held.set(e.code, m); noteOn(m); e.preventDefault(); }
     };
-    const ku = (e) => { const m = KEYMAP[e.key.toLowerCase()]; if (m) { down.delete(m); noteOff(m); } };
+    const ku = (e) => {
+      const m = held.get(e.code);
+      if (m === undefined) return;
+      held.delete(e.code);
+      if (![...held.values()].includes(m)) noteOff(m);
+    };
+    const hidden = () => { if (document.hidden) release(); };
     window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
-    return () => { window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku); };
-  }, [noteOn, noteOff]);
+    window.addEventListener("blur", release); window.addEventListener("pagehide", release);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku);
+      window.removeEventListener("blur", release); window.removeEventListener("pagehide", release);
+      document.removeEventListener("visibilitychange", hidden);
+    };
+  }, [noteOn, noteOff, allOff]);
 
   const set = (k, v) => setS((o) => ({ ...o, [k]: v }));
   const resetGroup = (g) => setS((o) => { const n = { ...o }; for (const k in PARAMS) if (PARAMS[k][4] === g) n[k] = PARAMS[k][0]; return n; });
@@ -107,7 +122,7 @@ export default function FluteLab() {
           {whites.map((m) => (
             <button key={m} className={"white" + (sounding.has(m) ? " on" : "")} aria-label={noteName(m)}
               onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* (a pen or a test) */ } noteOn(m); }}
-              onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)}>
+              onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)} onLostPointerCapture={() => noteOff(m)} onContextMenu={(e) => e.preventDefault()}>
               {m % 12 === 0 ? noteName(m) : ""}
             </button>
           ))}
@@ -117,7 +132,7 @@ export default function FluteLab() {
               <button key={m} className={"black" + (sounding.has(m) ? " on" : "")} aria-label={noteName(m)}
                 style={{ left: `calc(${(left + 1) / whites.length * 100}% - 1.3%)` }}
                 onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* (a pen or a test) */ } noteOn(m); }}
-                onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)} />
+                onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)} onLostPointerCapture={() => noteOff(m)} onContextMenu={(e) => e.preventDefault()} />
             );
           })}
         </div>

@@ -116,31 +116,51 @@ const kb = document.getElementById("kb");
 const held = new Map();
 // Connected: the keys play the FM-1 itself (MIDI channel 1 = track 1 in SLOOP), not the browser
 let fm1Keys = null;
+// No stuck notes: each note remembers where it went (the browser or the FM-1), so it stops there even if Connect was
+// pressed while it was held; a key let go while the piano was still loading never starts; and anything that can swallow
+// a key-up (another window, the tab hidden, ⌘ pressed, the page left) lets every note go.
+const going = new Map();                     // midi -> the FM-1 output it was sent to, or "web"
 const press = async (m) => {
   kb.querySelector(`[data-m="${m}"]`)?.classList.add("on");
-  if (fm1Keys) { fm1Keys.send([0x90, m, 100]); return; }
-  await grand.load(); grand.down(m);
+  if (going.has(m)) lift(m);
+  if (fm1Keys) { going.set(m, fm1Keys); fm1Keys.send([0x90, m, 100]); return; }
+  const mark = {}; going.set(m, mark);
+  await grand.load();
+  if (going.get(m) !== mark) return;         // let go (or pressed again) while loading
+  going.set(m, "web"); grand.down(m);
 };
 const lift = (m) => {
   kb.querySelector(`[data-m="${m}"]`)?.classList.remove("on");
-  if (fm1Keys) { fm1Keys.send([0x80, m, 0]); return; }
-  grand.up(m);
+  const to = going.get(m); going.delete(m);
+  if (to === "web") grand.up(m);
+  else if (to && to.send) { try { to.send([0x80, m, 0]); } catch { /* unplugged */ } }
+};
+const allOff = () => {
+  held.clear(); down.clear();
+  for (const m of [...going.keys()]) lift(m);
 };
 kb.addEventListener("pointerdown", (e) => {
   const k = e.target.closest(".k"); if (!k) return;
   kb.setPointerCapture?.(e.pointerId);
   const m = +k.dataset.m; held.set(e.pointerId, m); press(m);
 });
-const release = (e) => { const m = held.get(e.pointerId); if (m !== undefined) { held.delete(e.pointerId); lift(m); } };
-kb.addEventListener("pointerup", release); kb.addEventListener("pointercancel", release);
+const release = (e) => { const m = held.get(e.pointerId); if (m !== undefined) { held.delete(e.pointerId); if (![...held.values()].includes(m)) lift(m); } };
+kb.addEventListener("pointerup", release); kb.addEventListener("pointercancel", release); kb.addEventListener("lostpointercapture", release);
+kb.addEventListener("contextmenu", (e) => e.preventDefault());
 const KEYS = "awsedftgyhujk";
-const down = new Set();
+const down = new Map();                      // e.code -> midi: the physical key, so Shift or Caps Lock can't strand a note
 addEventListener("keydown", (e) => {
-  const i = KEYS.indexOf(e.key.toLowerCase());
-  if (i < 0 || e.repeat || e.metaKey || e.ctrlKey || /input|select|textarea/i.test(e.target.tagName)) return;
-  down.add(i); press(60 + i);
+  if (e.key === "Escape" || e.key === "Meta" || e.key === "Control") { allOff(); return; }
+  const i = KEYS.indexOf((e.key || "").toLowerCase());
+  if (i < 0 || e.repeat || down.has(e.code) || e.metaKey || e.ctrlKey || e.altKey || /input|select|textarea/i.test(e.target.tagName)) return;
+  down.set(e.code, 60 + i); press(60 + i);
 });
-addEventListener("keyup", (e) => { const i = KEYS.indexOf(e.key.toLowerCase()); if (down.delete(i)) lift(60 + i); });
+addEventListener("keyup", (e) => {
+  const m = down.get(e.code); if (m === undefined) return;
+  down.delete(e.code); if (![...down.values()].includes(m)) lift(m);
+});
+addEventListener("blur", allOff); addEventListener("pagehide", allOff);
+document.addEventListener("visibilitychange", () => { if (document.hidden) allOff(); });
 const $ = (id) => document.getElementById(id);
 const say = (t, cls = "") => { $("status").textContent = t; $("status").className = cls; };
 let link, fm1, files, last;
@@ -181,6 +201,7 @@ async function run(smp, pre) {
 }
 
 $("connectBtn").onclick = async () => {
+  allOff();                                  // switching: nothing left sounding on either side
   if (fm1Keys) {
     fm1Keys = null;
     $("connectBtn").textContent = "Connect to FM-1";

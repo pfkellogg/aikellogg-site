@@ -100,6 +100,13 @@ export function useFlute(settings, sweet = false) {
     stopVoice(midi);
   }, [stopVoice]);
 
+  // no stuck notes: every held or sounding note lets go (a strip still being made won't start either)
+  const allOff = useCallback(() => {
+    held.current.clear();
+    for (const m of [...voices.current.keys()]) stopVoice(m);
+  }, [stopVoice]);
+  useEffect(() => () => allOff(), [allOff]);                 // leaving the page
+
   // Sweeten on or off
   useEffect(() => { sweetRef.current?.setOn(sweet); }, [sweet]);
 
@@ -123,16 +130,17 @@ export function useFlute(settings, sweet = false) {
             const [st, d1, d2] = e.data, type = st & 0xf0;
             if (type === 0x90 && d2 > 0) noteOn(d1);
             else if (type === 0x80 || type === 0x90) noteOff(d1);
+            else if (type === 0xb0 && (d1 === 120 || d1 === 123)) allOff();   // ALL SOUND OFF / ALL NOTES OFF
           };
         });
         setMidiStatus(names.length ? "Playing from: " + names.join(", ") : "No MIDI keyboard found: plug one in.");
       };
       hook();
-      access.onstatechange = hook;
+      access.onstatechange = (e) => { if (e?.port?.type === "input" && e.port.state === "disconnected") allOff(); hook(); };
     } catch {
       setMidiStatus("MIDI wasn't allowed. Allow it in the browser's site settings and try again.");
     }
-  }, [noteOn, noteOff]);
+  }, [noteOn, noteOff, allOff]);
 
   /** All 35 strips (for the download), with progress. */
   const renderAll = useCallback(async (onProgress) => {
@@ -148,5 +156,5 @@ export function useFlute(settings, sweet = false) {
     });
   }, []);
 
-  return { code, noteOn, noteOff, busy, sounding, midiStatus, connectMidi, renderAll };
+  return { code, noteOn, noteOff, allOff, busy, sounding, midiStatus, connectMidi, renderAll };
 }

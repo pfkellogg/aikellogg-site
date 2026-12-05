@@ -173,6 +173,9 @@ export default function Play() {
     setSounding((s) => { const n = new Set(s); n.delete(midi); return n; });
   }, []);
 
+  // no stuck notes: everything sounding lets go (the window lost focus, a MIDI keyboard was unplugged, Escape...)
+  const allOff = useCallback(() => { for (const m of [...voices.current.keys()]) noteOff(m); }, [noteOff]);
+
   const sendOwn = useCallback((up) => {
     const access = accessRef.current;
     if (!access) return;
@@ -190,10 +193,10 @@ export default function Play() {
       access.inputs.forEach((input) => { input.onmidimessage = null; });
       access.onstatechange = null;
     }
-    for (const m of [...voices.current.keys()]) noteOff(m);
+    allOff();
     setConnected(false);
     setMidiStatus("Disconnected: the FM-1's keys don't play here now.");
-  }, [noteOff, sendOwn]);
+  }, [allOff, sendOwn]);
 
   const connect = useCallback(async () => {
     audio();
@@ -211,6 +214,7 @@ export default function Play() {
             const [st, d1, d2] = e.data, type = st & 0xf0;
             if (type === 0x90 && d2 > 0) noteOn(d1, d2);
             else if (type === 0x80 || type === 0x90) noteOff(d1);
+            else if (type === 0xb0 && (d1 === 120 || d1 === 123)) allOff();   // ALL SOUND OFF / ALL NOTES OFF
           };
         });
         sendOwn(ownRef.current);                        // (again for an FM-1 plugged in later)
@@ -218,24 +222,48 @@ export default function Play() {
         setMidiStatus(names.length ? "Playing from: " + names.join(", ") : "No FM-1 found: plug it in with a USB data cable and turn it on.");
       };
       hook();
-      access.onstatechange = hook;
+      access.onstatechange = (e) => { if (e?.port?.type === "input" && e.port.state === "disconnected") allOff(); hook(); };
     } catch {
       setConnected(false);
       setMidiStatus("MIDI wasn't allowed. Allow it in the browser's site settings (the icon left of the address) and try again.");
     }
-  }, [audio, load, noteOn, noteOff, sendOwn]);
+  }, [audio, load, noteOn, noteOff, sendOwn, allOff]);
 
   useEffect(() => () => { const a = accessRef.current; if (a) { sendOwn(true); a.inputs.forEach((i) => { i.onmidimessage = null; }); a.onstatechange = null; } }, [sendOwn]);
   useEffect(() => { const back = () => sendOwn(true); window.addEventListener("pagehide", back); return () => window.removeEventListener("pagehide", back); }, [sendOwn]);
   useEffect(() => { ownRef.current = own; localStorage.setItem("fm1Own", own ? "1" : "0"); if (connected) sendOwn(own); }, [own, connected, sendOwn]);
 
   // the computer's keys
+  // Each held key is remembered by its physical key (e.code), so the note it started is the one that stops, even if
+  // Shift or Caps Lock changed the letter in between. A keyup that never comes (another window took the focus, ⌘ was
+  // pressed: macOS then sends no keyups) can't leave a note sounding: those let everything go.
   useEffect(() => {
-    const down = (e) => { if (e.repeat || e.metaKey || e.ctrlKey || e.target.tagName === "INPUT") return; const m = KEYMAP[e.key]; if (m) noteOn(m); };
-    const up = (e) => { const m = KEYMAP[e.key]; if (m) noteOff(m); };
+    const held = new Map();                                     // e.code -> midi
+    const release = () => { held.clear(); allOff(); };
+    const down = (e) => {
+      if (e.key === "Escape" || e.key === "Meta" || e.key === "Control") { release(); return; }
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      const m = KEYMAP[(e.key || "").toLowerCase()];
+      if (!m || held.has(e.code)) return;
+      held.set(e.code, m); noteOn(m);
+    };
+    const up = (e) => {
+      const m = held.get(e.code);
+      if (m === undefined) return;
+      held.delete(e.code);
+      if (![...held.values()].includes(m)) noteOff(m);
+    };
+    const hidden = () => { if (document.hidden) release(); };
     window.addEventListener("keydown", down); window.addEventListener("keyup", up);
-    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); };
-  }, [noteOn, noteOff]);
+    window.addEventListener("blur", release); window.addEventListener("pagehide", release);
+    document.addEventListener("visibilitychange", hidden);
+    return () => {
+      window.removeEventListener("keydown", down); window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", release); window.removeEventListener("pagehide", release);
+      document.removeEventListener("visibilitychange", hidden);
+      release();                                                  // leaving the page: nothing goes on sounding
+    };
+  }, [noteOn, allOff]);
 
   useEffect(() => { localStorage.setItem("sweeten", sweet ? "1" : "0"); sweetRef.current?.setOn(sweet); }, [sweet]);
   useEffect(() => { if (master.current) master.current.gain.value = volume; }, [volume]);
@@ -284,7 +312,7 @@ export default function Play() {
           {whites.map((m) => (
             <button key={m} className={"white" + (sounding.has(m) ? " on" : "")} aria-label={noteName(m)}
               onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* (a pen) */ } noteOn(m); }}
-              onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)}>{m % 12 === 0 ? noteName(m) : ""}</button>
+              onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)} onLostPointerCapture={() => noteOff(m)} onContextMenu={(e) => e.preventDefault()}>{m % 12 === 0 ? noteName(m) : ""}</button>
           ))}
           {keys.filter((m) => BLACK.has(m % 12)).map((m) => {
             const left = whites.indexOf(m - 1);
@@ -292,7 +320,7 @@ export default function Play() {
               <button key={m} className={"black" + (sounding.has(m) ? " on" : "")} aria-label={noteName(m)}
                 style={{ left: `calc(${(left + 1) / whites.length * 100}% - 1.3%)` }}
                 onPointerDown={(e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* (a pen) */ } noteOn(m); }}
-                onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)} />
+                onPointerUp={() => noteOff(m)} onPointerCancel={() => noteOff(m)} onLostPointerCapture={() => noteOff(m)} onContextMenu={(e) => e.preventDefault()} />
             );
           })}
         </div>
