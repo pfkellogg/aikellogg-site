@@ -31,6 +31,14 @@
    "how": "35 strips made by our own program: a few voices singing aah"
   },
   {
+   "id": "aik-taj",
+   "name": "AIK TAJ MAHAL",
+   "fw": "FM-1 Big Screen app (the computer plays it)",
+   "kb": 12712,
+   "offboard": true,
+   "how": "35 strips: our TAJ MAHAL FLUTE (Big Screen Classical) recorded key by key under its marble dome, then put on tape by our own program"
+  },
+  {
    "id": "aik-flute-slot",
    "name": "AIK FLUTE (SLOT)",
    "fw": "SLOOP (one user sample slot)",
@@ -94,6 +102,6 @@
    "cpu_mhz": 88
   }
  ],
- "intro": "Each one plays the same phrase, all at the same loudness: on a real FM-1, or (the three AIK sounds, made from scratch by our own program) through the FM-1 Big Screen app, where the computer plays them for the FM-1's keys. Each shows its two costs: memory and the FM-1's processor.",
+ "intro": "Each one plays the same phrase, all at the same loudness: on a real FM-1, or (the four AIK sounds, made by our own programs) through the FM-1 Big Screen app, where the computer plays them for the FM-1's keys. Each shows its two costs: memory and the FM-1's processor.",
  "video": "W2vlZc_RcKY"
 }
