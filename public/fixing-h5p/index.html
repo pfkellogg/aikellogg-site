@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixing H5P: before and after</title>
+<meta name="description" content="A real H5P question, before and after: in a normal LearnDash + H5P site anyone can read the correct answers in the browser; with Secure Answers for H5P they stay on the server. Try both.">
+<meta property="og:title" content="Fixing H5P: before and after">
+<meta property="og:description" content="Try a real H5P question, then peek like a curious student: before, the answers are in the page; after, they aren't.">
+<meta property="og:image" content="https://aikellogg.com/fixing-h5p/cover.png">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--fg:#1c1e21;--muted:#65676b;--line:#dddfe2;--gold:#c99a1e;--gold2:#f0c85a;--ink:#0e0e10;--ok:#1f8a3b;--bad:#c62828;--h5p:#1a73d9}
+@media (prefers-color-scheme: dark){:root{--bg:#18191a;--card:#242526;--fg:#e4e6eb;--muted:#b0b3b8;--line:#3a3b3c;--gold:#f0c85a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:1rem;padding:.55rem 1rem;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.top .brand{font-weight:800;font-size:1.35rem;color:var(--gold);text-decoration:none}
+.top .crumb{color:var(--muted);font-size:.95rem}
+.top .go{margin-left:auto;text-decoration:none;background:var(--gold2);color:#111;font-weight:700;padding:.45rem .9rem;border-radius:8px}
+.head{background:var(--card);border-bottom:1px solid var(--line)}
+.wrapw{max-width:1100px;margin:0 auto;padding:0 1rem}
+.cover{display:block;width:100%;aspect-ratio:1640/856;max-height:420px;object-fit:cover;border-radius:0 0 12px 12px;background:#0e0e10}
+.gname{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;margin:.9rem 0 .2rem}
+.gmeta{color:var(--muted);margin:0 0 .9rem}
+.row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+.btn{border:0;border-radius:8px;padding:.55rem 1rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
+.btn.blue{background:var(--gold2);color:#111}
+.btn.grey{background:var(--bg);color:var(--fg)}
+.btn:focus-visible,.choice:focus-within,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;gap:.2rem}
+.tab{padding:.8rem 1rem;color:var(--muted);font-weight:700;text-decoration:none;border-bottom:3px solid transparent}
+.tab.on{color:var(--gold);border-color:var(--gold)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;padding:1rem 0 3rem}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12);padding:1rem;margin-bottom:1rem}
+.who{display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem}
+.av{width:42px;height:42px;border-radius:50%;background:#111;color:var(--gold2);display:grid;place-items:center;font-weight:800;flex:none;border:2px solid var(--gold2)}
+.who b{display:block}.who small{color:var(--muted)}
+.badge{font-size:.75rem;background:var(--bg);color:var(--muted);padding:.05rem .4rem;border-radius:4px;margin-left:.3rem}
+.post p{margin:.4rem 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.8rem}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+.side{border:2px solid var(--line);border-radius:10px;padding:.8rem;background:var(--card)}
+.side h3{margin:0 0 .2rem;font-size:1.05rem}
+.side .tag{display:inline-block;font-size:.8rem;font-weight:800;padding:.1rem .5rem;border-radius:4px;margin-bottom:.4rem}
+.before .tag{background:#fde2e1;color:#8a1c1c}.after .tag{background:#dff3e4;color:#14532d}
+.before{border-color:#e9a2a0}.after{border-color:#8fd19e}
+.hint{color:var(--muted);font-size:.9rem;margin:.2rem 0 .6rem}
+.h5pbox{background:#fff;color:#222;border-radius:6px;min-height:200px;padding:.4rem}
+#h5p-before{padding:.6rem .7rem}
+.peek{margin-top:.7rem}
+.panel{margin-top:.6rem;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:.92rem}
+.panel .ph{display:flex;align-items:center;gap:.5rem;background:#111;color:#fff;padding:.45rem .7rem;font-weight:700}
+.panel .ph span{background:var(--gold2);color:#111;border-radius:4px;padding:0 .35rem;font-size:.8rem}
+.panel ul{margin:0;padding:.5rem .8rem .6rem 1.8rem}
+.panel li{margin:.2rem 0}
+.yes{color:var(--ok);font-weight:800}.unk{color:var(--muted);font-weight:700}
+.panel .src{padding:.3rem .8rem .6rem;color:var(--muted);font-size:.82rem;word-break:break-all}
+.verdict{padding:.4rem .8rem .7rem;font-weight:700}
+.verdict.bad{color:var(--bad)}.verdict.good{color:var(--ok)}
+/* the "after" question, drawn like H5P's Multiple Choice */
+.sq{padding:1rem 1.1rem;font-family:"Open Sans",Arial,sans-serif;font-size:1rem}
+.sq .q{margin:0 0 .8rem;font-size:1.05rem}
+.choice{display:flex;align-items:center;gap:.6rem;margin:.35rem 0;padding:.55rem .7rem;border:1px solid #d8d8d8;border-radius:6px;background:#fafafa;cursor:pointer}
+.choice input{width:1.15rem;height:1.15rem;accent-color:var(--h5p)}
+.choice.ok{border-color:#9fd3ad;background:#e6f4ea}.choice.no{border-color:#e8a7a7;background:#fdecea}
+.choice .m{margin-left:auto;font-weight:800}
+.sq .acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.sq button{border:0;border-radius:20px;padding:.5rem 1.2rem;font:inherit;font-weight:700;background:var(--h5p);color:#fff;cursor:pointer}
+.sq button.ghost{background:#e6e6e6;color:#222}
+.sq .score{margin-top:.6rem;font-weight:700}
+.about h2{margin:0 0 .5rem;font-size:1.2rem}
+.about p{margin:.4rem 0;color:var(--fg)}
+.about .m{color:var(--muted)}
+.links a{display:block;margin:.35rem 0;color:var(--gold);font-weight:700}
+.foot{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">AIKellogg</a>
+  <span class="crumb">Groups › Fixing H5P</span>
+  <a class="go" href="https://www.facebook.com/groups/1136379095674808">Open the group on Facebook</a>
+</header>
+
+<div class="head"><div class="wrapw">
+  <img class="cover" src="cover.png" alt="Fixing H5P: safer answers, real grades, fewer bugs. LearnDash, WordPress, Moodle, xAPI. Free help for anyone who builds with H5P, aikellogg.com" width="1640" height="856">
+  <h1 class="gname">Fixing H5P</h1>
+  <p class="gmeta">🔒 Private group on Facebook · free help for anyone who builds with H5P</p>
+  <div class="row">
+    <a class="btn blue" href="https://www.facebook.com/groups/1136379095674808">＋ Join the group</a>
+    <a class="btn grey" href="https://aikellogg.com/#/lms-plugins">Plugins</a>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a class="tab on" href="#posts">Discussion</a>
+    <a class="tab" href="#about">About</a>
+  </nav>
+</div></div>
+
+<div class="wrapw"><div class="main">
+<main id="posts">
+
+<article class="card post">
+  <div class="who"><div class="av" aria-hidden="true">PK</div><div><b>Patrick Kellogg <span class="badge">Admin</span></b><small>Pinned · Medellín</small></div></div>
+  <p><b>Do you use H5P? Try this. 👀</b></p>
+  <p>Below is the same real H5P question twice. Answer it on both sides, then press <b>Peek like a student</b>: it shows what anyone can read in their own browser, with no special tools.</p>
+  <p><b>Before</b> is a normal H5P activity, as on most WordPress, LearnDash and Moodle sites. <b>After</b> works like my plugin <b>Secure Answers for H5P</b>: the correct answers stay on the server and are only used to grade.</p>
+
+  <div class="split">
+    <section class="side before" aria-labelledby="bh">
+      <span class="tag">BEFORE</span>
+      <h3 id="bh">Normal H5P</h3>
+      <p class="hint">The real H5P Multiple Choice, running here.</p>
+      <div class="h5pbox" id="h5p-before"></div>
+      <div class="peek">
+        <button class="btn grey" id="peek-before" aria-expanded="false" aria-controls="panel-before">🔍 Peek like a student</button>
+        <div id="panel-before" hidden></div>
+      </div>
+    </section>
+
+    <section class="side after" aria-labelledby="ah">
+      <span class="tag">AFTER</span>
+      <h3 id="ah">With Secure Answers for H5P</h3>
+      <p class="hint">Same question; the server grades it.</p>
+      <div class="h5pbox"><div class="sq" id="sq" aria-live="polite">Loading…</div></div>
+      <div class="peek">
+        <button class="btn grey" id="peek-after" aria-expanded="false" aria-controls="panel-after">🔍 Peek like a student</button>
+        <div id="panel-after" hidden></div>
+      </div>
+    </section>
+  </div>
+
+  <p style="margin-top:1rem">The peek panel is what my free plugin <b>AIKellogg Viewer for H5P</b> shows on your own pages, so you can check your site in a minute: <a href="https://wordpress.org/plugins/aikellogg-viewer-for-h5p/">get it free on WordPress.org</a>.</p>
+  <p>🔎 I'm looking for a couple of <b>beta testers</b> who use H5P in WordPress (LearnDash welcome). Each one gets a <b>lifetime license</b> for Secure Answers for H5P (normally $129 US dollars a year). <a href="https://www.facebook.com/groups/1136379095674808">Tell me in the group</a>.</p>
+</article>
+
+</main>
+
+<aside id="about">
+  <div class="card about">
+    <h2>About</h2>
+    <p>Free help for anyone who builds with H5P: in LearnDash, WordPress, Moodle or anywhere else. Ask why an activity won't grade, why scores don't reach your LMS, or how to stop students from reading the answers in their browser.</p>
+    <p class="m">🔒 Private: only members see who's in the group and what they post.</p>
+    <p class="m">Run by Patrick Kellogg (AIKellogg), Medellín.</p>
+  </div>
+  <div class="card links">
+    <h2 style="margin:0 0 .3rem;font-size:1.1rem">Plugins</h2>
+    <a href="https://wordpress.org/plugins/aikellogg-viewer-for-h5p/">AIKellogg Viewer for H5P (free)</a>
+    <a href="https://wordpress.org/plugins/aikellogg-mark-complete-gate/">AIKellogg Mark Complete Gate (free)</a>
+    <a href="https://aikellogg.com/#/secure-answers-for-h5p">Secure Answers for H5P</a>
+  </div>
+  <p class="foot">H5P is a registered trademark of H5P Group. This demo runs the open-source H5P player (h5p-standalone, MIT) and H5P's Multiple Choice (MIT). Not affiliated with LearnDash, H5P Group or Facebook.</p>
+</aside>
+</div></div>
+
+<script src="h5p/player/main.bundle.js"></script>
+<script>
+// a local grading server, only while testing on this computer
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+const CHECK = (local && new URLSearchParams(location.search).get("check")) || "https://h5p-secure-demo.pfkellogg.workers.dev/check";
+const strip = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.trim(); };
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// BEFORE: the real H5P player
+new H5PStandalone.H5P(document.getElementById("h5p-before"), {
+  h5pJsonPath: "h5p/quiz",
+  frameJs: "h5p/player/frame.bundle.js",
+  frameCss: "h5p/player/styles/h5p.css",
+});
+
+function toggle(btn, panel, fill) {
+  btn.addEventListener("click", async () => {
+    const open = panel.hidden;
+    if (open && !panel.dataset.done) { panel.innerHTML = await fill(); panel.dataset.done = 1; }
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+  });
+}
+
+// what a student's browser holds, read the way AIKellogg Viewer for H5P reads it
+toggle(document.getElementById("peek-before"), document.getElementById("panel-before"), async () => {
+  const url = new URL("h5p/quiz/content/content.json", location.href).href;
+  const c = await (await fetch(url)).json();
+  return `<div class="panel"><div class="ph"><span>H5P</span> What this page gives the student</div>
+    <ul>${c.answers.map((a) => `<li>${esc(strip(a.text))} ${a.correct ? '<span class="yes">✓ correct</span>' : ""}</li>`).join("")}</ul>
+    <div class="verdict bad">The correct answer is right here, before answering.</div>
+    <div class="src">Anyone can open it: ${esc(url)}</div></div>`;
+});
+
+toggle(document.getElementById("peek-after"), document.getElementById("panel-after"), async () => {
+  const url = new URL("after/question.json", location.href).href;
+  const q = await (await fetch(url)).json();
+  return `<div class="panel"><div class="ph"><span>H5P</span> What this page gives the student</div>
+    <ul>${q.answers.map((a) => `<li>${esc(strip(a.text))} <span class="unk">? not in the page</span></li>`).join("")}</ul>
+    <div class="verdict good">No correct answers anywhere in the page: they're on the server.</div>
+    <div class="src">Everything the browser got: ${esc(url)}</div></div>`;
+});
+
+// AFTER: the question without its answers; the server grades
+(async () => {
+  const box = document.getElementById("sq");
+  const q = await (await fetch("after/question.json")).json();
+  box.innerHTML = `<p class="q">${esc(strip(q.question))}</p>
+    ${q.answers.map((a, i) => `<label class="choice"><input type="radio" name="sq-pick" value="${i}"> <span>${esc(strip(a.text))}</span><span class="m"></span></label>`).join("")}
+    <div class="acts"><button id="sq-check">Check</button></div><div class="score" id="sq-score"></div>`;
+  const boxes = [...box.querySelectorAll("input")];
+  const acts = box.querySelector(".acts"), score = box.querySelector("#sq-score");
+  async function ask(solution) {
+    const chosen = boxes.filter((b) => b.checked).map((b) => +b.value);
+    if (!chosen.length && !solution) { score.textContent = "Pick an answer first."; return; }
+    score.textContent = "Checking on the server…";
+    let r;
+    try {
+      r = await (await fetch(CHECK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chosen, solution }) })).json();
+    } catch { score.textContent = "Couldn't reach the server. Try again."; return; }
+    r.answers.forEach((a, i) => {
+      const row = boxes[i].closest(".choice"), m = row.querySelector(".m");
+      row.classList.remove("ok", "no"); m.textContent = "";
+      if (a.correct === true && (a.chosen || solution)) { row.classList.add("ok"); m.textContent = a.chosen ? "✓" : "✓ (solution)"; }
+      if (a.correct === false && a.chosen) { row.classList.add("no"); m.textContent = "✗"; }
+      boxes[i].disabled = true;
+    });
+    score.textContent = `You got ${r.score} out of ${r.max} point${r.max === 1 ? "" : "s"}.`;
+    acts.innerHTML = `<button class="ghost" id="sq-retry">Retry</button>${solution ? "" : '<button class="ghost" id="sq-sol">Show solution</button>'}`;
+    acts.querySelector("#sq-retry").onclick = reset;
+    const sol = acts.querySelector("#sq-sol"); if (sol) sol.onclick = () => ask(true);
+  }
+  function reset() {
+    boxes.forEach((b) => { b.checked = false; b.disabled = false; const r = b.closest(".choice"); r.classList.remove("ok", "no"); r.querySelector(".m").textContent = ""; });
+    score.textContent = "";
+    acts.innerHTML = '<button id="sq-check">Check</button>';
+    acts.querySelector("#sq-check").onclick = () => ask(false);
+  }
+  box.querySelector("#sq-check").onclick = () => ask(false);
+})();
+</script>
+</body>
+</html>
