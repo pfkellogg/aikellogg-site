@@ -65,7 +65,7 @@ export default function Contest({ id = "pianos" }) {
   const votes = (e) => (counts && counts.counts[e.id]) || 0;
   const ranked = c.entries.map((e, k) => ({ e, k })).sort((a, b) => votes(b.e) - votes(a.e) || a.k - b.k);
   const maxKb = Math.max(1, ...c.entries.filter((e) => !e.offboard).map((e) => e.kb || 0));
-  const word = (c.category || "sound").toLowerCase();
+  const word = c.word || (c.category || "sound").toLowerCase();   // (a contest may name its own word: "Taj Mahal flute")
   const kbText = (e) => e.offboard ? `${(e.kb / 1024).toFixed(1)} MB on the computer, 0 KB in the FM-1` : e.kb === 0 ? "0 KB of samples" : `${e.kb} KB of samples`;
   return (
     <section className="stb-contest">
