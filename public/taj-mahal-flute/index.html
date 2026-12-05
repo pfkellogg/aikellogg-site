@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taj Mahal flute: click to play</title>
+<meta name="description" content="Hear the Taj Mahal flute played on a real M-VAVE FM-1: one click. A flute alone in a vast marble room.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aikellogg.com/taj-mahal-flute/">
+<meta property="og:title" content="Taj Mahal flute: click to play">
+<meta property="og:description" content="A flute alone in a vast marble room, played on a real M-VAVE FM-1. One click to hear it.">
+<meta property="og:image" content="https://aikellogg.com/taj-mahal-flute/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#2a2418 0%,#0e0e10 65%);color:#f5eee1;font:17px/1.5 "Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;display:flex;flex-direction:column;align-items:center}
+a{color:#f0c85a}
+main{width:min(720px,92vw);text-align:center;padding:4vh 0 3rem}
+.brand{display:inline-block;margin-bottom:2vh;color:#f0c85a;font-weight:800;text-decoration:none;font-size:1.1rem;letter-spacing:.04em}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);margin:.2em 0 .1em;color:#f0c85a}
+.sub{color:#cfc6b4;margin:0 0 2.2rem}
+#play{margin:0 auto;width:min(220px,50vw);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:#f0c85a;box-shadow:0 0 0 10px rgba(240,200,90,.18),0 18px 50px rgba(0,0,0,.5);display:grid;place-items:center;transition:transform .15s}
+#play:hover{transform:scale(1.04)}
+#play:focus-visible{outline:4px solid #fff;outline-offset:8px}
+#play svg{width:42%;height:42%;fill:#0e0e10}
+#play.on{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 26px rgba(240,200,90,.10),0 18px 50px rgba(0,0,0,.5)}}
+.bar{height:6px;border-radius:3px;background:#3a3326;margin:2rem auto 0;width:min(420px,80vw);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#f0c85a}
+.what{margin:2.4rem auto 0;color:#cfc6b4;max-width:560px}
+.links{margin-top:2rem;display:flex;flex-direction:column;gap:.7rem;align-items:center}
+.links a{display:inline-block;padding:.65rem 1.2rem;border:2px solid #f0c85a;border-radius:10px;text-decoration:none;font-weight:700}
+footer{color:#8d8574;font-size:.9rem;padding:1rem 0 2rem}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="https://aikellogg.com/">AIKELLOGG.COM</a>
+  <h1>Taj Mahal flute</h1>
+  <p class="sub">A flute alone in a vast marble room, played on a real M-VAVE FM-1.</p>
+  <button id="play" aria-label="Play the Taj Mahal flute"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <audio id="snd" src="taj-mahal-flute.mp3" preload="auto"></audio>
+  <p class="what">20 seconds, slow, in D dorian. This is the sound in one SLOOP user slot (67 KB), recorded straight from the FM-1. It's after Paul Horn's 1968 flute recording inside the Taj Mahal.</p>
+  <div class="links">
+    <a href="https://aikellogg.com/#/play?sound=tajmahal">🎹 Play it yourself on the keyboard</a>
+    <a href="https://aikellogg.com/#/fmmy/taj">🏆 Compare three Taj Mahal flutes (FMMY Awards)</a>
+  </div>
+</main>
+<footer>FM-1 Big Screen · Patrick Kellogg &amp; Andrew Idar Kellogg · <a href="https://aikellogg.com/">aikellogg.com</a></footer>
+<script>
+const a = document.getElementById("snd"), b = document.getElementById("play"), ic = document.getElementById("icon"), pr = document.getElementById("prog");
+const PLAY = "M7 4.5v15l12.5-7.5z", PAUSE = "M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z";
+b.addEventListener("click", () => { if (a.paused) a.play(); else a.pause(); });
+a.addEventListener("play", () => { ic.setAttribute("d", PAUSE); b.classList.add("on"); b.setAttribute("aria-label", "Pause"); });
+a.addEventListener("pause", () => { ic.setAttribute("d", PLAY); b.classList.remove("on"); b.setAttribute("aria-label", "Play the Taj Mahal flute"); });
+a.addEventListener("ended", () => { a.currentTime = 0; });
+a.addEventListener("timeupdate", () => { pr.style.width = (a.duration ? 100 * a.currentTime / a.duration : 0) + "%"; });
+</script>
+</body>
+</html>
