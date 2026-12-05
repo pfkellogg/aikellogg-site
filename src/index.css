@@ -456,3 +456,15 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .fmmy-cpu.live span { animation: fmmy-load .5s ease-in-out infinite alternate; opacity: .85; }
 @keyframes fmmy-load { 0% { transform: scaleX(.9); } 40% { transform: scaleX(1.04); } 70% { transform: scaleX(.96); } 100% { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .fmmy-cpu span { transition: none; } .fmmy-cpu.live span { animation: none; } }
+
+/* Lend your FM-1 (#/lend-fm1) */
+.fyf-form label.lend-check { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; }
+.lend-check input { margin-top: 0.3rem; }
+.fyf-form select { font: inherit; padding: 0.5rem; border-radius: 8px; background: #111; color: inherit; border: 1px solid #555; }
+.lend-st { line-height: 1.8; }
+
+/* Lend your FM-1: the room's count, big */
+.lend-count { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0 1.25rem; }
+.lend-count div { flex: 1 1 8rem; background: #1b1b1b; border: 1px solid #333; border-radius: 12px; padding: 0.75rem 1rem; text-align: center; }
+.lend-count b { display: block; font-size: 2.6rem; line-height: 1.1; color: #ffd21f; }
+.lend-count span { font-size: 0.95rem; color: #ccc; }

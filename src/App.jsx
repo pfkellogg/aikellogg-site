@@ -11,6 +11,7 @@ import LmsPlugins from "./pages/LmsPlugins.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
 import Shrink from "./pages/Shrink.jsx";
+import LendFm1 from "./pages/LendFm1.jsx";
 import Play from "./pages/Play.jsx";
 import SimplyTheBest from "./pages/SimplyTheBest.jsx";
 import Fmmy from "./pages/Fmmy.jsx";
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/bigscreen-fws" element={<MakeBigScreen />} />
           <Route path="/fix-your-firmware" element={<FixYourFirmware />} />
           <Route path="/shrink" element={<Shrink />} />
+          <Route path="/lend-fm1" element={<LendFm1 />} />
           <Route path="/fm1-shrink" element={<Shrink />} />
           <Route path="/fm1-v16-guide" element={<GoTo href="/fm1-v16-guide/" />} />
           <Route path="/gobble" element={<GoTo href="/gobble/" />} />
