@@ -3,6 +3,7 @@
 // per key, G2..F5, FLAC) come from pfkellogg.github.io/fm1-sounds, fetched once and kept by the browser.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { makeSweeten } from "../lab/sweeten.js";
+import { useSearchParams } from "react-router-dom";
 
 const BASE = "https://pfkellogg.github.io/fm1-sounds/";
 const LOW = 43, HIGH = 77;
@@ -17,7 +18,10 @@ const fold = (m) => { while (m < LOW) m += 12; while (m > HIGH) m -= 12; return 
 export default function Play() {
   const [list, setList] = useState(null);
   // the sounds picked (several at once: layered on every key)
-  const [picked, setPicked] = useState(() => { try { const v = JSON.parse(localStorage.getItem("playSounds")); return Array.isArray(v) && v.length ? v : ["flute"]; } catch { return ["flute"]; } });
+  // a link may name the sound to start on (#/play?sound=tajmahal: the Facebook post's keyboard)
+  const [params] = useSearchParams();
+  const linked = (params.get("sound") || "").replace(/[^a-z0-9-]/g, "");
+  const [picked, setPicked] = useState(() => { if (linked) return [linked]; try { const v = JSON.parse(localStorage.getItem("playSounds")); return Array.isArray(v) && v.length ? v : ["flute"]; } catch { return ["flute"]; } });
   // the sounds' order on the page: dragged by the learner, remembered
   const [order, setOrder] = useState(() => { try { const v = JSON.parse(localStorage.getItem("playOrder")); return Array.isArray(v) ? v : []; } catch { return []; } });
   const drag = useRef(null);                        // { id, x, y, moved } while a sound button is held
