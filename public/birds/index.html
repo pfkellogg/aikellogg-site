@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BIG SCREEN Birds of the World: 27 bird songs on the FM-1</title>
-<meta name="description" content="27 of the world's most beautiful bird songs, ranked from the most exotic, on the M-VAVE FM-1: each song traced from a real recording, with what a birdwatcher wants to know. A preview.">
+<meta name="description" content="27 of the world's most beautiful bird songs, ranked from the most exotic, on the M-VAVE FM-1: each song traced from a real recording, with what a birdwatcher wants to know. Free to download.">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700;800&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
@@ -19,6 +19,10 @@ h2{font-size:1.8rem;margin:2.2rem 0 .8rem}
 a{color:var(--accent)}
 .home{font-family:var(--display);text-decoration:none}
 .lede{font-size:1.2rem;color:var(--muted);max-width:62ch;margin:.8rem 0}
+.dl{display:grid;gap:.6rem;background:var(--panel);border:2px solid var(--accent);border-radius:14px;padding:1.1rem 1.2rem;max-width:62ch;margin:1rem 0}
+.dl a.big{display:inline-block;text-align:center;background:var(--accent);color:var(--bg);font-family:var(--display);font-weight:800;font-size:1.8rem;text-decoration:none;padding:.75rem 1.4rem;border-radius:12px}
+.dl a.big:hover,.dl a.big:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.dl small{color:var(--muted);font-size:.95rem}
 .note{border-left:4px solid var(--gold);padding:.6rem 1rem;background:var(--panel);max-width:62ch}
 .video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:1.4rem 0}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -45,7 +49,10 @@ td:first-child{font-family:var(--display);font-weight:700;white-space:nowrap;col
 <a class="home" href="/">← aikellogg.com</a>
 <h1>BIG SCREEN Birds of the World</h1>
 <p class="lede">27 of the world's most beautiful bird songs on the M-VAVE FM-1, ranked from the most exotic, one on each key. Each song is traced from a real recording and sung back by the FM-1 (listen to both, below), with what a birdwatcher wants to know: where the bird lives, how to find it, how rare it is, and its stories.</p>
-<p class="note"><b>A preview.</b> This firmware is not available to download yet.</p>
+<div class="dl">
+<a class="big" href="BIRDS-1.0.fwsc" download>⬇ Download Birds of the World</a>
+<small>BIRDS-1.0.fwsc · 602 KB · free · install it with M-Flasher (<a href="#install">below</a>)</small>
+</div>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/bZs1iWKyf0Q" title="BIG SCREEN Birds of the World" allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe></div>
 <h2>How it plays</h2>
 <table>
@@ -59,6 +66,15 @@ td:first-child{font-family:var(--display);font-weight:700;white-space:nowrap;col
 <tr><td>SEL</td><td>SYNTH or REAL: the FM-1's whistles, or the real recording they were traced from (played by FM-1 Big Screen): hear the difference</td></tr>
 <tr><td>YOUR BIRD</td><td>In FM-1 Big Screen, Upload bird song: your own recording, traced and sent to the FM-1 as a 28th song</td></tr>
 </table>
+<h2 id="install">Install it</h2>
+<ol>
+<li>Download <b>BIRDS-1.0.fwsc</b> above.</li>
+<li>Open <a href="https://github.com/jvitkauskas/m-flasher">M-Flasher</a> (free, Mac, Windows, Linux), plug in the FM-1, click <b>Download mode</b>.</li>
+<li><b>Backup full flash › Save full backup</b> first. It's your way back to the firmware you have now.</li>
+<li><b>Flash firmware › Choose file › BIRDS-1.0.fwsc › Review &amp; flash › Write.</b></li>
+</ol>
+<p class="note">Going back: M-Flasher › Restore full flash › your backup. It shows big in <a href="https://aikellogg.com/#/make-big-screen">FM-1 Big Screen</a>. <b>REAL</b> (the recordings) and <b>YOUR BIRD</b> need FM-1 Big Screen's bird features, coming in its next version; the FM-1's own songs, the info, the dawn chorus and the quiz work on their own. Unofficial and just for fun: use it at your own risk.</p>
+
 <h2>The ranking</h2>
 <ol class="index"><li><a href="#b1">Musician Wren</a></li><li><a href="#b2">Superb Lyrebird</a></li><li><a href="#b3">North Island Kokako</a></li><li><a href="#b4">Wood Thrush</a></li><li><a href="#b5">Common Nightingale</a></li><li><a href="#b6">Grey Butcherbird</a></li><li><a href="#b7">Three-wattled Bellbird</a></li><li><a href="#b8">Common Potoo</a></li><li><a href="#b9">Great Tinamou</a></li><li><a href="#b10">Andean Solitaire</a></li><li><a href="#b11">Hermit Thrush</a></li><li><a href="#b12">Tui</a></li><li><a href="#b13">Screaming Piha</a></li><li><a href="#b14">Common Loon</a></li><li><a href="#b15">Resplendent Quetzal</a></li><li><a href="#b16">Swainson&#x27;s Thrush</a></li><li><a href="#b17">Australian Magpie</a></li><li><a href="#b18">Veery</a></li><li><a href="#b19">Eurasian Skylark</a></li><li><a href="#b20">Song Thrush</a></li><li><a href="#b21">Common Blackbird</a></li><li><a href="#b22">Northern Cardinal</a></li><li><a href="#b23">Northern Mockingbird</a></li><li><a href="#b24">Western Meadowlark</a></li><li><a href="#b25">European Robin</a></li><li><a href="#b26">Common Cuckoo</a></li><li><a href="#b27">White-throated Sparrow</a></li></ol>
 
