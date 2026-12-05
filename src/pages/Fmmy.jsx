@@ -7,6 +7,7 @@ export const CATEGORIES = [
   { id: "pianos", label: "🎹 Piano" },
   { id: "mellotrons", label: "🎞 Mellotron" },
   { id: "winds", label: "🎺 Winds & Brass" },
+  { id: "taj", label: "🕌 Taj Mahal" },
 ];
 
 export default function Fmmy() {

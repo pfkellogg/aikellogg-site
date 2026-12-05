@@ -1,0 +1,37 @@
+{
+ "id": "taj",
+ "title": "FMMY Award: Best FM-1 Taj Mahal Flute 2026",
+ "category": "Taj Mahal",
+ "motto": "The best sound with the least resources: the leaner, the better. It pays to squeeze.",
+ "phrase": "fmmy-taj-phrase.mid",
+ "phrase_about": "17 seconds, slow, in D dorian: a flute line that rests so the room can answer, then a held low D chord",
+ "entries": [
+  {
+   "id": "taj-classical",
+   "name": "TAJ MAHAL FLUTE",
+   "fw": "Big Screen Classical 1.2 (its TAJ MAHAL room)",
+   "kb": 46,
+   "how": "5 sampled notes (VSCO 2's flute, CC0) under the firmware's own dome reverb; recorded in the firmware's simulator (the same code)",
+   "cpu": 40,
+   "cpu_mhz": 96
+  },
+  {
+   "id": "taj-app",
+   "name": "AIK TAJ MAHAL",
+   "fw": "FM-1 Big Screen app (the computer plays it)",
+   "kb": 10488,
+   "offboard": true,
+   "how": "35 strips: the TAJ MAHAL FLUTE recorded key by key under its dome, then put on Mellotron tape by our own program"
+  },
+  {
+   "id": "taj-slot",
+   "name": "TAJ MAHL (SLOT)",
+   "fw": "SLOOP (one user sample slot)",
+   "kb": 80,
+   "how": "the AIK TAJ MAHAL squeezed into one SLOOP slot (12 notes); recorded on a real FM-1",
+   "cpu": 27,
+   "cpu_mhz": 65
+  }
+ ],
+ "intro": "A flute alone in a vast marble room, after Paul Horn's 1968 recording inside the Taj Mahal. Each one plays the same phrase, all at the same loudness: on a real FM-1 (SLOOP), in Big Screen Classical's own simulator (the same code that runs on the FM-1), or through the FM-1 Big Screen app, where the computer plays it for the FM-1's keys. Each shows its two costs: memory and the FM-1's processor."
+}
