@@ -15,7 +15,7 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   video, printable PDF guide, Basic vs Rich, one-click install pages `classical/basic/install/` and
   `classical/rich/install/` made by fm1-classical's tools/make_editions.sh; static page in `public/classical/`), `/fm1-v16-guide`.
 - Plugins: `/lms-plugins` (all of them, with a Direct links list: page + WordPress.org / zip / Ko-fi),
-  `/viewer-for-h5p`, `/mark-complete-gate`, `/certificate-verifier`, `/secure-answers-for-h5p`, `/certificate-library`.
+  `/viewer-for-h5p`, `/mark-complete-gate`, `/certificate-verifier`, `/secure-answers-for-h5p`.
   Paid plugins ($129/yr) are bought on Ko-fi (ko-fi.com/aikellogg); every purchase supports the Foundation.
 - `/ratings` (`?item=` for one thing): ratings and comments, stored by the Worker at dl.aikellogg.com
   (private repo pfkellogg/bigscreen-dl-counter).

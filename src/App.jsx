@@ -1,6 +1,6 @@
 // App.jsx: aikellogg.com, a single-page site. HashRouter: GitHub Pages serves one file, so pages live after "#"
 // (aikellogg.com/#/flute-lab) and every link works, even opened fresh.
-import { HashRouter, NavLink, Route, Routes } from "react-router-dom";
+import { HashRouter, Navigate, NavLink, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import FluteLab from "./pages/FluteLab.jsx";
 import ViewerForH5P from "./pages/ViewerForH5P.jsx";
@@ -19,7 +19,6 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
 import Ratings from "./pages/Ratings.jsx";
-import CertificateLibrary from "./pages/CertificateLibrary.jsx";
 import Contact from "./components/Contact.jsx";
 
 // A static page outside the React app (public/...): go there.
@@ -79,7 +78,7 @@ export default function App() {
           <Route path="/certificate-verifier" element={<CertificateVerifier />} />
           <Route path="/secure-answers-for-h5p" element={<SecureAnswers />} />
           <Route path="/ratings" element={<Ratings />} />
-          <Route path="/certificate-library" element={<CertificateLibrary />} />
+          <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

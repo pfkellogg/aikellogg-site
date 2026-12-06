@@ -9,7 +9,6 @@ const LINKS = [
   ["Mark Complete Gate (Moodle)", "/mark-complete-gate", "https://marketplace.moodle.com/plugins/local_markcompletegate", "Moodle Marketplace"],
   ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
-  ["Certificate Library for LearnDash (WordPress)", "/certificate-library", "https://ko-fi.com/aikellogg", "buy"],
 ];
 
 export default function LmsPlugins() {
@@ -30,10 +29,6 @@ export default function LmsPlugins() {
         <Link to="/mark-complete-gate" className="card">
           <h2>Mark Complete Gate</h2>
           <p>Free, for WordPress + LearnDash: Mark Complete stays locked until the learner has done the H5P.</p>
-        </Link>
-        <Link to="/certificate-library" className="card">
-          <h2>Certificate Library</h2>
-          <p>For WordPress + LearnDash: every certificate saved the moment it's earned, emailed to the learner and copies, and verifiable. Every purchase supports the Foundation.</p>
         </Link>
         <Link to="/certificate-verifier" className="card">
           <h2>Certificate Verifier</h2>
