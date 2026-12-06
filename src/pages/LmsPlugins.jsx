@@ -11,6 +11,7 @@ const LINKS = [
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
   ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
   ["H5P Gating & Scoring for LearnDash (WordPress)", "/h5p-gating-scoring", "https://ko-fi.com/aikellogg", "buy"],
+  ["Summit Gamification for LearnDash (WordPress)", "/summit-gamification", "https://ko-fi.com/aikellogg", "buy"],
 ];
 
 export default function LmsPlugins() {
@@ -18,7 +19,7 @@ export default function LmsPlugins() {
     <div className="home">
       <p className="kicker">WordPress · LearnDash · Moodle™ · H5P</p>
       <h1>LMS plugins</h1>
-      <p className="lead">Plugins for course builders on WordPress (LearnDash) and Moodle: H5P you can trust, quizzes that teach until it sticks, and certificates anyone can check.</p>
+      <p className="lead">Plugins for course builders on WordPress (LearnDash) and Moodle: H5P you can trust, quizzes that teach until it sticks, a mountain to climb, and certificates anyone can check.</p>
       <div className="cards">
         <Link to="/viewer-for-h5p" className="card">
           <h2>AIKellogg Viewer for H5P</h2>
@@ -31,6 +32,10 @@ export default function LmsPlugins() {
         <Link to="/adaptive-spaced-repetition" className="card">
           <h2>Adaptive Spaced Repetition</h2>
           <p>For WordPress + LearnDash: one quiz that keeps asking until each question is learned, a little different each time, with reviews days later. $99 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/summit-gamification" className="card">
+          <h2>Summit Gamification</h2>
+          <p>For WordPress + LearnDash: points, badges, streaks and leaderboards, and a 3D clay mountain each learner climbs step by step. No jQuery. $99 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/h5p-gating-scoring" className="card">
           <h2>H5P Gating & Scoring</h2>
