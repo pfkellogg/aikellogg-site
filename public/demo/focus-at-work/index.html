@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Focus at Work · a private demo · AIKellogg</title>
+<style>
+:root{--bg:#10162a;--panel:#18203a;--line:#2a3456;--gold:#d6ac5c;--ink:#f2eee6;--grey:#a5aab6;--ok:#5fc46a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:var(--gold)}
+.hidden{display:none!important}
+/* the password */
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+#gate form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 32px;width:min(420px,100%);text-align:center}
+#gate h1{margin:0 0 4px;font-size:30px}
+#gate p{margin:0 0 22px;color:var(--grey)}
+#gate input{width:100%;font-size:28px;letter-spacing:.4em;text-align:center;padding:12px;border-radius:10px;border:2px solid var(--line);background:#0c1122;color:var(--ink)}
+#gate input:focus{outline:none;border-color:var(--gold)}
+#gate button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--gold);color:#141826;font-weight:700;font-size:18px}
+#gate .err{color:#ff8a7a;min-height:1.5em;margin:12px 0 0}
+/* the demo */
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:22px}
+header .sub{color:var(--grey);font-size:14px}
+header .sp{flex:1}
+.mode{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.mode button{background:none;border:0;color:var(--grey);padding:6px 14px}
+.mode button[aria-pressed=true]{background:var(--gold);color:#141826;font-weight:700}
+main{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:calc(100vh - 62px)}
+nav{position:relative;border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 62px);padding:10px}
+nav ol{list-style:none;margin:0;padding:0;position:relative}
+nav li button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:6px;color:var(--ink)}
+nav li button:hover{background:var(--panel)}
+nav li button[aria-current=step]{background:var(--panel);border-color:var(--gold)}
+nav img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:#000}
+nav .n{font-size:12px;color:var(--grey)}
+nav .k{font-size:14px;font-weight:600;line-height:1.25}
+nav .seen .n::after{content:" · seen";color:var(--ok)}
+section{padding:20px 28px;max-width:1180px}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:600}
+h2{margin:2px 0 12px;font-size:26px}
+video{width:100%;max-height:calc(100vh - 330px);aspect-ratio:16/9;background:#000;border-radius:12px;display:block}
+.say{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-top:12px;font-size:17px}
+.cap{color:var(--grey);font-size:14px;margin-top:8px}
+.bar{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 18px}
+.bar button.go{background:var(--gold);color:#141826;border-color:var(--gold);font-weight:700}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar label{color:var(--grey);display:flex;gap:6px;align-items:center;margin-left:auto}
+.prog{height:6px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold);width:0}
+.keys{color:var(--grey);font-size:13px;margin-top:10px}
+footer{color:var(--grey);font-size:13px;padding:16px 28px 30px}
+@media (max-width:860px){main{grid-template-columns:1fr}nav{max-height:none;border-right:0;border-bottom:1px solid var(--line)}nav ol{display:flex;overflow-x:auto;gap:6px}nav li button{flex-direction:column;width:120px}}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form autocomplete="off">
+    <h1>Focus at Work</h1>
+    <p>A private demo. Please type the password you were given.</p>
+    <label for="pw" class="hidden">Password</label>
+    <input id="pw" type="password" inputmode="numeric" maxlength="12" autofocus aria-label="Password">
+    <button type="submit">Open the demo</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div>
+      <h1>Focus at Work</h1>
+      <div class="sub">A workplace wellbeing program in LearnDash, at your own pace · made-up company and people</div>
+    </div>
+    <div class="sp"></div>
+    <div class="mode" role="group" aria-label="How to watch">
+      <button id="m-steps" aria-pressed="true">Step by step</button>
+      <button id="m-full" aria-pressed="false">The whole video</button>
+    </div>
+  </header>
+  <main>
+    <nav aria-label="Steps"><ol id="list"></ol></nav>
+    <section>
+      <div class="kicker" id="kicker"></div>
+      <h2 id="title"></h2>
+      <video id="vid" controls playsinline preload="auto"></video>
+      <div class="say" id="say"></div>
+      <div class="cap" id="cap"></div>
+      <div class="bar" id="bar">
+        <button id="back">← Back</button>
+        <button id="again">↺ Again</button>
+        <button id="next" class="go">Next →</button>
+        <label><input type="checkbox" id="auto"> Go on by itself</label>
+      </div>
+      <div class="prog"><i id="prog"></i></div>
+      <div class="keys" id="keys">Keys: ← back · → next · space play / pause. It remembers where you stopped.</div>
+    </section>
+  </main>
+  <footer>The survey in this demo is a screening, not a diagnosis. Made by Patrick Kellogg · <a href="https://aikellogg.com">aikellogg.com</a></footer>
+</div>
+
+<script>
+// The clips and the step list are encrypted (AES-GCM, key from the password with PBKDF2): the public site and its
+// repository hold only scrambled files; this page unlocks them in the browser once the password is typed.
+const KEY = "aik-focus-demo";
+let key = null, data = null, at = 0, full = false;
+const urls = {};
+const $ = (id) => document.getElementById(id);
+const vid = $("vid");
+
+async function derive(pw) {
+  const k = await (await fetch("data/key.json", { cache: "no-store" })).json();
+  const salt = Uint8Array.from(atob(k.salt), (c) => c.charCodeAt(0));
+  const raw = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: k.iterations, hash: "SHA-256" }, raw,
+    { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function unlock(file, k) {
+  const buf = new Uint8Array(await (await fetch("data/" + file)).arrayBuffer());
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, k || key, buf.slice(12));
+}
+// a clip or a picture, as a local address (decrypted once)
+function media(name) {
+  if (!urls[name]) {
+    const type = name.endsWith(".mp4") ? "video/mp4" : "image/jpeg";
+    urls[name] = unlock(name.replace(".", "-") + ".enc").then((b) => URL.createObjectURL(new Blob([b], { type })));
+  }
+  return urls[name];
+}
+
+async function open(pw, quiet) {
+  const btn = document.querySelector("#gate button");
+  btn.disabled = true; btn.textContent = "Opening…"; $("err").textContent = "";
+  try {
+    const k = await derive(pw);
+    data = JSON.parse(new TextDecoder().decode(await unlock("steps.enc", k)));
+    key = k;
+  } catch (e) {
+    btn.disabled = false; btn.textContent = "Open the demo";
+    if (!quiet) { $("err").textContent = "That isn't the password. Please try again."; $("pw").select(); }
+    return false;
+  }
+  sessionStorage.setItem(KEY + "-pw", pw);
+  $("gate").classList.add("hidden"); $("app").classList.remove("hidden");
+  build();
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+  $("auto").checked = !!saved.auto;
+  show(Math.min(saved.at || 0, data.steps.length - 1), false);
+  return true;
+}
+
+function seen() { return new Set(JSON.parse(localStorage.getItem(KEY) || "{}").seen || []); }
+function save(extra) {
+  const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+  localStorage.setItem(KEY, JSON.stringify(Object.assign(s, extra)));
+}
+
+function build() {
+  const ol = $("list"); ol.innerHTML = "";
+  const s = seen();
+  data.steps.forEach((st, i) => {
+    const li = document.createElement("li");
+    if (s.has(st.id)) li.className = "seen";
+    li.innerHTML = `<button><img alt=""><span><span class="n">${i + 1} of ${data.steps.length} · ${Math.round(st.dur)} s</span><br><span class="k"></span></span></button>`;
+    li.querySelector(".k").textContent = st.kicker;
+    media(st.id + ".jpg").then((u) => { li.querySelector("img").src = u; });
+    li.querySelector("button").onclick = () => show(i, true);
+    ol.appendChild(li);
+  });
+}
+
+function show(i, play) {
+  full = false; setMode();
+  at = i; const st = data.steps[i];
+  $("kicker").textContent = `Step ${i + 1} of ${data.steps.length} · ${st.kicker}`;
+  $("title").textContent = st.id === "t1" || st.id === "t2" ? st.title : st.caption;
+  $("say").textContent = st.text;
+  $("cap").textContent = st.id === "t2" ? st.caption : "";
+  vid.removeAttribute("src"); vid.load();
+  media(st.id + ".jpg").then((u) => { if (at === i && !full) vid.poster = u; });
+  media(st.id + ".mp4").then((u) => { if (at !== i || full) return; vid.src = u; if (play) vid.play().catch(() => {}); });
+  if (i + 1 < data.steps.length) media(data.steps[i + 1].id + ".mp4");   // the next one, ready ahead
+  [...$("list").children].forEach((li) => li.querySelector("button").removeAttribute("aria-current"));
+  $("list").children[i].querySelector("button").setAttribute("aria-current", "step");
+  const nav = document.querySelector("nav"), li = $("list").children[i];   // scroll the list only, never the page
+  if (li.offsetTop < nav.scrollTop || li.offsetTop + li.offsetHeight > nav.scrollTop + nav.clientHeight) nav.scrollTop = li.offsetTop - 10;
+  if (li.offsetLeft < nav.scrollLeft || li.offsetLeft + li.offsetWidth > nav.scrollLeft + nav.clientWidth) $("list").scrollLeft = li.offsetLeft - 10;
+  $("back").disabled = i === 0;
+  $("next").textContent = i === data.steps.length - 1 ? "Start again ↺" : "Next →";
+  $("prog").style.width = ((i + 1) / data.steps.length * 100) + "%";
+  save({ at: i });
+}
+
+function showFull() {
+  full = true; setMode();
+  $("kicker").textContent = "The whole video · " + Math.floor(data.fullDur / 60) + ":" + String(Math.round(data.fullDur % 60)).padStart(2, "0");
+  $("title").textContent = data.title;
+  $("say").textContent = "All the steps in one video, narrated. Switch back to “Step by step” to go at your own pace.";
+  $("cap").textContent = "";
+  vid.removeAttribute("poster"); vid.removeAttribute("src"); vid.load();
+  const said = $("say").textContent; $("say").textContent = "Opening the whole video…";
+  media(data.full).then((u) => { if (!full) return; vid.src = u; vid.play().catch(() => {}); $("say").textContent = said; });
+}
+
+function setMode() {
+  $("m-steps").setAttribute("aria-pressed", String(!full));
+  $("m-full").setAttribute("aria-pressed", String(full));
+  $("bar").classList.toggle("hidden", full); $("keys").classList.toggle("hidden", full);
+  document.querySelector(".prog").classList.toggle("hidden", full);
+}
+
+vid.addEventListener("ended", () => {
+  if (full) return;
+  const s = seen(); s.add(data.steps[at].id); save({ seen: [...s] });
+  $("list").children[at].className = "seen";
+  if ($("auto").checked && at < data.steps.length - 1) setTimeout(() => show(at + 1, true), 900);
+});
+$("next").onclick = () => show(at === data.steps.length - 1 ? 0 : at + 1, true);
+$("back").onclick = () => at > 0 && show(at - 1, true);
+$("again").onclick = () => { vid.currentTime = 0; vid.play().catch(() => {}); };
+$("auto").onchange = (e) => save({ auto: e.target.checked });
+$("m-steps").onclick = () => show(at, false);
+$("m-full").onclick = showFull;
+document.addEventListener("keydown", (e) => {
+  if (!data || full || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") { e.preventDefault(); $("next").click(); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); $("back").click(); }
+  if (e.key === " " && e.target !== vid) { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+});
+document.querySelector("#gate form").onsubmit = (e) => { e.preventDefault(); open($("pw").value.trim()); };
+// the same browser tab: no need to type it again
+const again = sessionStorage.getItem(KEY + "-pw"); if (again) open(again, true);
+</script>
+</body>
+</html>
