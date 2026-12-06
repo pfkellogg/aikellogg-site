@@ -46,13 +46,22 @@ export default function GatingScoring() {
 
       <h2>Scores that count</h2>
       <p>H5P inside LearnDash quizzes is scored, so interactive content becomes part of the grade instead of decoration.</p>
+      <p>
+        <strong>A word on best practice.</strong> Putting standard H5P scores into LearnDash grades is not considered best
+        practice for anything that counts. H5P sends every correct answer to the learner's browser (Viewer for H5P shows
+        them in one click), and the score is worked out in the browser and sent as a message that can be faked from the
+        developer tools. So the quiz score, pass mark, course completion and certificate would rest on something the
+        learner controls. Use it for practice and low-stakes quizzes; for grades, pair it with{' '}
+        <a href="#/secure-answers-for-h5p">Secure Answers for H5P</a>, which keeps the answers on the server and checks them there.
+      </p>
 
       <h2>No whitelist</h2>
       <p>
         Many H5P gating plugins keep a list of "interactive" content types and skip the rest, so a type not on the list (a new
         one, say) lets learners through. This one finds out at run time what each H5P on the page reports. Display-only
-        content (Accordion, Image, Timeline, Dialog Cards) can't be "passed", so it never locks anything, and the progress
-        count leaves it out: "0 of 2 H5P interactions", not "0 of 3".
+        content (Accordion, Image, Timeline, Dialog Cards) reports nothing, so by default the learner's work is watched on
+        the page: every Accordion panel opened, every Dialog Card turned, the Audio or Video played to the end. Or set it to
+        "Doesn't count", and it never locks anything and the progress count leaves it out: "0 of 2", not "0 of 3".
       </p>
 
       <h2>Easy to set up</h2>
