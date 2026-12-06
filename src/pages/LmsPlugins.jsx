@@ -9,6 +9,8 @@ const LINKS = [
   ["Mark Complete Gate (Moodle)", "/mark-complete-gate", "https://marketplace.moodle.com/plugins/local_markcompletegate", "Moodle Marketplace"],
   ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
+  ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
+  ["H5P Gating & Scoring for LearnDash (WordPress)", "/h5p-gating-scoring", "https://ko-fi.com/aikellogg", "buy"],
 ];
 
 export default function LmsPlugins() {
@@ -16,7 +18,7 @@ export default function LmsPlugins() {
     <div className="home">
       <p className="kicker">WordPress · LearnDash · Moodle™ · H5P</p>
       <h1>LMS plugins</h1>
-      <p className="lead">Plugins for course builders on WordPress (LearnDash) and Moodle: H5P you can trust, and certificates anyone can check.</p>
+      <p className="lead">Plugins for course builders on WordPress (LearnDash) and Moodle: H5P you can trust, quizzes that teach until it sticks, and certificates anyone can check.</p>
       <div className="cards">
         <Link to="/viewer-for-h5p" className="card">
           <h2>AIKellogg Viewer for H5P</h2>
@@ -24,7 +26,15 @@ export default function LmsPlugins() {
         </Link>
         <Link to="/secure-answers-for-h5p" className="card">
           <h2>Secure Answers for H5P</h2>
-          <p>For WordPress and Moodle: keeps H5P's correct answers on the server, so H5P can be used for real tests. Every purchase supports the Foundation.</p>
+          <p>For WordPress and Moodle: keeps H5P's correct answers on the server, so H5P can be used for real tests. $99 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/adaptive-spaced-repetition" className="card">
+          <h2>Adaptive Spaced Repetition</h2>
+          <p>For WordPress + LearnDash: one quiz that keeps asking until each question is learned, a little different each time, with reviews days later. $99 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/h5p-gating-scoring" className="card">
+          <h2>H5P Gating & Scoring</h2>
+          <p>For WordPress + LearnDash: every way forward stays locked until the H5P is done, and H5P scores count. $99 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/mark-complete-gate" className="card">
           <h2>Mark Complete Gate</h2>

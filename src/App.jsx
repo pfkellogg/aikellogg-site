@@ -7,6 +7,8 @@ import ViewerForH5P from "./pages/ViewerForH5P.jsx";
 import MarkCompleteGate from "./pages/MarkCompleteGate.jsx";
 import CertificateVerifier from "./pages/CertificateVerifier.jsx";
 import SecureAnswers from "./pages/SecureAnswers.jsx";
+import SpacedRepetition from "./pages/SpacedRepetition.jsx";
+import GatingScoring from "./pages/GatingScoring.jsx";
 import LmsPlugins from "./pages/LmsPlugins.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
@@ -77,6 +79,9 @@ export default function App() {
           <Route path="/mark-complete-gate" element={<MarkCompleteGate />} />
           <Route path="/certificate-verifier" element={<CertificateVerifier />} />
           <Route path="/secure-answers-for-h5p" element={<SecureAnswers />} />
+          <Route path="/adaptive-spaced-repetition" element={<SpacedRepetition />} />
+          <Route path="/spaced-repetition" element={<Navigate to="/adaptive-spaced-repetition" replace />} />
+          <Route path="/h5p-gating-scoring" element={<GatingScoring />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
           <Route path="*" element={<Home />} />

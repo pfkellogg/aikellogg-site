@@ -71,7 +71,7 @@ export default function Home() {
         </div>
         <Link to="/lms-plugins" className="card">
           <h2>LMS plugins</h2>
-          <p>For WordPress (LearnDash) and Moodle: Viewer for H5P, Secure Answers for H5P, Mark Complete Gate and Certificate Verifier.</p>
+          <p>For WordPress (LearnDash) and Moodle: Viewer for H5P, Secure Answers for H5P, Adaptive Spaced Repetition, H5P Gating & Scoring, Mark Complete Gate and Certificate Verifier.</p>
         </Link>
         <a className="card" href="https://www.youtube.com/@AIKellogg">
           <h2>YouTube</h2>

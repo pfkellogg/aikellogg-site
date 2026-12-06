@@ -1,0 +1,27 @@
+// BuyCard.jsx: the green $99 buy card of a premium plugin. Every purchase goes to the Patrick Kellogg Foundation
+// for the Performing Arts (through its Ko-fi page). The plugin, its updates and support come by email.
+import Contact from "./Contact.jsx";
+
+export const BUY = "https://ko-fi.com/aikellogg";
+export const PRICE = "$99";
+
+export default function BuyCard({ name, compact }) {
+  return (
+    <div className={"sa-buy" + (compact ? " sa-buy--compact" : "")}>
+      <div className="sa-buy-price">
+        <span className="sa-buy-amount">{PRICE}</span>
+        <span className="sa-buy-per">a year, per site</span>
+      </div>
+      <div className="sa-buy-text">
+        <p className="sa-buy-heart">♥ Every purchase goes to the <b>Patrick Kellogg Foundation for the Performing Arts</b>.</p>
+        <p className="sa-buy-small">
+          Pay on the Foundation's Ko-fi page ({PRICE}, or more if you like) and write "{name}" in the message. The plugin, its
+          updates and support come to your email. Questions first? <Contact label="Contact me" subject={name} />.
+        </p>
+      </div>
+      <a className="sa-buy-btn" href={BUY} target="_blank" rel="noopener noreferrer">
+        Buy it · support the Foundation
+      </a>
+    </div>
+  );
+}
