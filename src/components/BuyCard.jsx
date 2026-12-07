@@ -1,9 +1,9 @@
-// BuyCard.jsx: the green $99 buy card of a premium plugin. Every purchase goes to the Patrick Kellogg Foundation
+// BuyCard.jsx: the green $129 buy card of a premium plugin. Every purchase goes to the Patrick Kellogg Foundation
 // for the Performing Arts (through its Ko-fi page). The plugin, its updates and support come by email.
 import Contact from "./Contact.jsx";
 
 export const BUY = "https://ko-fi.com/aikellogg";
-export const PRICE = "$99";
+export const PRICE = "$129";
 
 export default function BuyCard({ name, compact }) {
   return (

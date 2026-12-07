@@ -27,19 +27,19 @@ export default function LmsPlugins() {
         </Link>
         <Link to="/secure-answers-for-h5p" className="card">
           <h2>Secure Answers for H5P</h2>
-          <p>For WordPress and Moodle: keeps H5P's correct answers on the server, so H5P can be used for real tests. $99 a year; every purchase supports the Foundation.</p>
+          <p>For WordPress and Moodle: keeps H5P's correct answers on the server, so H5P can be used for real tests. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/adaptive-spaced-repetition" className="card">
           <h2>Adaptive Spaced Repetition</h2>
-          <p>For WordPress + LearnDash: one quiz that keeps asking until each question is learned, a little different each time, with reviews days later. $99 a year; every purchase supports the Foundation.</p>
+          <p>For WordPress + LearnDash: one quiz that keeps asking until each question is learned, a little different each time, with reviews days later. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/summit-gamification" className="card">
           <h2>Summit Gamification</h2>
-          <p>For WordPress + LearnDash: points, badges, streaks and leaderboards, and a 3D clay mountain each learner climbs step by step. No jQuery. $99 a year; every purchase supports the Foundation.</p>
+          <p>For WordPress + LearnDash: points, badges, streaks and leaderboards, and a 3D clay mountain each learner climbs step by step. No jQuery. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/h5p-gating-scoring" className="card">
           <h2>H5P Gating & Scoring</h2>
-          <p>For WordPress + LearnDash: every way forward stays locked until the H5P is done, and H5P scores count. $99 a year; every purchase supports the Foundation.</p>
+          <p>For WordPress + LearnDash: every way forward stays locked until the H5P is done, and H5P scores count. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/mark-complete-gate" className="card">
           <h2>Mark Complete Gate</h2>

@@ -1,4 +1,4 @@
-// SpacedRepetition.jsx: the page of the premium WordPress plugin Adaptive Spaced Repetition for LearnDash ($99 a year,
+// SpacedRepetition.jsx: the page of the premium WordPress plugin Adaptive Spaced Repetition for LearnDash ($129 a year,
 // every purchase goes to the Foundation).
 import { Link } from "react-router-dom";
 import BuyCard from "../components/BuyCard.jsx";

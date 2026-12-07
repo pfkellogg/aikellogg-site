@@ -1,4 +1,4 @@
-// GatingScoring.jsx: the page of the premium WordPress plugin H5P Gating & Scoring for LearnDash ($99 a year, every
+// GatingScoring.jsx: the page of the premium WordPress plugin H5P Gating & Scoring for LearnDash ($129 a year, every
 // purchase goes to the Foundation).
 import { Link } from "react-router-dom";
 import BuyCard from "../components/BuyCard.jsx";
