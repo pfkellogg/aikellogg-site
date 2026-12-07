@@ -2,6 +2,9 @@
 // every purchase goes to the Foundation).
 import { Link } from "react-router-dom";
 import BuyCard from "../components/BuyCard.jsx";
+import Video from "../components/Video.jsx";
+
+const VIDEO = "GdeWlswquf0"; // "LearnDash, Liberated" (4:26)
 
 const NAME = "Adaptive Spaced Repetition for LearnDash";
 
@@ -17,9 +20,15 @@ export default function SpacedRepetition() {
         a known one comes back later and later. Made for learners who find it hard to stay focused, and good for everyone.
       </p>
 
-      <img className="sa-hero" src="img/asr-done.jpg" alt="The end of a quiz: You know all 5! 13 questions asked, 3 of 5 right the first time, next review tomorrow." />
+      <Video
+        id={VIDEO}
+        title="LearnDash, Liberated: Quizzes That Adapt to Every Learner"
+        caption="LearnDash quizzes were carved in stone. Watch Emily hear and say her Spanish flashcards, then take a quiz that adapts to her (4:26)."
+      />
 
       <BuyCard name={NAME} />
+
+      <img className="sa-hero" src="img/asr-done.jpg" alt="The end of a quiz: You know all 5! 13 questions asked, 3 of 5 right the first time, next review tomorrow." />
 
       <h2>Why a normal quiz isn't enough</h2>
       <p>
