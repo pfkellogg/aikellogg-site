@@ -6218,6 +6218,38 @@
 "via": "Charles Vestal's fm1-base mirror, turned on"
 },
 {
+"id": "fntsmg1",
+"name": "FNTSMG-1",
+"author": "fantasmogenesis",
+"repo": "fantasmogenesis/fntsmg-1",
+"version": "0.10.3",
+"lic": "GPL-3.0-only",
+"kind": "groove",
+"what": "An 8-track groovebox: kick, snare, metal, perc and 4 synths, 17 own engines and SAMPLE on every track. 32-step sequencer, 16 patterns, sound and mix locks, conditions, ratchets, 16 live FX, arpeggiator, 8-channel USB audio. Every track draws its own visual. Menus in English, Spanish or Portuguese.",
+"state": "built",
+"why": "",
+"hub_pkg": null,
+"hub_sha256": null,
+"card": null,
+"installs": 0,
+"chip": null,
+"kinds": [
+"groove"
+],
+"parent": "Felucca",
+"date": "2026-12-01",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fntsmg1-0.10.3-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fntsmg1-0.10.3-bigscreen.patch",
+"sha256": "ce0658f86d4a9c8abb2bb0ff49329209c8160d84b8a8c45834fbb3cafbe977dc",
+"size": 610090,
+"built_version": "0.10.3",
+"commit": "742f1332eb43288e0796fc0c454c0947669ec02e",
+"master": true,
+"redraw": true,
+"squeezed": [],
+"via": "our Big Screen code"
+},
+{
 "id": "infekt",
 "name": "InfeKt-FM1",
 "author": "J0KERPACK",
@@ -11185,7 +11217,7 @@
 }
 ],
 "counts": {
-"built": 209,
+"built": 210,
 "squeeze": 8,
 "already": 27,
 "unavailable": 162
