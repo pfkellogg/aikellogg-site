@@ -11,6 +11,7 @@ const LINKS = [
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
   ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
   ["Kids Groups for LearnDash (WordPress)", "/kids-groups", "https://ko-fi.com/aikellogg", "buy"],
+  ["Enhanced Surveys for LearnDash (WordPress)", "/enhanced-surveys", "https://ko-fi.com/aikellogg", "buy"],
   ["H5P Gating & Scoring for LearnDash (WordPress)", "/h5p-gating-scoring", "https://ko-fi.com/aikellogg", "buy"],
   ["Summit Gamification for LearnDash (WordPress)", "/summit-gamification", "https://ko-fi.com/aikellogg", "buy"],
 ];
@@ -41,6 +42,10 @@ export default function LmsPlugins() {
         <Link to="/kids-groups" className="card">
           <h2>Kids Groups</h2>
           <p>For WordPress + LearnDash: parents add their kids to your groups (no email needed), and each child gets a 3D world that grows as they learn. $129 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/enhanced-surveys" className="card">
+          <h2>Enhanced Surveys</h2>
+          <p>For WordPress + LearnDash: a quiz becomes a real survey, with a category tree, charts in your colours, show-if questions and next steps for each learner. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/h5p-gating-scoring" className="card">
           <h2>H5P Gating & Scoring</h2>
