@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+export const ROADEE_VIDEO = "ULBpDBQJ5kU";   // the FM-1 Roadee concept video
+
 export default function Fm1Cards() {
   const [n, setN] = useState(null);   // Big Screen builds ready, from the live list (never a stale number)
   useEffect(() => {
@@ -10,6 +12,10 @@ export default function Fm1Cards() {
   }, []);
   return (
     <>
+        <a className="card card-new" href={`https://youtu.be/${ROADEE_VIDEO}`}>
+          <h2>🎸 NEW: the FM-1 Roadee</h2>
+          <p>One little box that sets up your FM-1, like a roadie at a concert. Easy Session saves your whole studio (firmware, sounds, settings) and brings it back with one press. Plus Big Screen, four FM-1s on a TV, a USB host for keyboards like the Keystation 49, 5-pin MIDI, knobs, a sustain button, Wi-Fi printing of every note you play, and the FM-1 Groupee: one press for romantic love music. Watch the plan.</p>
+        </a>
         <Link to="/simply-the-best" className="card">
           <h2>🏆 The FMMY Awards · Simply The Best</h2>
           <p>Announcing the FMMY Awards: vote for the best FM-1 piano, or enter your own sound. Then hear the best sounds by category, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37, GRAIN PIANO, Clair Piano, Melodee's CZ piano), electric pianos, Mellotron tapes, winds and brass, and more.</p>

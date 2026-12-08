@@ -1,5 +1,7 @@
 // Fm1BigScreen.jsx: everything for the M-VAVE FM-1 in one place (the home page's "FM-1 Big Screen" door).
 import Fm1Cards from "../components/Fm1Cards.jsx";
+import Video from "../components/Video.jsx";
+import { ROADEE_VIDEO } from "../components/Fm1Cards.jsx";
 
 export default function Fm1BigScreen() {
   return (
@@ -7,6 +9,8 @@ export default function Fm1BigScreen() {
       <p className="kicker">M-VAVE FM-1</p>
       <h1>FM-1 Big Screen</h1>
       <p className="lead">The FM-1's tiny screen, big: apps for Mac, Windows, Linux and Android, over 180 Big Screen firmwares, sounds you can play in your browser, and guides.</p>
+      <h2 className="section">Coming soon: the FM-1 Roadee</h2>
+      <Video id={ROADEE_VIDEO} title="FM-1 Roadee: One Box Sets Up Your M-VAVE FM-1 (Easy Session, USB Host, Wi-Fi Printing)" caption="Like the roadies who set up the gear before a concert: one little Pico 2 W box with Big Screen, four FM-1s on a TV, Easy Session (save and recall your whole studio), a USB host for keyboards like the Keystation 49, 5-pin MIDI, double tracking on the ShuttleXpress Wi-Fi printing of every note you play, the FM-1 Groupee button for romantic love music, and a Snap, Crackle and Pop button (5:24)." />
       <div className="cards">
         <Fm1Cards />
       </div>

@@ -520,3 +520,6 @@ h2.section { margin-top: 36px; }
 .wa-btn { display: block; text-align: center; background: #25d366; color: #052e1c; font-weight: 900; font-size: 1.15rem; padding: 16px 18px; border-radius: 14px; text-decoration: none; }
 .wa-btn:hover { filter: brightness(1.08); }
 .hire-side h2 { color: var(--gold); margin-top: 24px; }
+
+/* a brand-new card: gold edge */
+.card-new { border: 2px solid #e8c46a; box-shadow: 0 0 24px rgba(232, 196, 106, .25); }
