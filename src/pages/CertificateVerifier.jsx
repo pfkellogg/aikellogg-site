@@ -33,7 +33,9 @@ export default function CertificateVerifier() {
 
       <img className="cqv-cert" src="img/cqv-certificate.jpg" alt="A landscape certificate with its ID, approval number, status Valid, and a QR code" />
 
-      <h2>Watch</h2>
+      <h2>Watch: every feature</h2>
+      <Video id="oKOLbVaC-Ps" title="Every Feature of the Free LearnDash Certificate Verifier: QR Codes, CEUs, Photo Snapshots & More" caption="New: every feature in 5:43, from QR codes and CEUs to photo snapshots that stop students piggybacking on one profile." />
+      <h2>The first look</h2>
       <Video id="kgwFZtcj4Ig" title="Scan Any LearnDash Certificate: Verified, Expired or Fake (Free QR Verifier Plugin)" caption="QR codes, expiring certifications and approval numbers (2:13)." />
 
       <h2>Why it's different</h2>

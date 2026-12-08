@@ -1,6 +1,7 @@
 // Elearning.jsx: eLearning Solutions: the WordPress (LearnDash) and Moodle plugins, and Hire me.
 import { Link } from "react-router-dom";
 import HireMe from "../components/HireMe.jsx";
+import Video from "../components/Video.jsx";
 
 // [page here, name, what it does, free or paid]
 const WORDPRESS = [
@@ -44,6 +45,9 @@ export default function Elearning() {
       <p className="lead">Plugins for course builders, from Patrick Kellogg, who wrote the first certificate tracker for LearnDash twelve years ago. Every purchase supports the Patrick Kellogg Foundation for the Performing Arts.</p>
 
       <HireMe big />
+
+      <h2 className="section">New: the free Certificate Verifier, every feature</h2>
+      <Video id="oKOLbVaC-Ps" title="Every Feature of the Free LearnDash Certificate Verifier: QR Codes, CEUs, Photo Snapshots & More" caption="QR codes, CEUs from Advanced Custom Fields, photo snapshots against masquerading, and compatibility with what you already have (5:43)." />
 
       <h2 className="section">WordPress (LearnDash)</h2>
       <Cards list={WORDPRESS} />
