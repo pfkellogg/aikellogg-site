@@ -15,6 +15,8 @@ import EnhancedSurveys from "./pages/EnhancedSurveys.jsx";
 import VideoNotes from "./pages/VideoNotes.jsx";
 import EnhancedDashboard from "./pages/EnhancedDashboard.jsx";
 import LmsPlugins from "./pages/LmsPlugins.jsx";
+import Fm1BigScreen from "./pages/Fm1BigScreen.jsx";
+import Elearning from "./pages/Elearning.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
 import Shrink from "./pages/Shrink.jsx";
@@ -51,6 +53,8 @@ export default function App() {
           <NavLink to="/flute-lab">Flute Lab</NavLink>
           <NavLink to="/lms-plugins">LMS Plugins</NavLink>
           <NavLink to="/ratings">Ratings</NavLink>
+          <NavLink to="/elearning">eLearning</NavLink>
+          <Contact className="nav-hire" label="Hire me" subject="Hire me: an eLearning project" />
           <Contact className="nav-contact" />
         </nav>
       </header>
@@ -80,6 +84,10 @@ export default function App() {
           <Route path="/fm1-dashboard" element={<Dashboard />} />
           <Route path="/flute-lab" element={<FluteLab />} />
           <Route path="/lms-plugins" element={<LmsPlugins />} />
+          <Route path="/fm1-big-screen" element={<Fm1BigScreen />} />
+          <Route path="/fm1" element={<Navigate to="/fm1-big-screen" replace />} />
+          <Route path="/elearning" element={<Elearning />} />
+          <Route path="/elearning-solutions" element={<Navigate to="/elearning" replace />} />
           <Route path="/viewer-for-h5p" element={<ViewerForH5P />} />
           <Route path="/mark-complete-gate" element={<MarkCompleteGate />} />
           <Route path="/certificate-verifier" element={<CertificateVerifier />} />

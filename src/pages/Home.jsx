@@ -1,74 +1,28 @@
-// Home.jsx: aikellogg.com's front page (a first version: the user will shape it).
-import { useEffect, useState } from "react";
+// Home.jsx: aikellogg.com's front page: two doors (FM-1 Big Screen, eLearning Solutions), then everything.
 import { Link } from "react-router-dom";
+import Fm1Cards from "../components/Fm1Cards.jsx";
+import HireMe from "../components/HireMe.jsx";
 
 export default function Home() {
-  const [n, setN] = useState(null);   // Big Screen builds ready, from the live list (never a stale number)
-  useEffect(() => {
-    fetch("bigscreen/builds.json", { cache: "no-cache" }).then((r) => r.json())
-      .then((d) => setN((d.counts.built || 0) + (d.counts.squeeze || 0))).catch(() => {});
-  }, []);
   return (
     <div className="home">
       <h1>AIKellogg</h1>
       <p className="lead">Free tools for the M-VAVE FM-1 and for musicians, especially those who find small screens hard to read, and for WordPress and Moodle™ course builders.</p>
+      <div className="doors">
+        <Link to="/fm1-big-screen" className="door">
+          <span className="door-icon" aria-hidden="true">🎹</span>
+          <span className="door-title">FM-1 Big Screen</span>
+          <span className="door-sub">Apps, firmwares, sounds and guides for the M-VAVE FM-1</span>
+        </Link>
+        <Link to="/elearning" className="door">
+          <span className="door-icon" aria-hidden="true">🎓</span>
+          <span className="door-title">eLearning Solutions</span>
+          <span className="door-sub">WordPress (LearnDash) and Moodle plugins, and custom work</span>
+        </Link>
+      </div>
+      <HireMe />
       <div className="cards">
-        <Link to="/simply-the-best" className="card">
-          <h2>🏆 The FMMY Awards · Simply The Best</h2>
-          <p>Announcing the FMMY Awards: vote for the best FM-1 piano, or enter your own sound. Then hear the best sounds by category, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37, GRAIN PIANO, Clair Piano, Melodee's CZ piano), electric pianos, Mellotron tapes, winds and brass, and more.</p>
-        </Link>
-        <Link to="/play" className="card">
-          <h2>Play with your FM-1</h2>
-          <p>Plug in your FM-1 and play 25 sounds right in your browser, nothing to install, one at a time or layered: a grand piano and 24 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, triangle, Tibetan bells and five FM sounds (an FM electric piano, tubular bells, a glass choir, crystal strings and a glass harmonica).</p>
-        </Link>
-        <a className="card" href="/birds/">
-          <h2>🐦 BIG SCREEN Birds of the World</h2>
-          <p>A preview: 27 of the world's most beautiful bird songs on the FM-1, ranked from the most exotic, each traced from a real recording. Hear the real song and the FM-1's side by side, with what a birdwatcher wants to know.</p>
-        </a>
-        <a className="card" href="/classical/">
-          <h2>🎻 BIG SCREEN CLASSICAL</h2>
-          <p>New and free: a classical FM-1 firmware with a real grand piano, harpsichord, organ, strings, harp and choir, Bach's tunings, concert halls, and eight classics to hear or learn. Video and a printable guide.</p>
-        </a>
-        <a className="card" href="/grand-piano/">
-          <h2>🎹 AIK GRAND</h2>
-          <p>A real grand piano for your FM-1 running SLOOP, free: a Yamaha C5 (the Salamander Grand Piano) in one of its sample slots. One click installs it from Chrome or Edge, into an empty slot.</p>
-        </a>
-        <a className="card" href="/gobble/">
-          <h2>🦃 GOBBLE</h2>
-          <p>Happy Thanksgiving! A free, just-for-fun FM-1 firmware: up to eight turkeys gobble two songs in twelve styles, from fiddle to heavy metal and K-pop. Shows big in FM-1 Big Screen.</p>
-        </a>
-        <Link to="/make-big-screen" className="card">
-          <h2>Big Screen Firmwares</h2>
-          <p>{n || "Over 180"} FM-1 firmwares, mostly from The Firmware Hub, already built Big Screen, with Big Knobs and Key Lights: pick one, see it big, download it.</p>
-        </Link>
-        <Link to="/ratings" className="card">
-          <h2>Ratings &amp; comments</h2>
-          <p>Tried a Big Screen build, an app, a sound or a plugin? Rate it and tell everyone how it went.</p>
-        </Link>
-        <Link to="/fix-your-firmware" className="card">
-          <h2>Fix your firmware</h2>
-          <p>For FM-1 firmware authors: the best-practice guide for FM-1 Big Screen, and a free fix for yours.</p>
-        </Link>
-        <a className="card" href="/fm1-v16-guide/">
-          <h2>FM-1 V16 Guide</h2>
-          <p>M-VAVE's official V16 firmware, page by page, with the real screens: effects, envelopes, the six operators (the black keys pick them), voices, arpeggiator, sequencer and SAVE. Free PDF to download.</p>
-        </a>
-        <Link to="/flute-lab" className="card">
-          <h2>Mellotron Flute Lab</h2>
-          <p>Shape your own Mellotron flute with sliders, play it, and enter the contest.</p>
-        </Link>
-        <a className="card" href="https://github.com/pfkellogg/fm1-mirror">
-          <h2>FM-1 Big Screen</h2>
-          <p>The FM-1's screen, big, on Mac, Windows and Linux: Big Knobs, Key Lights, the spyglass and the Mellotron.</p>
-        </a>
-        <a className="card" href="https://github.com/pfkellogg/fm1-mirror-spyglass-android">
-          <h2>FM-1 Big Screen for Android</h2>
-          <p>Tablets, phones and Fire TV: the big screen, Big Knobs, Key Lights, the spyglass, the piano and the Mellotron.</p>
-        </a>
-        <div className="card">
-          <h2>FM-1 Live (iPhone, iPad, Mac, Android)</h2>
-          <p>Steve Nilsen's free app, built on the Big Screen protocol: the FM-1's screen big on an iPhone or iPad, too. <a href="https://apps.apple.com/app/fm-1-live/id6836087409">App Store</a> · <a href="https://play.google.com/store/apps/details?id=no.polarpatch.polarsignal">Google Play</a></p>
-        </div>
+        <Fm1Cards />
         <Link to="/lms-plugins" className="card">
           <h2>LMS plugins</h2>
           <p>For WordPress (LearnDash) and Moodle: Viewer for H5P, Secure Answers for H5P, Adaptive Spaced Repetition, Summit Gamification, Kids Groups, Enhanced Surveys, Video Notes, Enhanced Dashboard, H5P Gating & Scoring, Mark Complete Gate and Certificate Verifier.</p>

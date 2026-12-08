@@ -1,5 +1,6 @@
 // LmsPlugins.jsx: the WordPress (LearnDash) and Moodle plugins in one place; each has its own page.
 import { Link } from "react-router-dom";
+import HireMe from "../components/HireMe.jsx";
 
 // [name, its page here, where to get it, what that link is]
 const LINKS = [
@@ -24,6 +25,7 @@ export default function LmsPlugins() {
       <p className="kicker">WordPress · LearnDash · Moodle™ · H5P</p>
       <h1>LMS plugins</h1>
       <p className="lead">Plugins for course builders on WordPress (LearnDash) and Moodle: H5P you can trust, quizzes that teach until it sticks, a mountain to climb, and certificates anyone can check.</p>
+      <HireMe />
       <div className="cards">
         <Link to="/viewer-for-h5p" className="card">
           <h2>AIKellogg Viewer for H5P</h2>
