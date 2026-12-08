@@ -1,0 +1,75 @@
+// Hire.jsx: Hire me: a free first meeting. The visitor describes the project; "Book me" opens WhatsApp with it
+// already written (nothing is sent to a server; the visitor presses Send in WhatsApp).
+import { useState } from "react";
+import Contact from "../components/Contact.jsx";
+
+const WA = "573234786251"; // Patrick's WhatsApp, +57 323 478 6251
+
+export default function Hire() {
+  const [f, setF] = useState({ name: "", org: "", platform: "LearnDash (WordPress)", what: "", when: "" });
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const ready = f.what.trim().length >= 10;
+  const message = [
+    "Hi Patrick, I'd like to book the free first meeting.",
+    f.name && "Name: " + f.name,
+    f.org && "Organization: " + f.org,
+    "Platform: " + f.platform,
+    "What I want to do: " + f.what.trim(),
+    f.when && "Good times for me: " + f.when,
+    "(from aikellogg.com)",
+  ].filter(Boolean).join("\n");
+  const book = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
+
+  return (
+    <div className="home hire-page">
+      <p className="kicker">Hire me · LearnDash · WordPress · Moodle™ · H5P</p>
+      <h1>Your first meeting is free</h1>
+      <p className="lead">Tell me what you want to build or fix. We'll talk it through, on WhatsApp or a video call, and you'll leave with a plan and a price. No charge, no obligation.</p>
+
+      <div className="hire-grid">
+        <form className="hire-form" onSubmit={(e) => { e.preventDefault(); if (ready) window.open(book, "_blank", "noopener"); }}>
+          <label>What do you want to do? <span className="req">required</span>
+            <textarea rows="6" value={f.what} onChange={set("what")} placeholder="For example: certificates with CEUs and a QR code for our nursing courses; move our Moodle quizzes to LearnDash; secure our H5P tests; a dashboard for group leaders…" />
+          </label>
+          <div className="hire-row">
+            <label>Your name<input value={f.name} onChange={set("name")} autoComplete="name" /></label>
+            <label>Organization<input value={f.org} onChange={set("org")} autoComplete="organization" /></label>
+          </div>
+          <div className="hire-row">
+            <label>Platform
+              <select value={f.platform} onChange={set("platform")}>
+                <option>LearnDash (WordPress)</option>
+                <option>WordPress (other LMS)</option>
+                <option>Moodle</option>
+                <option>WordPress and Moodle</option>
+                <option>Not sure yet</option>
+              </select>
+            </label>
+            <label>Good days and times (and your time zone)<input value={f.when} onChange={set("when")} placeholder="Tue or Wed afternoon, EST" /></label>
+          </div>
+          <button type="submit" className="book-btn" disabled={!ready}>
+            Book me: free first meeting
+          </button>
+          <p className="hint">
+            {ready ? "Opens WhatsApp with your message written. Press Send there." : "Describe what you want to do (a sentence or two), then Book me."}
+          </p>
+        </form>
+
+        <aside className="hire-side">
+          <a className="wa-btn" href={"https://wa.me/" + WA} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">💬</span> WhatsApp me: +57 323 478 6251
+          </a>
+          <p className="hint">Prefer email? <Contact label="Email me" subject="Free first meeting: an eLearning project" /></p>
+          <h2>Why me</h2>
+          <ul className="hire-facts">
+            <li>Wrote the <b>first certificate tracker for LearnDash</b>, twelve years ago</li>
+            <li>Founder of <b>eLearning Complete</b> and builder of its certificate tracker (I've since moved on)</li>
+            <li>Plugins live on <b>WordPress.org</b> and the <b>Moodle Marketplace</b></li>
+            <li>Closed two big exploitation holes: students masquerading on one profile, and unsecured H5P answers</li>
+            <li>Certificates, H5P, quizzes, surveys, dashboards, reports, gamification, integrations</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  );
+}

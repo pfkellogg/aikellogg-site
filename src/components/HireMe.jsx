@@ -1,5 +1,5 @@
-// HireMe.jsx: "Hire me" for eLearning work: the facts, and a button that opens the Contact panel.
-import Contact from "./Contact.jsx";
+// HireMe.jsx: "Hire me" for eLearning work: the facts, and a button to the Hire me page (#/hire).
+import { Link } from "react-router-dom";
 
 export default function HireMe({ big = false }) {
   return (
@@ -19,7 +19,7 @@ export default function HireMe({ big = false }) {
           <p>Custom plugins, certificates, H5P, reports and integrations, from the developer who wrote the first certificate tracker for LearnDash.</p>
         )}
       </div>
-      <Contact className="hire-btn" label="Hire me" subject="Hire me: an eLearning project" />
+      <Link to="/hire" className="hire-btn">Hire me<small>free first meeting</small></Link>
     </section>
   );
 }
