@@ -4,6 +4,8 @@ import Video from "../components/Video.jsx";
 const GITHUB = "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash";
 const ZIP = GITHUB + "/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip";
 const BG = GITHUB + "/raw/main/samples/certificate-background-landscape.jpg";
+const BG_PORTRAIT = GITHUB + "/raw/main/samples/certificate-background-portrait.jpg";
+const WPORG = "https://wordpress.org/plugins/aikellogg-certificate-id-qr-verifier-for-learndash/";
 
 export default function CertificateVerifier() {
   return (
@@ -15,10 +17,10 @@ export default function CertificateVerifier() {
         Scan any LearnDash certificate and know, in a second, that it's <b>genuine</b>, <b>current</b> and <b>approved</b>.
       </p>
       <div className="actions">
-        <a className="btn" href={ZIP}>Download the plugin (zip)</a>
+        <a className="btn" href={WPORG}>Get it on WordPress.org</a>
+        <a className="btn ghost" href={ZIP}>Download the zip</a>
         <a className="btn ghost" href={GITHUB}>Docs &amp; source on GitHub</a>
       </div>
-      <p className="note">Submitted to the WordPress.org plugin directory: in review.</p>
 
       <div className="cqv-original">
         <p className="cqv-original-big">The original.</p>
@@ -81,9 +83,9 @@ export default function CertificateVerifier() {
 
       <div className="fix">
         <p className="kicker">Free download</p>
-        <h3>A certificate background</h3>
-        <p>The navy-and-gold landscape background in the pictures (US Letter, with a seal). Set your certificate to Letter, Landscape, and make it the featured image.</p>
-        <p><a className="btn ghost" href={BG}>Download the background</a></p>
+        <h3>Certificate backgrounds</h3>
+        <p>The navy-and-gold background in the pictures (US Letter, with a seal), landscape or portrait. Set your certificate to Letter in the same direction and make it the featured image. The QR code settings for each are on GitHub.</p>
+        <p><a className="btn ghost" href={BG}>Landscape</a> <a className="btn ghost" href={BG_PORTRAIT}>Portrait</a></p>
       </div>
 
       <h2>Install</h2>
