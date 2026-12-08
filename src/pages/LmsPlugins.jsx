@@ -13,6 +13,7 @@ const LINKS = [
   ["Kids Groups for LearnDash (WordPress)", "/kids-groups", "https://ko-fi.com/aikellogg", "buy"],
   ["Enhanced Surveys for LearnDash (WordPress)", "/enhanced-surveys", "https://ko-fi.com/aikellogg", "buy"],
   ["Video Notes for LearnDash (WordPress)", "/video-notes", "https://ko-fi.com/aikellogg", "buy"],
+  ["Enhanced Dashboard for LearnDash (WordPress)", "/enhanced-dashboard", "https://ko-fi.com/aikellogg", "buy"],
   ["H5P Gating & Scoring for LearnDash (WordPress)", "/h5p-gating-scoring", "https://ko-fi.com/aikellogg", "buy"],
   ["Summit Gamification for LearnDash (WordPress)", "/summit-gamification", "https://ko-fi.com/aikellogg", "buy"],
 ];
@@ -51,6 +52,10 @@ export default function LmsPlugins() {
         <Link to="/video-notes" className="card">
           <h2>Video Notes</h2>
           <p>For WordPress + LearnDash: learners ask the coach about the exact moment of a lesson video, with to-dos that tick themselves and sessions. $129 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/enhanced-dashboard" className="card">
+          <h2>Enhanced Dashboard</h2>
+          <p>For WordPress + LearnDash: everything about your learners on one screen, with what needs attention in plain words, and a dashboard for managers, group leaders and learners. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/h5p-gating-scoring" className="card">
           <h2>H5P Gating & Scoring</h2>

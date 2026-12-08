@@ -13,6 +13,7 @@ import GatingScoring from "./pages/GatingScoring.jsx";
 import KidsGroups from "./pages/KidsGroups.jsx";
 import EnhancedSurveys from "./pages/EnhancedSurveys.jsx";
 import VideoNotes from "./pages/VideoNotes.jsx";
+import EnhancedDashboard from "./pages/EnhancedDashboard.jsx";
 import LmsPlugins from "./pages/LmsPlugins.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
@@ -93,6 +94,8 @@ export default function App() {
           <Route path="/enhanced-surveys-for-learndash" element={<Navigate to="/enhanced-surveys" replace />} />
           <Route path="/video-notes" element={<VideoNotes />} />
           <Route path="/video-notes-for-learndash" element={<Navigate to="/video-notes" replace />} />
+          <Route path="/enhanced-dashboard" element={<EnhancedDashboard />} />
+          <Route path="/enhanced-dashboard-for-learndash" element={<Navigate to="/enhanced-dashboard" replace />} />
           <Route path="/h5p-gating-scoring" element={<GatingScoring />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
