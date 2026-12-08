@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { RatingLine } from "./Ratings.jsx";
+import Video from "../components/Video.jsx";
 import { LOOKS, SIDE, SCALE, fromImageData, paint, smooth, draw } from "../lab/bigscreen.js";
 
 const BUILDS_REPO = "https://github.com/pfkellogg/fm1-big-screen-builds";
@@ -259,6 +260,7 @@ export default function MakeBigScreen() {
         <b>Big Knobs</b> (the FM-1's eight knobs, big, turned from the app) and <b>Key Lights</b> (the FM-1's lit
         keys and buttons, big, where your fingers don't hide them).
       </p>
+      <Video id="D2QvIkfW0oM" title="245 FM-1 Firmwares on a Big Screen" caption="How many work, how they get Big Screen (built here, squeezed, or built in by their authors), the most popular, and how to get them (2:21)." />
       <p className="note">
         <b>New in the app</b> (<a href={APP}>Mac, Windows, Linux 1.3.41</a> · <a href={ANDROID}>Android and Fire TV 1.6.23</a>; on a Fire TV,
         type <b>dl.aikellogg.com/tv</b> in Downloader): <b>The Lookout</b>, nobody waits: with no synth plugged in, the built-in
