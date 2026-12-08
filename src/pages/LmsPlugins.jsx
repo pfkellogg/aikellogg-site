@@ -10,6 +10,7 @@ const LINKS = [
   ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
   ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
+  ["Kids Groups for LearnDash (WordPress)", "/kids-groups", "https://ko-fi.com/aikellogg", "buy"],
   ["H5P Gating & Scoring for LearnDash (WordPress)", "/h5p-gating-scoring", "https://ko-fi.com/aikellogg", "buy"],
   ["Summit Gamification for LearnDash (WordPress)", "/summit-gamification", "https://ko-fi.com/aikellogg", "buy"],
 ];
@@ -36,6 +37,10 @@ export default function LmsPlugins() {
         <Link to="/summit-gamification" className="card">
           <h2>Summit Gamification</h2>
           <p>For WordPress + LearnDash: points, badges, streaks and leaderboards, and a 3D clay mountain each learner climbs step by step. No jQuery. $129 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/kids-groups" className="card">
+          <h2>Kids Groups</h2>
+          <p>For WordPress + LearnDash: parents add their kids to your groups (no email needed), and each child gets a 3D world that grows as they learn. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/h5p-gating-scoring" className="card">
           <h2>H5P Gating & Scoring</h2>

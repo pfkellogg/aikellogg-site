@@ -10,6 +10,7 @@ import SecureAnswers from "./pages/SecureAnswers.jsx";
 import SpacedRepetition from "./pages/SpacedRepetition.jsx";
 import SummitGamification from "./pages/SummitGamification.jsx";
 import GatingScoring from "./pages/GatingScoring.jsx";
+import KidsGroups from "./pages/KidsGroups.jsx";
 import LmsPlugins from "./pages/LmsPlugins.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
@@ -84,6 +85,8 @@ export default function App() {
           <Route path="/spaced-repetition" element={<Navigate to="/adaptive-spaced-repetition" replace />} />
           <Route path="/summit-gamification" element={<SummitGamification />} />
           <Route path="/summit" element={<Navigate to="/summit-gamification" replace />} />
+          <Route path="/kids-groups" element={<KidsGroups />} />
+          <Route path="/kids-groups-for-learndash" element={<Navigate to="/kids-groups" replace />} />
           <Route path="/h5p-gating-scoring" element={<GatingScoring />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}

@@ -468,3 +468,5 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .lend-count div { flex: 1 1 8rem; background: #1b1b1b; border: 1px solid #333; border-radius: 12px; padding: 0.75rem 1rem; text-align: center; }
 .lend-count b { display: block; font-size: 2.6rem; line-height: 1.1; color: #ffd21f; }
 .lend-count span { font-size: 0.95rem; color: #ccc; }
+.kg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .kg-two { grid-template-columns: 1fr; } }
