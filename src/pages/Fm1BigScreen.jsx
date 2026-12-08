@@ -11,6 +11,9 @@ export default function Fm1BigScreen() {
       <p className="lead">The FM-1's tiny screen, big: apps for Mac, Windows, Linux and Android, over 180 Big Screen firmwares, sounds you can play in your browser, and guides.</p>
       <h2 className="section">Coming soon: the FM-1 Roadee</h2>
       <Video id={ROADEE_VIDEO} title="FM-1 Roadee: One Box Sets Up Your M-VAVE FM-1 (Easy Session, USB Host, Wi-Fi Printing)" caption="Like the roadies who set up the gear before a concert: one little Pico 2 W box with Big Screen, four FM-1s on a TV, Easy Session (save and recall your whole studio), a USB host for keyboards like the Keystation 49, 5-pin MIDI, double tracking on the ShuttleXpress Wi-Fi printing of every note you play, the FM-1 Groupee button for romantic love music, and a Snap, Crackle and Pop button (5:24)." />
+      <h2 className="section">New: FM-1 Big Screen for iPad and iPhone</h2>
+      <Video id="y_KPwWSdyMo" title="FM-1 Big Screen for iPad and iPhone: Free on GitHub (Crew Wanted)" caption="One free app for iPad and iPhone, open source on GitHub (build it yourself with Xcode). Not on the App Store or Google Play: have a developer license and want to join forces? Leave a comment (1:53)." />
+      <p>Get it: <a href="https://github.com/pfkellogg/fm1-mirror-ios/releases/latest">FM-1 Big Screen for iPad and iPhone on GitHub</a> (free, with step-by-step install).</p>
       <h2 className="section">New: 245 firmwares on a Big Screen</h2>
       <Video id="D2QvIkfW0oM" title="245 FM-1 Firmwares on a Big Screen" caption="I wrote FM-1 Big Screen: here's every FM-1 firmware that works with it, how they get there, and how to get them, free (2:21)." />
       <div className="cards">
