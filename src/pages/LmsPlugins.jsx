@@ -12,6 +12,7 @@ const LINKS = [
   ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
   ["Kids Groups for LearnDash (WordPress)", "/kids-groups", "https://ko-fi.com/aikellogg", "buy"],
   ["Enhanced Surveys for LearnDash (WordPress)", "/enhanced-surveys", "https://ko-fi.com/aikellogg", "buy"],
+  ["Video Notes for LearnDash (WordPress)", "/video-notes", "https://ko-fi.com/aikellogg", "buy"],
   ["H5P Gating & Scoring for LearnDash (WordPress)", "/h5p-gating-scoring", "https://ko-fi.com/aikellogg", "buy"],
   ["Summit Gamification for LearnDash (WordPress)", "/summit-gamification", "https://ko-fi.com/aikellogg", "buy"],
 ];
@@ -46,6 +47,10 @@ export default function LmsPlugins() {
         <Link to="/enhanced-surveys" className="card">
           <h2>Enhanced Surveys</h2>
           <p>For WordPress + LearnDash: a quiz becomes a real survey, with a category tree, charts in your colours, show-if questions and next steps for each learner. $129 a year; every purchase supports the Foundation.</p>
+        </Link>
+        <Link to="/video-notes" className="card">
+          <h2>Video Notes</h2>
+          <p>For WordPress + LearnDash: learners ask the coach about the exact moment of a lesson video, with to-dos that tick themselves and sessions. $129 a year; every purchase supports the Foundation.</p>
         </Link>
         <Link to="/h5p-gating-scoring" className="card">
           <h2>H5P Gating & Scoring</h2>
