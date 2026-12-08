@@ -14,6 +14,11 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   `/dashboard`, `/guide`, `/disassembler`, `/flute-lab`, `/grand-piano`, `/gobble`, `/birds` (BIG SCREEN Birds of the World: a preview, no download; static page from fm1-birds' tools/make_page.py in `public/birds/`), `/classical` (BIG SCREEN CLASSICAL:
   video, printable PDF guide, Basic vs Rich, one-click install pages `classical/basic/install/` and
   `classical/rich/install/` made by fm1-classical's tools/make_editions.sh; static page in `public/classical/`), `/fm1-v16-guide`.
+- eLearning: `/elearning` (= `/elearning-solutions`: WordPress and Moodle plugins, Free or $129 a year, the all-features
+  Verifier video) and `/hire` (= `/hire-me`: free first meeting; the visitor describes the project and **Book me** opens
+  WhatsApp, wa.me/573234786251, with it written). `src/components/HireMe.jsx` is the Hire me box (home, `/elearning`,
+  `/lms-plugins`); the top bar has Hire me too. FM-1: `/fm1-big-screen` (= `/fm1`: the FM-1 cards, `src/components/Fm1Cards.jsx`,
+  shared with the home page, which opens with two doors: FM-1 Big Screen and eLearning Solutions).
 - Plugins: `/lms-plugins` (all of them, with a Direct links list: page + WordPress.org / zip / Ko-fi),
   `/viewer-for-h5p`, `/mark-complete-gate`, `/certificate-verifier`, `/secure-answers-for-h5p`,
   `/adaptive-spaced-repetition` (= `/spaced-repetition`), `/h5p-gating-scoring`, `/kids-groups` (= `/kids-groups-for-learndash`), `/enhanced-surveys` (= `/enhanced-surveys-for-learndash`), `/video-notes` (= `/video-notes-for-learndash`), `/enhanced-dashboard` (= `/enhanced-dashboard-for-learndash`). Premium pages share `src/components/BuyCard.jsx` ($129 a year per site).
