@@ -137,6 +137,38 @@
 "preview": "bigscreen/previews/felucca.png"
 },
 {
+"id": "amb",
+"name": "AMB-1",
+"author": "Charles Vestal",
+"repo": "charlesvestal/fm1-amb",
+"version": "1.3.3",
+"lic": "MPL-2.0",
+"kind": "synth",
+"what": "A generative ambient machine after Music for Airports: it plays itself from the start, breathing voices, bells on tape loops of unequal length, a gliding bass. You do not perform it, you tend it.",
+"state": "built",
+"why": "",
+"hub_pkg": "https://thefirmwarehub.com/fw/amb-1.3.3.fwsc",
+"hub_sha256": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
+"card": null,
+"installs": 5673,
+"chip": "new",
+"kinds": [
+"synth"
+],
+"parent": "fm1-base",
+"date": "2026-11-29T16:31:33Z",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/amb-1.3.3-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/amb-1.3.3-bigscreen.patch",
+"sha256": "c5b5ddb6ed2dac683591289cd6884fe4c3730832e0e4b9488ba92ca1adc5c227",
+"size": 616816,
+"built_version": "1.3.3",
+"commit": "b552bd0b62843894b737e43c90c63b323fb409ca",
+"master": true,
+"redraw": true,
+"squeezed": [],
+"via": "Charles Vestal's fm1-base mirror, turned on"
+},
+{
 "id": "fmini",
 "name": "FMini-1",
 "author": "Ruppert",
@@ -7652,6 +7684,28 @@
 "date": "2026-12-06T22:04:41Z"
 },
 {
+"id": "x0x",
+"name": "X0X",
+"author": "Charles Vestal",
+"repo": "charlesvestal/fm1-x0x",
+"version": "1.3.1",
+"lic": "GPL-3.0",
+"kind": "groove",
+"what": "A groovebox: 909 and 808 drums, two 303s with TB-3PO, a breakbeat generator and song mode.",
+"state": "unavailable",
+"why": "didn't build with our tools (too little memory left, or tools we don't have)",
+"hub_pkg": "https://thefirmwarehub.com/fw/x0x-1.3.1.fwsc",
+"hub_sha256": "bf42d520804739ce298ebbfdb13176731851b85f95c4c451ce646bc31f91d07b",
+"card": null,
+"installs": 3890,
+"chip": "new",
+"kinds": [
+"groove"
+],
+"parent": "Felucca",
+"date": "2026-11-29T16:31:49Z"
+},
+{
 "id": "tonitor",
 "name": "Tonitor",
 "author": "Nuno Zimas",
@@ -11217,9 +11271,9 @@
 }
 ],
 "counts": {
-"built": 210,
+"built": 211,
 "squeeze": 8,
 "already": 27,
-"unavailable": 162
+"unavailable": 163
 }
 }
