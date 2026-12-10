@@ -1,11 +1,11 @@
-// Shrink.jsx: FM-1 Shrink, the tool that makes an FM-1 firmware fit its memory (public repo pfkellogg/fm1-shrink).
-// "Shrink my firmware": a builder sends their repository; it goes to dl.aikellogg.com/fix (kind "shrink", the same
-// Worker and table as Fix your firmware), and we run FM-1 Shrink on it here and email back the patch and a test build.
+// Shrink.jsx: FM-1 Squeeze, the tool that makes an FM-1 firmware fit its memory (public repo pfkellogg/fm1-squeeze).
+// "Squeeze my firmware": a builder sends their repository; it goes to dl.aikellogg.com/fix (kind "shrink", the same
+// Worker and table as Fix your firmware), and we run FM-1 Squeeze on it here and email back the patch and a test build.
 import { useState } from "react";
 
 const API = "https://dl.aikellogg.com";
-const REPO = "https://github.com/pfkellogg/fm1-shrink";
-const RAW = "https://raw.githubusercontent.com/pfkellogg/fm1-shrink/main/fm1shrink.py";
+const REPO = "https://github.com/pfkellogg/fm1-squeeze";
+const RAW = "https://raw.githubusercontent.com/pfkellogg/fm1-squeeze/main/fm1squeeze.py";
 
 const SUITCASE = [
   ["Code (flash)", 560, "KB", "your program, its tables and fonts"],
@@ -41,7 +41,7 @@ function ShrinkForm() {
   if (state === "sent")
     return (
       <p className="fyf-sent" role="status">
-        <b>Thank you!</b> We have it. We'll run FM-1 Shrink on {f.firmware || "your firmware"} and write back to {f.email} with
+        <b>Thank you!</b> We have it. We'll run FM-1 Squeeze on {f.firmware || "your firmware"} and write back to {f.email} with
         the report, the changes as a patch, and a test build to try, or what's in the way if it can't fit yet.
       </p>
     );
@@ -54,11 +54,11 @@ function ShrinkForm() {
       <label>What doesn't fit, and which branch or tag (optional)<textarea value={f.what} onChange={set("what")} maxLength={2000} rows={4} placeholder="region 'XIP' overflowed by 1800 bytes when I add a second delay… (branch: dev)" /></label>
       <input className="fyf-hp" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} aria-hidden="true" />
       <div className="row">
-        <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Shrink my firmware"}</button>
+        <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Squeeze my firmware"}</button>
       </div>
       {state && state !== "sending" && <p className="status" role="alert">{state}</p>}
       <p className="status">
-        We need the source code (GitHub, GitLab or Codeberg), not the .fwsc file: shrinking means building it again.
+        We need the source code (GitHub, GitLab or Codeberg), not the .fwsc file: squeezing means building it again.
         Free. Your firmware stays yours: you choose whether to take the changes.
       </p>
     </form>
@@ -69,23 +69,23 @@ export default function Shrink() {
   return (
     <div className="detail shr">
       <p className="kicker">M-VAVE FM-1 · for firmware authors · free and open source (MIT)</p>
-      <h1>FM-1 Shrink</h1>
+      <h1>FM-1 Squeeze</h1>
       <p className="lead">
         <b>Make your FM-1 firmware fit.</b> The FM-1 is a small suitcase. Add a sound, a feature or a Big Screen and the
-        build stops: <code>region 'XIP' overflowed by 2132 bytes</code>. FM-1 Shrink measures every compartment, then
+        build stops: <code>region 'XIP' overflowed by 2132 bytes</code>. FM-1 Squeeze measures every compartment, then
         packs your firmware smaller, one safe step at a time, until it fits. It's the only tool we know of made for this.
       </p>
       <div className="row">
-        <a className="btn" href={REPO}>Get FM-1 Shrink on GitHub</a>
-        <a className="btn ghost" href={RAW} download>Download fm1shrink.py</a>
+        <a className="btn" href={REPO}>Get FM-1 Squeeze on GitHub</a>
+        <a className="btn ghost" href={RAW} download>Download fm1squeeze.py</a>
         <a className="btn ghost" href="https://youtu.be/WIYJnvlhR9w">Watch the video (2:55)</a>
         <a className="btn ghost" href="https://youtu.be/FVoRWq0BM4E">How-to video: two ways (2:39)</a>
       </div>
 
       <section className="contest">
-        <h2>Shrink my firmware: we run it for you</h2>
+        <h2>Squeeze my firmware: we run it for you</h2>
         <p>
-          No toolchain at hand? Send us where your firmware's source is. We run FM-1 Shrink on it and email you the
+          No toolchain at hand? Send us where your firmware's source is. We run FM-1 Squeeze on it and email you the
           report, the changes as a patch, and a test build (.fwsc) to try on your FM-1.
         </p>
         <ShrinkForm />
@@ -144,10 +144,10 @@ export default function Shrink() {
       <section>
         <h2>Use it</h2>
         <p>Run it where your firmware already builds. Python 3, nothing to install.</p>
-        <pre><code>{`python3 fm1shrink.py report  my-firmware      # how full is it?
-python3 fm1shrink.py shrink  my-firmware      # make it fit
-python3 fm1shrink.py shrink  my-firmware --deep
-python3 fm1shrink.py shrink  . --build "sh build_ble.sh"`}</code></pre>
+        <pre><code>{`python3 fm1squeeze.py report  my-firmware      # how full is it?
+python3 fm1squeeze.py squeeze my-firmware      # make it fit
+python3 fm1squeeze.py squeeze my-firmware --deep
+python3 fm1squeeze.py squeeze . --build "sh build_ble.sh"`}</code></pre>
         <p>
           Works on Felucca-style firmwares (<code>tools/build.py</code> + <code>firmware/app.ld</code>) and fm1-base
           apps (<code>fm1.toml</code>), Big Screen or not. Questions or a firmware it can't help yet: open an issue on{" "}

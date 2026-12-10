@@ -369,7 +369,7 @@ html { overflow-y: scroll; }          /* the scrollbar never appears or disappea
 .plugin-links { list-style: none; padding: 0; line-height: 1.9; }
 .plugin-links li { overflow-wrap: anywhere; }
 
-/* FM-1 Shrink */
+/* FM-1 Squeeze (was FM-1 Shrink) */
 .shr .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 8px; }
 .shr-bar { margin: 10px 0 14px; max-width: 640px; }
 .shr-bar-top { display: flex; justify-content: space-between; margin-bottom: 4px; }

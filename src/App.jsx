@@ -48,7 +48,7 @@ export default function App() {
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/guide/1">Guide</NavLink>
           <NavLink to="/fix-your-firmware">Fix your firmware</NavLink>
-          <NavLink to="/shrink">FM-1 Shrink</NavLink>
+          <NavLink to="/squeeze">FM-1 Squeeze</NavLink>
           <NavLink to="/fmmy">FMMYs</NavLink>
           <NavLink to="/play">Play</NavLink>
           <NavLink to="/flute-lab">Flute Lab</NavLink>
@@ -65,6 +65,7 @@ export default function App() {
           <Route path="/make-big-screen" element={<MakeBigScreen />} />
           <Route path="/bigscreen-fws" element={<MakeBigScreen />} />
           <Route path="/fix-your-firmware" element={<FixYourFirmware />} />
+          <Route path="/squeeze" element={<Shrink />} />
           <Route path="/shrink" element={<Shrink />} />
           <Route path="/lend-fm1" element={<LendFm1 />} />
           <Route path="/fm1-shrink" element={<Shrink />} />
