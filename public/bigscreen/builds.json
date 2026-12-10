@@ -5931,6 +5931,39 @@
 "via": "our Big Screen code"
 },
 {
+"id": "switchblade20",
+"name": "SwitchBlade 2.0",
+"author": "Ollie Nicklin",
+"repo": "OllieNicklinUK/switchblade",
+"version": "2.0",
+"lic": "GPL-3.0",
+"kind": "groove",
+"what": "A four-part groovebox: eight synth engines (OB-Z, WAVE, NANO, JUNO, JP-Z, CZ-Z, PRO-5, MICRO), any four at once, 400 presets, plus BEAT-Z drums on SEL. Step sequencer with locks and ratchets, 16 scenes with MORPH, 16 live effects on the keys. Saves on newer FM-1s. Built on Felucca.",
+"state": "built",
+"why": "",
+"hub_pkg": "https://thefirmwarehub.com/fw/switchblade20-2.0.fwsc",
+"hub_sha256": "ac019cb5b67ba4ef3f5bf9e25854be1c18c8b82fc765256901e01805460edd91",
+"card": "https://thefirmwarehub.com/fw/cards/switchblade20-e5d12c1d.w640.webp",
+"installs": 6,
+"chip": "new",
+"kinds": [
+"groove"
+],
+"parent": "Felucca",
+"date": "2026-12-09T13:39:48Z",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/switchblade20-2.0-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/switchblade20-2.0-bigscreen.patch",
+"sha256": "3cdbce1d5d938f3e3594ac74c8cbb5b71277b3343b698d65e5265cd8f3d62ca0",
+"size": 610260,
+"built_version": "2.0",
+"commit": "efcb562bca6e845c5825be1b1b1f8b5b5e79c648",
+"master": true,
+"redraw": true,
+"squeezed": [],
+"via": "our Big Screen code",
+"preview": "bigscreen/previews/switchblade20.png"
+},
+{
 "id": "dayvx",
 "name": "DAYV-X",
 "author": "Repoman",
@@ -12080,7 +12113,7 @@
 }
 ],
 "counts": {
-"built": 221,
+"built": 222,
 "squeeze": 8,
 "already": 36,
 "unavailable": 176
