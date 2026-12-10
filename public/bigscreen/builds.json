@@ -7269,6 +7269,41 @@
 "via": "our Big Screen code"
 },
 {
+"id": "remotefm1",
+"name": "RemoteFM1",
+"author": "Quixotic7",
+"repo": "Quixotic7/RemoteFM1",
+"version": "0.4.1",
+"lic": "MPL-2.0",
+"kind": "synth",
+"what": "A firmware for your firmwares when using the app or a high quality 24bit DX7 rompler with 16 user carts and MIDI Controller when using the FM-1 by itself. BLE and USB supported!",
+"state": "squeeze",
+"why": "",
+"hub_pkg": "https://thefirmwarehub.com/fw/remotefm1-0.4.1.fwsc",
+"hub_sha256": "0e1d4929f31117d38fa9648f0156476ce09a8db867ea97797ba35a81ae13bae2",
+"card": "https://thefirmwarehub.com/fw/cards/remotefm1-3d113ed6.w640.webp",
+"installs": 33,
+"chip": "new",
+"kinds": [
+"synth"
+],
+"parent": "fm1-base",
+"date": "2026-12-05T09:32:37Z",
+"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/remotefm1-0.4.1-bigscreen.fwsc",
+"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/remotefm1-0.4.1-bigscreen.patch",
+"sha256": "2fd820d707f2ac43842490f76d7e33c90b45a6e330a5007f40f3959705e54314",
+"size": 614938,
+"built_version": "0.4.1",
+"commit": "3efabce881507f30a45de24b703dbf661beedecf",
+"master": true,
+"redraw": true,
+"squeezed": [
+"Bluetooth MIDI (USB MIDI only)"
+],
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"preview": "bigscreen/previews/remotefm1.png"
+},
+{
 "id": "argo",
 "name": "Argo",
 "author": "echoe",
@@ -9844,28 +9879,6 @@
 "date": "2026-11-12T18:16:31Z"
 },
 {
-"id": "remotefm1",
-"name": "RemoteFM1",
-"author": "Quixotic7",
-"repo": "Quixotic7/RemoteFM1",
-"version": "0.4.1",
-"lic": "MPL-2.0",
-"kind": "synth",
-"what": "A firmware for your firmwares when using the app or a high quality 24bit DX7 rompler with 16 user carts and MIDI Controller when using the FM-1 by itself. BLE and USB supported!",
-"state": "unavailable",
-"why": "its code is laid out differently: needs a hand-made Big Screen",
-"hub_pkg": "https://thefirmwarehub.com/fw/remotefm1-0.4.1.fwsc",
-"hub_sha256": "0e1d4929f31117d38fa9648f0156476ce09a8db867ea97797ba35a81ae13bae2",
-"card": "https://thefirmwarehub.com/fw/cards/remotefm1-3d113ed6.w640.webp",
-"installs": 33,
-"chip": "new",
-"kinds": [
-"synth"
-],
-"parent": "fm1-base",
-"date": "2026-12-05T09:32:37Z"
-},
-{
 "id": "b1",
 "name": "B1",
 "author": "Joppe Sikken (SikkenWorks)",
@@ -12068,8 +12081,8 @@
 ],
 "counts": {
 "built": 221,
-"squeeze": 7,
+"squeeze": 8,
 "already": 36,
-"unavailable": 177
+"unavailable": 176
 }
 }
