@@ -261,6 +261,13 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: Macros, one click instead of many presses.</b> In <a href={APP}>FM-1 Big Screen 1.3.54</a> (Mac,
+        Windows, Linux), click <b>Macros</b> or press <b>K</b>: a window beside the big screen with 72 one-click jobs for
+        SLOOP (tempo, the metronome, mutes and solos, the arpeggiator, key, scale and chords, pattern length, MIDI
+        channels, sections). Anything that saves or erases asks first. Other firmwares are coming.{" "}
+        Video: <a href="https://youtu.be/X-9_XVQMpP8">One Click Instead of Many Presses</a> (German: <a href="https://youtu.be/U_0YZ5yzuaE">Ein Klick statt vieler Tastendrücke</a>).
+      </p>
+      <p className="note">
         <b>New: dim the FM-1's own screen</b> (builds from Dec 10, 2026 on). In <a href={APP}>FM-1 Big Screen 1.3.53</a> (Mac,
         Windows, Linux), a slider under the knobs sets it to 100%, 50%, 25% or 12%; it's remembered. The firmware draws the
         picture darker, so there's no flicker (a few firmwares with no memory to spare don't have it).
