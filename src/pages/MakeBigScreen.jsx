@@ -277,6 +277,13 @@ export default function MakeBigScreen() {
         changes to PERF-1 1.1.0</a>.
       </p>
       <p className="note">
+        <b>New: FAST screen for DARK-1</b> (DARK-1 1.0.7 Big Screen build, Dec 14, 2026). The whole screen now arrives
+        in 0.34 s instead of 0.72 s, even while DARK-1 is playing, so the big screen keeps up with the FM-1. DARK-1 is
+        Polystellarflow's (GPL-3.0); Big Screen and the FAST fix are our addition. Source:{" "}
+        <a href="https://pfkellogg.github.io/fm1-big-screen-builds/fw/dark1-1.0.7-bigscreen.patch">the complete
+        changes to DARK-1 1.0.7</a>.
+      </p>
+      <p className="note">
         <b>New: Macros, one click instead of many presses.</b> In <a href={APP}>FM-1 Big Screen 1.3.54</a> (Mac,
         Windows, Linux), click <b>Macros</b> or press <b>K</b>: a window beside the big screen with 72 one-click jobs for
         SLOOP (tempo, the metronome, mutes and solos, the arpeggiator, key, scale and chords, pattern length, MIDI

@@ -715,14 +715,15 @@
 "date": "2026-11-14T03:30:14Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dark1-1.0.7-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dark1-1.0.7-bigscreen.patch",
-"sha256": "935bf482318720e164a554ade8cc39c3614336e8295188b2b5b2c4359c7a3a57",
+"sha256": "7476aaeda6d2e0a39b1045fbd0d6d6d1f71f083f01a72369f9bbb40533c5cc8f",
 "size": 610732,
 "built_version": "1.0.7",
 "commit": "518372aca446b5570390307d51add77a340e48f1",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "our Big Screen code"
+"via": "our Big Screen code plus our FAST screen fix (whole screen 0.34 s instead of 0.72 s)",
+"fast_screen": true
 },
 {
 "id": "atek303",
