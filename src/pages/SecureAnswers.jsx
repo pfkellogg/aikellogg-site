@@ -89,6 +89,12 @@ export default function SecureAnswers() {
         <li><b>Plays well with LearnDash:</b> Mark Complete and Next wait until the secured questions are done, and completions reach H5P's event system (Mark Complete Gate and xAPI loggers hear them).</li>
       </ul>
 
+      <p className="note">
+        <b>New in 1.2.1 (December 14, 2026):</b> H5P's embed page is closed for every secured question. That page
+        (the "Embed" code H5P offers) sent the whole question, answers included, to anyone who knew the item number.
+        Buyers get 1.2.1 by email.
+      </p>
+
       <div className="fix">
         <p className="kicker">New · for Moodle™ too</p>
         <h3>Secure Answers for H5P, Moodle edition</h3>
