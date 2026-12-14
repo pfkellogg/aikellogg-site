@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How to set up multitimbral sound on M-VAVE's V16 firmware for the FM-1: 8 voices, each with its own sound and MIDI channel, saved with SAVE + Globe. With the real screens.">
+<link rel="icon" href="/favicon.svg">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.home-link{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:.85rem;text-decoration:none}
+.dl{display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.2rem; background:var(--panel); border:2px solid var(--accent); border-radius:12px; padding:1rem 1.2rem}
+.dl a{display:inline-block; background:var(--accent); color:#16120b; font-family:var(--display); font-weight:700; font-size:1.6rem; text-decoration:none; padding:.7rem 1.6rem; border-radius:10px}
+.dl a:hover,.dl a:focus-visible{outline:3px solid var(--fg); outline-offset:2px}
+.dl span{color:var(--muted); font-size:1rem}
+@media print{
+  @page{size:Letter; margin:14mm 12mm}
+  :root{--bg:#fff; --panel:#fff; --fg:#111; --muted:#444; --line:#ccc; --accent:#a8600f; color-scheme:light}
+  body{font-size:11.5pt}
+  .home-link,.dl,.toc{display:none!important}
+  .wrap{max-width:none; padding:0}
+  section{padding-block:1rem}
+  h2{break-after:avoid}
+  .screens{grid-template-columns:repeat(4,1fr); gap:.6rem}
+  figure,.keys div,tr,.hero{break-inside:avoid}
+  a{color:var(--fg); text-decoration:none}
+}
+</style>
+<title>FM-1 V16 Multitimbral Setup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one reading column; each page of the synth = a section with its screens in a strip */
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --fg:#1d2128; --muted:#5b6270; --line:#d9dce2;
+  --accent:#c9791f; --key:#2b2f37; --keyfg:#f2f3f5;
+  --display:"Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191d; --panel:#21242a; --fg:#e8eaee; --muted:#9aa1ad; --line:#353942;
+  --accent:#e59a45; --key:#3a3f49; --keyfg:#f2f3f5; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191d; --panel:#21242a; --fg:#e8eaee; --muted:#9aa1ad; --line:#353942;
+  --accent:#e59a45; --key:#3a3f49; --keyfg:#f2f3f5; color-scheme:dark}
+body{background:var(--bg); color:var(--fg); font:17px/1.6 var(--body)}
+.wrap{max-width:980px; margin:0 auto; padding-block:2.5rem 4rem;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display); line-height:1.15; text-wrap:balance; margin:0}
+h1{font-size:clamp(2.1rem, 5vw, 3.1rem); font-weight:700}
+h2{font-size:1.75rem; font-weight:700; padding-top:.4rem}
+h3{font-size:1.2rem; font-weight:600}
+p{margin:0; max-width:68ch}
+.lede{font-size:1.15rem; color:var(--muted)}
+.note{font-size:.95rem; color:var(--muted)}
+section{display:grid; gap:1rem; padding-block:2rem; border-top:1px solid var(--line)}
+header{display:grid; gap:1rem; padding-bottom:1.5rem}
+.panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem}
+.hero{display:grid; gap:1.25rem}
+.hero img{border-radius:10px; border:1px solid var(--line); width:100%; height:auto; display:block}
+.btn{display:inline-block; font-family:var(--mono); font-size:.82em; background:var(--key); color:var(--keyfg);
+  padding:.05em .5em; border-radius:5px; white-space:nowrap; letter-spacing:.02em}
+.knob{display:inline-block; font-family:var(--mono); font-size:.82em; border:1.5px solid var(--accent); color:var(--fg);
+  padding:0 .5em; border-radius:999px; white-space:nowrap}
+.screens{display:grid; grid-template-columns:repeat(auto-fill, minmax(170px, 1fr)); gap:.9rem}
+figure{margin:0; display:grid; gap:.35rem; align-content:start}
+figure img{width:100%; height:auto; aspect-ratio:1; border-radius:8px; border:1px solid var(--line); image-rendering:auto; display:block}
+figcaption{font-size:.88rem; color:var(--muted); line-height:1.35}
+ul,ol{margin:0; padding-left:1.25rem; display:grid; gap:.35rem; max-width:68ch}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse; min-width:420px; font-size:.97rem}
+th,td{text-align:left; padding:.45rem .8rem; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-family:var(--display); font-weight:600; font-size:1.02rem}
+td:first-child{white-space:nowrap}
+.toc{display:flex; flex-wrap:wrap; gap:.4rem}
+.toc a{font-family:var(--mono); font-size:.85rem; text-decoration:none; color:var(--fg); border:1px solid var(--line); padding:.2rem .6rem; border-radius:6px; background:var(--panel)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--accent); outline:none}
+a{color:var(--accent)}
+.keys{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:.5rem}
+.keys div{background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:.5rem .7rem; display:grid; gap:.1rem}
+.keys b{font-family:var(--mono); font-size:.95rem; color:var(--accent)}
+.keys span{font-size:.95rem}
+footer{border-top:1px solid var(--line); padding-top:1.5rem; display:grid; gap:.5rem}
+</style>
+
+
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home-link" href="./">← FM-1 V16 Guide</a>
+  <h1>FM-1 V16: Multitimbral Setup</h1>
+  <p class="lede">Play up to 8 sounds at once on M-VAVE's official V16 firmware, each on its own MIDI channel. Step by step, with the real screens.</p>
+  <div class="dl"><a href="FM-1-V16-Multitimbral.pdf" download>⬇ Download the PDF</a><span>This page with every screen, to print or keep on a tablet.</span></div>
+  <p class="note">Video: <a href="https://youtu.be/xkpk4swRERw">FM-1 V16 Multitimbral Setup on YouTube</a>. Asked by @dinogoldie9716. <span class="btn">BUTTON</span> means press a button, <span class="knob">KNOB</span> means turn a knob.</p>
+</header>
+
+<section>
+  <h2>What you get</h2>
+  <p>V16 has <b>8 voices</b>. Each voice has its own <b>sound</b>, <b>MIDI channel</b>, <b>level</b>, <b>pan</b> and <b>On/Off</b> (plus pitch bend range, fine tune and glide). Out of the box only Voice 1 is on, and it listens to every channel (<b>All</b>).</p>
+  <div class="screens"><figure><img src="img/multi/b00.png" alt="Sound list on the Voice1 tab: MIDI Ch All, Level 100%, Pan Center, On" width="480" height="480"><figcaption>Out of the box: Voice 1 On, channel All.</figcaption></figure></div>
+</section>
+
+<section>
+  <h2>Step 1: a MIDI channel for each voice (GLO)</h2>
+  <ol>
+    <li>Press <span class="btn">GLO</span>. Page 1/5 shows Voices 1-4, page 2/5 shows Voices 5-8 (turn <span class="knob">SELECT</span> to change page).</li>
+    <li>Each knob belongs to the box in the same place: <span class="knob">KNOB 1</span> top left, <span class="knob">KNOB 2</span> top right, <span class="knob">KNOB 3</span> bottom left, <span class="knob">KNOB 4</span> bottom right.</li>
+    <li>Turn a voice's knob <b>once</b>: that voice's page opens (Voice Basic 1/3).</li>
+    <li>On that page: <span class="knob">KNOB 1</span> MIDI channel, <span class="knob">KNOB 2</span> level, <span class="knob">KNOB 3</span> pan, <span class="knob">KNOB 4</span> On/Off.</li>
+    <li>Press <span class="btn">GLO</span> to go back to the voices.</li>
+  </ol>
+  <p>Example: Voice 1 on channel 1, Voice 2 on channel 2 and On, Voice 3 on channel 3 and On.</p>
+  <div class="screens">
+    <figure><img src="img/multi/s02_glo.png" alt="Globe page 1: Voice1 On ChAll, Voice2 Off ChAll, Voice3 Off Ch3, Voice4 Off Ch4" width="480" height="480"><figcaption>GLO 1/5: Voices 1-4.</figcaption></figure>
+    <figure><img src="img/multi/g2.png" alt="Globe page 2: Voices 5 to 8, all Off, channels 5 to 8" width="480" height="480"><figcaption>GLO 2/5: Voices 5-8.</figcaption></figure>
+    <figure><img src="img/multi/s04_v1ch.png" alt="Voice1 Basic: MIDI Ch 1, Level 100%, Pan Center, On" width="480" height="480"><figcaption>KNOB 1 once opens Voice 1; again sets channel 1.</figcaption></figure>
+    <figure><img src="img/multi/s07_v2ch.png" alt="Voice2 Basic: MIDI Ch 2, Off" width="480" height="480"><figcaption>Voice 2: KNOB 1 sets channel 2.</figcaption></figure>
+    <figure><img src="img/multi/s08_v2on.png" alt="Voice2 Basic: MIDI Ch 2, On" width="480" height="480"><figcaption>Voice 2: KNOB 4 turns it On.</figcaption></figure>
+    <figure><img src="img/multi/s12_glo.png" alt="Globe page 1: Voice1 On Ch1, Voice2 On Ch2, Voice3 On Ch3, Voice4 Off Ch4" width="480" height="480"><figcaption>Done: Voices 1-3 on channels 1-3.</figcaption></figure>
+  </div>
+  <p class="note">More pages for each voice (turn SELECT on a voice page): 2/3 Pitch (bend up, bend down, fine tune), 3/3 Glide (mode, time).</p>
+  <div class="screens">
+    <figure><img src="img/multi/i1.png" alt="Voice2 Pitch: Pitch Up 12 st, Pitch Down 12 st, Fine Tune +0c" width="480" height="480"><figcaption>Voice page 2/3: Pitch.</figcaption></figure>
+    <figure><img src="img/multi/i2.png" alt="Voice2 Glide: Mode Full Time, Time 0" width="480" height="480"><figcaption>Voice page 3/3: Glide.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Step 2: a sound for each voice (PRESETS)</h2>
+  <ol>
+    <li>Turn <span class="knob">PRESETS</span>: the sound list opens. The tabs across the top are <b>FX</b> and <b>Voice1</b> to <b>Voice8</b>.</li>
+    <li>Turn <span class="knob">SELECT</span> to move to a voice's tab.</li>
+    <li>Turn <span class="knob">PRESETS</span> to pick that voice's sound.</li>
+    <li>The four knobs work here too: channel, level, pan, On/Off. The list closes by itself a few seconds after you stop.</li>
+  </ol>
+  <div class="screens">
+    <figure><img src="img/multi/s14_v2tab.png" alt="Sound list on the Voice2 tab, 002 PIANO 1 V chosen, channel 2, On" width="480" height="480"><figcaption>SELECT to the Voice2 tab.</figcaption></figure>
+    <figure><img src="img/multi/t0.png" alt="Voice2 tab with 039 FM.BASS chosen" width="480" height="480"><figcaption>Voice 2: a bass (039 FM.BASS).</figcaption></figure>
+    <figure><img src="img/multi/s17_v3str.png" alt="Voice3 tab with 092 106STRINGS chosen, channel 3, On" width="480" height="480"><figcaption>Voice 3: strings (092 106STRINGS).</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Step 3: SAVE, then KNOB 2 (Globe)</h2>
+  <p><b>Don't skip this.</b> Press <span class="btn">SAVE</span>, then turn <span class="knob">KNOB 2</span> (Globe). The screen says <b>Globe Saved</b>.</p>
+  <p>Without it, the FM-1 forgets your voices when you turn it off. With it, the channels, On/Off <b>and the sounds</b> all came back after a restart.</p>
+  <div class="screens">
+    <figure><img src="img/multi/s18_save.png" alt="SAVE menu: Knob1 ALL, Knob2 Globe, Knob3 Preset, Knob4 Pattern, SAVE Cancel" width="480" height="480"><figcaption>The SAVE menu: KNOB 2 = Globe.</figcaption></figure>
+    <figure><img src="img/multi/s19_saveglobe.png" alt="Message: Globe Saved" width="480" height="480"><figcaption>Globe Saved.</figcaption></figure>
+    <figure><img src="img/multi/u0_reboot_glo.png" alt="Globe page 1 after a restart: Voice1 On Ch1, Voice2 On Ch2, Voice3 On Ch3" width="480" height="480"><figcaption>After a restart: channels kept.</figcaption></figure>
+    <figure><img src="img/multi/u1_v2.png" alt="Voice2 tab after a restart: 039 FM.BASS still chosen" width="480" height="480"><figcaption>After a restart: sounds kept.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Step 4: your DAW</h2>
+  <p>Send each track to its own MIDI channel: track 1 on channel 1 plays Voice 1 (piano), track 2 on channel 2 plays Voice 2 (bass), track 3 on channel 3 plays Voice 3 (strings).</p>
+  <p>The FM-1's own keys play on <b>channel 1</b>.</p>
+</section>
+
+<section>
+  <h2>Bonus: layering</h2>
+  <p>Two voices on the same channel play together. Put Voice 3 (strings) on channel 1 too, and the FM-1's own keys play piano and strings at once.</p>
+  <div class="screens"><figure><img src="img/multi/w0_v3ch.png" alt="Voice3 Basic: MIDI Ch 1, On, sound 092 106STRINGS" width="480" height="480"><figcaption>Voice 3 on channel 1: layered with Voice 1.</figcaption></figure></div>
+</section>
+
+<footer>
+  <p class="note">Unofficial, by Patrick Kellogg (aikellogg.com), December 14, 2026. Not made or checked by M-VAVE. Every screen was captured from M-VAVE's own V16 file running unchanged in Joakim Eriksson's marvelous FM-1 emulator (joakimeriksson.github.io/fm1-emu). If your FM-1 does something different, please say so.</p>
+  <p class="note">The whole V16 guide: <a href="./">aikellogg.com/fm1-v16-guide/</a> · Support the Patrick Kellogg Foundation for the Performing Arts: <a href="https://ko-fi.com/aikellogg">ko-fi.com/aikellogg</a></p>
+</footer>
+</div>
+</body>
+</html>
