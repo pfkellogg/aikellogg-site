@@ -10,6 +10,7 @@ const LINKS = [
   ["Mark Complete Gate (Moodle)", "/mark-complete-gate", "https://marketplace.moodle.com/plugins/local_markcompletegate", "Moodle Marketplace"],
   ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
+  ["AIKellogg Secure Multiple Choice for H5P (WordPress, free)", "/secure-answers-for-h5p", "https://aikellogg.com/downloads/aikellogg-secure-multiple-choice-for-h5p.zip", "zip"],
   ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
   ["AIKellogg Repeat Until Learned for LearnDash (WordPress, free)", "/adaptive-spaced-repetition", "https://aikellogg.com/downloads/aikellogg-repeat-until-learned-for-learndash.zip", "zip"],
   ["Kids Groups for LearnDash (WordPress)", "/kids-groups", "https://ko-fi.com/aikellogg", "buy"],

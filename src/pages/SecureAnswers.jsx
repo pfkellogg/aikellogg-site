@@ -41,6 +41,21 @@ export default function SecureAnswers() {
 
       <BuyCard />
 
+      <div className="card">
+        <h2>Try it free first</h2>
+        <p>
+          <b>AIKellogg Secure Multiple Choice for H5P</b> is the free, simpler version for WordPress: it keeps the correct
+          answers of H5P Multiple Choice questions on the server, and the server checks each answer. Version 1.0.0, for
+          WordPress 6.0 and up with the H5P plugin. Copyright © 2026 Patrick Kellogg, free under the GNU GPL (version 2 or later).
+        </p>
+        <p>
+          <a className="btn" href="downloads/aikellogg-secure-multiple-choice-for-h5p.zip" download>
+            Download the free plugin (zip, 29 KB)
+          </a>
+        </p>
+        <p className="fine">In WordPress: Plugins, Add New, Upload Plugin, choose the zip, Install Now, then Activate.</p>
+      </div>
+
       <h2>Watch: before and after</h2>
       <Video id="_XCNjDt46H4" title="H5P Answers, Before and After: Secure Answers for H5P Keeps Them on the Server" caption="The same lesson, before and after Secure Answers for H5P (2:19)." />
 
