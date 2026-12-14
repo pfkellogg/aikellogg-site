@@ -17,7 +17,7 @@ T = [("EQUAL", "Equal temperament", "Today's piano", "Every semitone the same si
      ("VALLOTTI", "Vallotti", "Italy, 1750s", "Francesco Vallotti's gentle well temperament: six fifths narrowed a little, six left pure. Close to equal, with a soft key colour.",
       [5.9, 0.0, 2.0, 3.9, -2.0, 7.8, -2.0, 3.9, 2.0, 0.0, 5.9, -3.9]),
      ("MEANTONE", "Quarter-comma meantone", "Renaissance: pure thirds", "The major thirds are pure, so chords in near keys glow. The price: one fifth (G♯ to E♭) is far too wide. Musicians call it the wolf, because it howls.",
-      [10.3, -13.7, 3.5, 27.4, -3.4, 13.7, -10.2, 6.9, -17.1, 0.0, 24.0, -6.8]),
+      [10.3, -13.7, 3.4, 20.5, -3.4, 13.7, -10.3, 6.8, -17.1, 0.0, 17.1, -6.8]),
      ("PYTHAGOREAN", "Pythagorean", "Medieval: pure fifths", "Built from pure fifths, as in the Middle Ages. Open fifths and melodies ring; major thirds are wide and bright.",
       [-5.9, 7.8, -2.0, -11.7, 2.0, -7.8, 5.9, -3.9, 9.8, 0.0, -9.8, 3.9]),
      ("JUST (C)", "Just intonation in C", "Pure chords in C", "Every chord in C major is perfectly pure, with no beating at all. Move to a far key and it falls apart.",
@@ -71,7 +71,7 @@ td.p{{color:#9be0b0}} td.m{{color:#f2a0a0}}
 <p>The tables show how far each note is from equal temperament, in cents (a hundredth of a semitone), with A at 0. Green is higher, red is lower.</p>
 <h2>The seven tunings</h2>{tun}
 <h2>The wolf</h2>
-<p>In meantone, play a chord in a near key, like C major: the thirds are pure and still. Then play G♯ and E♭ together: in this table that fifth is more than 40 cents too wide, and it howls. That is the wolf, and it is why musicians moved to well temperaments like Werckmeister's, and later to equal temperament.</p>
+<p>In meantone, play a chord in a near key, like C major: the thirds are pure and still. Then play G♯ and E♭ together: that fifth is about 36 cents wider than a pure fifth, and it howls. That is the wolf, and it is why musicians moved to well temperaments like Werckmeister's, and later to equal temperament.</p>
 <p class="note">Big Screen Classical is free and open source (MIT): <a href="https://aikellogg.com/classical/">aikellogg.com/classical</a> · github.com/pfkellogg/fm1-classical. The tunings play on the FM-1's own sound; in BIG SCREEN sound the computer plays in equal temperament. Unofficial, by Patrick Kellogg, not made by M-VAVE. Support the Patrick Kellogg Foundation for the Performing Arts: ko-fi.com/aikellogg</p>
 </div></body></html>'''
 (OUT / "tunings.html").write_text(html)
