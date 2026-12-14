@@ -25,14 +25,15 @@
 "date": "2026-11-04T02:36:41Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sloop-2.8.5-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sloop-2.8.5-bigscreen.patch",
-"sha256": "dd95e1159db3e95cdc4e90418237f6d2dbf6d66cb27f2e76c5e28a06ef1bd10c",
+"sha256": "329928f23864c507d4996d2e2aac064808b55dec2af4d914a48a0744637d4dda",
 "size": 610076,
 "built_version": "2.8.5",
-"commit": "bac9c05ea7627449405aa10e48da21d75b6c8c56",
+"commit": "2fe644f85cd27cbd99279f9f166d4fb1cd3773bd",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "our Big Screen code"
+"via": "our Big Screen code plus Volume Clamping, our kid-safe volume limit",
+"volume_clamping": true
 },
 {
 "id": "jiant",

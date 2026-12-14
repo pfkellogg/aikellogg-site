@@ -261,6 +261,15 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: Volume Clamping, kids can't blast it</b> (SLOOP 2.8.5 Big Screen build, Dec 14, 2026). Set a top limit
+        and the FM-1 is never louder than that, whoever turns MASTER; it stays on the FM-1 after a power-off. Set it in{" "}
+        <a href={APP}>FM-1 Big Screen 1.3.55</a> (Mac, Windows, Linux) or <a href={ANDROID}>Android 1.6.30</a> with the{" "}
+        <b>Volume clamping</b> menu (OFF, 10% to 95%), or on the FM-1: hold <b>ENV + LFO</b> for a second and turn{" "}
+        <b>MASTER</b>. While it's on, PLAY glows dim red and the app shows a red light. SLOOP is isod89's; Volume
+        Clamping is our addition.{" "}
+        Video: <a href="https://youtu.be/Mkve1UoV2so">Volume Clamping: Kids Can't Blast It</a>.
+      </p>
+      <p className="note">
         <b>New: Macros, one click instead of many presses.</b> In <a href={APP}>FM-1 Big Screen 1.3.54</a> (Mac,
         Windows, Linux), click <b>Macros</b> or press <b>K</b>: a window beside the big screen with 72 one-click jobs for
         SLOOP (tempo, the metronome, mutes and solos, the arpeggiator, key, scale and chords, pattern length, MIDI
