@@ -28,6 +28,21 @@ export default function SpacedRepetition() {
 
       <BuyCard name={NAME} />
 
+      <div className="card">
+        <h2>Try it free first</h2>
+        <p>
+          <b>AIKellogg Repeat Until Learned for LearnDash</b> is the free, simpler version: one LearnDash quiz that keeps
+          asking until every question is answered right, the answers kept on the server. Version 1.0.0, for WordPress 6.2 and
+          up with LearnDash. Copyright © 2026 Patrick Kellogg, free under the GNU GPL (version 2 or later).
+        </p>
+        <p>
+          <a className="btn" href="downloads/aikellogg-repeat-until-learned-for-learndash.zip" download>
+            Download the free plugin (zip, 30 KB)
+          </a>
+        </p>
+        <p className="fine">In WordPress: Plugins, Add New, Upload Plugin, choose the zip, Install Now, then Activate.</p>
+      </div>
+
       <img className="sa-hero" src="img/asr-done.jpg" alt="The end of a quiz: You know all 5! 13 questions asked, 3 of 5 right the first time, next review tomorrow." />
 
       <h2>Why a normal quiz isn't enough</h2>
