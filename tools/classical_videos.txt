@@ -1,0 +1,14 @@
+English|English|n0A4yAGm9Ks|81|Step 4: Algorithm, 7 tunings (and the wolf)
+German|Deutsch|ZmryBuI-gFo|85|Schritt 4: Algorithm, 7 Stimmungen (und der Wolf)
+Irish|Gaeilge|AblzFPac1vY|84|Céim 4: Algorithm, 7 dtiúnadh (agus an mac tíre)
+Polish|Polski|Hvtavbcyzrk|88|Krok 4: Algorithm, 7 strojów (i wilk)
+Japanese|日本語|TqkgoZQGP8U|91|ステップ4: Algorithm、7つの調律（とウルフ）
+Farsi|فارسی|Htn-nW-XxfY|88|قدم ۴: Algorithm، ۷ کوک (و «گرگ»)
+Chinese|中文|1UUCidd-4oU|86|第4步：Algorithm，7种调律（还有狼音）
+Italian|Italiano|6a3V4YfM_Q8|83|Passo 4: Algorithm, 7 temperamenti (e il lupo)
+Portuguese|Português|Mpv2E-qjeRE|90|Passo 4: Algorithm, 7 afinações (e o lobo)
+Dutch|Nederlands|s_Qng1dJzKc|82|Stap 4: Algorithm, 7 stemmingen (en de wolf)
+Russian|Русский|41cCgpfv38o|86|Шаг 4: ALGORITHM, 7 строев (и «волк»)
+Romanian|Română|B2eCN4z9fGI|88|Pasul 4: Algorithm, 7 acordaje (și lupul)
+Spanish|Español|R83UqceyGLI|92|Paso 4: Algorithm, 7 afinaciones (y el lobo)
+French|Français|sG3t1Kqffz0|86|Étape 4 : Algorithm, 7 tempéraments (et le loup)
