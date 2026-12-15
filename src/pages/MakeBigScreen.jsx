@@ -261,6 +261,14 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: the app in 5 more languages</b> (Dec 15, 2026). <a href={APP}>FM-1 Big Screen 1.3.57</a> (Mac, Windows,
+        Linux) and <a href={ANDROID}>Android 1.6.33</a> speak Spanish, Portuguese, French, German and Italian, as well as
+        English. They follow your computer's or tablet's language by themselves. To choose one: on a computer, the{" "}
+        <b>Look</b> menu &gt; <b>Language</b>; on Android, press and hold the look button (Color), then <b>Language</b>.
+        Screen reader labels are translated too; the spoken voice stays English for now. Corrections from native
+        speakers are welcome.
+      </p>
+      <p className="note">
         <b>New: Volume Clamping, kids can't blast it</b> (SLOOP 2.8.5 Big Screen build, Dec 14, 2026). Set a top limit
         and the FM-1 is never louder than that, whoever turns MASTER; it stays on the FM-1 after a power-off. Set it in{" "}
         <a href={APP}>FM-1 Big Screen 1.3.55</a> (Mac, Windows, Linux) or <a href={ANDROID}>Android 1.6.30</a> with the{" "}
