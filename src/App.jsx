@@ -10,6 +10,7 @@ import SecureAnswers from "./pages/SecureAnswers.jsx";
 import SpacedRepetition from "./pages/SpacedRepetition.jsx";
 import SummitGamification from "./pages/SummitGamification.jsx";
 import GatingScoring from "./pages/GatingScoring.jsx";
+import Fm1Knobs from "./pages/Fm1Knobs.jsx";
 import KidsGroups from "./pages/KidsGroups.jsx";
 import EnhancedSurveys from "./pages/EnhancedSurveys.jsx";
 import VideoNotes from "./pages/VideoNotes.jsx";
@@ -110,6 +111,7 @@ export default function App() {
           <Route path="/enhanced-dashboard" element={<EnhancedDashboard />} />
           <Route path="/enhanced-dashboard-for-learndash" element={<Navigate to="/enhanced-dashboard" replace />} />
           <Route path="/h5p-gating-scoring" element={<GatingScoring />} />
+          <Route path="/fm1-knobs" element={<Fm1Knobs />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
           <Route path="*" element={<Home />} />

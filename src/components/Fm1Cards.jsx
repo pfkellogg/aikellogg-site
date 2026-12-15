@@ -20,6 +20,10 @@ export default function Fm1Cards() {
           <h2>🏆 The FMMY Awards · Simply The Best</h2>
           <p>Announcing the FMMY Awards: vote for the best FM-1 piano, or enter your own sound. Then hear the best sounds by category, drag your favorites into SLOOP's four slots while the FM-1's memory fills, then put them on your FM-1 with one click. Pianos (AIK GRAND, Erik37, GRAIN PIANO, Clair Piano, Melodee's CZ piano), electric pianos, Mellotron tapes, winds and brass, and more.</p>
         </Link>
+        <Link to="/fm1-knobs" className="card">
+          <h2>🎛️ NEW: FM-1 Knobs for Live</h2>
+          <p>Big dials in Live turn the FM-1's real knobs, and your moves record as automation. $15 once.</p>
+        </Link>
         <Link to="/play" className="card">
           <h2>Play with your FM-1</h2>
           <p>Plug in your FM-1 and play 25 sounds right in your browser, nothing to install, one at a time or layered: a grand piano and 24 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, triangle, Tibetan bells and five FM sounds (an FM electric piano, tubular bells, a glass choir, crystal strings and a glass harmonica).</p>
