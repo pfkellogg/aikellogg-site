@@ -23,6 +23,8 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   `/viewer-for-h5p`, `/mark-complete-gate`, `/certificate-verifier`, `/secure-answers-for-h5p`,
   `/adaptive-spaced-repetition` (= `/spaced-repetition`), `/h5p-gating-scoring`, `/kids-groups` (= `/kids-groups-for-learndash`), `/enhanced-surveys` (= `/enhanced-surveys-for-learndash`), `/video-notes` (= `/video-notes-for-learndash`), `/enhanced-dashboard` (= `/enhanced-dashboard-for-learndash`). Premium pages share `src/components/BuyCard.jsx` ($129 a year per site).
   Paid plugins ($129/yr) are bought on Ko-fi (ko-fi.com/aikellogg); every purchase supports the Foundation.
+- `/fm1-knobs` (`src/pages/Fm1Knobs.jsx`): FM-1 Knobs for Live, a paid Max for Live device ($15 once, Ko-fi, the device is emailed;
+  private repo pfkellogg/fm1-knobs-live). `BuyCard` takes `price`, `per` and `what` for it.
 - `/ratings` (`?item=` for one thing): ratings and comments, stored by the Worker at dl.aikellogg.com
   (private repo pfkellogg/bigscreen-dl-counter).
 
