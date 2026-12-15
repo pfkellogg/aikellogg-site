@@ -13,6 +13,7 @@ import GatingScoring from "./pages/GatingScoring.jsx";
 import Fm1Knobs from "./pages/Fm1Knobs.jsx";
 import Fm1KnobsFl from "./pages/Fm1KnobsFl.jsx";
 import Fm1KnobsGb from "./pages/Fm1KnobsGb.jsx";
+import SampleMaker from "./pages/SampleMaker.jsx";
 import KidsGroups from "./pages/KidsGroups.jsx";
 import EnhancedSurveys from "./pages/EnhancedSurveys.jsx";
 import VideoNotes from "./pages/VideoNotes.jsx";
@@ -116,6 +117,7 @@ export default function App() {
           <Route path="/fm1-knobs" element={<Fm1Knobs />} />
           <Route path="/fm1-knobs-fl" element={<Fm1KnobsFl />} />
           <Route path="/fm1-knobs-gb" element={<Fm1KnobsGb />} />
+          <Route path="/sample-maker" element={<SampleMaker />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
           <Route path="*" element={<Home />} />

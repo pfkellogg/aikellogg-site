@@ -523,3 +523,31 @@ h2.section { margin-top: 36px; }
 
 /* a brand-new card: gold edge */
 .card-new { border: 2px solid #e8c46a; box-shadow: 0 0 24px rgba(232, 196, 106, .25); }
+
+/* Sample Maker */
+.smk .btn { font: inherit; font-weight: 800; font-size: 1.05rem; padding: 12px 18px; border-radius: 12px; border: 0; background: var(--gold); color: #000; cursor: pointer; }
+.smk .btn:disabled { opacity: .45; cursor: default; }
+.smk label.btn { display: inline-block; }
+.smk-rec { background: #f05a5a !important; color: #fff !important; }
+.smk-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.smk select, .smk input:not([type]) { font: inherit; font-size: 1.05rem; padding: 6px 8px; border-radius: 8px; background: #1d1d28; color: #fff; border: 1px solid #3a3a50; }
+.smk-small { color: var(--dim); }
+.smk-msg { font-size: 1.1rem; color: #fff; background: #1d1d28; padding: 10px 14px; border-radius: 10px; }
+.smk-wave { width: 100%; height: 140px; border-radius: 10px; display: block; margin: 8px 0; }
+.smk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 24px; font-size: 1.1rem; }
+.smk-grid input[type=range] { width: 60%; vertical-align: middle; }
+.smk-ok { color: #4ade80; font-size: 1.15rem; font-weight: 700; }
+.smk-warn { color: #ffb347; font-size: 1.15rem; font-weight: 700; }
+.smk-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-top: 10px; }
+.smk-tier { background: #12121a; border: 2px solid #2a3242; border-radius: 16px; padding: 4px 18px 18px; }
+.smk-tier h2 { margin-top: 14px; }
+.smk-keys { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 2px; margin: 8px 0 14px; }
+.smk-keys button { min-width: 0; padding-left: 0; padding-right: 0; font-size: .68rem; height: 92px; border-radius: 0 0 8px 8px; border: 0; background: #f4f4f4; color: #000; font: inherit; font-weight: 800;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; cursor: pointer; touch-action: none; }
+.smk-keys button.blk { background: #222; color: #fff; height: 64px; }
+.smk-keys button:active { background: var(--gold); color: #000; }
+.smk-keys button small { font-size: .7rem; opacity: .6; }
+.smk-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; }
+.smk-slots button { font: inherit; font-weight: 800; padding: 10px 6px; border-radius: 10px; border: 2px solid #3a3a50; background: #1d1d28; color: #fff; cursor: pointer; display: flex; flex-direction: column; }
+.smk-slots button.on { border-color: var(--gold); background: #2a2a1a; }
+.smk-slots small { font-weight: 400; color: var(--dim); }

@@ -28,6 +28,10 @@ export default function Fm1Cards() {
           <h2>🎛️ NEW: FM-1 Knobs for FL Studio</h2>
           <p>Eight dials in FL Studio turn the FM-1's real knobs, and your moves record as automation. $15 once.</p>
         </Link>
+        <Link to="/sample-maker" className="card">
+          <h2>🎙️ NEW: Sample Maker</h2>
+          <p>Make your own FM-1 sound: record it, drop in a file, or start from our Mellotron flute. Short sounds go right into the FM-1 (SLOOP); long ones play at full quality on FM-1 Big Screen. Free.</p>
+        </Link>
         <Link to="/fm1-knobs-gb" className="card">
           <h2>🎛️ NEW: FM-1 Knobs for GarageBand</h2>
           <p>A Mac plug-in: eight dials in GarageBand turn the FM-1's real knobs, and its automation plays them back. $15 once.</p>
