@@ -31,11 +31,19 @@ export async function connect() {
       const w = waiting; waiting = null; w.resolve(Array.from(d.slice(5, d.length - 1)));
     }
   };
-  const req = (cmd, args) => new Promise((resolve, reject) => {
-    waiting = { cmd, resolve };
+  const req1 = (cmd, args, ms) => new Promise((resolve, reject) => {
+    const w = { cmd, resolve };
+    waiting = w;
     out.send([0xf0, 0x7d, 0x46, 0x4c, cmd, ...args, 0xf7]);
-    setTimeout(() => { if (waiting && waiting.cmd === cmd) { waiting = null; reject(new Error("The FM-1 did not answer: is it running SLOOP?")); } }, 4000);
+    setTimeout(() => { if (waiting === w) { waiting = null; reject(new Error("The FM-1 did not answer: is it running SLOOP?")); } }, ms);
   });
+  // An answer can get lost when another program (FM-1 Big Screen) talks to the FM-1 at the same time: ask again.
+  // Every request here is safe to repeat (a write puts the same bytes at the same place).
+  const req = async (cmd, args, tries = 4) => {
+    for (let n = 1; ; n++) {
+      try { return await req1(cmd, args, n === 1 ? 2500 : 1500); } catch (e) { if (n >= tries) throw e; }
+    }
+  };
   return { name: out.name, req };
 }
 
