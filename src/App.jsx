@@ -73,6 +73,7 @@ export default function App() {
           <Route path="/gobble" element={<GoTo href="/gobble/" />} />
           <Route path="/classical" element={<GoTo href="/classical/" />} />
           <Route path="/birds" element={<GoTo href="/birds/" />} />
+          <Route path="/deep-light" element={<GoTo href="/deep-light/" />} />
           <Route path="/grand-piano" element={<GoTo href="/grand-piano/" />} />
           <Route path="/play" element={<Play />} />
           <Route path="/simply-the-best" element={<SimplyTheBest />} />

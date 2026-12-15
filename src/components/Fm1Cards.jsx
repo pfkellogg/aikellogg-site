@@ -24,6 +24,10 @@ export default function Fm1Cards() {
           <h2>Play with your FM-1</h2>
           <p>Plug in your FM-1 and play 25 sounds right in your browser, nothing to install, one at a time or layered: a grand piano and 24 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, triangle, Tibetan bells and five FM sounds (an FM electric piano, tubular bells, a glass choir, crystal strings and a glass harmonica).</p>
         </Link>
+        <a className="card" href="/deep-light/">
+          <h2>🦑 BIG SCREEN DEEP LIGHT</h2>
+          <p>New and free: 19 real deep-sea light displays on the FM-1, from Edith Widder's research and others. Each key is a creature: its lights glow on a ring timed to the real animal, the screen pulses, and it plays its song. Squids, jellies, glowing plankton and the sea firefly's courtship code, with a quiz and spoken info pages.</p>
+        </a>
         <a className="card" href="/birds/">
           <h2>🐦 BIG SCREEN Birds of the World</h2>
           <p>A preview: 27 of the world's most beautiful bird songs on the FM-1, ranked from the most exotic, each traced from a real recording. Hear the real song and the FM-1's side by side, with what a birdwatcher wants to know.</p>
