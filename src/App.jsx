@@ -33,6 +33,7 @@ import Dashboard from "./pages/Dashboard.jsx";
 import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
 import Ratings from "./pages/Ratings.jsx";
+import ScreenProtocols from "./pages/ScreenProtocols.jsx";
 import Contact from "./components/Contact.jsx";
 
 // A static page outside the React app (public/...): go there.
@@ -52,6 +53,7 @@ export default function App() {
           <NavLink to="/dashboard">Dashboard</NavLink>
           <NavLink to="/guide/1">Guide</NavLink>
           <NavLink to="/fix-your-firmware">Fix your firmware</NavLink>
+          <NavLink to="/screen-protocols">3 Ways Out</NavLink>
           <NavLink to="/squeeze">FM-1 Squeeze</NavLink>
           <NavLink to="/fmmy">FMMYs</NavLink>
           <NavLink to="/play">Play</NavLink>
@@ -69,6 +71,8 @@ export default function App() {
           <Route path="/make-big-screen" element={<MakeBigScreen />} />
           <Route path="/bigscreen-fws" element={<MakeBigScreen />} />
           <Route path="/fix-your-firmware" element={<FixYourFirmware />} />
+          <Route path="/screen-protocols" element={<ScreenProtocols />} />
+          <Route path="/three-ways-out" element={<ScreenProtocols />} />
           <Route path="/squeeze" element={<Shrink />} />
           <Route path="/shrink" element={<Shrink />} />
           <Route path="/lend-fm1" element={<LendFm1 />} />
