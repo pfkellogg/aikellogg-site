@@ -27,7 +27,7 @@ const PROTOCOLS = [
   {
     k: "v2", n: 3, name: "Big Screen v2", by: "David Konsumer (bigscreen.h)", lic: "MIT",
     msg: "F0 7D 'B' 'S' … changed tiles … F7",
-    points: ["One small C file, no malloc, nothing but stdint.h", "Cuts the screen into tiles and keeps a tiny checksum of each",
+    points: ["Built on top of our v1, and his code credits us by name", "One small C file, no malloc, nothing but stdint.h", "Cuts the screen into tiles and keeps a tiny checksum of each",
       "Sends only the tiles that changed, compressed", "Falls back to v1 for viewers that only know v1"],
     link: ["bigscreen.h", "https://github.com/konsumer/foma/tree/main/bigscreen"],
   },
@@ -100,6 +100,12 @@ export default function ScreenProtocols() {
           </div>
         ))}
       </div>
+
+      <p className="sp-note">
+        <b>One idea grows into a better one.</b> David built Big Screen v2 on top of our v1, and his code credits it by name:
+        "version 1 (pfkellogg's screen_mirror)". That's the best part of an open community. We share something, someone takes it
+        further, and every FM-1 player gets a better big screen. Thank you, David.
+      </p>
 
       <h2>About the licenses</h2>
       <p>
@@ -199,6 +205,7 @@ const CSS = `
 .sp-by{color:var(--c);margin:.2em 0 .6em}
 .sp-msg{display:block;font-size:.85em;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.25);overflow-wrap:anywhere}
 .sp-lic{background:var(--c);color:#0a101e;border-radius:999px;padding:2px 12px;font-weight:700;margin-right:8px}
+.sp-note{border-left:5px solid #ff5ccd;background:rgba(255,92,205,.08);padding:12px 16px;border-radius:10px;margin:1.2em 0}
 .sp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .sp-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:1em 0}
 .sp-g{border:3px solid var(--c);border-radius:16px;padding:12px;background:transparent;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit}
