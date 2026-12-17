@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
-const VIDEO = ""; // YouTube id, once the video is public
+const VIDEO = "5azxltD_0FU"; // "Three Ways Out" on YouTube (2026-12-17)
 
 const C = { v1: "#ffce28", fb: "#3cd6ff", v2: "#ff5ccd", sq: "#ff9628", no: "#96a2ba" };
 
