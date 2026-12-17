@@ -34,13 +34,13 @@ export class Grand {
     const [hdr, data] = await Promise.all([fetch("aik-grand.hdr"), fetch("aik-grand.bin")].map((p) => p.then((r) => r.arrayBuffer())));
     const h = new DataView(hdr), bytes = new Uint8Array(data);
     const count = h.getUint8(6);
-    const rate = 22050;
     this.out = this.ctx.createGain();
     this.out.gain.value = 0.9;
     this.out.connect(this.ctx.destination);
     for (let k = 0; k < count; k++) {
       const o = 32 + 28 * k;
       const off = h.getUint32(o, true), n = h.getUint32(o + 4, true), ls = h.getUint32(o + 8, true), le = h.getUint32(o + 12, true);
+      const rate = Math.round(h.getUint32(o + 16, true) / 65536 * 44100);   // each note its own rate (low notes lower, so longer)
       const root = h.getInt16(o + 20, true) / 16, lo = h.getUint8(o + 25), hi = h.getUint8(o + 26);
       const pcm = decode(bytes.subarray(off), n);
       const buf = this.ctx.createBuffer(1, n, rate);
