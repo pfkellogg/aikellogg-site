@@ -261,6 +261,13 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: your keyboard's own controls beside the FM-1's screen</b> (Dec 16, 2026). In{" "}
+        <a href={APP}>FM-1 Big Screen 1.3.59</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.35</a>, plug in
+        an <b>Arturia MiniLab 3</b> and it's found by itself: its knobs and sliders show on the left and, in big letters
+        on the right, what you touched and its value. An <b>M-Audio Keystation</b> shows its volume, pitch and mod, with
+        Stop, Play and Rec for the FM-1. You can drag or touch them too, and the FM-1's screen stays the same size.
+      </p>
+      <p className="note">
         <b>New: the app in 5 more languages</b> (Dec 15, 2026). <a href={APP}>FM-1 Big Screen 1.3.57</a> (Mac, Windows,
         Linux) and <a href={ANDROID}>Android 1.6.33</a> speak Spanish, Portuguese, French, German and Italian, as well as
         English. They follow your computer's or tablet's language by themselves. To choose one: on a computer, the{" "}
