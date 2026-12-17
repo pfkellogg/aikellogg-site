@@ -37,6 +37,7 @@ const OTHERS = [
   ["TRAPSTATION OS", "its own mirror, for its own box (BBL JAM BOX)"],
   ["FNTSMG-1", "its own, inside its web app, Estación"],
   ["SHRUB touch screen", "Jordan Hindo is building it; the protocol isn't published yet"],
+  ["RemoteFM1", "by Michael P Jones: a fourth screen protocol that runs the other way. The app draws the screen and sends it INTO the FM-1, as tiles (on its own, RemoteFM1 can use the fm1-base mirror to send its screen out)"],
 ];
 
 function group(fw) {
@@ -136,7 +137,7 @@ export default function ScreenProtocols() {
 
       <h2>More than three? Yes, a few</h2>
       <ul>{OTHERS.map(([n, t]) => <li key={n}><b>{n}</b>: {t}</li>)}</ul>
-      <p className="status">FM-1 Big Screen doesn't speak these yet.</p>
+      <p className="status">FM-1 Big Screen doesn't show these yet.</p>
 
       <h2>Every firmware, in its group</h2>
       {data === null && <p className="status">Loading the list…</p>}
@@ -187,6 +188,10 @@ export default function ScreenProtocols() {
         The full how-to is in the <a href="https://youtu.be/En7lYeFrhkk">Best Practice Guide</a> video and on{" "}
         <Link to="/fix-your-firmware">Fix your firmware</Link>, where you can also send us your firmware to check.
       </p>
+      <div className="sp-light">
+        <b>Lights on.</b> For years every firmware hid its screen in the dark. Now the protocols are out in the open:
+        shared, credited and free to build on. We are now, officially, leaving the dark ages, into the light of FM-1 protocols.
+      </div>
       <p className="status">
         Thank you: Charles Vestal (fm1-base), David Konsumer (Big Screen v2), The Firmware Hub (catalog, CC BY 4.0) and every
         firmware author.
@@ -206,6 +211,7 @@ const CSS = `
 .sp-msg{display:block;font-size:.85em;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.25);overflow-wrap:anywhere}
 .sp-lic{background:var(--c);color:#0a101e;border-radius:999px;padding:2px 12px;font-weight:700;margin-right:8px}
 .sp-note{border-left:5px solid #ff5ccd;background:rgba(255,92,205,.08);padding:12px 16px;border-radius:10px;margin:1.2em 0}
+.sp-light{margin:1.6em 0;padding:18px 22px;border-radius:16px;color:#2a1e06;background:radial-gradient(circle at 50% 0%,#fff6d8,#ffd76a 70%,#ffc23a);box-shadow:0 0 60px rgba(255,214,110,.45);font-size:1.1em}
 .sp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .sp-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:1em 0}
 .sp-g{border:3px solid var(--c);border-radius:16px;padding:12px;background:transparent;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit}
