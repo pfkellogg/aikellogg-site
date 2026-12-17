@@ -262,12 +262,12 @@ export default function MakeBigScreen() {
       </p>
       <p className="note">
         <b>New: your keyboard's own controls beside the FM-1's screen</b> (Dec 16, 2026). In{" "}
-        <a href={APP}>FM-1 Big Screen 1.3.59</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.36</a>, plug in
+        <a href={APP}>FM-1 Big Screen 1.3.59</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.37</a>, plug in
         an <b>Arturia MiniLab 3</b> and it's found by itself: its knobs and sliders show on the left and, in big letters
         on the right, what you touched and its value. An <b>M-Audio Keystation</b> shows its volume, pitch and mod, with
         Stop, Play and Rec for the FM-1. You can drag or touch them too, and the FM-1's screen stays the same size.{" "}
-        <a href="https://youtu.be/t82dDfEfYfU">Watch the video</a>. On Android, 1.6.36 also makes <b>Smooth</b> keep up
-        while you turn a knob: if you had turned it off, try it on again.
+        <a href="https://youtu.be/t82dDfEfYfU">Watch the video</a>. On Android, <b>Smooth</b> now keeps up while you
+        turn a knob (1.6.36) and on busy, moving screens like DARK-1's (1.6.37): if you had turned it off, try it on again.
       </p>
       <p className="note">
         <b>New: the app in 5 more languages</b> (Dec 15, 2026). <a href={APP}>FM-1 Big Screen 1.3.57</a> (Mac, Windows,
