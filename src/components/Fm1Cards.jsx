@@ -15,7 +15,7 @@ export default function Fm1Cards() {
     <>
         <a className="card card-new" href={`https://youtu.be/${FEATURES_VIDEO}`}>
           <h2>🎹 NEW VIDEO: FM-1 Big Screen - Features</h2>
-          <p>Each keyboard plays its own FM-1 track. Sounds from the app, like the sitar. And Ableton Live, FL Studio and GarageBand playing the FM-1 track by track, with FM-1 Knobs. Watch it.</p>
+          <p>Each keyboard plays its own FM-1 track. Sounds from the app, like the sitar. And Ableton Live, FL Studio and GarageBand playing the FM-1 track by track, with FM-1 Knobs. Watch it (also in Español, Deutsch and 日本語 on the channel).</p>
         </a>
         <a className="card" href={`https://youtu.be/${ROADEE_VIDEO}`}>
           <h2>🎸 NEW: the FM-1 Roadee</h2>
