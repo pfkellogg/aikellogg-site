@@ -262,9 +262,10 @@ export default function MakeBigScreen() {
       </p>
       <p className="note">
         <b>New: Shimmer, the cinematic sound out of the box</b> (Dec 18, 2026). In{" "}
-        <a href={APP}>FM-1 Big Screen 1.3.65</a> (Mac, Windows, Linux), the <b>Shimmer</b> button puts the FM-1's sound
+        <a href={APP}>FM-1 Big Screen 1.3.66</a> (Mac, Windows, Linux), the <b>Shimmer</b> button puts the FM-1's sound
         in a big, glowing space with any firmware and nothing to buy: a reverb whose tail climbs an octave, and echoes
         that bounce left and right. It's the "Blade Runner" sound players make in a music program with two paid plug-ins.
+        Thanks to Noob Tones, whose Blade Runner video on the FM-1 inspired it. Its sliders stay until you click Buttons (1.3.66).
       </p>
       <p className="note">
         <b>New: the Keystation's own buttons work the FM-1</b> (Dec 18, 2026). In{" "}
