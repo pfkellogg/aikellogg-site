@@ -261,6 +261,14 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: the Keystation's own buttons work the FM-1</b> (Dec 18, 2026). In{" "}
+        <a href={APP}>FM-1 Big Screen 1.3.64</a> (Mac, Windows, Linux), a Keystation 49 MK3's buttons do something on
+        the FM-1, not only light up on screen: Play, Stop and Rec; Up and Down turn SELECT; Left and Right pick the sound
+        before or after; the middle button presses SEL. The app also finds the FM-1 every time it opens (1.3.63, and
+        iPad and iPhone 1.1.1). And the new way the screen goes out is on video:{" "}
+        <a href="https://youtu.be/wbFrQYOAYTk">FM-1 Big Screen - The New Way</a>.
+      </p>
+      <p className="note">
         <b>New: each keyboard plays its own sound</b> (Dec 18, 2026). In{" "}
         <a href={APP}>FM-1 Big Screen 1.3.62</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.40</a>, each
         keyboard picks the FM-1 track it plays (1, 2, 3 or drums) or the app's own sound, like the sitar. Your music
