@@ -27,11 +27,11 @@ export default function Fm1Cards() {
         </Link>
         <Link to="/fm1-knobs" className="card">
           <h2>🎛️ NEW: FM-1 Knobs for Live</h2>
-          <p>Big dials in Live turn the FM-1's real knobs, and your moves record as automation. $15 once.</p>
+          <p>Big dials in Live turn the FM-1's real knobs, and your moves record as automation. Free with FM-1 Big Screen (was $15).</p>
         </Link>
         <Link to="/fm1-knobs-fl" className="card">
           <h2>🎛️ NEW: FM-1 Knobs for FL Studio</h2>
-          <p>Eight dials in FL Studio turn the FM-1's real knobs, and your moves record as automation. $15 once.</p>
+          <p>Eight dials in FL Studio turn the FM-1's real knobs, and your moves record as automation. Free with FM-1 Big Screen (was $15).</p>
         </Link>
         <Link to="/sample-maker" className="card">
           <h2>🎙️ NEW: Sample Maker</h2>
@@ -39,7 +39,7 @@ export default function Fm1Cards() {
         </Link>
         <Link to="/fm1-knobs-gb" className="card">
           <h2>🎛️ NEW: FM-1 Knobs for GarageBand</h2>
-          <p>A Mac plug-in: eight dials in GarageBand turn the FM-1's real knobs, and its automation plays them back. $15 once.</p>
+          <p>A Mac plug-in: eight dials in GarageBand turn the FM-1's real knobs, and its automation plays them back. Free with FM-1 Big Screen (was $15).</p>
         </Link>
         <Link to="/play" className="card">
           <h2>Play with your FM-1</h2>

@@ -1,10 +1,8 @@
-// Fm1Knobs.jsx: the page of FM-1 Knobs for Live, a paid Max for Live device ($15 once) that turns the M-VAVE FM-1's own knobs
-// from Ableton Live. Every purchase goes to the Foundation (through its Ko-fi page).
+// Fm1Knobs.jsx: the page of FM-1 Knobs for Live, Max for Live device, free with FM-1 Big Screen (was $15 once), that turns the M-VAVE FM-1's own knobs
+// from Ableton Live.
 import { Link } from "react-router-dom";
-import BuyCard from "../components/BuyCard.jsx";
+import FreeKnobsCard from "../components/FreeKnobsCard.jsx";
 
-const NAME = "FM-1 Knobs for Live";
-const WHAT = "The device and its updates come to your email. Use it on all your own computers.";
 
 export default function Fm1Knobs() {
   return (
@@ -18,7 +16,7 @@ export default function Fm1Knobs() {
         by itself, the same every time.
       </p>
 
-      <BuyCard name={NAME} price="$15" per="once" what={WHAT} />
+      <FreeKnobsCard />
 
       <h2>What it does</h2>
       <div className="sa-steps">
@@ -63,7 +61,7 @@ export default function Fm1Knobs() {
         <li>Leave Protocol on Both: it works with every Big Screen firmware.</li>
       </ol>
 
-      <BuyCard name={NAME} price="$15" per="once" what={WHAT} compact />
+      <FreeKnobsCard compact />
 
       <p className="fine">
         Copyright © 2026 Patrick Kellogg. FM-1 Knobs for Live is not RemoteFM1, the free project that runs FM-1 firmware on a computer. M-VAVE and FM-1 are trademarks of their owner; Ableton, Live and Max for Live are

@@ -261,6 +261,13 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: each keyboard plays its own sound</b> (Dec 18, 2026). In{" "}
+        <a href={APP}>FM-1 Big Screen 1.3.62</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.40</a>, each
+        keyboard picks the FM-1 track it plays (1, 2, 3 or drums) or the app's own sound, like the sitar. Your music
+        program can play the FM-1 track by track, and <b>FM-1 Knobs is now free</b> with Big Screen (it was $15).{" "}
+        <a href="https://youtu.be/xZdgauVCSk4">Watch it</a>.
+      </p>
+      <p className="note">
         <b>New: your keyboard's own controls beside the FM-1's screen</b> (Dec 16, 2026). In{" "}
         <a href={APP}>FM-1 Big Screen 1.3.59</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.37</a>, plug in
         an <b>Arturia MiniLab 3</b> and it's found by itself: its knobs and sliders show on the left and, in big letters

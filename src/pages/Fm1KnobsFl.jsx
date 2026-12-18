@@ -1,10 +1,8 @@
-// Fm1KnobsFl.jsx: the page of FM-1 Knobs for FL Studio, a paid FL Studio MIDI script ($15 once) that turns the M-VAVE FM-1's
-// own knobs from FL Studio's MIDI Out dials. Every purchase goes to the Foundation (through its Ko-fi page).
+// Fm1KnobsFl.jsx: the page of FM-1 Knobs for FL Studio, FL Studio MIDI script, free with FM-1 Big Screen (was $15 once), that turns the M-VAVE FM-1's
+// own knobs from FL Studio's MIDI Out dials.
 import { Link } from "react-router-dom";
-import BuyCard from "../components/BuyCard.jsx";
+import FreeKnobsCard from "../components/FreeKnobsCard.jsx";
 
-const NAME = "FM-1 Knobs for FL Studio";
-const WHAT = "The script, the ready-made dials and their updates come to your email. Use them on all your own computers.";
 
 export default function Fm1KnobsFl() {
   return (
@@ -18,7 +16,7 @@ export default function Fm1KnobsFl() {
         back by itself.
       </p>
 
-      <BuyCard name={NAME} price="$15" per="once" what={WHAT} />
+      <FreeKnobsCard />
 
       <h2>What it does</h2>
       <div className="sa-steps">
@@ -78,7 +76,7 @@ export default function Fm1KnobsFl() {
         Using Ableton Live? There is <Link to="/fm1-knobs">FM-1 Knobs for Live</Link>.
       </p>
 
-      <BuyCard name={NAME} price="$15" per="once" what={WHAT} compact />
+      <FreeKnobsCard compact />
 
       <p className="fine">
         Copyright © 2026 Patrick Kellogg. M-VAVE and FM-1 are trademarks of their owner; FL Studio is a trademark of

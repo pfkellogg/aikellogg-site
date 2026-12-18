@@ -1,10 +1,8 @@
-// Fm1KnobsGb.jsx: the page of FM-1 Knobs for GarageBand, a paid Audio Unit plug-in ($15 once) whose eight dials turn the
-// M-VAVE FM-1's own knobs from GarageBand. Every purchase goes to the Foundation (through its Ko-fi page).
+// Fm1KnobsGb.jsx: the page of FM-1 Knobs for GarageBand, Audio Unit plug-in, free with FM-1 Big Screen (was $15 once), whose eight dials turn the
+// M-VAVE FM-1's own knobs from GarageBand.
 import { Link } from "react-router-dom";
-import BuyCard from "../components/BuyCard.jsx";
+import FreeKnobsCard from "../components/FreeKnobsCard.jsx";
 
-const NAME = "FM-1 Knobs for GarageBand";
-const WHAT = "The installer and its updates come to your email. Use it on all your own Macs.";
 
 export default function Fm1KnobsGb() {
   return (
@@ -18,7 +16,7 @@ export default function Fm1KnobsGb() {
         the FM-1 follows by itself.
       </p>
 
-      <BuyCard name={NAME} price="$15" per="once" what={WHAT} />
+      <FreeKnobsCard />
 
       <h2>What it does</h2>
       <div className="sa-steps">
@@ -82,7 +80,7 @@ export default function Fm1KnobsGb() {
         <Link to="/fm1-knobs-fl">FM-1 Knobs for FL Studio</Link>.
       </p>
 
-      <BuyCard name={NAME} price="$15" per="once" what={WHAT} compact />
+      <FreeKnobsCard compact />
 
       <p className="fine">
         Copyright © 2026 Patrick Kellogg. M-VAVE and FM-1 are trademarks of their owner; GarageBand, Logic Pro and Mac are
