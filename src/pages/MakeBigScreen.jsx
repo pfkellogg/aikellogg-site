@@ -429,7 +429,7 @@ export default function MakeBigScreen() {
             <span className="status">{link}</span>
           </p>
           <p>
-            By <a href={`https://github.com/${fw.repo}`}>{fw.author}</a> · {fw.lic || "license: see its repository"} ·{" "}
+            By <a href={fw.repo ? `https://github.com/${fw.repo}` : fw.home || fw.install}>{fw.author}</a> · {fw.lic || "license: see its repository"} ·{" "}
             {fw.kind}
           </p>
           <p className="status">{fw.what}</p>
@@ -457,12 +457,17 @@ export default function MakeBigScreen() {
                   {fw.why.includes("fm1-base") ? ", with the spyglass, Big Knobs and Key Lights." : ", with the spyglass."}</b>
                   {!fw.why.includes("fm1-base") && <> (Big Knobs and Key Lights need the firmware's help, and this
                   release doesn't have it yet.)</>} There's nothing to
-                  make: download the author's own file, straight from The Firmware Hub.</>}
+                  make: {fw.install ? <>install it from {fw.author}'s own page.</> : <>download the author's own file, straight from The Firmware Hub.</>}</>}
             </p>
           )}
           {fw.state === "already" && fw.hub_pkg && !fw.why.startsWith("Has ") && (
             <div className="row">
               <a className="btn" href={fw.hub_pkg} download onClick={() => countDownload(fw.id, counted)}>⬇ Download {fw.name} {fw.version} (the author's own)</a>
+            </div>
+          )}
+          {fw.state === "already" && !fw.hub_pkg && fw.install && (
+            <div className="row">
+              <a className="btn" href={fw.install} target="_blank" rel="noopener" onClick={() => countDownload(fw.id, counted)}>⬇ Install {fw.name} {fw.version} from {fw.author}'s page</a>
             </div>
           )}
           {fw.state === "unavailable" && (

@@ -7305,6 +7305,8 @@
 ],
 "parent": "fm1-base",
 "date": "2026-11-22",
+"install": "https://j0kerpack.github.io/InfeKt-FM1/install.html",
+"home": null,
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.patch",
 "sha256": "77bd523979e329e36361aee31d055f915930904bb2c207f88a4d7e6e9d230b90",
@@ -9442,6 +9444,30 @@
 ],
 "parent": "fm1-base",
 "date": "2026-11-14T21:04:36Z"
+},
+{
+"id": "bangbang",
+"name": "BANG BANG",
+"author": "DanZai",
+"repo": "",
+"version": "1.2.1",
+"lic": "GPL-3.0-only",
+"kind": "groove",
+"what": "An auto-jamming groovebox: press PLAY and it plays drum and bass, techno and more by itself, with a full sequencer, your own styles fed back into Auto, song codes and QR sharing, and an online Studio. Version 1.2 added its own screen mirror (fm1-base's).",
+"state": "already",
+"why": "Already big, with Charles Vestal's fm1-base mirror on",
+"hub_pkg": null,
+"hub_sha256": null,
+"card": null,
+"installs": 0,
+"chip": null,
+"kinds": [
+"groove"
+],
+"parent": "Felucca",
+"date": "2026-12-04",
+"install": "https://danzaimusic.com/firmware/bangbang/install/",
+"home": "https://danzaimusic.com/firmware/bangbang/"
 },
 {
 "id": "chordcompanion",
@@ -14067,7 +14093,7 @@
 "counts": {
 "built": 241,
 "squeeze": 17,
-"already": 53,
+"already": 54,
 "unavailable": 205
 }
 }
