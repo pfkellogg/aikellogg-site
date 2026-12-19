@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import Video from "../components/Video.jsx";
 
 const MAC = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
-const ANDROID = "https://github.com/pfkellogg/fm1-mirror-spyglass-android/releases/latest";
+const ANDROID = "https://github.com/pfkellogg/fm1-big-screen-android/releases/latest";
 const EMU = "https://joakimeriksson.github.io/fm1-emu/";
 const VIDEO = "nPMg6kCL4t4";
 const SHUTTLE_VIDEO = "mReQ0qHMnH4";

@@ -16,7 +16,7 @@ function countDownload(id, done) {
     .then((r) => r.json()).then((j) => j && typeof j.n === "number" && done && done(id, j.n)).catch(() => {});
 }
 const APP = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
-const ANDROID = "https://github.com/pfkellogg/fm1-mirror-spyglass-android/releases/latest";
+const ANDROID = "https://github.com/pfkellogg/fm1-big-screen-android/releases/latest";
 const FM1LIVE = "https://apps.apple.com/app/fm-1-live/id6836087409";
 const MFLASHER = "https://github.com/jvitkauskas/m-flasher/releases/latest";
 const HUB = "https://thefirmwarehub.com";

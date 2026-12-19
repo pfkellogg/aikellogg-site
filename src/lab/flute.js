@@ -1,5 +1,5 @@
 // flute.js: the Mellotron flute, made from scratch: the v7 recipe of FM-1 Big Screen's Mellotron
-// (tools/make_mellotron_flute.py in pfkellogg/fm1-mirror-spyglass-android), every number a setting.
+// (tools/make_mellotron_flute.py in pfkellogg/fm1-big-screen-android), every number a setting.
 // makeNote(settings, midi) -> Float32Array, 8 s at 44.1 kHz, one tape strip. Pure: the same settings always give the
 // same strip (seeded randomness), so a settings code is a whole flute.
 

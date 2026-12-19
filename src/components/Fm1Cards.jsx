@@ -89,7 +89,7 @@ export default function Fm1Cards() {
           <h2>FM-1 Big Screen</h2>
           <p>The FM-1's screen, big, on Mac, Windows and Linux: Big Knobs, Key Lights, the spyglass and the Mellotron.</p>
         </a>
-        <a className="card" href="https://github.com/pfkellogg/fm1-mirror-spyglass-android">
+        <a className="card" href="https://github.com/pfkellogg/fm1-big-screen-android">
           <h2>FM-1 Big Screen for Android</h2>
           <p>Tablets, phones and Fire TV: the big screen, Big Knobs, Key Lights, the spyglass, the piano and the Mellotron.</p>
         </a>

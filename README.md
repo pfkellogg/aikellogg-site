@@ -5,7 +5,7 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
 
 - `npm run dev`: work on it locally; `npm run build`: the site in `dist/`.
 - Every push to `main` publishes it on GitHub Pages at https://aikellogg.com (`.github/workflows/deploy.yml`).
-- The flute's engine: `src/lab/flute.js` (the v7 recipe of pfkellogg/fm1-mirror-spyglass-android's
+- The flute's engine: `src/lab/flute.js` (the v7 recipe of pfkellogg/fm1-big-screen-android's
   `tools/make_mellotron_flute.py`).
 
 ## Pages (each has a direct link, aikellogg.com/#/<path>)
