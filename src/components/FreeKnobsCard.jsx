@@ -1,6 +1,6 @@
 // FreeKnobsCard.jsx: the green download card of FM-1 Knobs, free with FM-1 Big Screen since 2026-12-18 (it was $15 once).
 // One zip for Live, FL Studio and GarageBand/Logic, on the FM-1 Big Screen 1.3.62 release.
-export const KNOBS_ZIP = "https://github.com/pfkellogg/fm1-mirror/releases/download/v1.3.62/FM-1-Knobs.zip";
+export const KNOBS_ZIP = "https://github.com/pfkellogg/fm1-big-screen/releases/download/v1.3.62/FM-1-Knobs.zip";
 
 export default function FreeKnobsCard({ compact }) {
   return (

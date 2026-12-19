@@ -12,7 +12,7 @@ const PARTS = [
   { n: 4, title: "The two families: Felucca and fm1-base", ready: true },
   { n: 5, title: "Debugging on the FM-1 itself: breakpoints in the firmware", ready: true },
 ];
-const DEBUGGER = "https://github.com/pfkellogg/fm1-mirror/releases/tag/v1.3.35-debugger";
+const DEBUGGER = "https://github.com/pfkellogg/fm1-big-screen/releases/tag/v1.3.35-debugger";
 const BASE = import.meta.env.BASE_URL;
 
 function Bytes({ rows }) {

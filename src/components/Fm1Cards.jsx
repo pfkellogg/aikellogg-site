@@ -85,7 +85,7 @@ export default function Fm1Cards() {
           <h2>Mellotron Flute Lab</h2>
           <p>Shape your own Mellotron flute with sliders, play it, and enter the contest.</p>
         </Link>
-        <a className="card" href="https://github.com/pfkellogg/fm1-mirror">
+        <a className="card" href="https://github.com/pfkellogg/fm1-big-screen">
           <h2>FM-1 Big Screen</h2>
           <p>The FM-1's screen, big, on Mac, Windows and Linux: Big Knobs, Key Lights, the spyglass and the Mellotron.</p>
         </a>

@@ -332,7 +332,7 @@ export default function Play() {
           <li><b>The FM-1 has to send its notes.</b> Most firmwares do over USB; on some, turn on KEY OUT (or MIDI out) in its settings.</li>
           <li><b>Hear only these sounds:</b> leave <b>FM-1's own sound: off</b> (the page turns the FM-1's sound down while connected, and back up when you disconnect or leave the page). Turn it <b>on</b> to play the FM-1's own sound with these on top. If your FM-1's firmware doesn't follow it, turn the FM-1's MASTER knob down instead.</li>
           <li><b>Each sound loads once</b> (about 10 MB) and is kept by the browser. Like a real Mellotron, each note plays its tape strip for up to 8 seconds.</li>
-          <li><b>Want them in the app?</b> <a href="https://github.com/pfkellogg/fm1-mirror">FM-1 Big Screen</a> plays the same sounds with no internet: Sound › Get sounds….</li>
+          <li><b>Want them in the app?</b> <a href="https://github.com/pfkellogg/fm1-big-screen">FM-1 Big Screen</a> plays the same sounds with no internet: Sound › Get sounds….</li>
           <li>All the sounds but one are made from scratch by programs, no recordings: free to use in your own music. The <b>Grand Piano</b> is made from the <a href="https://github.com/sfzinstruments/SalamanderGrandPiano">Salamander Grand Piano</a> (a Yamaha C5) by Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC-BY 3.0</a>.</li>
         </ul>
       </section>

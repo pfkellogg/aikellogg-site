@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const API = "https://dl.aikellogg.com";
-const APP = "https://github.com/pfkellogg/fm1-mirror/releases/latest";
+const APP = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
 
 function Form() {
   const [f, setF] = useState({ name: "", email: "", firmware: "", repo: "", what: "", website: "" });
