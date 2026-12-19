@@ -25,7 +25,7 @@ export default function Home() {
         <Fm1Cards />
         <Link to="/lms-plugins" className="card">
           <h2>LMS plugins</h2>
-          <p>For WordPress (LearnDash) and Moodle: Viewer for H5P, Secure Answers for H5P, Adaptive Spaced Repetition, Summit Gamification, Kids Groups, Enhanced Surveys, Video Notes, Enhanced Dashboard, H5P Gating & Scoring, Mark Complete Gate and Certificate Verifier.</p>
+          <p>For WordPress (LearnDash) and Moodle: Viewer for H5P, Secure Answers for H5P, Adaptive Spaced Repetition, Summit Gamification, Kids Groups, Enhanced Surveys, Video Notes, Enhanced Dashboard, H5P Gating & Scoring, Mark Complete Gate, Certificate Verifier and Certificate Designer.</p>
         </Link>
         <a className="card" href="https://www.youtube.com/@AIKellogg">
           <h2>YouTube</h2>

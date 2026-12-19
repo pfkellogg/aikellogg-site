@@ -9,6 +9,7 @@ const LINKS = [
   ["AIKellogg Mark Complete Gate (WordPress)", "/mark-complete-gate", "https://wordpress.org/plugins/aikellogg-mark-complete-gate/", "WordPress.org"],
   ["Mark Complete Gate (Moodle)", "/mark-complete-gate", "https://marketplace.moodle.com/plugins/local_markcompletegate", "Moodle Marketplace"],
   ["Certificate ID & QR Verifier (WordPress)", "/certificate-verifier", "https://github.com/pfkellogg/certificate-id-qr-verifier-for-learndash/releases/latest/download/certificate-id-qr-verifier-for-learndash.zip", "zip"],
+  ["AIKellogg Certificate Designer for LearnDash (WordPress, free)", null, "https://wordpress.org/plugins/aikellogg-certificate-designer-for-learndash/", "WordPress.org"],
   ["Secure Answers for H5P (WordPress, Moodle)", "/secure-answers-for-h5p", "https://ko-fi.com/aikellogg", "buy"],
   ["AIKellogg Secure Multiple Choice for H5P (WordPress, free)", "/secure-answers-for-h5p", "https://aikellogg.com/downloads/aikellogg-secure-multiple-choice-for-h5p.zip", "zip"],
   ["Adaptive Spaced Repetition for LearnDash (WordPress)", "/adaptive-spaced-repetition", "https://ko-fi.com/aikellogg", "buy"],
@@ -73,13 +74,17 @@ export default function LmsPlugins() {
           <h2>Certificate Verifier</h2>
           <p>Free, for WordPress + LearnDash: a QR code on every certificate. Scan it: verified, expired or forged.</p>
         </Link>
+        <a href="https://wordpress.org/plugins/aikellogg-certificate-designer-for-learndash/" className="card" target="_blank" rel="noopener noreferrer">
+          <h2>Certificate Designer</h2>
+          <p>Free, on WordPress.org, for WordPress + LearnDash: drag every line of a certificate where you want it, pick one of 30 printer-friendly designs, print in any language.</p>
+        </a>
       </div>
 
       <h2>Direct links</h2>
       <ul className="plugin-links">
         {LINKS.map(([name, page, get, kind]) => (
           <li key={name}>
-            <b>{name}</b>: <Link to={page}>aikellogg.com/#{page}</Link> · <a href={get} target="_blank" rel="noopener noreferrer">{kind === "buy" ? "Buy (Ko-fi)" : kind === "zip" ? "Download the zip" : "Get it on WordPress.org"}</a>
+            <b>{name}</b>: {page ? <><Link to={page}>aikellogg.com/#{page}</Link> · </> : null}<a href={get} target="_blank" rel="noopener noreferrer">{kind === "buy" ? "Buy (Ko-fi)" : kind === "zip" ? "Download the zip" : "Get it on WordPress.org"}</a>
           </li>
         ))}
       </ul>
