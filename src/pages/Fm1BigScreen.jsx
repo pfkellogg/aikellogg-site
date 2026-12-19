@@ -21,7 +21,7 @@ export default function Fm1BigScreen() {
     <div className="home">
       <p className="kicker">M-VAVE FM-1</p>
       <h1>FM-1 Big Screen</h1>
-      <p className="lead">The FM-1's tiny screen, big: apps for Mac, Windows, Linux and Android, {working} firmwares that work with Big Screen, sounds you can play in your browser, and guides.</p>
+      <p className="lead">FM-1 Big Screen shows the M-VAVE FM-1's tiny screen big, live, on your computer, tablet or TV. Every menu, setting and note is easy to read from across the room. Big Knobs shows the FM-1's eight knobs, and you can turn them right from the screen. Key Lights shows the FM-1's lit keys and buttons, big, where your fingers don't hide them. It's free, for Mac, Windows, Linux, Android, iPad and iPhone, and {working} FM-1 firmwares work with it.</p>
       <h2 className="section">Coming soon: the FM-1 Roadee</h2>
       <Video id={ROADEE_VIDEO} title="FM-1 Roadee: One Box Sets Up Your M-VAVE FM-1 (Easy Session, USB Host, Wi-Fi Printing)" caption="Like the roadies who set up the gear before a concert: one little Pico 2 W box with Big Screen, four FM-1s on a TV, Easy Session (save and recall your whole studio), a USB host for keyboards like the Keystation 49, 5-pin MIDI, double tracking on the ShuttleXpress Wi-Fi printing of every note you play, the FM-1 Groupee button for romantic love music, and a Snap, Crackle and Pop button (5:24)." />
       <h2 className="section">New: FM-1 Big Screen for iPad and iPhone</h2>
