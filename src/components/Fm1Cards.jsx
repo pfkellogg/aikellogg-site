@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export const ROADEE_VIDEO = "ULBpDBQJ5kU";   // the FM-1 Roadee concept video
+export const SAMPLER_VIDEO = "qZkq1Sz6Jxg"; // "A Sampler Inside FM-1 Big Screen" (2026-12-20)
 export const FEATURES_VIDEO = "xZdgauVCSk4"; // "FM-1 Big Screen - Features" (2026-12-18)
 
 export default function Fm1Cards() {
@@ -13,7 +14,11 @@ export default function Fm1Cards() {
   }, []);
   return (
     <>
-        <a className="card card-new" href={`https://youtu.be/${FEATURES_VIDEO}`}>
+        <a className="card card-new" href={`https://youtu.be/${SAMPLER_VIDEO}`}>
+          <h2>🥁 NEW VIDEO: a Sampler inside FM-1 Big Screen</h2>
+          <p>16 pads beside your FM-1: a built-in kit, 16 steps and 4 patterns, loops in time with the tempo, a mixer with echo and room. Record the FM-1 into a pad, or let Auto-sample play it note by note so a pad plays its sound up and down your keyboard. Free, in FM-1 Big Screen 1.3.69 (Mac, Windows, Linux). Watch it.</p>
+        </a>
+        <a className="card" href={`https://youtu.be/${FEATURES_VIDEO}`}>
           <h2>🎹 NEW VIDEO: FM-1 Big Screen - Features</h2>
           <p>Each keyboard plays its own FM-1 track. Sounds from the app, like the sitar. And Ableton Live, FL Studio and GarageBand playing the FM-1 track by track, with FM-1 Knobs. Watch it (also in Español, Deutsch and 日本語 on the channel).</p>
         </a>

@@ -261,6 +261,14 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: a Sampler, a truer Leslie</b> (Dec 20, 2026). In{" "}
+        <a href={APP}>FM-1 Big Screen 1.3.69</a> (Mac, Windows, Linux), the <b>Sampler</b> button opens 16 pads beside
+        the FM-1's screen, which stays big: a built-in kit, 16 steps and 4 patterns, loops in time with the tempo, a mixer
+        with echo and room. Record the FM-1 into a pad, or let <b>Auto-sample</b> play it note by note so a pad plays the
+        FM-1's sound up and down your keyboard. The <b>Leslie</b> now sounds like a real spinning cabinet, and the
+        on-screen keys follow the FM-1's track. Video: <a href="https://youtu.be/qZkq1Sz6Jxg">A Sampler Inside FM-1 Big Screen</a>.
+      </p>
+      <p className="note">
         <b>New: Shimmer, the cinematic sound out of the box</b> (Dec 18, 2026). In{" "}
         <a href={APP}>FM-1 Big Screen 1.3.66</a> (Mac, Windows, Linux), the <b>Shimmer</b> button puts the FM-1's sound
         in a big, glowing space with any firmware and nothing to buy: a reverb whose tail climbs an octave, and echoes
