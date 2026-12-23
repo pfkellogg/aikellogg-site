@@ -22,6 +22,8 @@ export default function Fm1BigScreen() {
       <p className="kicker">M-VAVE FM-1</p>
       <h1>FM-1 Big Screen</h1>
       <p className="lead">FM-1 Big Screen shows the M-VAVE FM-1's tiny screen big, live, on your computer, tablet or TV. Every menu, setting and note is easy to read from across the room. Big Knobs shows the FM-1's eight knobs, and you can turn them right from the screen. Key Lights shows the FM-1's lit keys and buttons, big, where your fingers don't hide them. It's free, for Mac, Windows, Linux, Android, iPad and iPhone, and {working} FM-1 firmwares work with it.</p>
+      <h2 className="section">Beta: Big Screen got a new look</h2>
+      <p>FM-1 Big Screen 1.4 looks like the big screen in our wooden case: four labelled groups of buttons, real-looking faders and knobs, and a button that shows just the FM-1's screen, big. <a href="#/new-look">See the new look and get the beta</a> (1.3.75 stays the main download).</p>
       <h2 className="section">New: Studio Effects + 14 Guitars (first pass)</h2>
       <Video id="0iIhTzOu04s" title="FM-1 Big Screen: Studio Effects + 14 Guitars (first pass)" caption="Every Studio Effect (Double, Shimmer, Leslie, Floyd, Sieve and Studio), then 14 guitar styles one by one, and two at once. This is the first pass: improvements and refinements to come. This gets us into the arena (3:27)." />
       <p>Also in <a href="https://youtu.be/fWfVJzHVLgE">Español</a>. In <a href="https://github.com/pfkellogg/fm1-big-screen/releases/latest">FM-1 Big Screen 1.3.75</a> (free): Studio Effects &gt; Guitars, Mute FM-1, Sieve, and effects that stop when you switch them off. The guitar styles are our own code, inspired by each player; no recordings of the artists are used.</p>
