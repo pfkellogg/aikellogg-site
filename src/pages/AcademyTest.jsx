@@ -1,5 +1,5 @@
 // AcademyTest.jsx: #/academy/test (also #/test-your-knowledge): FM-1 Academy's free teaser, "Test your knowledge:
-// FM-1 custom firmware": 15 questions in 15 minutes. Free, no sign-up to play. The questions come from the course
+// FM-1 custom firmware": 18 questions in 18 minutes. Free, no sign-up to play. The questions come from the course
 // server when the test starts, without answers; the server keeps the time and grades it (src/teaser.js in the
 // Worker). Learners who joined (the course's email flow) are ranked on the leaderboard; a guest can join afterwards
 // and save that score, for 30 minutes. Texts: src/course/teaser.json (tools/gen_teaser.mjs).
