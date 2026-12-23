@@ -20,6 +20,9 @@ export default function NewLook() {
       <p>
         <a className="btn" href={BETA}>Get the 1.4 beta (Mac, Windows, Linux)</a>
       </p>
+      <p>
+        <b>Android:</b> the Android app with the new look is coming tomorrow.
+      </p>
 
       <img src="img/new-look-app.jpg" alt="FM-1 Big Screen 1.4 beta: faders and buttons at the sides of the FM-1's screen, the FM-1's keys and knobs, and four groups of buttons below" style={{ width: "100%", borderRadius: 12 }} />
 
