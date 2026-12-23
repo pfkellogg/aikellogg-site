@@ -125,7 +125,7 @@ function JoinBox({ learner, compact }) {
 
   return (
     <div className="sc-join">
-      <h2 id="join">{compact ? "Join to take the quiz" : "Enroll: it's free"}</h2>
+      <h2 id="join">{compact ? "Join to take the quiz" : "Enroll: free to join, first lesson free"}</h2>
       <p>
         The first lesson is free for everyone. Enroll to take the graded quizzes and the final exam, keep your
         transcript, appear on the leaderboard and earn your certificate.
