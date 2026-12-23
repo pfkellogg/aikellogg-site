@@ -16,28 +16,28 @@
     {
       "id": "shrub", "group": "firmware", "status": "live", "course": "shrub", "path": "/shrub-course",
       "title": "SHRUB track", "one_line": "Steve Duda's free wavetable synth for the FM-1: wavetable history, Serum, and every page of SHRUB V2.70.",
-      "price_usd": 12, "free_lessons": ["history"],
+      "price_usd": 15, "free_lessons": ["history"],
       "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
     },
     {
       "id": "sloop", "group": "firmware", "status": "soon",
       "title": "SLOOP track", "one_line": "The looping, sampling firmware: tracks, slots, loops and performance.",
-      "price_usd": 12
+      "price_usd": 15
     },
     {
       "id": "s1vave", "group": "firmware", "status": "soon",
       "title": "S1Vave track", "one_line": "The sampler firmware: recording, pads, patterns and kits.",
-      "price_usd": 12
+      "price_usd": 15
     },
     {
       "id": "erik37", "group": "firmware", "status": "soon",
       "title": "Erik37 track", "one_line": "Erik37's sample-based pianos and keys firmware.",
-      "price_usd": 12
+      "price_usd": 15
     },
     {
       "id": "h1", "group": "firmware", "status": "soon",
       "title": "h1 track", "one_line": "The h1 firmware, page by page.",
-      "price_usd": 12
+      "price_usd": 15
     },
     {
       "id": "write-firmware", "group": "build", "status": "soon",

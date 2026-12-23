@@ -1,5 +1,5 @@
 // ShrubCourse.jsx: FM-1 Academy · SHRUB track (#/shrub-course), a certification course on the site itself (no WordPress).
-// The track costs US $12 (Ko-fi); its free lessons (catalog.json free_lessons) are open to everyone who enrols.
+// The track costs US $15 (Ko-fi); its free lessons (catalog.json free_lessons) are open to everyone who enrols.
 //   #/shrub-course               overview: the rules, syllabus by category, your transcript, final exam, certificate, leaderboard
 //   #/shrub-course/<lesson id>   one lesson: goal, video, why it works, steps, tips, then its quiz
 //   #/shrub-course/final         the timed final exam
