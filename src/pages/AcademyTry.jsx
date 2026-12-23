@@ -39,9 +39,9 @@ export default function AcademyTry() {
       <p><Link to={`/shrub-course/${LESSON.id}`}>Open the full lesson page</Link> (with "Why it works", tips and the quiz).</p>
 
       <section className="fm1-offer" aria-labelledby="try-offer">
-        <h2 id="try-offer">Liked it? The whole {COURSE.track} is {priceText(COURSE.price_usd)}</h2>
+        <h2 id="try-offer">Liked it? The whole {COURSE.track} is {COURSE.price_usd ? priceText(COURSE.price_usd) : "free"}</h2>
         <p>All {N} lessons, each with a challenge (most with Show me on your FM-1), {COURSE.questions} quiz questions, a timed final
-          exam and a certificate anyone can verify. {FREE_N[0].toUpperCase() + FREE_N.slice(1)} {FREE_N.startsWith("one ") ? "is" : "are"} free, this one included.</p>
+          exam and a certificate anyone can verify. {COURSE.price_usd ? `${FREE_N[0].toUpperCase() + FREE_N.slice(1)} ${FREE_N.startsWith("one ") ? "is" : "are"} free, this one included.` : "All free: just join with your email."}</p>
         <BuyTrack learner={learner} />
         {!learner.token && <section className="contest"><JoinBox learner={learner} /></section>}
         <p><Link className="btn ghost" to="/shrub-course">See the whole {COURSE.track}</Link> <Link className="btn ghost" to="/academy">All {COURSE.academy} tracks</Link></p>

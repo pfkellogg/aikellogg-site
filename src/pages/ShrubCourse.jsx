@@ -1,5 +1,5 @@
 // ShrubCourse.jsx: FM-1 Academy · SHRUB track (#/shrub-course), a certification course on the site itself (no WordPress).
-// The track costs US $15 (Ko-fi); its free lessons (catalog.json free_lessons) are open to everyone who enrols.
+// The track is free (catalog.json price_usd 0, the user's call 2026-12-23): every lesson open to everyone who enrols.
 //   #/shrub-course               overview: the rules, syllabus by category, your transcript, final exam, certificate, leaderboard
 //   #/shrub-course/<lesson id>   one lesson: goal, video, why it works, steps, tips, then its quiz
 //   #/shrub-course/final         the timed final exam
@@ -29,7 +29,7 @@ const PAGE_URL = "https://aikellogg.com/shrub-course/";       // the static land
 const LABEL = `${COURSE.academy} · ${COURSE.track}`;
 const PRICE = COURSE.price_usd;
 const FREE = COURSE.lessons.filter((l) => l.free);
-export const HEADLINE = `The ${COURSE.track}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
+export const HEADLINE = `The ${COURSE.track}${PRICE ? "" : ", free"}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 export const FREE_N = `${WORD[FREE.length] || FREE.length} lesson${FREE.length === 1 ? "" : "s"}`;   // "two lessons"
