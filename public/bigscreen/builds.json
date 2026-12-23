@@ -11872,28 +11872,6 @@
 "date": "2026-11-15T22:28:28Z"
 },
 {
-"id": "fmpc3000",
-"name": "FMPC3000",
-"author": "Jazzy Rhythmer",
-"repo": "jazzyrhythmer/fmpc3000",
-"version": "0.1.1",
-"lic": "GPL-3.0",
-"kind": "groove",
-"what": "A four-sample lo-fi sampler for the FM-1 with MPC3000-style swing. Load four samples, chop them on the device or in the web editor, put a chop on every step and give any step its own sound with parameter locks: tune, cut, decay, distortion, pan, reverb. Open source, built on Hortator.",
-"state": "unavailable",
-"why": "didn't build with our tools (too little memory left, or tools we don't have)",
-"hub_pkg": "https://thefirmwarehub.com/fw/fmpc3000-0.1.1+89706825.fwsc",
-"hub_sha256": "89706825c322e08e8affec44e48f5c1859c828dbb86ea5aa0d4565a3a4c9ee4a",
-"card": "https://thefirmwarehub.com/fw/cards/fmpc3000-5a3d6093.w640.webp",
-"installs": 40,
-"chip": "new",
-"kinds": [
-"groove"
-],
-"parent": "Hortator",
-"date": "2026-12-10T12:19:24Z"
-},
-{
 "id": "xmod",
 "name": "XMOD",
 "author": "Kot Morderca",
@@ -11980,28 +11958,6 @@
 ],
 "parent": "fm1-dock",
 "date": "2026-11-24T07:27:58Z"
-},
-{
-"id": "jazzy",
-"name": "JAZZY",
-"author": "Jazzy Rhythmer",
-"repo": "jazzyrhythmer/jazzy",
-"version": "0.1.0-beta.2",
-"lic": "GPL-3.0",
-"kind": "groove",
-"what": "JAZZY turns the FM-1 into a sound exploration instrument with 31 engines and over 1,200 factory sounds. Play analog, FM, wavetable and drum voices, chop breaks, and build patterns with one sound per track in four- or six-track mode.",
-"state": "unavailable",
-"why": "didn't build with our tools (too little memory left, or tools we don't have)",
-"hub_pkg": "https://thefirmwarehub.com/fw/jazzy-0.1.0-beta.2.fwsc",
-"hub_sha256": "93d891d3730b94c1461d7273150c61aeceb6d7c7243e82ab6f9b7d1938e0628e",
-"card": "https://thefirmwarehub.com/fw/cards/jazzy-ce55e606.w640.webp",
-"installs": 33,
-"chip": "new",
-"kinds": [
-"groove"
-],
-"parent": "Felucca",
-"date": "2026-12-09T18:02:07Z"
 },
 {
 "id": "b1",
@@ -15084,28 +15040,6 @@
 "date": "2026-12-09T01:28:01Z"
 },
 {
-"id": "rhythmer",
-"name": "Rhythmer",
-"author": "Jazzy Rhythmer",
-"repo": "JazzyRhythmer/Rhythmer",
-"version": "0.1.1-beta3",
-"lic": "GPL-3.0",
-"kind": "groove",
-"what": "A hands-on groovebox firmware for the FM-1. Shape sounds, build patterns, and find your own groove. Up to six assignable tracks, sound design, sequencing and performance. Free and open source, built on JIANT and reworked by Jazzy Rhythmer.",
-"state": "unavailable",
-"why": "didn't build with our tools (too little memory left, or tools we don't have)",
-"hub_pkg": "https://thefirmwarehub.com/fw/rhythmer-0.1.1-beta3.fwsc",
-"hub_sha256": "8b9d4af568135e76465ca73d20c9e544753babc1dcac60f7a0f76ebd6fa2feb1",
-"card": "https://thefirmwarehub.com/fw/cards/rhythmer-e383e327.w640.webp",
-"installs": 0,
-"chip": "new",
-"kinds": [
-"groove"
-],
-"parent": "JIANT FM",
-"date": "2026-11-07T12:07:11Z"
-},
-{
 "id": "rock1",
 "name": "ROCK-1",
 "author": "Nate Park",
@@ -15264,6 +15198,6 @@
 "built": 249,
 "squeeze": 18,
 "already": 63,
-"unavailable": 236
+"unavailable": 233
 }
 }
