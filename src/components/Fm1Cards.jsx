@@ -14,6 +14,10 @@ export default function Fm1Cards() {
   }, []);
   return (
     <>
+        <Link to="/academy" className="card card-new">
+          <h2>🎓 NEW: FM-1 Academy</h2>
+          <p>Graded courses for the FM-1 and its custom firmwares. Open now: the SHRUB track (every page of SHRUB, wavetable history, Serum), with quizzes, a timed final exam, a leaderboard and a certificate anyone can verify. More tracks coming.</p>
+        </Link>
         <a className="card card-new" href={`https://youtu.be/${SAMPLER_VIDEO}`}>
           <h2>🥁 NEW VIDEO: a Sampler inside FM-1 Big Screen</h2>
           <p>16 pads beside your FM-1: a built-in kit, 16 steps and 4 patterns, loops in time with the tempo, a mixer with echo and room. Record the FM-1 into a pad, or let Auto-sample play it note by note so a pad plays its sound up and down your keyboard. Free, in FM-1 Big Screen 1.3.69 (Mac, Windows, Linux). Watch it.</p>

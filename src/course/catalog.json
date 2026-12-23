@@ -1,0 +1,48 @@
+{
+  "academy": "FM-1 Academy",
+  "tagline": "Learn the M-VAVE FM-1, its custom firmwares, and how to write your own, one graded track at a time.",
+  "kofi_default": "https://ko-fi.com/aikellogg/shop",
+  "groups": [
+    { "id": "basics", "title": "Start here" },
+    { "id": "firmware", "title": "Firmware tracks: the 5 most popular custom firmwares" },
+    { "id": "build", "title": "Build your own" }
+  ],
+  "tracks": [
+    {
+      "id": "fm1-basics", "group": "basics", "status": "soon",
+      "title": "FM-1 Basics", "one_line": "The stock M-VAVE FM-1: every button, the tracks, the sounds and the settings.",
+      "price_usd": null
+    },
+    {
+      "id": "shrub", "group": "firmware", "status": "live", "course": "shrub", "path": "/shrub-course",
+      "title": "SHRUB track", "one_line": "Steve Duda's free wavetable synth for the FM-1: wavetable history, Serum, and every page of SHRUB V2.70.",
+      "price_usd": 12, "free_lessons": ["history"],
+      "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
+    },
+    {
+      "id": "sloop", "group": "firmware", "status": "soon",
+      "title": "SLOOP track", "one_line": "The looping, sampling firmware: tracks, slots, loops and performance.",
+      "price_usd": 12
+    },
+    {
+      "id": "s1vave", "group": "firmware", "status": "soon",
+      "title": "S1Vave track", "one_line": "The sampler firmware: recording, pads, patterns and kits.",
+      "price_usd": 12
+    },
+    {
+      "id": "erik37", "group": "firmware", "status": "soon",
+      "title": "Erik37 track", "one_line": "Erik37's sample-based pianos and keys firmware.",
+      "price_usd": 12
+    },
+    {
+      "id": "h1", "group": "firmware", "status": "soon",
+      "title": "h1 track", "one_line": "The h1 firmware, page by page.",
+      "price_usd": 12
+    },
+    {
+      "id": "write-firmware", "group": "build", "status": "soon",
+      "title": "Writing custom FM-1 firmware", "one_line": "From toolchain to flashing: build, debug and share your own FM-1 firmware.",
+      "price_usd": null
+    }
+  ]
+}

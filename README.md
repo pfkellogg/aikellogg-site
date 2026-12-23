@@ -27,6 +27,20 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   private repo pfkellogg/fm1-knobs-live). `BuyCard` takes `price`, `per` and `what` for it.
 - `/ratings` (`?item=` for one thing): ratings and comments, stored by the Worker at dl.aikellogg.com
   (private repo pfkellogg/bigscreen-dl-counter).
+- `/academy` (= `/fm1-academy`): FM-1 Academy, every track in `src/course/catalog.json` (title, one-liner, price, status,
+  Ko-fi URL and codes, free lessons), live tracks' counts from their course files, certified graduates from
+  `GET /course/stats`. Its SEO page `public/academy/index.html` is written by `node tools/gen_course.mjs`.
+- `/shrub-course` (= `/shrub`; `/shrub-course/<lesson id>`, `/shrub-course/final`, `/shrub-course/certificate`):
+  SHRUB Certified, a free certification course (`src/pages/ShrubCourse.jsx`). Enrol by email; graded, shuffled quizzes,
+  a timed final exam, a leaderboard and a certificate, all through the Worker's `/course/...` routes. Lesson text:
+  `src/course/shrub.json`, made WITHOUT the quizzes by `node tools/gen_course.mjs` from `~/claude-apps/shrub-course/course.json`
+  (that script also writes the SEO landing page `public/shrub-course/index.html`: meta, Open Graph, Course JSON-LD).
+  A paid track ships only its free lessons' text; buyers get the rest from the Worker (`/course/lesson`).
+  Videos: `src/course/shrubVideos.js`. Transcript chart: the Enhanced Surveys radial chart + D3 v7 in `public/vendor/aikes/`.
+  Test against a local Worker: `VITE_COURSE_API=http://localhost:8789 npx vite` (the default is https://dl.aikellogg.com).
+- `/verify-certificate?id=` (also `?certificate_id=`, `?ctid=`): the Certificate ID & QR Verifier's verification page
+  for course certificates (`src/pages/VerifyCertificate.jsx`). The QR code is drawn by `src/course/qrcode.js`, a port of
+  the plugin's PHP encoder (byte-identical matrices).
 
 When a plugin's address changes (WordPress.org approval, a new release name), update its page and the `LINKS` list in
 `src/pages/LmsPlugins.jsx`.

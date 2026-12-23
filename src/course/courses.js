@@ -1,0 +1,5 @@
+// courses.js: the live FM-1 Academy courses' public data (each made by tools/gen_course.mjs), by course id.
+// A new live track: generate its <id>.json, add it here, and set its catalog.json entry to "live".
+import shrub from "./shrub.json";
+
+export default { shrub };

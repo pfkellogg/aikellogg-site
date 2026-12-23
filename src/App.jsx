@@ -35,6 +35,9 @@ import Disasm from "./pages/Disasm.jsx";
 import Guide from "./pages/Guide.jsx";
 import Ratings from "./pages/Ratings.jsx";
 import ScreenProtocols from "./pages/ScreenProtocols.jsx";
+import ShrubCourse from "./pages/ShrubCourse.jsx";
+import Academy from "./pages/Academy.jsx";
+import VerifyCertificate from "./pages/VerifyCertificate.jsx";
 import Contact from "./components/Contact.jsx";
 
 // A static page outside the React app (public/...): go there.
@@ -58,6 +61,7 @@ export default function App() {
           <NavLink to="/squeeze">FM-1 Squeeze</NavLink>
           <NavLink to="/fmmy">FMMYs</NavLink>
           <NavLink to="/play">Play</NavLink>
+          <NavLink to="/academy">FM-1 Academy</NavLink>
           <NavLink to="/flute-lab">Flute Lab</NavLink>
           <NavLink to="/lms-plugins">LMS Plugins</NavLink>
           <NavLink to="/ratings">Ratings</NavLink>
@@ -126,6 +130,12 @@ export default function App() {
           <Route path="/fm1-knobs-gb" element={<Fm1KnobsGb />} />
           <Route path="/sample-maker" element={<SampleMaker />} />
           <Route path="/ratings" element={<Ratings />} />
+          <Route path="/academy" element={<Academy />} />
+          <Route path="/fm1-academy" element={<Navigate to="/academy" replace />} />
+          <Route path="/shrub-course" element={<ShrubCourse />} />
+          <Route path="/shrub-course/:lesson" element={<ShrubCourse />} />
+          <Route path="/shrub" element={<Navigate to="/shrub-course" replace />} />
+          <Route path="/verify-certificate" element={<VerifyCertificate />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
           <Route path="*" element={<Home />} />
         </Routes>

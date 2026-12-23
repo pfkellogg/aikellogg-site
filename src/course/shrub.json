@@ -1,0 +1,240 @@
+{
+ "id": "shrub",
+ "title": "SHRUB Certified: The Complete SHRUB Course for the M-VAVE FM-1",
+ "subtitle": "A certification course: the history of wavetable synthesis, Steve Duda's Serum and SHRUB, then every page, knob and button of SHRUB V2.70, with a graded quiz after each lesson, a timed final exam and a verifiable certificate.",
+ "version": "SHRUB V2.70 (December 2026)",
+ "author": "Patrick Kellogg",
+ "credit": "SHRUB is made by Steve Duda (Xfer Records). It is free, and copyright 2026 Xfer Inc. This course is an independent guide by Patrick Kellogg. Get SHRUB and its official guide at shrub.audio.",
+ "pass_mark": 80,
+ "academy": "FM-1 Academy",
+ "track": "SHRUB track",
+ "price_usd": 12,
+ "kofi_url": "https://ko-fi.com/aikellogg/shop",
+ "certificate_title": "SHRUB Certified Sound Designer",
+ "certificate_note": "An independent certification by Patrick Kellogg. Not made or endorsed by Xfer Records or M-VAVE.",
+ "final_exam": {
+  "questions": 30,
+  "minutes": 25,
+  "pass_mark": 85,
+  "attempts_per_day": 3
+ },
+ "categories": [
+  {
+   "name": "Foundations",
+   "color": "#ffd36a",
+   "lessons": [
+    "history"
+   ]
+  },
+  {
+   "name": "Setup and control",
+   "color": "#7fb3ff",
+   "lessons": [
+    "install",
+    "tour",
+    "presets",
+    "global",
+    "editor"
+   ]
+  },
+  {
+   "name": "Sound",
+   "color": "#8fd16a",
+   "lessons": [
+    "osc",
+    "subbass",
+    "filter"
+   ]
+  },
+  {
+   "name": "Movement",
+   "color": "#f2a65a",
+   "lessons": [
+    "env",
+    "lfo",
+    "fx"
+   ]
+  },
+  {
+   "name": "Playing",
+   "color": "#e87fb4",
+   "lessons": [
+    "scalearp",
+    "seq",
+    "drums"
+   ]
+  },
+  {
+   "name": "Going bigger",
+   "color": "#c8a2ff",
+   "lessons": [
+    "bigger"
+   ]
+  }
+ ],
+ "questions": 133,
+ "lessons": [
+  {
+   "id": "history",
+   "title": "0. Wavetables, Steve Duda, Serum and SHRUB",
+   "category": "Foundations",
+   "goal": "Know where wavetable synthesis came from, who Steve Duda is, and how Serum led to SHRUB.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "A wavetable is a row of single-cycle waveforms stored one after another, like frames of a flip book. Playing one frame over and over gives a steady tone; moving through the frames while a note sounds makes the tone change shape. That move is what WT POS does in SHRUB.",
+    "The idea of reading a stored wave from a table goes back to the 1970s. Hal Chamberlin wrote about table-lookup synthesis in Byte magazine in 1977. Around 1979 Wolfgang Palm, of PPG in Hamburg, Germany, published his version: many waves with different harmonics side by side, and the sound sweeping through them. Michael McNabb worked out the same sweeping idea independently.",
+    "PPG's Wave Computer 360 and then the PPG Wave synthesizers (1981 to 1987) made the sweeping wavetable sound famous: glassy, metallic, moving tones run through analog filters. After PPG, Palm's wavetable chip went into the Waldorf Microwave (1989), and Waldorf carried the idea on.",
+    "In software, wavetable synths grew through the 2000s. Then in September 2014 Steve Duda released Serum. Its big step was that you could SEE the wave: draw it, import audio and turn it into a table, and watch every warp and modulation move on screen. Serum became one of the most used synths in electronic music.",
+    "Steve Duda is a producer and programmer. In 2007 he and Joel Zimmerman (deadmau5) started the label Xfer Records to release their duo BSOD's music; Xfer also became Steve's plug-in company, with tools like LFO Tool and the free OTT compressor, before Serum.",
+    "Serum 2 arrived on March 17, 2025, free for Serum 1 owners, adding sample, multisample, granular and spectral oscillators to the wavetables.",
+    "SHRUB (2026) is Steve's free firmware that puts a stripped-down Serum inside the tiny M-VAVE FM-1: Serum's wavetables, warps, filters, envelopes, LFOs, matrix and effects, plus things Serum doesn't have, like a 303 bass voice, a drum machine and a motion sequencer, all in about 1 MB of memory. The whole course is about it."
+   ],
+   "steps": [
+    "Open shrub.audio and read the first page: who made SHRUB and what it is.",
+    "On the FM-1, press EDIT for OSC A and slowly turn KNOB 1 (WT POS) while holding a note: you are moving through a wavetable, the same idea as a PPG Wave in 1981.",
+    "Turn ALGORITHM to try a few wavetables. Notice how each one is a different family of shapes."
+   ],
+   "tips": [
+    "Wavetable is not the same as sample playback: a wavetable holds single cycles, so it can play any pitch and morph smoothly.",
+    "SHRUB is free and made by Steve Duda (Xfer Records); this course is an independent guide."
+   ],
+   "questions": 9
+  },
+  {
+   "id": "install",
+   "title": "1. Get SHRUB on your FM-1",
+   "category": "Setup and control",
+   "goal": "Install SHRUB from your browser, know what to do if it goes wrong, and know how to go back.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "tour",
+   "title": "2. Find your way around",
+   "category": "Setup and control",
+   "goal": "Know what every knob, button and part of the screen does.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "presets",
+   "title": "3. Presets, macros, favorites and saving",
+   "category": "Setup and control",
+   "goal": "Browse, favorite and save sounds, and use the four macros.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "osc",
+   "title": "4. Oscillators and wavetables",
+   "category": "Sound",
+   "goal": "Shape sound with OSC A and OSC B: wavetables, position, warp, unison.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "subbass",
+   "title": "5. Sub, noise and the 303 bass voice",
+   "category": "Sound",
+   "goal": "Add weight with the sub, texture with noise, and acid lines with the BASS voice.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "filter",
+   "title": "6. The filter",
+   "category": "Sound",
+   "goal": "Use Serum's filter types and understand SHRUB's one shared filter.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "env",
+   "title": "7. Envelopes",
+   "category": "Movement",
+   "goal": "Shape how notes start, hold and fade with three envelopes.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "lfo",
+   "title": "8. LFOs, chaos and the mod matrix",
+   "category": "Movement",
+   "goal": "Make sounds move with LFOs, chaos and the 16-slot matrix.",
+   "video": "",
+   "free": false,
+   "questions": 9
+  },
+  {
+   "id": "fx",
+   "title": "9. The effects rack and bus routing",
+   "category": "Movement",
+   "goal": "Build an effects chain and send parts of the sound to different places.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "global",
+   "title": "10. Voicing and global settings",
+   "category": "Setup and control",
+   "goal": "Set mono or poly, per-note random, tempo, MIDI, USB and Bluetooth.",
+   "video": "",
+   "free": false,
+   "questions": 9
+  },
+  {
+   "id": "scalearp",
+   "title": "11. Scales, chords and the arp",
+   "category": "Playing",
+   "goal": "Play in key, play chords with one finger, and arpeggiate.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "seq",
+   "title": "12. The motion sequencer",
+   "category": "Playing",
+   "goal": "Record knob moves and notes into loops, and play patterns from the keys.",
+   "video": "",
+   "free": false,
+   "questions": 9
+  },
+  {
+   "id": "drums",
+   "title": "13. The drum machine",
+   "category": "Playing",
+   "goal": "Program beats on the 12-voice drum machine.",
+   "video": "",
+   "free": false,
+   "questions": 9
+  },
+  {
+   "id": "editor",
+   "title": "14. MIDI, the web editor and Serum",
+   "category": "Setup and control",
+   "goal": "Control SHRUB from a computer, edit everything at once, and move sounds to and from Serum.",
+   "video": "",
+   "free": false,
+   "questions": 9
+  },
+  {
+   "id": "bigger",
+   "title": "15. Going bigger: FM-1 Big Screen and Serum 2",
+   "category": "Going bigger",
+   "goal": "Take SHRUB past the FM-1's limits: a big screen, big sounds, and full Serum 2 played from the FM-1.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  }
+ ]
+}
