@@ -724,38 +724,6 @@
 "fast_screen": true
 },
 {
-"id": "s1vave",
-"name": "S1Vave",
-"author": "Andrew GG",
-"repo": "AndrewGG88/S1Vave",
-"version": "2.0.1",
-"lic": "GPL-3.0",
-"kind": "synth",
-"what": "An 8-voice virtual analog tweak synth: authentic 4-pole resonant filter, dual sub-oscillator, ADSR envelopes, 64-step sequencer, and hands-on live performance controls.",
-"state": "built",
-"why": "",
-"hub_pkg": "https://thefirmwarehub.com/fw/s1vave-2.0.1.fwsc",
-"hub_sha256": "2139328149f91b877e87d8ba701899fa74e6548034f6156d94fc9098ef56c5e8",
-"card": null,
-"installs": 829,
-"chip": "new",
-"kinds": [
-"synth"
-],
-"parent": "Dinghy",
-"date": "2026-11-13T18:44:32Z",
-"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/s1vave-2.0.1-bigscreen.fwsc",
-"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/s1vave-2.0.1-bigscreen.patch",
-"sha256": "d38c97585c3740ac0f12ba6cd4f73ee98479db3e41eac1b2867860aebfad16e4",
-"size": 610133,
-"built_version": "2.0.1",
-"commit": "e8370184f85b05f7c50f7e9f65cb3f6b69642d30",
-"master": true,
-"redraw": false,
-"squeezed": [],
-"via": "our Big Screen code"
-},
-{
 "id": "arctic",
 "name": "Arctic Scream",
 "author": "PolarPatch",
@@ -15195,7 +15163,7 @@
 }
 ],
 "counts": {
-"built": 249,
+"built": 248,
 "squeeze": 18,
 "already": 63,
 "unavailable": 233
