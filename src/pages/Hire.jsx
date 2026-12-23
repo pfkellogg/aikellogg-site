@@ -22,14 +22,14 @@ export default function Hire() {
 
   return (
     <div className="home hire-page">
-      <p className="kicker">Hire me · LearnDash · WordPress · Moodle™ · H5P</p>
+      <p className="kicker">Hire me · LearnDash · WordPress · Moodle™ · H5P · Synthesizer design · FM-1</p>
       <h1>Your first meeting is free</h1>
       <p className="lead">Tell me what you want to build or fix. We'll talk it through, on WhatsApp or a video call, and you'll leave with a plan and a price. No charge, no obligation.</p>
 
       <div className="hire-grid">
         <form className="hire-form" onSubmit={(e) => { e.preventDefault(); if (ready) window.open(book, "_blank", "noopener"); }}>
           <label>What do you want to do? <span className="req">required</span>
-            <textarea rows="6" value={f.what} onChange={set("what")} placeholder="For example: certificates with CEUs and a QR code for our nursing courses; move our Moodle quizzes to LearnDash; secure our H5P tests; a dashboard for group leaders…" />
+            <textarea rows="6" value={f.what} onChange={set("what")} placeholder="For example: certificates with CEUs and a QR code for our nursing courses; move our Moodle quizzes to LearnDash; secure our H5P tests; a synthesizer sound, firmware or app for the M-VAVE FM-1…" />
           </label>
           <div className="hire-row">
             <label>Your name<input value={f.name} onChange={set("name")} autoComplete="name" /></label>
@@ -42,6 +42,7 @@ export default function Hire() {
                 <option>WordPress (other LMS)</option>
                 <option>Moodle</option>
                 <option>WordPress and Moodle</option>
+                <option>Synthesizer design / FM-1</option>
                 <option>Not sure yet</option>
               </select>
             </label>
@@ -67,6 +68,7 @@ export default function Hire() {
             <li>Plugins live on <b>WordPress.org</b> and the <b>Moodle Marketplace</b></li>
             <li>Closed two big exploitation holes: students masquerading on one profile, and unsecured H5P answers</li>
             <li>Certificates, H5P, quizzes, surveys, dashboards, reports, gamification, integrations</li>
+            <li><b>Synthesizer design</b> for the <b>M-VAVE FM-1</b>: FM-1 Big Screen (Mac, Windows, Linux, Android), more than 170 FM-1 firmwares made Big Screen, sounds, effects and a sampler</li>
           </ul>
         </aside>
       </div>
