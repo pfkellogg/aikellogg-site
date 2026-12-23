@@ -1,30 +1,30 @@
-// NewLook.jsx: FM-1 Big Screen 1.4 beta, the new look (#/new-look): the app now looks like the wooden FM-1 Big Screen.
+// NewLook.jsx: FM-1 Big Screen 1.4, the new look (#/new-look): the app now looks like the wooden FM-1 Big Screen.
 import { Link } from "react-router-dom";
 
-const BETA = "https://github.com/pfkellogg/fm1-big-screen/releases/tag/v1.4.0-beta";
-const STABLE = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
+const LATEST = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
+const OLD = "https://github.com/pfkellogg/fm1-big-screen/releases/tag/v1.3.75";
 
 export default function NewLook() {
   return (
     <div className="detail sa">
-      <p className="kicker">FM-1 Big Screen 1.4 · beta</p>
+      <p className="kicker">FM-1 Big Screen 1.4</p>
       <h1>
         Big Screen got <span className="sa-green">a new look</span>
       </h1>
       <p className="lead">
         FM-1 Big Screen now looks like the big screen in our wooden case: every button sorted into four labelled groups,
-        real-looking faders and knobs, and one button that shows just the FM-1's screen, big. It's a beta: try it and tell
-        me what you think.
+        real-looking faders and knobs, and one button that shows just the FM-1's screen, big. Try it and tell me what you
+        think.
       </p>
 
       <p>
-        <a className="btn" href={BETA}>Get the 1.4 beta (Mac, Windows, Linux)</a>
+        <a className="btn" href={LATEST}>Get FM-1 Big Screen 1.4 (Mac, Windows, Linux)</a>
       </p>
       <p>
-        <b>Android:</b> the Android app with the new look is coming tomorrow.
+        <b>Android:</b> the new look is in <a href="https://github.com/pfkellogg/fm1-big-screen-android/releases/latest">FM-1 Big Screen + Spyglass 1.7</a> for tablets, Fire TV Stick and onn TV stick, with fewer, bigger buttons and the rest under More…
       </p>
 
-      <img src="img/new-look-app.jpg" alt="FM-1 Big Screen 1.4 beta: faders and buttons at the sides of the FM-1's screen, the FM-1's keys and knobs, and four groups of buttons below" style={{ width: "100%", borderRadius: 12 }} />
+      <img src="img/new-look-app.jpg" alt="FM-1 Big Screen 1.4: faders and buttons at the sides of the FM-1's screen, the FM-1's keys and knobs, and four groups of buttons below" style={{ width: "100%", borderRadius: 12 }} />
 
       <h2>What's new</h2>
       <ul>
@@ -59,11 +59,11 @@ export default function NewLook() {
         <a className="btn" href="wood-case/">Open the 3D wooden case</a> Turn it, fold the lid, and click the big screen.
       </p>
 
-      <h2>It's a beta</h2>
+      <h2>Want the old look back?</h2>
       <p>
-        Everything works as in 1.3.75: only the look is new. Some things may still change, and on a small screen the faders
-        get tight. Want the version you know? <a href={STABLE}>FM-1 Big Screen 1.3.75</a> stays the main download. Both use
-        the same settings.
+        Everything works as in 1.3.75: only the look is new. On a small screen the faders get tight. Prefer the version you
+        knew? <a href={OLD}>FM-1 Big Screen 1.3.75</a> is still there to download. Both use the same settings, so you can
+        switch back and forth.
       </p>
       <p>
         More about the app: <Link to="/fm1-big-screen">FM-1 Big Screen</Link>.
