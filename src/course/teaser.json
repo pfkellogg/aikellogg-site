@@ -1,0 +1,8 @@
+{
+ "id": "teaser",
+ "title": "Test your knowledge: FM-1 custom firmware",
+ "intro": "A free teaser, meant to gauge what you really know about FM-1 custom firmware: fifteen questions from FM-1 Academy's Writing custom FM-1 firmware track, in 15 minutes. Hard, but fair: every answer comes from real code, and each one tells you why. Free to play; join with your email to get on the leaderboard. FM-1 Academy opens January 1, 2027, and the whole course will cost US $15.",
+ "time_limit_s": 900,
+ "pass": 80,
+ "questions": 15
+}

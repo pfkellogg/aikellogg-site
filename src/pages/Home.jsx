@@ -4,6 +4,7 @@ import Fm1Cards from "../components/Fm1Cards.jsx";
 import HireMe from "../components/HireMe.jsx";
 import { HEADLINE as SHRUB_HEADLINE } from "./ShrubCourse.jsx";
 import CATALOG from "../course/catalog.json";
+import OpensBanner from "../course/OpensBanner.jsx";
 
 export default function Home() {
   return (
@@ -22,11 +23,13 @@ export default function Home() {
           <span className="door-sub">WordPress (LearnDash) and Moodle plugins, and custom work</span>
         </Link>
       </div>
+      <OpensBanner />
       <Link to="/academy" className="sc-home">
         <span className="sc-home-kicker">New · {CATALOG.academy}</span>
         <span className="sc-home-title">{CATALOG.academy}: courses for the FM-1 and its custom firmwares</span>
         <span className="sc-home-sub">Open now: {SHRUB_HEADLINE} Coming: FM-1 Basics, writing your own firmware, and tracks for SLOOP, S1Vave, Erik37 and h1.</span>
       </Link>
+      <p className="sc-home-try"><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free FM-1 Academy lesson with your FM-1</Link></p>
       <HireMe />
       <div className="cards">
         <Fm1Cards />

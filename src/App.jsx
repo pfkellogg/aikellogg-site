@@ -37,6 +37,9 @@ import Ratings from "./pages/Ratings.jsx";
 import ScreenProtocols from "./pages/ScreenProtocols.jsx";
 import ShrubCourse from "./pages/ShrubCourse.jsx";
 import Academy from "./pages/Academy.jsx";
+import AcademyTry from "./pages/AcademyTry.jsx";
+import AcademyTest from "./pages/AcademyTest.jsx";
+import AcademyCalibrate from "./pages/AcademyCalibrate.jsx";
 import VerifyCertificate from "./pages/VerifyCertificate.jsx";
 import Contact from "./components/Contact.jsx";
 
@@ -131,6 +134,11 @@ export default function App() {
           <Route path="/sample-maker" element={<SampleMaker />} />
           <Route path="/ratings" element={<Ratings />} />
           <Route path="/academy" element={<Academy />} />
+          <Route path="/academy/try" element={<AcademyTry />} />
+          <Route path="/academy/test" element={<AcademyTest />} />
+          <Route path="/test-your-knowledge" element={<Navigate to="/academy/test" replace />} />
+          <Route path="/academy/calibrate" element={<AcademyCalibrate />} />
+          <Route path="/try" element={<Navigate to="/academy/try" replace />} />
           <Route path="/fm1-academy" element={<Navigate to="/academy" replace />} />
           <Route path="/shrub-course" element={<ShrubCourse />} />
           <Route path="/shrub-course/:lesson" element={<ShrubCourse />} />

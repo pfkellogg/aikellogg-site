@@ -2,7 +2,7 @@
 // course.json, plus the static landing pages public/<id>-course/index.html and public/academy/index.html.
 //   - No quizzes: only how many questions each lesson has. The questions, right answers and "why" texts stay in the
 //     Worker (bigscreen-dl-counter: tools/gen_key.mjs makes src/course_key.js), which grades every quiz.
-//   - A paid track (price_usd in src/course/catalog.json) ships only its free lessons' text (learn, steps, tips); the
+//   - A paid track (price_usd in src/course/catalog.json) ships only its free lessons' text (learn, steps, tips, the Your turn challenge and the Show me lines); the
 //     other lessons keep their title and goal, and the Worker serves their text to buyers.
 //
 //   node tools/gen_course.mjs [course.json]      (default: ../shrub-course/course.json)
@@ -16,6 +16,8 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const src = process.argv[2] || resolve(here, "../../shrub-course/course.json");
 const c = JSON.parse(readFileSync(src, "utf8"));
+const demoFile = resolve(dirname(src), "demos.json");   // "Show me" lines, made by tools/gen_demos.py
+const demos = existsSync(demoFile) ? JSON.parse(readFileSync(demoFile, "utf8")) : {};
 const catalog = JSON.parse(readFileSync(resolve(here, "../src/course/catalog.json"), "utf8"));
 const track = catalog.tracks.find((t) => t.course === c.id && t.status === "live") || {};
 const price = track.price_usd || 0;
@@ -23,7 +25,7 @@ const free = price ? (track.free_lessons || [c.lessons[0].id]) : c.lessons.map((
 
 const pub = {
   id: c.id, title: c.title, subtitle: c.subtitle, version: c.version, author: c.author, credit: c.credit, pass_mark: c.pass_mark,
-  academy: catalog.academy, track: track.title || "", price_usd: price, kofi_url: track.kofi_url || catalog.kofi_default,
+  academy: catalog.academy, track: track.title || "", price_usd: price, try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,
   certificate_title: c.certificate_title || c.title, certificate_note: c.certificate_note || "",
   final_exam: c.final_exam || null, categories: c.categories || [],
   questions: c.lessons.reduce((a, l) => a + l.quiz.length, 0),
@@ -31,7 +33,7 @@ const pub = {
     const open = free.includes(l.id);
     return {
       id: l.id, title: l.title, category: l.category || "", goal: l.goal, video: l.video || "", free: open,
-      ...(open ? { learn: l.learn || [], steps: l.steps || [], tips: l.tips || [] } : {}),
+      ...(open ? { learn: l.learn || [], steps: l.steps || [], tips: l.tips || [], challenge: l.challenge || null, demo: demos[l.id] || [] } : {}),
       questions: l.quiz.length,   // (the questions themselves come from the server, shuffled)
     };
   }),
@@ -86,7 +88,13 @@ ${body}
 const N = pub.lessons.length, Q = pub.questions;
 const slug = `${c.id}-course`;
 const label = `${ACAD} · ${pub.track}`;
-const priceText = price ? `US $${price}, with the first lesson free to try` : "free";
+const nFree = pub.lessons.filter((l) => l.free).length;
+const WORD = ["no", "one", "two", "three", "four", "five", "six"];
+// Course sales open on catalog.sales_open (January 1, 2027): until then the static pages say "US $15 from January 1"
+// (run this again after that date to drop "from January 1").
+const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : 0;
+const from = Date.now() < opens ? ` from ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}` : "";
+const priceText = price ? `US $${price}${from}, with ${nFree === 1 ? "the first lesson" : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
 const headline = `The ${pub.track}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
 const cImage = `https://aikellogg.com/${slug}/certificate-background.jpg`;
 const courseLd = (t, u, d) => ({
@@ -125,5 +133,5 @@ page({
       })) },
     ],
   },
-  body: `<h1>${esc(ACAD)}</h1><p>${esc(catalog.tagline)}</p><ul>${items.map((x) => `<li><b>${esc(x.t.title)}</b>: ${esc(x.t.one_line)} ${x.cj ? `(${x.cj.lessons.length} lessons, ${x.cj.questions} questions${x.t.price_usd ? `, US $${x.t.price_usd}` : ""})` : "(coming soon)"}</li>`).join("")}</ul>`,
+  body: `<h1>${esc(ACAD)}</h1><p>${esc(catalog.tagline)}</p><ul>${items.map((x) => `<li><b>${esc(x.t.title)}</b>: ${esc(x.t.one_line)} ${x.cj ? `(${x.cj.lessons.length} lessons, ${x.cj.questions} questions${x.t.price_usd ? `, US $${x.t.price_usd}${from}` : ""})` : "(coming soon)"}</li>`).join("")}</ul>`,
 });

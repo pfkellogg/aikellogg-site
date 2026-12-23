@@ -30,6 +30,12 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
 - `/academy` (= `/fm1-academy`): FM-1 Academy, every track in `src/course/catalog.json` (title, one-liner, price, status,
   Ko-fi URL and codes, free lessons), live tracks' counts from their course files, certified graduates from
   `GET /course/stats`. Its SEO page `public/academy/index.html` is written by `node tools/gen_course.mjs`.
+- `/academy/try` (= `/try`): the teaser, no account: connect an FM-1 and do the catalog's `try_lesson` (the filter).
+  Every unlocked lesson has "Try it on your FM-1" (`src/course/Fm1Panel.jsx`): Connect (Web MIDI), Show me (the lesson
+  video's demo played on the learner's FM-1: `src/course/shrubDemos.js`, ported from the video tools' demos.py; never
+  SAVE), Stop, the FM-1's screen live, and Your turn (course.json `challenge`, checked from SHRUB's MIDI OUT CCs and
+  program changes, else self-check). Lines: `python3 tools/gen_demos.py` (from the video script) writes
+  `shrub-course/demos.json`. Tests: `node tools/test_fm1.mjs` (fake MIDI out, fake clock).
 - `/shrub-course` (= `/shrub`; `/shrub-course/<lesson id>`, `/shrub-course/final`, `/shrub-course/certificate`):
   SHRUB Certified, a free certification course (`src/pages/ShrubCourse.jsx`). Enrol by email; graded, shuffled quizzes,
   a timed final exam, a leaderboard and a certificate, all through the Worker's `/course/...` routes. Lesson text:

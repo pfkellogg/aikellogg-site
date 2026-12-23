@@ -15,6 +15,10 @@ import { courseGet, coursePost } from "../course/api.js";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
+import Fm1Panel from "../course/Fm1Panel.jsx";
+import { SHOW_ME } from "../course/showme.js";
+import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
+import TEASER from "../course/teaser.json";
 
 const TOKEN_KEY = "aik-course-shrub-token";
 const short = (t) => t.replace(/^\d+\.\s*/, "");
@@ -26,7 +30,11 @@ const LABEL = `${COURSE.academy} · ${COURSE.track}`;
 const PRICE = COURSE.price_usd;
 const FREE = COURSE.lessons.filter((l) => l.free);
 export const HEADLINE = `The ${COURSE.track}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
-export const PRICE_LINE = PRICE ? `US $${PRICE} for the whole track. ${FREE.map((l) => `"${short(l.title)}"`).join(", ")} is free to try.` : "Free.";
+const WORD = ["no", "one", "two", "three", "four", "five", "six"];
+const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+export const FREE_N = `${WORD[FREE.length] || FREE.length} lesson${FREE.length === 1 ? "" : "s"}`;   // "two lessons"
+const FREE_IS = FREE.length === 1 ? "is" : "are";
+export const PRICE_LINE = PRICE ? `${priceText(PRICE)} for the whole track. ${andList(FREE.map((l) => `"${short(l.title)}"`))} ${FREE_IS} free to try.` : "Free.";
 const videoOf = (l) => VIDEOS[l.id] || l.video || "";
 const NET = "We couldn't reach the course server. Your progress is safe; please try again in a minute.";
 
@@ -42,7 +50,7 @@ function useNow(on = true) {
 const mmss = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
 
 // The learner: their secret token (in this browser only) and what the server knows about them.
-function useLearner() {
+export function useLearner() {
   const [token, setTokenState] = useState(() => { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } });
   const [me, setMe] = useState(null);
   const [problem, setProblem] = useState("");
@@ -89,14 +97,14 @@ function Rules({ cooldownMin = 10 }) {
         <li>Pass all {N} lessons to unlock the <b>final exam</b>: {FX.questions} questions drawn at random from all {Q},
           {" "}<b>{FX.minutes} minutes</b>, pass with <b>{FX.pass_mark}%</b>, at most {FX.attempts_per_day} tries in 24 hours.</li>
         <li>Pass the final exam to become a <b>{COURSE.certificate_title}</b>, with a certificate anyone can verify.</li>
-        {PRICE ? <li>The track costs <b>US ${PRICE}</b>, once. {FREE.map((l) => short(l.title)).join(", ")} is free: enrol and try it, quiz included.</li> : null}
+        {PRICE ? <li>The track costs <b>{priceText(PRICE)}</b>, once. {andList(FREE.map((l) => short(l.title)))} {FREE_IS} free: try {FREE.length === 1 ? "it" : "them"} with your FM-1, and enrol (free) for the quiz.</li> : null}
       </ul>
     </section>
   );
 }
 
 // Join by email (or come back with a course key).
-function JoinBox({ learner, compact }) {
+export function JoinBox({ learner, compact, heading, lead, button }) {
   const [f, setF] = useState({ name: "", email: "", consent: false, website: "" });
   const [state, setState] = useState(null);
   const [key, setKey] = useState("");
@@ -125,11 +133,11 @@ function JoinBox({ learner, compact }) {
 
   return (
     <div className="sc-join">
-      <h2 id="join">{compact ? "Join to take the quiz" : "Enroll: free to join, first lesson free"}</h2>
-      <p>
-        The first lesson is free for everyone. Enroll to take the graded quizzes and the final exam, keep your
+      <h2 id="join">{heading || (compact ? "Join to take the quiz" : `Enroll: free to join, ${FREE_N} free`)}</h2>
+      {lead ? <p>{lead}</p> : <p>
+        {FREE_N[0].toUpperCase() + FREE_N.slice(1)} {FREE_IS} free for everyone. Enroll to take the graded quizzes and the final exam, keep your
         transcript, appear on the leaderboard and earn your certificate.
-      </p>
+      </p>}
       <form className="fyf-form" onSubmit={join}>
         <label>Your name or a nickname (shown on the leaderboard)
           <input value={f.name} onChange={set("name")} maxLength={30} minLength={2} required autoComplete="nickname" />
@@ -152,7 +160,7 @@ function JoinBox({ learner, compact }) {
           <span>I have read how my details are kept, and I agree.</span>
         </label>
         <div className="row">
-          <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Enrolling…" : "Enroll in the course"}</button>
+          <button type="submit" disabled={state === "sending"}>{state === "sending" ? (button ? "Saving…" : "Enrolling…") : (button || "Enroll in the course")}</button>
         </div>
         {state && state !== "sending" && <p className="sc-error" role="alert">{state}</p>}
       </form>
@@ -213,7 +221,7 @@ function YouBox({ learner }) {
 }
 
 // Buy the track on Ko-fi, or claim a purchase made with another email.
-function BuyTrack({ learner, compact }) {
+export function BuyTrack({ learner, compact }) {
   const { me, token } = learner;
   const [email, setEmail] = useState("");
   const [state, setState] = useState(null);
@@ -229,11 +237,17 @@ function BuyTrack({ learner, compact }) {
   return (
     <section className="contest sc-buy" aria-labelledby="sc-buy-h">
       <h2 id="sc-buy-h">{compact ? `This lesson is in the ${COURSE.track}` : `Get the ${COURSE.track}`}</h2>
-      <p className="sc-price"><b>US ${PRICE}</b>, once: all {N} lessons, {Q} quiz questions, the final exam and your certificate.</p>
-      <p>{FREE.map((l) => <Link key={l.id} to={`/shrub-course/${l.id}`}>{l.title}</Link>)} is free to try. Pay on Ko-fi with
-        {token ? " the email you enrolled with" : " the email you will enrol with"} and the track unlocks by itself (it can take a minute).</p>
-      <p><a className="btn" href={COURSE.kofi_url} target="_blank" rel="noopener noreferrer">Buy the {COURSE.track} on Ko-fi (US ${PRICE})</a></p>
-      {token && (
+      <p className="sc-price"><b>{priceText(PRICE)}</b>, once: all {N} lessons, {Q} quiz questions, the final exam and your certificate.</p>
+      {salesOpen() ? <>
+        <p>{FREE.map((l, i) => <span key={l.id}>{i ? (i === FREE.length - 1 ? " and " : ", ") : ""}<Link to={`/shrub-course/${l.id}`}>{l.title}</Link></span>)} {FREE_IS} free to try. Pay on Ko-fi with
+          {token ? " the email you enrolled with" : " the email you will enrol with"} and the track unlocks by itself (it can take a minute).</p>
+        <p><a className="btn" href={COURSE.kofi_url} target="_blank" rel="noopener noreferrer">Buy the {COURSE.track} on Ko-fi (US ${PRICE})</a></p>
+      </> : <>
+        <p>{COURSE.academy} opens {OPENS_DATE}: the track can't be bought before then. Until then, {FREE.map((l, i) => <span key={l.id}>{i ? (i === FREE.length - 1 ? " and " : ", ") : ""}<Link to={`/shrub-course/${l.id}`}>{l.title}</Link></span>)} {FREE_IS} free,
+          and so is <Link to="/academy/test">{TEASER.title}</Link>.</p>
+        <p><button type="button" className="btn" disabled>Opens {OPENS_DATE}</button></p>
+      </>}
+      {token && salesOpen() && (
         <form className="fyf-form" onSubmit={claim}>
           <label>Bought it? Enter the email you paid with
             <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" />
@@ -342,6 +356,8 @@ function Overview({ learner }) {
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{HEADLINE}</p>
       {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
+      {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link></p>}
+      <p><Link className="btn sc-test-link" to="/academy/test">⏱ {TEASER.title}: {TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free</Link></p>
       <p className="lead">{COURSE.subtitle}</p>
       <p className="sc-note">{COURSE.certificate_note}</p>
       <CreditLine />
@@ -352,7 +368,7 @@ function Overview({ learner }) {
       <section className="contest">
         {token && me ? <YouBox learner={learner} /> : token ? <p className="status">Loading your progress…</p> : <JoinBox learner={learner} />}
         {me && next && <p><Link className="btn" to={`/shrub-course/${next.id}`}>{me.lessons_passed ? "Continue" : "Start"}: {next.title}</Link></p>}
-        {!me && !token && <p><Link className="btn ghost" to={`/shrub-course/${(FREE[0] || COURSE.lessons[0]).id}`}>Try the free lesson first: {short((FREE[0] || COURSE.lessons[0]).title)}</Link></p>}
+        {!me && !token && <p><Link className="btn ghost" to={`/shrub-course/${(FREE[0] || COURSE.lessons[0]).id}`}>Read the free lesson first: {short((FREE[0] || COURSE.lessons[0]).title)}</Link></p>}
       </section>
 
       <BuyTrack learner={learner} />
@@ -360,7 +376,7 @@ function Overview({ learner }) {
       <section aria-labelledby="sc-req">
         <h2 id="sc-req">Requirements for the certificate</h2>
         <ol className="sc-req">
-          {PRICE ? <li className={me && me.paid ? "done" : ""}>Get the {COURSE.track} (US ${PRICE}){me && me.paid ? ": unlocked" : ""}.</li> : null}
+          {PRICE ? <li className={me && me.paid ? "done" : ""}>Get the {COURSE.track} ({priceText(PRICE)}){me && me.paid ? ": unlocked" : ""}.</li> : null}
           <li className={me && me.lessons_passed === N ? "done" : ""}>Pass all {N} lesson quizzes ({COURSE.pass_mark}% or more each){me ? `: ${me.lessons_passed} of ${N} done` : ""}.</li>
           <li className={me && me.final.passed ? "done" : ""}>Pass the final exam ({FX.pass_mark}% or more, {FX.minutes} minutes){me && me.final.best !== null ? `: your best is ${me.final.best}%` : ""}.</li>
           <li className={me && me.certificate ? "done" : ""}>Claim your certificate: it gets an ID and a QR code that open its verify page.</li>
@@ -561,6 +577,7 @@ function Lesson({ lesson, learner }) {
             <ul className="sc-tips">{body.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
         )}
+        {SHOW_ME && <Fm1Panel lessonId={lesson.id} title={lesson.title} demo={body.demo || []} challenge={body.challenge || null} />}
       </> : open && token ? (err ? <p className="sc-error" role="alert">{err}</p> : <p className="status">Loading the lesson…</p>) : null}
       {!token ? <>
           <section className="contest"><JoinBox learner={learner} compact /></section>

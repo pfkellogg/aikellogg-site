@@ -2,6 +2,7 @@
   "academy": "FM-1 Academy",
   "tagline": "Learn the M-VAVE FM-1, its custom firmwares, and how to write your own, one graded track at a time.",
   "kofi_default": "https://ko-fi.com/aikellogg/shop",
+  "sales_open": "2027-01-01T00:00:00-05:00",
   "groups": [
     { "id": "basics", "title": "Start here" },
     { "id": "firmware", "title": "Firmware tracks: the 5 most popular custom firmwares" },
@@ -16,7 +17,7 @@
     {
       "id": "shrub", "group": "firmware", "status": "live", "course": "shrub", "path": "/shrub-course",
       "title": "SHRUB track", "one_line": "Steve Duda's free wavetable synth for the FM-1: wavetable history, Serum, and every page of SHRUB V2.70.",
-      "price_usd": 15, "free_lessons": ["history"],
+      "price_usd": 15, "free_lessons": ["history", "filter"], "try_lesson": "filter",
       "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
     },
     {

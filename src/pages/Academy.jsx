@@ -1,10 +1,20 @@
 // Academy.jsx: FM-1 Academy (#/academy), the eLearning hub: every track in src/course/catalog.json, grouped, with
 // live tracks' counts computed from their course files, prices, and the certified graduates (GET /course/stats).
+import { SHOW_ME } from "../course/showme.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import CATALOG from "../course/catalog.json";
 import COURSES from "../course/courses.js";
 import { courseGet } from "../course/api.js";
+import OpensBanner from "../course/OpensBanner.jsx";
+import TEASER from "../course/teaser.json";
+import { priceText } from "../course/sales.js";
+
+const WORD = ["no", "one", "two", "three", "four", "five", "six"];
+const freeText = (c) => {
+  const n = c.lessons.filter((l) => l.free).length;
+  return n === 0 ? "" : n === 1 ? " · first lesson free" : ` · ${WORD[n] || n} lessons free`;
+};
 
 export default function Academy() {
   const [stats, setStats] = useState(null);
@@ -18,7 +28,10 @@ export default function Academy() {
     <div className="detail acad">
       <p className="kicker">aikellogg.com · eLearning</p>
       <h1>{CATALOG.academy}</h1>
+      <OpensBanner />
       <p className="lead">{CATALOG.tagline}</p>
+      <p><Link className="btn acad-test-btn" to="/academy/test">⏱ {TEASER.title}</Link> <span className="status">{TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free. No sign-up to play.</span></p>
+      {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link> <span className="status">No account needed.</span></p>}
       <div className="acad-stats" role="status">
         <div><b>{live.length}</b><span>track{live.length === 1 ? "" : "s"} open now</span></div>
         <div><b>{CATALOG.tracks.length - live.length}</b><span>coming soon</span></div>
@@ -42,8 +55,8 @@ export default function Academy() {
                     <h3>{t.title}</h3>
                     <p>{t.one_line}</p>
                     {c && <p className="acad-meta">{c.lessons.length} lessons · {c.questions} quiz questions · final exam · certificate</p>}
-                    <p className="acad-price">{t.price_usd ? `US $${t.price_usd}` : t.price_usd === 0 ? "Free" : "Price to come"}
-                      {c && c.lessons.some((l) => l.free) && t.price_usd ? " · first lesson free" : ""}
+                    <p className="acad-price">{t.price_usd ? priceText(t.price_usd) : t.price_usd === 0 ? "Free" : "Price to come"}
+                      {c && t.price_usd ? freeText(c) : ""}
                       {c && grads !== null ? ` · ${grads} certified` : ""}</p>
                   </>
                 );
