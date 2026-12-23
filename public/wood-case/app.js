@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const T = window.T || {}, tt = s => T[s] || s;   // page language (es/, fr/, zh/ set window.T)
 
 {
 const $ = id => document.getElementById(id);
@@ -260,7 +261,7 @@ const fmParts = [], leds = {}; let fm = null;
 // Lights: the FM-1's key lights follow track 1, an arpeggio on C, E, G and the C above (white keys 0, 2, 4, 7)
 const ARP = ['key_lower_00', 'key_lower_02', 'key_lower_04', 'key_lower_07', 'key_lower_04', 'key_lower_02'];
 function lights(t) { if (!lightsOn) return; const on = ARP[Math.floor(t * 4) % ARP.length], f = 1 - (t * 4 % 1); for (const k in leds) leds[k].emissiveIntensity += ((k === on ? 2.2 * f : 0) - leds[k].emissiveIntensity) * 0.35; }
-new GLTFLoader().load('fm1.glb', gl => {
+new GLTFLoader().load(new URL('fm1.glb', import.meta.url).href, gl => {
   fm = gl.scene; fm.rotation.x = -Math.PI / 2; fm.position.set(0, SL + 0.0016 + 0.017, 0.004); root.add(fm);
   fm.traverse(o => {
     if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; fmParts.push(o);
@@ -270,7 +271,7 @@ new GLTFLoader().load('fm1.glb', gl => {
   fm.traverse(o => { if (o.isMesh && /^key_(lower|upper)_\d\d_led$/.test(o.material?.name || '')) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(0x3b82f6); o.material.emissiveIntensity = 0; leds[o.material.name.replace('_led', '')] = o.material; } });
   const l = fm.getObjectByName('lcd'); if (l) { l.material = new THREE.MeshBasicMaterial({ map: lcdTex, toneMapped: false }); l.castShadow = false; }
   $('loading')?.remove();
-}, undefined, () => { const el = $('loading'); if (el) el.textContent = 'The FM-1 model could not load.'; });
+}, undefined, () => { const el = $('loading'); if (el) el.textContent = tt('The FM-1 model could not load.'); });
 
 // ---- the lid angle (0 shut, 110 open)
 const lidIn = $('lid'); let lidTarget = +lidIn.value, lidNow = lidTarget;
@@ -282,7 +283,7 @@ try { simple = localStorage.getItem('bsw-view') === 'simple'; } catch (e) {}
 let morph = simple ? 0 : 1, morphTo = morph, drawn = -1;
 function setView(s) {
   simple = s; morphTo = s ? 0 : 1; viewBtn.setAttribute('aria-pressed', String(s));
-  $('viewLabel').textContent = s ? 'Simple view' : 'Full view';
+  $('viewLabel').textContent = s ? tt('Simple view') : tt('Full view');
   try { localStorage.setItem('bsw-view', s ? 'simple' : 'full'); } catch (e) {}
 }
 viewBtn.addEventListener('click', () => setView(!simple)); setView(simple); setCount(fmCount); settle(1);
@@ -334,16 +335,16 @@ function stepIn() {
   back = { pos: camera.position.clone(), tgt: controls.target.clone() }; inside = true;
   lidBefore = lidTarget; lidTarget = 95; lidIn.value = 95; caseTo = BIG; expand(true);
   try { localStorage.setItem('bsw-inside', '1'); } catch (e) {}
-  hint.textContent = 'Click the screen again to step back';
+  hint.textContent = tt('Click the screen again to step back');
 }
 function stepOut(restoreCam = true) {
   if (!inside) return; inside = false; caseTo = 1;
   if (lidBefore !== null) { lidTarget = lidBefore; lidIn.value = lidBefore; }
   if (restoreCam && back) { camTo = back.pos; tgtTo = back.tgt; }
-  expand(false); hint.textContent = 'Click the big screen to step into it';
+  expand(false); hint.textContent = tt('Click the big screen to step into it');
   try { localStorage.removeItem('bsw-inside'); } catch (e) {}
 }
-const hint = document.createElement('div'); hint.id = 'stepHint'; hint.textContent = 'Click the big screen to step into it';
+const hint = document.createElement('div'); hint.id = 'stepHint'; hint.textContent = tt('Click the big screen to step into it');
 Object.assign(hint.style, { position: 'absolute', top: '12px', left: '50%', transform: 'translateX(-50%)', padding: '6px 14px', borderRadius: '999px',
   background: 'rgba(20,14,10,.72)', color: '#ecd9b0', font: '600 14px Karla, sans-serif', pointerEvents: 'none' });
 stage.appendChild(hint);
@@ -412,5 +413,5 @@ const cuts = [
   ['Brass corner caps', 12, '16 × 16 × 12', 'brass'],
   ['Brass case latches', 2, 'about 22 × 16', 'brass'],
 ];
-$('cuts').innerHTML = cuts.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('');
+$('cuts').innerHTML = cuts.map(r => '<tr>' + r.map(c => `<td>${typeof c === 'string' ? tt(c) : c}</td>`).join('') + '</tr>').join('');
 }
