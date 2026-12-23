@@ -26,6 +26,7 @@ import Hire from "./pages/Hire.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
 import FixYourFirmware from "./pages/FixYourFirmware.jsx";
 import Shrink from "./pages/Shrink.jsx";
+import Debugger from "./pages/Debugger.jsx";
 import LendFm1 from "./pages/LendFm1.jsx";
 import Play from "./pages/Play.jsx";
 import SimplyTheBest from "./pages/SimplyTheBest.jsx";
@@ -62,6 +63,7 @@ export default function App() {
           <NavLink to="/fix-your-firmware">Fix your firmware</NavLink>
           <NavLink to="/screen-protocols">3 Ways Out</NavLink>
           <NavLink to="/squeeze">FM-1 Squeeze</NavLink>
+          <NavLink to="/fm1-debugger">FM-1 Debugger</NavLink>
           <NavLink to="/fmmy">FMMYs</NavLink>
           <NavLink to="/play">Play</NavLink>
           <NavLink to="/academy">FM-1 Academy</NavLink>
@@ -82,6 +84,8 @@ export default function App() {
           <Route path="/screen-protocols" element={<ScreenProtocols />} />
           <Route path="/three-ways-out" element={<ScreenProtocols />} />
           <Route path="/squeeze" element={<Shrink />} />
+          <Route path="/fm1-debugger" element={<Debugger />} />
+          <Route path="/debugger-order" element={<Debugger />} />
           <Route path="/shrink" element={<Shrink />} />
           <Route path="/lend-fm1" element={<LendFm1 />} />
           <Route path="/fm1-shrink" element={<Shrink />} />

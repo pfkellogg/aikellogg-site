@@ -840,3 +840,11 @@ body.starry .tt-share { gap: 12px; flex-wrap: wrap; margin-top: 12px; }
 @media (prefers-contrast: more) { body.starry .detail.tt { background: #050d2e; } }
 body.starry .detail.tt .sc-a { display: flex; gap: 14px; align-items: flex-start; }
 body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25em; }
+
+/* FM-1 Debugger order: big device choices */
+.dbg-devices { border: 0; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
+.dbg-devices legend { font-weight: 700; margin-bottom: .5rem; font-size: 1.1rem; }
+.dbg-dev { display: flex; align-items: center; gap: .6rem; padding: .9rem 1rem; border: 2px solid #555; border-radius: 10px; cursor: pointer; font-size: 1.1rem; }
+.dbg-dev.on { border-color: #ffd34d; background: rgba(255, 211, 77, .12); }
+.dbg-dev input { width: 1.3rem; height: 1.3rem; }
+.dbg-dev span { opacity: .7; font-size: .9rem; }
