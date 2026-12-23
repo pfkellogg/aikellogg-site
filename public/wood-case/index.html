@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 Big Screen in wood</title>
+<meta name="claude:search" content="A 3D model of FM-1 Big Screen as a folding hardwood case: a 10-inch tablet fills the lid and shows FM-1 Big Screen, and a real FM-1 sits in the tray below with brass knobs. Turn it, fold the lid, and switch the screen between the full app and just the FM-1 screen. Includes a build sheet and cut list for making it in Colombia in solid wood.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d8,#17110c);--ink:light-dark(#22170f,#f3e9da);--card:light-dark(#fbf6ee,#231a12);--line:light-dark(#cdb898,#4a3a28);--brass:#b98a2f;--wood:#7a4a26}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:14px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:20px clamp(16px,4vw,40px) 10px;max-width:1300px;margin:auto}
+header p{margin:6px 0 0;max-width:60ch}
+#stage{position:relative;height:min(74vh,760px);min-height:420px;background:radial-gradient(ellipse at 50% 35%,light-dark(#fff8ec,#2c2117),light-dark(#d9c9b1,#0d0906));touch-action:none}
+#c{width:100%;height:100%;display:block;cursor:grab}#c:active{cursor:grabbing}
+#hud{position:absolute;inset:auto 12px 12px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;pointer-events:none}
+#hud>*{pointer-events:auto}
+button,.pill{font:600 15px Karla,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.pill{display:flex;align-items:center;gap:10px}
+.pill input{width:130px;accent-color:var(--brass)}
+
+.seg{gap:2px;padding:0 5px 0 16px}.seg button{min-height:34px;min-width:38px;padding:0 12px;border:0;background:transparent;color:var(--ink)}.seg button:hover{background:color-mix(in srgb,var(--brass) 18%,transparent)}.seg button[aria-pressed=true]{background:var(--brass);color:#1a120a}
+#hud{gap:10px}#hud .pill,#hud>button{box-shadow:0 2px 10px rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+#view{display:flex;align-items:center;gap:10px;padding:0 14px 0 8px}
+#view svg{width:40px;height:40px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;font:600 18px Karla,sans-serif}
+main{max-width:1240px;margin:auto;padding:28px clamp(16px,4vw,40px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 8px;font-size:18px}
+ul{padding-left:20px;margin:0}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.how{max-width:820px;line-height:1.55}.how li{margin:6px 0}
+.note{font-size:14px;opacity:.8;margin-top:10px}
+footer{text-align:center;padding:24px;font-size:14px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<header>
+  <div><h1>FM-1 Big Screen, in wood</h1>
+  <p>A folding hardwood case: the whole lid is the big screen, and the FM-1 sits in the tray below, with brass knobs.</p></div>
+</header>
+<div id="stage">
+  <canvas id="c" aria-label="3D model of the wooden FM-1 Big Screen case"></canvas>
+  <div id="loading">Loading the model…</div>
+  <div id="hud">
+    <button id="view" aria-pressed="false" title="Simple or full view">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle id="mHead" cx="24" cy="9" r="5" fill="currentColor"/>
+        <ellipse id="mBody" cx="24" cy="25" rx="3" ry="10" fill="currentColor"/>
+        <g id="mRibs" stroke="var(--bg)" stroke-width="1.4"><line x1="18" y1="20" x2="30" y2="20"/><line x1="18" y1="24" x2="30" y2="24"/><line x1="19" y1="28" x2="29" y2="28"/></g>
+        <g id="mLimbs" stroke="currentColor" stroke-linecap="round" stroke-width="2" fill="none">
+          <path id="mArmL" d="M21 18 L12 28"/><path id="mArmR" d="M27 18 L36 28"/>
+          <path id="mLegL" d="M22 34 L18 46"/><path id="mLegR" d="M26 34 L30 46"/>
+        </g>
+      </svg>
+      <span id="viewLabel">Full view</span>
+    </button>
+    <label class="pill">Lid <input id="lid" type="range" min="0" max="110" value="100" aria-label="Lid angle"></label>
+    <div class="pill seg" role="group" aria-label="How many FM-1s">FM-1s <button data-fm="1" aria-pressed="true">1</button><button data-fm="2" aria-pressed="false">2</button><button data-fm="4" aria-pressed="false">4</button></div>
+    <div class="pill seg" role="group" aria-label="Camera">Camera <button data-cam="player" aria-pressed="true">Player</button><button data-cam="front" aria-pressed="false">Front</button><button data-cam="top" aria-pressed="false">Top</button><button data-cam="side" aria-pressed="false">Side</button></div>
+  </div>
+</div>
+<main>
+  <h2>How to use it</h2>
+  <ul class="how">
+    <li><b>Turn it:</b> drag the case, or pick a camera: Player, Front, Top or Side.</li>
+    <li><b>Step in:</b> click the big screen. The case grows, the lid stands up and the screen fills your window. Click again, or press Escape, to step back.</li>
+    <li><b>Simple or full:</b> the figure button. Full shows the whole app, with Studio Effects, Lights, Knobs and the rest; simple shows just the FM-1’s screen.</li>
+    <li><b>FM-1s 1, 2 or 4:</b> with more than one, the screen becomes a grid of their screens.</li>
+    <li><b>Play the FM-1:</b> press its keys and buttons, drag its brass knobs up or down. With Lights on, its key lights follow the music.</li>
+    <li>The page remembers your choices.</li>
+  </ul>
+  <h2 style="margin-top:28px">Build it in Colombia, all solid wood</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>The wood</h3>
+      <ul>
+        <li><b>Case and lid:</b> nogal cafetero (Cordia alliodora), a warm brown hardwood sold in most depósitos de madera in Medellín and Itagüí. Plantation teca (teak) is a good second choice.</li>
+        <li><b>Tray:</b> lined with leather or felt, so the FM-1 sits snug and quiet; it lifts out for the cable.</li>
+        <li><b>Finish:</b> linseed oil (aceite de linaza) and wax; no plastic lacquer.</li>
+        <li>Avoid cedro and other woods on protected lists: ask the depósito for wood with its <i>salvoconducto</i> (legal origin paper).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Brass and the screen</h3>
+      <ul>
+        <li><b>8 brass knob caps</b> for the FM-1: turned from brass bar by a tornero (any lathe shop) to slip over the FM-1’s own knobs.</li>
+                <li><b>Brass piano hinge</b> (bisagra de piano en bronce) along the back, brass corner caps, and two brass latches on the front.</li>
+        <li><b>The screen is a 10-inch tablet</b> (about 240 × 160 mm) that fills the lid, running FM-1 Big Screen; a short USB cable joins it to the FM-1 in the tray.</li>
+      </ul>
+    </div>
+  </div>
+  <h2 style="margin-top:28px">Cut list (mm)</h2>
+  <div class="card scroll">
+    <table class="stack">
+      <thead><tr><th>Part</th><th>Qty</th><th>Size (L × W × T)</th><th>Wood</th></tr></thead>
+      <tbody id="cuts"></tbody>
+    </table>
+    <p class="note">Simple cuts only: straight rip and crosscut, a rabbet for the panels, and holes with a drill press. A carpenter (carpintero) can make the case from this list; the brass is a separate job for a tornero.</p>
+    <p class="note">The FM-1 shape is Joakim Eriksson’s 3D model (MIT licence, fm1-model-LICENSE.txt). FM-1 belongs to M-VAVE, SLOOP to its author; neither made or approved this. Design and page by Patrick Kellogg.</p>
+  </div>
+</main>
+<footer>FM-1 Big Screen by Patrick Kellogg · aikellogg.com · © 2026 Patrick Kellogg</footer>
+<script type="module" src="app.js"></script>
+</body></html>

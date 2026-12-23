@@ -54,7 +54,10 @@ export default function NewLook() {
         I designed a folding hardwood case for the FM-1: the whole lid is the big screen, and the FM-1 sits in the tray
         below, with brass knobs. Big Screen now looks like that screen.
       </p>
-      <img src="img/new-look-case.jpg" alt="A folding wooden case: the lid shows FM-1 Big Screen, and the FM-1 sits in the tray below" style={{ width: "100%", maxWidth: 685, borderRadius: 12 }} />
+      <a href="wood-case/"><img src="img/new-look-case.jpg" alt="A folding wooden case: the lid shows FM-1 Big Screen, and the FM-1 sits in the tray below. Click to open the 3D case." style={{ width: "100%", maxWidth: 685, borderRadius: 12 }} /></a>
+      <p>
+        <a className="btn" href="wood-case/">Open the 3D wooden case</a> Turn it, fold the lid, and click the big screen.
+      </p>
 
       <h2>It's a beta</h2>
       <p>
