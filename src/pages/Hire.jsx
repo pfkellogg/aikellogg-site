@@ -1,4 +1,4 @@
-// Hire.jsx: Hire me: a free first meeting. The visitor describes the project; "Book me" opens WhatsApp with it
+// Hire.jsx: Hire me: a first hour of consulting, $50. The visitor describes the project; "Book me" opens WhatsApp with it
 // already written (nothing is sent to a server; the visitor presses Send in WhatsApp).
 import { useState } from "react";
 import Contact from "../components/Contact.jsx";
@@ -10,7 +10,7 @@ export default function Hire() {
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const ready = f.what.trim().length >= 10;
   const message = [
-    "Hi Patrick, I'd like to book the free first meeting.",
+    "Hi Patrick, I'd like to book a first hour of consulting ($50).",
     f.name && "Name: " + f.name,
     f.org && "Organization: " + f.org,
     "Platform: " + f.platform,
@@ -23,8 +23,8 @@ export default function Hire() {
   return (
     <div className="home hire-page">
       <p className="kicker">Hire me · LearnDash · WordPress · Moodle™ · H5P · Synthesizer design · FM-1</p>
-      <h1>Your first meeting is free</h1>
-      <p className="lead">Tell me what you want to build or fix. We'll talk it through, on WhatsApp or a video call, and you'll leave with a plan and a price. No charge, no obligation.</p>
+      <h1>Your first hour: $50</h1>
+      <p className="lead">Tell me what you want to build or fix. We'll talk it through for an hour, on WhatsApp or a video call, and you'll leave with a plan and a price for the whole project. The first hour of consulting is $50 (USD), with no obligation after that.</p>
 
       <div className="hire-grid">
         <form className="hire-form" onSubmit={(e) => { e.preventDefault(); if (ready) window.open(book, "_blank", "noopener"); }}>
@@ -49,7 +49,7 @@ export default function Hire() {
             <label>Good days and times (and your time zone)<input value={f.when} onChange={set("when")} placeholder="Tue or Wed afternoon, EST" /></label>
           </div>
           <button type="submit" className="book-btn" disabled={!ready}>
-            Book me: free first meeting
+            Book me: first hour, $50
           </button>
           <p className="hint">
             {ready ? "Opens WhatsApp with your message written. Press Send there." : "Describe what you want to do (a sentence or two), then Book me."}
@@ -60,7 +60,7 @@ export default function Hire() {
           <a className="wa-btn" href={"https://wa.me/" + WA} target="_blank" rel="noopener noreferrer">
             <span aria-hidden="true">💬</span> WhatsApp me: +57 323 478 6251
           </a>
-          <p className="hint">Prefer email? <Contact label="Email me" subject="Free first meeting: an eLearning project" /></p>
+          <p className="hint">Prefer email? <Contact label="Email me" subject="First hour of consulting ($50): a project" /></p>
           <h2>Why me</h2>
           <ul className="hire-facts">
             <li>Wrote the <b>first certificate tracker for LearnDash</b>, twelve years ago</li>

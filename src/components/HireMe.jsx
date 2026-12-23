@@ -19,7 +19,7 @@ export default function HireMe({ big = false }) {
           <p>Custom plugins, certificates, H5P, reports and integrations, from the developer who wrote the first certificate tracker for LearnDash.</p>
         )}
       </div>
-      <Link to="/hire" className="hire-btn">Hire me<small>free first meeting</small></Link>
+      <Link to="/hire" className="hire-btn">Hire me<small>first hour $50</small></Link>
     </section>
   );
 }
