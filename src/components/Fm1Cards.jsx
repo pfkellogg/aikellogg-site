@@ -52,7 +52,7 @@ export default function Fm1Cards() {
         </Link>
         <Link to="/play" className="card">
           <h2>Play with your FM-1</h2>
-          <p>Plug in your FM-1 and play 40 sounds right in your browser, nothing to install, one at a time or layered: a grand piano, 31 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, Tibetan bells, five FM sounds and six woodwinds (alto, bass and contrabass flutes, low flutes, cor anglais and bassoon), and 8 analog-style synth basses.</p>
+          <p>Plug in your FM-1 and play 41 sounds right in your browser, nothing to install, one at a time or layered: a grand piano, 31 Mellotron-style sounds, from flute, strings and choir to shakuhachi, flugelhorn, brass, sitar, vibraphone, Tibetan bells, five FM sounds and six woodwinds (alto, bass and contrabass flutes, low flutes, cor anglais and bassoon), 8 analog-style synth basses and the FM fretless Berlin Bass.</p>
         </Link>
         <a className="card" href="/deep-light/">
           <h2>🦑 BIG SCREEN DEEP LIGHT</h2>
