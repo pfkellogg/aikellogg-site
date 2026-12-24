@@ -26,6 +26,11 @@
       "price_usd": 15
     },
     {
+      "id": "s1vave", "group": "firmware", "status": "soon",
+      "title": "S1Vave track", "one_line": "The sampler firmware: recording, pads, patterns and kits.",
+      "price_usd": 15
+    },
+    {
       "id": "erik37", "group": "firmware", "status": "soon",
       "title": "Erik37 track", "one_line": "Erik37's sample-based pianos and keys firmware.",
       "price_usd": 15
