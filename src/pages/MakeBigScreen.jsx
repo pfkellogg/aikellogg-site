@@ -261,6 +261,11 @@ export default function MakeBigScreen() {
         keys and buttons, big, where your fingers don't hide them).
       </p>
       <p className="note">
+        <b>New: the Juno Chorus</b> (Dec 24, 2026). In <a href={APP}>FM-1 Big Screen 1.4.4</a> (Mac, Windows, Linux) and{" "}
+        <a href={ANDROID}>1.7.6</a> (Android tablet, Fire Stick, onn TV stick), the famous stereo chorus of the Roland Juno-60
+        on the FM-1's own sound, with any firmware: buttons I, II and I+II, as on the Juno-60. Free.
+      </p>
+      <p className="note">
         <b>New: a Sampler, a truer Leslie</b> (Dec 20, 2026). In{" "}
         <a href={APP}>FM-1 Big Screen 1.3.69</a> (Mac, Windows, Linux), the <b>Sampler</b> button opens 16 pads beside
         the FM-1's screen, which stays big: a built-in kit, 16 steps and 4 patterns, loops in time with the tempo, a mixer
