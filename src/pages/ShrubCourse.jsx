@@ -481,6 +481,7 @@ function Overview({ learner }) {
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{HEADLINE}</p>
+      <VersionNote full />
       {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
       {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link></p>}
       <BookDownload learner={learner} />
@@ -662,6 +663,20 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
   );
 }
 
+// SHRUB is in beta and changes often: every lesson says which version it was checked on, and how to see yours (the
+// FM-1 doesn't say its version over USB, so the page can't read it). `full`: also the list of versions and changes.
+function VersionNote({ full = false }) {
+  if (!COURSE.shrub_version) return null;
+  const when = COURSE.shrub_checked ? new Date(COURSE.shrub_checked + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+  return (
+    <div className="sc-version" role="note">
+      <p><b>Checked on SHRUB {COURSE.shrub_version} (beta){when ? `, ${when}` : ""}.</b> SHRUB changes often. To see your version: press GLO twice and
+        turn SELECT to INFO. If yours is newer, some steps may differ: these pages are updated when a new SHRUB comes out.</p>
+      {full && COURSE.shrub_changes.length > 0 && <ul>{COURSE.shrub_changes.map((c) => <li key={c.version}>SHRUB {c.version} ({c.date}): {c.note}</li>)}</ul>}
+    </div>
+  );
+}
+
 function Lesson({ lesson, learner }) {
   const { me, token } = learner;
   const [body, setBody] = useState(lesson.free ? lesson : null);   // {learn, steps, tips}
@@ -687,6 +702,7 @@ function Lesson({ lesson, learner }) {
       {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? `✓ Passed (best ${s.best}%)`
         : s.quiz_passed ? `Quiz passed (${s.best}%). FM-1 exercises: ${s.exercises_done} of ${s.exercises_needed} done.` : `Best so far: ${s.best}%`}</p>}
       <p className="lead"><b>Goal:</b> {lesson.goal}</p>
+      <VersionNote />
       {vid ? <Video id={vid} title={lesson.title} /> : <div className="sc-video-soon" role="note">Video coming soon</div>}
       {body ? <>
         {body.simple && body.simple.length > 0 && (

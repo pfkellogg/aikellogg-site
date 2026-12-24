@@ -27,6 +27,8 @@ const free = price ? (track.free_lessons || [c.lessons[0].id]) : c.lessons.map((
 
 const pub = {
   id: c.id, title: c.title, subtitle: c.subtitle, version: c.version, author: c.author, credit: c.credit, pass_mark: c.pass_mark,
+  // SHRUB is in beta: which version every lesson was checked on, and what changed in each (course.json)
+  shrub_version: c.shrub_version || "", shrub_checked: c.shrub_checked || "", shrub_changes: c.shrub_changes || [],
   academy: catalog.academy, track: track.title || "", price_usd: price, gift: !!track.gift,
   exercises_total: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).length, 0),
   exercises_checked: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).filter((e) => e.checks && e.checks.length).length, 0), try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,

@@ -873,3 +873,8 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .sc-mc-list li { margin: 6px 0; } .sc-mc-list li.ok { color: #7fdc9f; }
 .sc-complete button[disabled] { opacity: .45; cursor: not-allowed; }
 .sc-reset { margin-top: 14px; }
+
+/* SHRUB version note (the course: SHRUB is in beta) */
+.sc-version { border-left: 4px solid #ffd36a; background: rgba(255, 211, 106, .08); padding: .6rem .9rem; border-radius: 8px; margin: .8rem 0; }
+.sc-version p { margin: 0; }
+.sc-version ul { margin: .4rem 0 0 1.1rem; padding: 0; }

@@ -1,11 +1,25 @@
 {
  "id": "shrub",
  "title": "SHRUB Certified: The Complete SHRUB Course for the M-VAVE FM-1",
- "subtitle": "A certification course: the history of wavetable synthesis, Steve Duda's Serum and SHRUB, then every page, knob and button of SHRUB V2.70, with a graded quiz after each lesson, a timed final exam and a verifiable certificate.",
- "version": "SHRUB V2.70 (December 2026)",
+ "subtitle": "A certification course: the history of wavetable synthesis, Steve Duda's Serum and SHRUB, then every page, knob and button of SHRUB V2.73, with a graded quiz after each lesson, a timed final exam and a verifiable certificate.",
+ "version": "SHRUB V2.73 (December 2026)",
  "author": "Patrick Kellogg",
  "credit": "SHRUB is made by Steve Duda (Xfer Records). It is free, and copyright 2026 Xfer Inc. This course is an independent guide by Patrick Kellogg. Get SHRUB and its official guide at shrub.audio.",
  "pass_mark": 80,
+ "shrub_version": "V2.73",
+ "shrub_checked": "2026-12-23",
+ "shrub_changes": [
+  {
+   "version": "V2.73",
+   "date": "2026-12-23",
+   "note": "Updated for V2.71 to V2.73: OSC SCALE LOCK, MIDI IN jack to USB, moving drum steps, effects that switch on when picked, and one-pass sequencer recording."
+  },
+  {
+   "version": "V2.70",
+   "date": "2026-12-23",
+   "note": "First edition."
+  }
+ ],
  "academy": "FM-1 Academy",
  "track": "SHRUB track",
  "price_usd": 15,
