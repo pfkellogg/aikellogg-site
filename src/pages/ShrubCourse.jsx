@@ -18,6 +18,7 @@ import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
 import Fm1Panel from "../course/Fm1Panel.jsx";
 import { SHOW_ME, EXERCISES } from "../course/showme.js";
+import { markComplete, clearLocal, useLocalProgress } from "../course/localProgress.js";
 import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
 import TEASER from "../course/teaser.json";
 
@@ -188,6 +189,79 @@ export function JoinBox({ learner, compact, heading, lead, button }) {
 }
 
 // "You're in", the course key, and Delete my data.
+// Mark Complete (LearnDash style), kept in local storage: the button opens once the course server says the lesson's
+// quiz and FM-1-checked exercises are passed and every self-check exercise is ticked ("I did it").
+function MarkComplete({ lesson, body, learner }) {
+  const local = useLocalProgress(COURSE.id);
+  const s = learner.me && learner.me.scores[lesson.id];
+  const doneAt = local.done[lesson.id];
+  const selfs = ((body && body.exercises) || []).filter((e) => !(e.checks && e.checks.length));
+  const selfLeft = selfs.filter((e) => !local.self[e.id]).length;
+  const quizOk = !!(s && s.quiz_passed);
+  const exLeft = s ? Math.max(0, (s.exercises_needed || 0) - (s.exercises_done || 0)) : null;
+  const ready = !!(s && s.passed) && selfLeft === 0;
+  if (doneAt) {
+    return (
+      <section className="sc-complete done" aria-labelledby="sc-mc">
+        <h2 id="sc-mc">✓ Lesson complete</h2>
+        <p>You marked it complete on {new Date(doneAt).toLocaleDateString()}.</p>
+      </section>
+    );
+  }
+  return (
+    <section className="sc-complete" aria-labelledby="sc-mc">
+      <h2 id="sc-mc">Finish this lesson</h2>
+      <ul className="sc-mc-list">
+        <li className={quizOk ? "ok" : ""}>{quizOk ? "✓" : "○"} Pass the quiz ({COURSE.pass_mark}% or more){learner.me ? "" : ": join the course first"}</li>
+        {(exLeft === null || (s && s.exercises_needed > 0)) && <li className={s && exLeft === 0 ? "ok" : ""}>{s && exLeft === 0 ? "✓" : "○"} Do the FM-1 exercises the page checks{s ? ` (${s.exercises_done} of ${s.exercises_needed} done)` : ""}</li>}
+        {selfs.length > 0 && <li className={selfLeft === 0 ? "ok" : ""}>{selfLeft === 0 ? "✓" : "○"} Tick "I did it" on the self-check exercises ({selfs.length - selfLeft} of {selfs.length})</li>}
+      </ul>
+      <button type="button" className="btn" disabled={!ready} aria-disabled={!ready} onClick={() => markComplete(COURSE.id, lesson.id)}>Mark Complete</button>
+      {!ready && <p className="sc-note">The button opens when everything above is ticked.</p>}
+    </section>
+  );
+}
+
+// Reset my course progress: for good, after typing RESET (no browser pop-up). The course server erases every score,
+// quiz attempt and FM-1 exercise (it keeps the account, a purchase or the Christmas gift, and any certificate); this
+// device forgets its Mark Complete and "I did it" ticks.
+function ResetProgress({ learner }) {
+  const [open, setOpen] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [say, setSay] = useState("");
+  async function reset(e) {
+    e.preventDefault();
+    if (typed.trim() !== "RESET") { setSay("Type RESET in capitals to confirm."); return; }
+    setSay("Erasing your progress…");
+    if (learner.token) {
+      const r = await coursePost("/course/reset", { token: learner.token, confirm: "RESET" }).catch(() => ({ ok: false }));
+      if (!r.ok) { setSay(r.error || NET); return; }
+    }
+    clearLocal(COURSE.id);
+    if (learner.token) await learner.refresh();
+    setOpen(false); setTyped("");
+    setSay("Done. Your course progress is erased, and you start again from lesson 1.");
+  }
+  return (
+    <div className="sc-reset">
+      {!open ? <button type="button" className="sc-danger" onClick={() => { setOpen(true); setSay(""); }}>Reset my course progress</button> : (
+        <form onSubmit={reset} className="fyf-form" role="group" aria-labelledby="sc-reset-h">
+          <p id="sc-reset-h"><b>This erases all your course progress for good. It can't be undone.</b> Every quiz score, FM-1 exercise,
+            "I did it" tick and Mark Complete goes. Your account{PRICE ? ", your access to the track" : ""} and any certificate you've earned stay.</p>
+          <label>Type RESET to confirm
+            <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
+          </label>
+          <div className="row">
+            <button type="submit" className="sc-danger" disabled={typed.trim() !== "RESET"}>Yes, erase my progress</button>
+            <button type="button" className="ghost" onClick={() => { setOpen(false); setTyped(""); }}>Keep my progress</button>
+          </div>
+        </form>
+      )}
+      {say && <p className="status" role="status" aria-live="polite">{say}</p>}
+    </div>
+  );
+}
+
 function YouBox({ learner }) {
   const { me, token } = learner;
   const [copied, setCopied] = useState(false);
@@ -222,6 +296,7 @@ function YouBox({ learner }) {
       <div className="row">
         <button type="button" className="sc-danger" onClick={forget} disabled={state === "sending"}>Delete my data</button>
       </div>
+      <ResetProgress learner={learner} />
       {state && state !== "sending" && <p className="status" role="status">{state}</p>}
     </div>
   );
@@ -326,6 +401,7 @@ function Leaderboard({ refreshKey, me }) {
 }
 
 function Syllabus({ me }) {
+  const local = useLocalProgress(COURSE.id);   // Mark Complete, on this device
   const scores = me ? me.scores : {};
   const open = !PRICE || (me && me.paid);
   return (
@@ -340,10 +416,12 @@ function Syllabus({ me }) {
               const l = COURSE.lessons.find((x) => x.id === id);
               if (!l) return null;
               const s = scores[id];
+              const mc = local.done[id];
               return (
-                <li key={id} className={s && s.passed ? "passed" : ""}>
-                  <span className="sc-tick" aria-hidden="true">{s && s.passed ? "✓" : ""}</span>
+                <li key={id} className={mc ? "passed complete" : s && s.passed ? "passed" : ""}>
+                  <span className="sc-tick" aria-hidden="true">{mc || (s && s.passed) ? "✓" : ""}</span>
                   <Link to={`/shrub-course/${l.id}`}>{l.title}</Link>
+                  {mc ? <span className="sc-free">complete</span> : null}
                   <span className="sc-score">
                     {l.questions} questions
                     {s ? <> · {s.passed ? "passed" : s.quiz_passed ? `quiz passed, ${s.exercises_done} of ${s.exercises_needed} exercises` : "not passed yet"}, best {s.best}%{s.first_try ? " · first try" : ""}</> : ""}
@@ -640,7 +718,7 @@ function Lesson({ lesson, learner }) {
           <section className="contest"><JoinBox learner={learner} compact /></section>
           {!open && <BuyTrack learner={learner} compact />}
         </>
-        : open ? <QuizRunner learner={learner} kind="lesson" lesson={lesson} />
+        : open ? <><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
           : me ? <BuyTrack learner={learner} compact /> : <p className="status">Loading…</p>}
       <nav className="sc-pager" aria-label="Lessons">
         {prev ? <Link to={`/shrub-course/${prev.id}`}>← {prev.title}</Link> : <Link to="/shrub-course">← The course</Link>}

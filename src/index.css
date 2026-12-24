@@ -865,3 +865,11 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .fscope { margin: 14px 0; }
 .fscope svg { width: 100%; height: auto; display: block; border-radius: 14px; }
 .fscope figcaption { font-size: 1.05em; margin-bottom: 8px; }
+
+/* Mark Complete (LearnDash style) and Reset my course progress */
+.sc-complete { border: 2px solid #2b3445; border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+.sc-complete.done { border-color: #2e7d4f; background: rgba(46, 125, 79, .12); }
+.sc-mc-list { list-style: none; padding: 0; margin: 0 0 12px; font-size: 1.05em; }
+.sc-mc-list li { margin: 6px 0; } .sc-mc-list li.ok { color: #7fdc9f; }
+.sc-complete button[disabled] { opacity: .45; cursor: not-allowed; }
+.sc-reset { margin-top: 14px; }

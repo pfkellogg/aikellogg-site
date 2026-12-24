@@ -9,12 +9,14 @@ import { connectFm1, connected, disconnectFm1, listen, midiSupported, Fm1Driver,
 import PAGES from "./shrubPages.json";
 import { playable, runDemo, TELL_ONLY } from "./shrubDemos.js";
 import FilterScope from "./FilterScope.jsx";
+import { setSelfCheck, useLocalProgress } from "./localProgress.js";
 
 export const NEED = "An FM-1 running SHRUB V2.70 (free from shrub.audio), Chrome or Edge on a computer, and a USB cable.";
 
 let running = null;           // the demo playing now (one per tab): its Fm1Driver
 
-export default function Fm1Panel({ lessonId, demo = [], challenge = null, exercises = null, learner = null, headingLevel = 2 }) {
+export default function Fm1Panel({ lessonId, demo = [], challenge = null, exercises = null, learner = null, headingLevel = 2, course = "shrub" }) {
+  const local = useLocalProgress(course);   // the "I did it" ticks, kept in local storage
   const list = exercises && exercises.length ? exercises : challenge ? [{ id: `${lessonId}-1`, title: "Your turn", ...challenge }] : [];
   const H = `h${headingLevel}`, H3 = `h${Math.min(6, headingLevel + 1)}`;
   const [link, setLink] = useState(() => (connected() ? { name: connected().output.name, canHear: !!connected().input } : null));
@@ -166,7 +168,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
 
   if (!playable(demo) && !list.length) return null;
   const hear = !!(link && link.canHear);
-  const isDone = (ex) => serverDone[ex.id] || saved[ex.id];
+  const isDone = (ex) => serverDone[ex.id] || saved[ex.id] || (local.self[ex.id] && "self");
   const nDone = list.filter((ex) => ex.checks && ex.checks.length && serverDone[ex.id]).length;
   const nCheck = list.filter((ex) => ex.checks && ex.checks.length).length;
 
@@ -282,7 +284,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
                   ) : (
                     <>
                       <p><b>Self-check.</b> {ex.self || "Check each part of the task yourself."}</p>
-                      <button type="button" className="ghost" onClick={() => setSaved((o) => ({ ...o, [ex.id]: "self" }))}>{saved[ex.id] ? "✓ I did it" : "I did it"}</button>
+                      <button type="button" className="ghost" aria-pressed={!!local.self[ex.id]} onClick={() => setSelfCheck(course, ex.id, !local.self[ex.id])}>{local.self[ex.id] ? "✓ I did it (press again to undo)" : "I did it"}</button>
                     </>
                   )}
                 </li>
