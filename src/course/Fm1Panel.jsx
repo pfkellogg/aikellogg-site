@@ -3,6 +3,9 @@
 // the page (optional), and Exercises: the lesson's drills, watched live from what the FM-1 sends (GLOBAL > MIDI OUT:
 // CC / PROGRAM) and, when every check passes, graded again by the course Worker (/course/exercise), which saves it.
 // A lesson counts as passed only with its quiz AND every exercise the FM-1 can prove. Self-checks are practice only.
+// What the learner just did counts: the page keeps listening and remembers the last 90 seconds of what the FM-1 sent,
+// so Start first grades that (and passes at once if it's already right), then keeps watching. The screen can be
+// pinned in a corner, small or big, so it stays in view while the learner scrolls to the exercises.
 import { t, LANG } from "./i18n.js";
 import { useEffect, useRef, useState } from "react";
 import { coursePost } from "./api.js";
@@ -15,6 +18,10 @@ import { setSelfCheck, useLocalProgress } from "./localProgress.js";
 export const NEED = "An FM-1 running SHRUB (free from shrub.audio), Chrome or Edge on a computer, and a USB cable.";
 
 let running = null;           // the demo playing now (one per tab): its Fm1Driver
+const RECENT_MS = 90000;      // what the FM-1 sent this long ago still counts when Start is pressed
+const CHECK_MS = 180000;               // a check watches for at most 3 minutes
+const PIN_KEY = "fm1ScreenPin";   // "small" | "big" | "off": where the FM-1's screen sits while it is shown
+const readPin = () => { try { return localStorage.getItem(PIN_KEY) || "small"; } catch { return "small"; } };
 
 export default function Fm1Panel({ lessonId, demo = [], challenge = null, exercises = null, learner = null, headingLevel = 2, course = "shrub" }) {
   const local = useLocalProgress(course);   // the "I did it" ticks, kept in local storage
@@ -28,6 +35,11 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
   const [busy, setBusy] = useState(false);
   const [lineAt, setLineAt] = useState(null);
   const [screenOn, setScreenOn] = useState(false);
+  // while an exercise is checked the screen pauses by itself: SHRUB doesn't send its knob moves while it streams its
+  // screen. The last picture stays, dimmed, and the live screen comes back when the check ends (passed, stopped, time up).
+  const [checking, setChecking] = useState(false);
+  const checkTimer = useRef(null);
+  const paused = screenOn && checking;
   const [sound, setSound] = useState("");
   const [turn, setTurn] = useState(null);            // null, or {started: true}
   const [results, setResults] = useState(null);
@@ -36,7 +48,11 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
   const turnState = useRef(newTurnState());
   const turnOn = useRef(false);
   const dirty = useRef(false);
-  const live = useRef({ cc: {}, held: [], at: 0 });   // the FM-1's knobs and held keys right now (the Filter lesson's live picture)
+  const live = useRef({ cc: {}, held: [], at: 0 });
+  const recent = useRef([]);                          // [{at, m}]: the FM-1's last 90 s (programs, CCs, notes, bends)
+  const recentFrom = useRef(0);                       // an exercise passed: what came before it doesn't count again
+  const [pin, setPinState] = useState(readPin);
+  const setPin = (v) => { setPinState(v); try { localStorage.setItem(PIN_KEY, v); } catch { /* private mode */ } };   // the FM-1's knobs and held keys right now (the Filter lesson's live picture)
 
   // what the FM-1 sends: screen rows, the sound's name, and (during Your turn) CCs and program changes
   useEffect(() => listen((m) => {
@@ -50,13 +66,18 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
       if (m.kind === "cc") { L.cc[m.cc] = m.value; L.at = Date.now(); }
       if (m.kind === "note" && !L.held.includes(m.note)) { L.held = [...L.held, m.note]; L.at = Date.now(); }
       if (m.kind === "off") L.held = L.held.filter((n) => n !== m.note);
+      if (!running) {                                 // (a demo's own moves never count)
+        const now = Date.now(), R = recent.current;
+        R.push({ at: now, m });
+        while (R.length && (R[0].at < now - RECENT_MS || R.length > 4000)) R.shift();
+      }
       if (turnOn.current && !running) noteTurn(turnState.current, m);
     }
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // the screen: hello every 0.9 s while it is shown (SHRUB stops sending 3 s after the last one); drawn 10 times a second
   useEffect(() => {
-    if (!screenOn || !link) return;
+    if (!screenOn || !link || checking) return;
     const out = connected() && connected().output;
     if (!out) return;
     try { out.send(HELLO_ALL); } catch { /* gone */ }
@@ -67,7 +88,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
       canvas.current.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(sharedScreen.pixels), SIZE, SIZE), 0, 0);
     }, 100);
     return () => { clearInterval(hello); clearInterval(draw); };
-  }, [screenOn, link]);
+  }, [screenOn, link, checking]);
 
   // leaving the lesson stops a demo
   useEffect(() => () => { if (running) running.stopped = true; }, [lessonId]);
@@ -120,29 +141,57 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
   const serverDone = (learner && learner.me && learner.me.exercises) || {};
 
   function startTurn(i) {
-    turnState.current = newTurnState();
+    // what the FM-1 sent in the last 90 seconds counts: replay it into the record, then grade it right away
+    const st = newTurnState(), from = Math.max(Date.now() - RECENT_MS, recentFrom.current);
+    for (const e of recent.current) if (e.at >= from) noteTurn(st, e.m);
+    turnState.current = st;
     turnOn.current = true;
-    setScreenOn(false);                       // (while SHRUB streams its screen, its knob messages don't get out)
     setCur(i); setTurn({ started: true }); setResults(null);
-    setSay(t("Exercise {n}: go! We're watching your FM-1.", { n: i + 1 }));
+    const g = gradeExercise(list[i], st);
+    if (g.ok) {
+      setResults({ rs: g.results, heard: true });
+      passed(list[i], true);
+      return;
+    }
+    beginCheck();
+    setSay(t("Exercise {n}: go! We're watching your FM-1.", { n: i + 1 }) + " " + t("What you did in the last 90 seconds counts too."));
   }
 
-  async function passed(ex) {
+  function beginCheck() {
+    setChecking(true);                        // (pauses the screen: see paused)
+    clearTimeout(checkTimer.current);
+    checkTimer.current = setTimeout(() => {   // time up: stop watching, so the screen doesn't stay paused for good
+      if (!turnOn.current) return;
+      turnOn.current = false; setChecking(false);
+      setSay(t("Time's up for this check. Press Start again when you're ready."));
+    }, CHECK_MS);
+  }
+  function endCheck() { clearTimeout(checkTimer.current); setChecking(false); }
+  useEffect(() => () => clearTimeout(checkTimer.current), []);
+  function stopCheck() {
+    turnOn.current = false; endCheck();
+    setSay(t("Stopped checking."));
+  }
+
+  async function passed(ex, already = false) {
     if (sending.current) return;
     sending.current = true;
     turnOn.current = false;
+    endCheck();
+    recentFrom.current = Date.now();          // one move counts for one exercise
+    const pre = already ? t("Already done: we checked what you just did.") + " " : "";
     if (!learner || !learner.token) {
       setSaved((o) => ({ ...o, [ex.id]: "local" }));
-      setSay(t("All checks passed. Well done! Join the course (top of the page) and your exercises count toward the lesson."));
+      setSay(pre + t("All checks passed. Well done! Join the course (top of the page) and your exercises count toward the lesson."));
     } else {
       const r = await coursePost("/course/exercise", { token: learner.token, lang: LANG, exercise: ex.id, state: turnState.current }).catch(() => ({ ok: false }));
       if (r.ok && r.passed) {
         setSaved((o) => ({ ...o, [ex.id]: "saved" }));
-        setSay(t("All checks passed, and saved.") + " " + (r.left ? t("Exercises left in this lesson: {n}.", { n: r.left }) : t("Every exercise in this lesson is done!")));
+        setSay(pre + t("All checks passed, and saved.") + " " + (r.left ? t("Exercises left in this lesson: {n}.", { n: r.left }) : t("Every exercise in this lesson is done!")));
         learner.refresh();
       } else {
         setSay(r.error || t("All checks passed here, but the course server didn't confirm it. Press Check again in a moment."));
-        turnOn.current = true;
+        turnOn.current = true; beginCheck();
       }
     }
     sending.current = false;
@@ -210,10 +259,26 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
               {screenOn ? t("Hide the FM-1's screen") : t("Show the FM-1's screen here")}
             </button>
           </div>
+          {screenOn && pin !== "off" && (
+            <p className="fm1p-note">{t("Your FM-1's screen is pinned in the corner, so it stays in view while you scroll.")}{" "}
+              <button type="button" className="ghost" onClick={() => setPin("off")}>{t("Show it here instead")}</button></p>
+          )}
           {screenOn && (
-            <figure className="fm1p-screen">
-              <canvas ref={canvas} width={SIZE} height={SIZE} role="img" aria-label={`Your FM-1's screen${sound ? `, playing ${sound}` : ""}`} />
-              <figcaption>Your FM-1's screen, live{sound ? `: ${sound}` : ""}. SHRUB repaints it slowly, about every 5 seconds.</figcaption>
+            <figure className={`fm1p-screen${pin !== "off" ? ` fm1p-pinned fm1p-pin-${pin}` : ""}${paused ? " fm1p-paused" : ""}`}>
+              <div className="fm1p-canvas-wrap">
+                <canvas ref={canvas} width={SIZE} height={SIZE} role="img" aria-label={`Your FM-1's screen${sound ? `, playing ${sound}` : ""}`} />
+                {paused && <p className="fm1p-paused-note" role="status">{t("Screen paused while we check your moves: SHRUB can't do both at once.")}</p>}
+              </div>
+              {pin === "off" ? (
+                <figcaption>Your FM-1's screen, live{sound ? `: ${sound}` : ""}. SHRUB repaints it slowly, about every 5 seconds.{" "}
+                  <button type="button" className="ghost" onClick={() => setPin("small")}>{t("Pin it in the corner")}</button></figcaption>
+              ) : (
+                <figcaption className="fm1p-pinbar">
+                  <button type="button" onClick={() => setPin(pin === "big" ? "small" : "big")} aria-label={pin === "big" ? t("Smaller") : t("Bigger")}>{pin === "big" ? "−" : "+"}</button>
+                  <button type="button" onClick={() => setPin("off")} aria-label={t("Show it here instead")}>⤓</button>
+                  <button type="button" onClick={() => setScreenOn(false)} aria-label={t("Hide the FM-1's screen")}>×</button>
+                </figcaption>
+              )}
             </figure>
           )}
         </>
@@ -253,16 +318,25 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
       {list.length > 0 && (
         <div className="fm1p-turn">
           <H3>Exercises ({list.length})</H3>
-          <p>{nCheck ? <>{t("Connect your FM-1, start an exercise, and do it: we watch what your FM-1 sends and tell you the moment it's right.")} {t("To pass this lesson you need its quiz and the {n} exercises we can check.", { n: nCheck })}{learner && learner.me ? " " + t("{a} of {b} done", { a: nDone, b: nCheck }) + "." : ""}</> : t("These exercises are self-checks: your FM-1 doesn't send what they need, so you judge them yourself.")}</p>
-          {nCheck > 0 && <p className="fm1p-note">{t("Checks need SHRUB's MIDI out on, once: press GLO twice, turn SELECT to MIDI OUT, set CC ON and PROGRAM ON. Close FM-1 Big Screen and the SHRUB editor. While the screen is shown here SHRUB can't send, so starting an exercise hides it.")}</p>}
+          <p>{nCheck ? <>{t("Connect your FM-1 and press Start on an exercise, before or after you do it: what you did in the last 90 seconds counts, and we tell you the moment it's right.")} {t("To pass this lesson you need its quiz and the {n} exercises we can check.", { n: nCheck })}{learner && learner.me ? " " + t("{a} of {b} done", { a: nDone, b: nCheck }) + "." : ""}</> : t("These exercises are self-checks: your FM-1 doesn't send what they need, so you judge them yourself.")}</p>
+          {nCheck > 0 && <p className="fm1p-note">{t("Checks need SHRUB's MIDI out on, once: press GLO three times (VOICING, MAIN OUT, then GLOBAL), turn SELECT to MIDI OUT, set CC ON and PROGRAM ON. Close FM-1 Big Screen and the SHRUB editor. While the screen is shown here SHRUB can't send, so starting an exercise hides it.")}</p>}
           <ol className="fm1p-exlist">
             {list.map((ex, i) => {
               const can = ex.checks && ex.checks.length;
               const done = isDone(ex);
               return (
                 <li key={ex.id} className={`fm1p-ex${cur === i ? " now" : ""}${done ? " done" : ""}`}>
-                  <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {ex.level}</span> : null}
-                    {done ? <span className="fm1p-done"> · ✓ {done === "self" ? "you checked it" : done === "local" ? "passed (join to count it)" : "passed"}</span> : null}</p>
+                  <div className="fm1p-ex-top">
+                    <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {ex.level}</span> : null}
+                      {done ? <span className="fm1p-done"> · ✓ {done === "self" ? "you checked it" : done === "local" ? "passed (join to count it)" : "passed"}</span> : null}</p>
+                    {can && link && hear ? (
+                      <span className="fm1p-ex-go">
+                        <button type="button" className="fm1p-big" onClick={() => startTurn(i)} disabled={busy}>{cur === i ? t("Start again") : done ? t("Do it again") : t("Start")}</button>
+                        {cur === i && <button type="button" className="fm1p-big ghost" onClick={() => check()} disabled={busy}>{t("Check now")}</button>}
+                        {cur === i && checking && <button type="button" className="fm1p-big ghost" onClick={stopCheck}>{t("Stop checking")}</button>}
+                      </span>
+                    ) : null}
+                  </div>
                   <p className="fm1p-task">{ex.task}</p>
                   {ex.listen && <p className="fm1p-listen"><b>{t("Listen:")}</b> {ex.listen}</p>}
                   {ex.hint && <details><summary>Hint</summary><p>{ex.hint}</p></details>}
@@ -271,11 +345,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
                       : !hear ? <p className="fm1p-note">{t("We can send to your FM-1 but can't hear it, so this can't be checked yet.")}</p>
                         : (
                           <>
-                            <p className="fm1p-note">We check: {ex.checks.map((c) => c.say).join("; ")}.{ex.self ? ` You check: ${ex.self}` : ""}</p>
-                            <div className="row">
-                              <button type="button" className="fm1p-big" onClick={() => startTurn(i)} disabled={busy}>{cur === i ? t("Start again") : done ? t("Do it again") : t("Start")}</button>
-                              {cur === i && <button type="button" className="fm1p-big" onClick={() => check()} disabled={busy}>{t("Check now")}</button>}
-                            </div>
+                            <p className="fm1p-note">We check: {ex.checks.map((c) => c.say).join("; ")}.{ex.self ? ` You check: ${ex.self}` : ""} {t("Did it already? Press Start: the last 90 seconds count.")}</p>
                             {cur === i && results && (
                               <ul className="fm1p-results">
                                 {results.rs.map((r, k) => <li key={k} className={r.ok ? "ok" : "no"}><span aria-hidden="true">{r.ok ? "✓ " : "✗ "}</span><span className="sr-only">{r.ok ? t("Done:") + " " : t("Not yet:") + " "}</span>{r.say}{r.ok ? "" : `. ${r.why}`}</li>)}

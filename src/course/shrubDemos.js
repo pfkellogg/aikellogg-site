@@ -121,7 +121,7 @@ export const ACTIONS = {
 
   // global
   glo_voicing: async (d, D) => { await d.home(); await d.goto("GLO", "VOICING"); await redraw(d); await d.phrase([[PAD, 1.5, 0.3]]); await d.t(Math.max(0.5, D - 8)); },
-  glo_list: async (d, D) => { await d.press("GLO"); await d.confirm("GLOBAL", "GLO"); await d.t(D); },
+  glo_list: async (d, D) => { await d.press("GLO"); await d.press("GLO"); await d.confirm("GLOBAL", "GLO"); await d.t(D); },   // (from VOICING: MAIN OUT, then GLOBAL)
   glo_pages: async (d, D) => { for (let i = 0; i < 5; i++) { d.turn("SELECT", 1); await d.t(D / 5); } d.turn("SELECT", -5); },
   glo_shrub: async (d, D) => { await d.press("GLO", 1.4, 0.5); await redraw(d); await d.t(Math.max(0.5, D - 6)); },
   glo_shrub_play: async (d, D) => {

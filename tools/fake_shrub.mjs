@@ -12,7 +12,7 @@ export const CYCLES = {
   ENV: ["ENV 1", "ENV 2", "ENV 3", "MATRIX"],
   LFO: ["LFO 1", "LFO 2", "LFO 3", "LFO 4", "CHAOS"],
   FX: ["FX RACK", "DISTORTION", "CHORUS", "DELAY", "REVERB"],
-  GLO: ["VOICING", "GLOBAL"],
+  GLO: ["VOICING", "MAIN OUT", "GLOBAL"],   // (SHRUB V2.73: a 2nd press is MAIN OUT, the output page)
 };
 const BTN_NAMES = ["OCT-", "OCT+", "FX", "SEL", "ENV", "LFO", "EDIT", "GLO", "HOME", "SAVE", "ARP", "SEQ", "PLAY", "REC"];
 const ENC_NAMES = ["SELECT", "ALGORITHM", "K1", "K2", "K3", "K4", "PRESETS"];

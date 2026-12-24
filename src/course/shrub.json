@@ -41,6 +41,7 @@
    "name": "Foundations",
    "color": "#ffd36a",
    "lessons": [
+    "install",
     "history"
    ]
   },
@@ -48,7 +49,6 @@
    "name": "Setup and control",
    "color": "#7fb3ff",
    "lessons": [
-    "install",
     "tour",
     "presets",
     "global",
@@ -93,22 +93,22 @@
  "questions": 133,
  "lessons": [
   {
+   "id": "install",
+   "title": "1. Get SHRUB on your FM-1",
+   "category": "Foundations",
+   "goal": "Install SHRUB from your browser, know what to do if it goes wrong, and know how to go back.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
    "id": "history",
-   "title": "1. Wavetables, Steve Duda, Serum and SHRUB",
+   "title": "2. Wavetables, Steve Duda, Serum and SHRUB",
    "category": "Foundations",
    "goal": "Know where wavetable synthesis came from, who Steve Duda is, and how Serum led to SHRUB.",
    "video": "",
    "free": false,
    "questions": 9
-  },
-  {
-   "id": "install",
-   "title": "2. Get SHRUB on your FM-1",
-   "category": "Setup and control",
-   "goal": "Install SHRUB from your browser, know what to do if it goes wrong, and know how to go back.",
-   "video": "",
-   "free": false,
-   "questions": 8
   },
   {
    "id": "tour",

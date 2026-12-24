@@ -738,6 +738,28 @@ button.ghost { background: var(--line); color: var(--text); }
 .fm1p-help summary { cursor: pointer; font-weight: 700; color: var(--gold); }
 .fm1p-screen { margin: 14px 0; }
 .fm1p-screen canvas { width: min(100%, 480px); aspect-ratio: 1; image-rendering: pixelated; border: 2px solid var(--line); border-radius: 8px; background: #000; display: block; }
+/* the FM-1's screen pinned in a corner, so it stays in view while you scroll (small or big; on phones a small corner) */
+/* paused while an exercise is checked: the last picture, dimmed, with a note on it */
+.fm1p-canvas-wrap { position: relative; width: fit-content; max-width: 100%; }
+.fm1p-paused canvas { opacity: .35; filter: grayscale(1); }
+.fm1p-paused-note { position: absolute; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; color: #fff; font-weight: 700; font-size: 1rem; line-height: 1.3; text-shadow: 0 1px 3px #000; }
+.fm1p-pinned .fm1p-paused-note { font-size: .85rem; }
+.fm1p-pin-small .fm1p-paused-note { font-size: .78rem; padding: 4px; }
+.fm1p-pinned { position: fixed; right: 16px; bottom: 16px; z-index: 30; margin: 0; padding: 6px; background: #000; border: 2px solid var(--gold); border-radius: 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, .6); }
+.fm1p-pinned canvas { width: 220px; border: 0; }
+.fm1p-pin-big canvas { width: min(34vw, 380px); }
+.fm1p-pinbar { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+.fm1p-pinbar button { min-width: 44px; min-height: 40px; padding: 4px 10px; font-size: 1.2rem; font-weight: 800; line-height: 1; }
+@media (max-width: 700px) {
+  /* on a phone the buttons sit in a column beside the picture, so the corner box stays short */
+  .fm1p-pinned { right: 6px; bottom: 6px; padding: 4px; display: flex; align-items: flex-end; gap: 4px; }
+  .fm1p-pinned canvas { width: 112px; }
+  .fm1p-pin-big canvas { width: min(58vw, 240px); }
+  .fm1p-pinbar { flex-direction: column; margin-top: 0; gap: 4px; }
+  .fm1p-pinbar button { min-width: 40px; min-height: 34px; padding: 2px 6px; font-size: 1rem; }
+  .fm1p:has(.fm1p-pinned) { padding-bottom: 140px; }
+  .fm1p-pin-small .fm1p-paused-note { font-size: .6rem; line-height: 1.15; padding: 3px; overflow: hidden; }
+}
 .fm1p-lines { padding-left: 1.4em; display: grid; gap: 8px; }
 .fm1p-lines li { font-size: 1.1rem; line-height: 1.45; padding: 6px 8px; border-radius: 8px; }
 .fm1p-lines li.now { background: #2a2a10; outline: 2px solid var(--gold); }
@@ -855,6 +877,11 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .fm1p-ex.now { border-color: #ffd36a; box-shadow: 0 0 0 2px rgba(255, 211, 106, .25); }
 .fm1p-ex.done { border-color: #3f8f4f; }
 .fm1p-ex-head { font-size: 1.2rem; margin: 0 0 6px; }
+/* Start sits in the card's header, beside the title, so checking is the first thing you do; it wraps under on phones */
+.fm1p-ex-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-bottom: 6px; }
+.fm1p-ex-top .fm1p-ex-head { margin: 0; flex: 1 1 260px; }
+.fm1p-ex-go { display: flex; flex-wrap: wrap; gap: 8px; }
+.fm1p-ex-go .fm1p-big { font-size: 1.1rem; padding: 10px 20px; min-height: 48px; }
 .fm1p-lvl { font-weight: 400; color: #aab4c4; text-transform: capitalize; }
 .fm1p-lvl.hard { color: #ffb48a; }
 .fm1p-done { color: #9ef09e; font-weight: 600; }

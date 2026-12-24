@@ -689,7 +689,7 @@ function VersionNote({ full = false }) {
   const when = COURSE.shrub_checked ? new Date(COURSE.shrub_checked + "T12:00:00").toLocaleDateString(LANG, { year: "numeric", month: "long", day: "numeric" }) : "";
   return (
     <div className="sc-version" role="note">
-      <p><b>{t("Checked on SHRUB {v} (beta)", { v: COURSE.shrub_version })}{when ? `, ${when}` : ""}.</b> {t("SHRUB changes often. To see your version: press GLO twice and turn SELECT to INFO. If yours is newer, some steps may differ: these pages are updated when a new SHRUB comes out.")}</p>
+      <p><b>{t("Checked on SHRUB {v} (beta)", { v: COURSE.shrub_version })}{when ? `, ${when}` : ""}.</b> {t("SHRUB changes often. To see your version: press GLO three times (VOICING, MAIN OUT, then GLOBAL) and turn SELECT to INFO. If yours is newer, some steps may differ: these pages are updated when a new SHRUB comes out.")}</p>
       {full && COURSE.shrub_changes.length > 0 && <ul>{COURSE.shrub_changes.map((c) => <li key={c.version}>SHRUB {c.version} ({c.date}): {c.note}</li>)}</ul>}
     </div>
   );
