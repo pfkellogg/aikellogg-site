@@ -919,3 +919,45 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 @keyframes sc-gate-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.7); } }
 @media (prefers-reduced-motion: reduce) { .sc-gate-dot { animation: none; } }
 .sc-closed { border: 2px dashed #555a66; border-radius: 14px; padding: 16px 20px; color: #b8bcc8; margin: 18px 0; }
+
+/* CourseMap.jsx: the guided path (course page) and the steps in a lesson (kept in view) */
+.cmap { margin: 18px 0 26px; padding: 18px 18px 22px; background: var(--panel); border: 2px solid var(--line); border-radius: 16px; }
+.cmap h2 { margin-bottom: 4px; }
+.cmap-lead { margin: 0 0 6px; color: var(--dim); }
+.cmap-svg { width: 100%; height: auto; display: block; }
+.cmap-road { fill: none; stroke: #2a2f37; stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; }
+.cmap-road-dash { fill: none; stroke: #5b6470; stroke-width: 3; stroke-dasharray: 14 12; stroke-linecap: round; }
+.cmap-stop { cursor: pointer; }
+.cmap-stop:focus { outline: none; }
+.cmap-stop:focus-visible .cmap-dot, .cmap-stop:hover .cmap-dot { stroke-width: 7; }
+.cmap-dot { fill: #1d2128; stroke-width: 5; }
+.cmap-stop.done .cmap-dot { fill: #23402a; }
+.cmap-stop.ahead { opacity: .62; }
+.cmap-stop.here .cmap-dot { fill: var(--gold); stroke: #fff !important; }
+.cmap-n { text-anchor: middle; font-size: 26px; font-weight: 800; fill: #f5f5f5; }
+.cmap-stop.done .cmap-n { fill: #7ee08a; }
+.cmap-stop.here .cmap-n { fill: #000; }
+.cmap-t { text-anchor: middle; font-size: 17px; font-weight: 600; fill: #d6dbe3; }
+.cmap-stop.here .cmap-t { fill: var(--gold); font-weight: 800; }
+.cmap-glow { fill: none; stroke: var(--gold); stroke-width: 4; animation: cmap-pulse 1.6s ease-in-out infinite; }
+@keyframes cmap-pulse { 0%, 100% { opacity: .9; r: 40px; } 50% { opacity: .25; r: 50px; } }
+.cmap-pin rect { fill: var(--gold); }
+.cmap-pin text { text-anchor: middle; font-size: 16px; font-weight: 800; fill: #000; }
+.cmap-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 8px; padding: 14px 16px; background: #000; border: 2px solid var(--gold); border-radius: 12px; font-size: 1.15rem; }
+.cmap-next-k { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
+.cmap-go { margin-left: auto; font-size: 1.15rem; padding: 12px 26px; }
+@media (prefers-reduced-motion: reduce) { .cmap-glow { animation: none; } }
+
+.lsteps { position: sticky; top: 64px; z-index: 4; margin: 10px 0 18px; padding: 10px 12px; background: rgba(11, 11, 16, .96); border: 2px solid var(--line); border-radius: 14px; backdrop-filter: blur(6px); }
+.lsteps ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.lsteps li button { display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; border: 2px solid #3a404a; background: #1d2128; color: var(--dim); font-weight: 700; font-size: .95rem; cursor: pointer; }
+.lsteps li button:disabled { cursor: default; opacity: .55; }
+.lsteps-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #2e343d; color: #fff; font-weight: 800; }
+.lsteps li.done button { color: #9fe6a8; border-color: #2f5a37; }
+.lsteps li.done .lsteps-n { background: #2f5a37; color: #c9f5cf; }
+.lsteps li.now button { color: #000; background: var(--gold); border-color: var(--gold); }
+.lsteps li.now .lsteps-n { background: #000; color: var(--gold); }
+.lsteps-hint { margin: 8px 4px 0; font-size: 1.02rem; }
+.lsteps-go { margin-left: 8px; padding: 4px 12px; border-radius: 8px; border: 2px solid var(--gold); background: transparent; color: var(--gold); font-weight: 800; cursor: pointer; text-decoration: none; }
+.sc-anchor { scroll-margin-top: 190px; }
+#join, #sc-mc { scroll-margin-top: 190px; }

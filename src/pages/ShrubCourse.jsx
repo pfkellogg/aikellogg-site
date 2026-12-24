@@ -23,6 +23,7 @@ import { SHOW_ME, EXERCISES } from "../course/showme.js";
 import { markComplete, clearLocal, useLocalProgress } from "../course/localProgress.js";
 import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
 import TEASER from "../course/teaser.json";
+import { CourseMap, LessonSteps } from "../course/CourseMap.jsx";
 
 const TOKEN_KEY = "aik-course-shrub-token";
 const short = (t) => t.replace(/^\d+\.\s*/, "");
@@ -493,6 +494,7 @@ function BookDownload({ learner }) {
 
 function Overview({ learner }) {
   const { me, token } = learner;
+  const local = useLocalProgress(COURSE.id);
   const next = me ? (COURSE.lessons.find((l) => !(me.scores[l.id] && me.scores[l.id].passed)) || null) : COURSE.lessons[0];
   return (
     <div className="detail sc">
@@ -500,6 +502,7 @@ function Overview({ learner }) {
       <LangPicker />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{LANG === "en" ? HEADLINE : headlineT()}</p>
+      <CourseMap course={COURSE} me={me} token={token} local={local} />
       <VersionNote full />
       {PRICE ? <p className="sc-price-line">{GIFT && LANG !== "en" ? giftT() : PRICE_LINE}</p> : null}
       {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link></p>}
@@ -714,18 +717,22 @@ function Lesson({ lesson, learner }) {
   const s = learner.me && learner.me.scores[lesson.id];
   const cat = COURSE.categories.find((c) => c.name === lesson.category);
   useEffect(() => { window.scrollTo(0, 0); }, [lesson]);
+  const local = useLocalProgress(COURSE.id);
+  const hasEx = !!(EXERCISES && body && (body.exercises || []).some((e) => e.checks && e.checks.length));
   return (
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · <Link to="/shrub-course">{COURSE.track}</Link>{cat ? <> · <span className="sc-swatch" style={{ background: cat.color }} aria-hidden="true" />{cat.name}</> : ""}</p>
       <LangPicker />
       <h1>{lesson.title}</h1>
+      {(open || !token) && <LessonSteps lesson={lesson} next={next} me={me} token={token} fm1={fm1} local={local} hasExercises={hasEx} passMark={COURSE.pass_mark} />}
       {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? "✓ " + t("Passed (best {n}%)", { n: s.best })
         : s.quiz_passed ? t("Quiz passed ({n}%). FM-1 exercises: {a} of {b} done.", { n: s.best, a: s.exercises_done, b: s.exercises_needed }) : t("Best so far: {n}%", { n: s.best })}</p>}
       <p className="lead"><b>{t("Goal:")}</b> {lesson.goal}</p>
       <VersionNote />
-      {open && <Fm1Gate conn={fm1} />}
+      {open && <div id="sc-connect" className="sc-anchor"><Fm1Gate conn={fm1} /></div>}
       {vid ? <Video id={vid} title={lesson.title} /> : <div className="sc-video-soon" role="note">{t("Video coming soon")}</div>}
       {body ? <>
+        <div id="sc-read" className="sc-anchor" />
         {body.simple && body.simple.length > 0 && (
           <section aria-labelledby="sc-simple" className="sc-simple">
             <h2 id="sc-simple">{t("In plain words")}</h2>
@@ -741,6 +748,7 @@ function Lesson({ lesson, learner }) {
         <section aria-labelledby="sc-steps">
           <h2 id="sc-steps">{t("How to do it")}</h2>
           <ol className="sc-steps">{body.steps.map((t, i) => <li key={i}>{t}</li>)}</ol>
+          <div id="sc-read-end" aria-hidden="true" />
         </section>
         {body.tips.length > 0 && (
           <section aria-labelledby="sc-tips">
@@ -748,6 +756,7 @@ function Lesson({ lesson, learner }) {
             <ul className="sc-tips">{body.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
         )}
+        {(SHOW_ME || EXERCISES) && <div id="sc-ex" className="sc-anchor" />}
         {(SHOW_ME || EXERCISES) && <Fm1Panel lessonId={lesson.id} title={lesson.title} demo={SHOW_ME ? body.demo || [] : []}
           challenge={body.challenge || null} exercises={EXERCISES ? body.exercises : null} learner={learner} />}
       </> : open && token ? (err ? <p className="sc-error" role="alert">{err}</p> : <p className="status">{t("Loading the lesson…")}</p>) : null}
@@ -755,7 +764,7 @@ function Lesson({ lesson, learner }) {
           <section className="contest"><JoinBox learner={learner} compact /></section>
           {!open && <BuyTrack learner={learner} compact />}
         </>
-        : open ? (fm1 ? <><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
+        : open ? (fm1 ? <><div id="sc-quiz" className="sc-anchor" /><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
           : <p className="sc-closed">🔒 {t("The quiz and Mark Complete open when your FM-1 is connected (see the top of the page).")}</p>)
           : me ? <BuyTrack learner={learner} compact /> : <p className="status">Loading…</p>}
       <nav className="sc-pager" aria-label="Lessons">
