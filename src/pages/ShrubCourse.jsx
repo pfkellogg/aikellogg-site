@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import COURSE from "../course/shrub.json";
+import { LANG, LANGS, setLang, t } from "../course/i18n.js";
 import VIDEOS from "../course/shrubVideos.js";
 import { courseGet, coursePost, COURSE_API } from "../course/api.js";
 import Video from "../components/Video.jsx";
@@ -36,7 +37,11 @@ const FREE = COURSE.lessons.filter((l) => l.free);
 export const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
 export const PROMO = "The first SHRUB course that checks your playing live on your FM-1, and the most complete.";
 export const HEADLINE = `${PROMO} ${N} lessons, ${COURSE.exercises_total} FM-1 exercises (${COURSE.exercises_checked} checked live), ${Q} quiz questions, a final exam and a verifiable certificate.`;
-export const GIFT_LINE = `🎁 A Christmas gift, free until New Year's Day: join before ${OPENS_DATE} and the whole course is yours, free, for good. From ${OPENS_DATE} it's ${priceText(PRICE)}.`;
+export const GIFT_LINE = `🎁 A Christmas gift, free until New Year's Day: join before ${OPENS_DATE} and the whole course is yours, free, for good. From ${OPENS_DATE} it's US $${PRICE}.`;
+// the same lines in the learner's language (src/course/i18n.js), made at render time (the language loads first)
+const headlineT = () => t("The first SHRUB course that checks your playing live on your FM-1, and the most complete.") + " " +
+  t("{n} lessons, {e} FM-1 exercises ({c} checked live), {q} quiz questions, a final exam and a verifiable certificate.", { n: N, e: COURSE.exercises_total, c: COURSE.exercises_checked, q: Q });
+const giftT = () => "🎁 " + t("A Christmas gift, free until New Year's Day: join before {d} and the whole course is yours, free, for good. From {d} it's US ${p}.", { d: new Date("2027-01-01T12:00:00").toLocaleDateString(LANG, { year: "numeric", month: "long", day: "numeric" }), p: PRICE });
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 export const FREE_N = `${WORD[FREE.length] || FREE.length} lesson${FREE.length === 1 ? "" : "s"}`;   // "two lessons"
@@ -83,7 +88,21 @@ export function useLearner() {
 }
 const bestScores = (me) => Object.fromEntries(Object.entries(me ? me.scores : {}).map(([k, v]) => [k, v.best]));
 
+// The page in another of the app's 8 languages (src/course/i18n.js: reloads the page in it)
+function LangPicker() {
+  return (
+    <p className="sc-lang no-print">
+      <label>🌐 <span className="sr-only">Language</span>
+        <select value={LANG} onChange={(e) => setLang(e.target.value)} aria-label="Language">
+          {LANGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+      </label>
+    </p>
+  );
+}
+
 function CreditLine() {
+  if (LANG !== "en") return <p className="sc-credit">{COURSE.credit}</p>;
   return (
     <p className="sc-credit">
       {COURSE.credit.replace(/Get SHRUB and its official guide at shrub\.audio\.?$/, "")}
@@ -95,16 +114,14 @@ function CreditLine() {
 function Rules({ cooldownMin = 10 }) {
   return (
     <section className="sc-rules" aria-labelledby="sc-rules-h">
-      <h2 id="sc-rules-h">This is a real challenge</h2>
+      <h2 id="sc-rules-h">{t("This is a real challenge")}</h2>
       <ul>
-        <li>Every lesson ends with a graded quiz. You pass with <b>{COURSE.pass_mark}%</b> or more.</li>
-        <li>The questions and their answers come in a <b>new order every time</b>, so you can't learn them by position.</li>
-        <li>Fail a quiz and you wait <b>{cooldownMin} minutes</b> before trying that lesson again. We tell you which questions
-          were wrong, not the right answers. The explanations open once you pass.</li>
-        <li>Pass all {N} lessons to unlock the <b>final exam</b>: {FX.questions} questions drawn at random from all {Q},
-          {" "}<b>{FX.minutes} minutes</b>, pass with <b>{FX.pass_mark}%</b>, at most {FX.attempts_per_day} tries in 24 hours.</li>
-        <li>Pass the final exam to become a <b>{COURSE.certificate_title}</b>, with a certificate anyone can verify.</li>
-        {PRICE ? <li>The track costs <b>{priceText(PRICE)}</b>, once. {andList(FREE.map((l) => short(l.title)))} {FREE_IS} free: try {FREE.length === 1 ? "it" : "them"} with your FM-1, and enrol (free) for the quiz.</li> : null}
+        <li>{t("Every lesson ends with a graded quiz and FM-1 exercises checked live. You pass the quiz with {n}% or more.", { n: COURSE.pass_mark })}</li>
+        <li>{t("The questions and their answers come in a new order every time, so you can't learn them by position.")}</li>
+        <li>{t("Fail a quiz and you wait {m} minutes before trying that lesson again. We tell you which questions were wrong, not the right answers. The explanations open once you pass.", { m: cooldownMin })}</li>
+        <li>{t("Pass all {n} lessons to unlock the final exam: {x} questions drawn at random from all {q}, {m} minutes, pass with {p}%, at most {a} tries in 24 hours.", { n: N, x: FX.questions, q: Q, m: FX.minutes, p: FX.pass_mark, a: FX.attempts_per_day })}</li>
+        <li>{t("Pass the final exam to earn your certificate of completion, with a QR code anyone can scan to verify it.")} <b>{COURSE.certificate_title}</b></li>
+        {PRICE && !GIFT ? <li>The track costs <b>{priceText(PRICE)}</b>, once. {andList(FREE.map((l) => short(l.title)))} {FREE_IS} free: try {FREE.length === 1 ? "it" : "them"} with your FM-1, and enrol (free) for the quiz.</li> : null}
       </ul>
     </section>
   );
@@ -203,21 +220,21 @@ function MarkComplete({ lesson, body, learner }) {
   if (doneAt) {
     return (
       <section className="sc-complete done" aria-labelledby="sc-mc">
-        <h2 id="sc-mc">✓ Lesson complete</h2>
-        <p>You marked it complete on {new Date(doneAt).toLocaleDateString()}.</p>
+        <h2 id="sc-mc">✓ {t("Lesson complete")}</h2>
+        <p>{t("You marked it complete on {d}.", { d: new Date(doneAt).toLocaleDateString(LANG) })}</p>
       </section>
     );
   }
   return (
     <section className="sc-complete" aria-labelledby="sc-mc">
-      <h2 id="sc-mc">Finish this lesson</h2>
+      <h2 id="sc-mc">{t("Finish this lesson")}</h2>
       <ul className="sc-mc-list">
-        <li className={quizOk ? "ok" : ""}>{quizOk ? "✓" : "○"} Pass the quiz ({COURSE.pass_mark}% or more){learner.me ? "" : ": join the course first"}</li>
-        {(exLeft === null || (s && s.exercises_needed > 0)) && <li className={s && exLeft === 0 ? "ok" : ""}>{s && exLeft === 0 ? "✓" : "○"} Do the FM-1 exercises the page checks{s ? ` (${s.exercises_done} of ${s.exercises_needed} done)` : ""}</li>}
-        {selfs.length > 0 && <li className={selfLeft === 0 ? "ok" : ""}>{selfLeft === 0 ? "✓" : "○"} Tick "I did it" on the self-check exercises ({selfs.length - selfLeft} of {selfs.length})</li>}
+        <li className={quizOk ? "ok" : ""}>{quizOk ? "✓" : "○"} {t("Pass the quiz ({n}% or more)", { n: COURSE.pass_mark })}{learner.me ? "" : ": " + t("join the course first")}</li>
+        {(exLeft === null || (s && s.exercises_needed > 0)) && <li className={s && exLeft === 0 ? "ok" : ""}>{s && exLeft === 0 ? "✓" : "○"} {t("Do the FM-1 exercises the page checks")}{s ? " (" + t("{a} of {b} done", { a: s.exercises_done, b: s.exercises_needed }) + ")" : ""}</li>}
+        {selfs.length > 0 && <li className={selfLeft === 0 ? "ok" : ""}>{selfLeft === 0 ? "✓" : "○"} {t("Tick \"I did it\" on the self-check exercises")} ({selfs.length - selfLeft}/{selfs.length})</li>}
       </ul>
-      <button type="button" className="btn" disabled={!ready} aria-disabled={!ready} onClick={() => markComplete(COURSE.id, lesson.id)}>Mark Complete</button>
-      {!ready && <p className="sc-note">The button opens when everything above is ticked.</p>}
+      <button type="button" className="btn" disabled={!ready} aria-disabled={!ready} onClick={() => markComplete(COURSE.id, lesson.id)}>{t("Mark Complete")}</button>
+      {!ready && <p className="sc-note">{t("The button opens when everything above is ticked.")}</p>}
     </section>
   );
 }
@@ -311,7 +328,7 @@ export function BuyTrack({ learner, compact }) {
   if (GIFT) return token ? null : (
     <section className="contest sc-buy" aria-labelledby="sc-buy-h">
       <h2 id="sc-buy-h">🎁 Free until {OPENS_DATE}</h2>
-      <p>{GIFT_LINE} Join above with your name and email.</p>
+      <p>{LANG === "en" ? GIFT_LINE : giftT()} {t("Join above with your name and email.")}</p>
     </section>
   );
   async function claim(e) {
@@ -443,10 +460,10 @@ function Syllabus({ me }) {
 const BOOK_LANGS = [["en", "English"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["pt", "Português"], ["it", "Italiano"], ["ru", "Русский"], ["ja", "日本語"], ["ko", "한국어"], ["zh", "中文"]];
 function BookDownload({ learner }) {
   const { me, token } = learner;
-  const [lang, setLang] = useState(() => { const n = (navigator.language || "en").slice(0, 2); return BOOK_LANGS.some(([k]) => k === n) ? n : "en"; });
+  const [lang, setBookLang] = useState(() => (BOOK_LANGS.some(([k]) => k === LANG) ? LANG : "en"));
   const [say, setSay] = useState("");
   if (!(me && (me.paid || !PRICE))) {
-    return <p className="sc-note">📄 The whole course as a PDF book, in 10 languages (English, Spanish, French, German, Portuguese, Italian, Russian, Japanese, Korean and Chinese): {PRICE ? "it comes with the track." : "join the course (free, just your email) and it's yours to download."}</p>;
+    return <p className="sc-note">📄 {t("The whole course as a PDF book, in 10 languages (English, Spanish, French, German, Portuguese, Italian, Russian, Japanese, Korean and Chinese):")} {PRICE && !GIFT ? t("it comes with the track.") : t("join the course (free, just your email) and it's yours to download.")}</p>;
   }
   async function get() {
     setSay("Getting your book…");
@@ -465,7 +482,7 @@ function BookDownload({ learner }) {
   return (
     <div className="sc-book">
       <label>📄 The whole course as a PDF book, in{" "}
-        <select value={lang} onChange={(e) => setLang(e.target.value)}>{BOOK_LANGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+        <select value={lang} onChange={(e) => setBookLang(e.target.value)}>{BOOK_LANGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
       </label>{" "}
       <button type="button" className="btn" onClick={get}>Download the book</button>
       <p className="status" role="status" aria-live="polite">{say}</p>
@@ -479,10 +496,11 @@ function Overview({ learner }) {
   return (
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
+      <LangPicker />
       <h1>{COURSE.title}</h1>
-      <p className="sc-headline">{HEADLINE}</p>
+      <p className="sc-headline">{LANG === "en" ? HEADLINE : headlineT()}</p>
       <VersionNote full />
-      {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
+      {PRICE ? <p className="sc-price-line">{GIFT && LANG !== "en" ? giftT() : PRICE_LINE}</p> : null}
       {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link></p>}
       <BookDownload learner={learner} />
       <p><Link className="btn sc-test-link" to="/academy/test">⏱ {TEASER.title}: {TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free</Link></p>
@@ -495,7 +513,7 @@ function Overview({ learner }) {
 
       <section className="contest">
         {token && me ? <YouBox learner={learner} /> : token ? <p className="status">Loading your progress…</p> : <JoinBox learner={learner} />}
-        {me && next && <p><Link className="btn" to={`/shrub-course/${next.id}`}>{me.lessons_passed ? "Continue" : "Start"}: {next.title}</Link></p>}
+        {me && next && <p><Link className="btn" to={`/shrub-course/${next.id}`}>{me.lessons_passed ? t("Continue") : t("Start")}: {next.title}</Link></p>}
         {!me && !token && <p><Link className="btn ghost" to={`/shrub-course/${(FREE[0] || COURSE.lessons[0]).id}`}>Read the free lesson first: {short((FREE[0] || COURSE.lessons[0]).title)}</Link></p>}
       </section>
 
@@ -549,7 +567,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
   async function start() {
     setState("starting"); setRes(null);
     try {
-      const r = final ? await coursePost("/course/final/start", { token }) : await coursePost("/course/quiz/start", { token, course: COURSE.id, lesson: lesson.id });
+      const r = final ? await coursePost("/course/final/start", { token, lang: LANG }) : await coursePost("/course/quiz/start", { token, course: COURSE.id, lesson: lesson.id, lang: LANG });
       if (r.ok) {
         sent.current = false;
         setAtt({ attempt: r.attempt, questions: r.questions, deadline: r.deadline ? Math.floor(Date.now() / 1000) + r.seconds : null });
@@ -557,21 +575,21 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
       } else {
         if (r.retry_at) setRetryAt(r.retry_at);
         if (r.status === 401) learner.setToken("");
-        setState(r.error || "That didn't go through. Please try again.");
+        setState(r.error || t("That didn't go through. Please try again."));
       }
-    } catch { setState(NET); }
+    } catch { setState(t(NET)); }
   }
   async function send(e, auto) {
     if (e) e.preventDefault();
     if (sent.current) return;
     if (!auto) {
       const missing = answers.findIndex((a) => a === null);
-      if (missing >= 0) { setState(`Please answer question ${missing + 1}.`); return; }
+      if (missing >= 0) { setState(t("Please answer question {n}.", { n: missing + 1 })); return; }
     }
     sent.current = true;
     setState("sending");
     try {
-      const r = await coursePost("/course/quiz", { token, attempt: att.attempt, answers: answers.map((a) => (a === null ? -1 : a)) });
+      const r = await coursePost("/course/quiz", { token, lang: LANG, attempt: att.attempt, answers: answers.map((a) => (a === null ? -1 : a)) });
       if (r.ok) {
         setRes(r); setState(null);
         if (r.retry_at) setRetryAt(r.retry_at);
@@ -594,37 +612,37 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
 
   return (
     <section className="contest sc-quiz" aria-labelledby="sc-quiz-h">
-      <h2 id="sc-quiz-h">{final ? "Final exam" : "Quiz"}</h2>
+      <h2 id="sc-quiz-h">{final ? t("Final exam") : t("Quiz")}</h2>
       {res && (
         <div className={`sc-result ${res.passed ? "pass" : "fail"}`} tabIndex={-1} ref={head} role="status">
-          <p className="sc-result-big">{res.passed ? "Passed!" : res.late ? "Time's up" : "Not passed yet"}: {res.score}%</p>
+          <p className="sc-result-big">{res.passed ? t("Passed!") : res.late ? t("Time's up") : t("Not passed yet")}: {res.score}%</p>
           {res.passed ? (
-            <p>{final ? `You are a ${COURSE.certificate_title}. ` : `Your best for this lesson is ${res.best}%${res.first_try ? ", on your first try (+20 points)" : ""}. `}
-              {!final && `${res.lessons_passed} of ${res.lessons} lessons passed.${res.exercises_left ? ` Now do this lesson's FM-1 exercises (above the quiz): ${res.exercises_left} left, then this lesson counts.` : ""}`}</p>
+            <p>{final ? t("You are a {title}.", { title: COURSE.certificate_title }) + " " : t("Your best for this lesson is {n}%.", { n: res.best }) + (res.first_try ? " " + t("First try: +20 points.") : "") + " "}
+              {!final && t("{a} of {b} lessons passed.", { a: res.lessons_passed, b: res.lessons }) + (res.exercises_left ? " " + t("Now do this lesson's FM-1 exercises (above the quiz): {n} left, then this lesson counts.", { n: res.exercises_left }) : "")}</p>
           ) : (
-            <p>You need {passMark}%. {res.late ? "The answers came in after the time limit, so they don't count. " : ""}
-              Wrong: question{res.results.filter((x) => !x.correct).length === 1 ? "" : "s"} {res.results.map((x, i) => (x.correct ? null : i + 1)).filter(Boolean).join(", ")}.
-              {" "}{final ? "Review those lessons before your next try." : "Reread the lesson: the explanations open once you pass."}</p>
+            <p>{t("You need {n}%.", { n: passMark })} {res.late ? t("The answers came in after the time limit, so they don't count.") + " " : ""}
+              {t("Wrong answers: {list}.", { list: res.results.map((x, i) => (x.correct ? null : i + 1)).filter(Boolean).join(", ") })}
+              {" "}{final ? t("Review those lessons before your next try.") : t("Reread the lesson: the explanations open once you pass.")}</p>
           )}
         </div>
       )}
       {!att || res ? (
         <>
           <p className="status">
-            {count} questions in a new order every time. Pass with {passMark}%.
-            {final ? ` ${FX.minutes} minutes; ${me ? me.final.attempts_left : FX.attempts_per_day} of ${FX.attempts_per_day} tries left in the last 24 hours.` : " Your best score counts."}
+            {t("{n} questions in a new order every time. Pass with {p}%.", { n: count, p: passMark })}
+            {" "}{final ? t("{m} minutes; {a} of {b} tries left in the last 24 hours.", { m: FX.minutes, a: me ? me.final.attempts_left : FX.attempts_per_day, b: FX.attempts_per_day }) : t("Your best score counts.")}
           </p>
           {waiting ? (
             <p className="sc-wait" role="timer" aria-live="off">
-              {final ? "Your next final exam try opens in " : "You can try again in "}<b>{mmss(retryAt - now)}</b>.
+              {final ? t("Your next final exam try opens in") : t("You can try again in")} <b>{mmss(retryAt - now)}</b>.
             </p>
           ) : (
             <div className="row">
               <button type="button" onClick={start} disabled={state === "starting"}>
-                {state === "starting" ? "Loading…" : res ? "Try again" : final ? "Start the final exam" : "Start the quiz"}
+                {state === "starting" ? t("Loading…") : res ? t("Try again") : final ? t("Start the final exam") : t("Start the quiz")}
               </button>
-              {res && res.passed && nextL && <Link className="btn" to={`/shrub-course/${nextL.id}`}>Next lesson: {nextL.title}</Link>}
-              {res && res.passed && (final || !nextL) && <Link className="btn" to={final ? "/shrub-course/certificate" : "/shrub-course"}>{final ? "Claim your certificate" : "Back to the course"}</Link>}
+              {res && res.passed && nextL && <Link className="btn" to={`/shrub-course/${nextL.id}`}>{t("Next lesson:")} {nextL.title}</Link>}
+              {res && res.passed && (final || !nextL) && <Link className="btn" to={final ? "/shrub-course/certificate" : "/shrub-course"}>{final ? t("Claim your certificate") : t("Back to the course")}</Link>}
             </div>
           )}
         </>
@@ -632,7 +650,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
       {att && (
         <form onSubmit={send}>
           {left !== null && !res && (
-            <p className={`sc-timer${left < 120 ? " low" : ""}`} role="timer" aria-live="off">Time left: <b>{mmss(left)}</b></p>
+            <p className={`sc-timer${left < 120 ? " low" : ""}`} role="timer" aria-live="off">{t("Time left:")} <b>{mmss(left)}</b></p>
           )}
           {left !== null && !res && (left === 300 || left === 60) && <p className="sr-only" role="status">{left / 60} minute{left === 60 ? "" : "s"} left.</p>}
           {att.questions.map((q, i) => {
@@ -647,13 +665,13 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
                     <span>{a}</span>
                   </label>
                 ))}
-                {r && <p className="sc-why"><b>{r.correct ? "✓ Right." : "✗ Wrong."}</b> {r.why || ""}</p>}
+                {r && <p className="sc-why"><b>{r.correct ? "✓ " + t("Right.") : "✗ " + t("Wrong.")}</b> {r.why || ""}</p>}
               </fieldset>
             );
           })}
           {!res && (
             <div className="row">
-              <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Checking…" : final ? "Hand in my exam" : "Check my answers"}</button>
+              <button type="submit" disabled={state === "sending"}>{state === "sending" ? t("Checking…") : final ? t("Hand in my exam") : t("Check my answers")}</button>
             </div>
           )}
         </form>
@@ -667,11 +685,10 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
 // FM-1 doesn't say its version over USB, so the page can't read it). `full`: also the list of versions and changes.
 function VersionNote({ full = false }) {
   if (!COURSE.shrub_version) return null;
-  const when = COURSE.shrub_checked ? new Date(COURSE.shrub_checked + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+  const when = COURSE.shrub_checked ? new Date(COURSE.shrub_checked + "T12:00:00").toLocaleDateString(LANG, { year: "numeric", month: "long", day: "numeric" }) : "";
   return (
     <div className="sc-version" role="note">
-      <p><b>Checked on SHRUB {COURSE.shrub_version} (beta){when ? `, ${when}` : ""}.</b> SHRUB changes often. To see your version: press GLO twice and
-        turn SELECT to INFO. If yours is newer, some steps may differ: these pages are updated when a new SHRUB comes out.</p>
+      <p><b>{t("Checked on SHRUB {v} (beta)", { v: COURSE.shrub_version })}{when ? `, ${when}` : ""}.</b> {t("SHRUB changes often. To see your version: press GLO twice and turn SELECT to INFO. If yours is newer, some steps may differ: these pages are updated when a new SHRUB comes out.")}</p>
       {full && COURSE.shrub_changes.length > 0 && <ul>{COURSE.shrub_changes.map((c) => <li key={c.version}>SHRUB {c.version} ({c.date}): {c.note}</li>)}</ul>}
     </div>
   );
@@ -686,7 +703,7 @@ function Lesson({ lesson, learner }) {
     if (lesson.free) { setBody(lesson); return; }
     setBody(null); setErr("");
     if (!token || !open) return;
-    coursePost("/course/lesson", { token, course: COURSE.id, lesson: lesson.id })
+    coursePost("/course/lesson", { token, course: COURSE.id, lesson: lesson.id, lang: LANG })
       .then((r) => (r.ok ? setBody(r) : setErr(r.error || NET))).catch(() => setErr(NET));
   }, [lesson, token, open]);
   const idx = COURSE.lessons.indexOf(lesson);
@@ -698,38 +715,39 @@ function Lesson({ lesson, learner }) {
   return (
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · <Link to="/shrub-course">{COURSE.track}</Link>{cat ? <> · <span className="sc-swatch" style={{ background: cat.color }} aria-hidden="true" />{cat.name}</> : ""}</p>
+      <LangPicker />
       <h1>{lesson.title}</h1>
-      {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? `✓ Passed (best ${s.best}%)`
-        : s.quiz_passed ? `Quiz passed (${s.best}%). FM-1 exercises: ${s.exercises_done} of ${s.exercises_needed} done.` : `Best so far: ${s.best}%`}</p>}
-      <p className="lead"><b>Goal:</b> {lesson.goal}</p>
+      {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? "✓ " + t("Passed (best {n}%)", { n: s.best })
+        : s.quiz_passed ? t("Quiz passed ({n}%). FM-1 exercises: {a} of {b} done.", { n: s.best, a: s.exercises_done, b: s.exercises_needed }) : t("Best so far: {n}%", { n: s.best })}</p>}
+      <p className="lead"><b>{t("Goal:")}</b> {lesson.goal}</p>
       <VersionNote />
-      {vid ? <Video id={vid} title={lesson.title} /> : <div className="sc-video-soon" role="note">Video coming soon</div>}
+      {vid ? <Video id={vid} title={lesson.title} /> : <div className="sc-video-soon" role="note">{t("Video coming soon")}</div>}
       {body ? <>
         {body.simple && body.simple.length > 0 && (
           <section aria-labelledby="sc-simple" className="sc-simple">
-            <h2 id="sc-simple">In plain words</h2>
+            <h2 id="sc-simple">{t("In plain words")}</h2>
             {body.simple.map((t, i) => <p key={i}>{t}</p>)}
           </section>
         )}
         {body.learn.length > 0 && (
           <section aria-labelledby="sc-learn">
-            <h2 id="sc-learn">Why it works</h2>
+            <h2 id="sc-learn">{t("Why it works")}</h2>
             {body.learn.map((t, i) => <p key={i} className="sc-learn">{t}</p>)}
           </section>
         )}
         <section aria-labelledby="sc-steps">
-          <h2 id="sc-steps">How to do it</h2>
+          <h2 id="sc-steps">{t("How to do it")}</h2>
           <ol className="sc-steps">{body.steps.map((t, i) => <li key={i}>{t}</li>)}</ol>
         </section>
         {body.tips.length > 0 && (
           <section aria-labelledby="sc-tips">
-            <h2 id="sc-tips">Tips</h2>
+            <h2 id="sc-tips">{t("Tips")}</h2>
             <ul className="sc-tips">{body.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
         )}
         {(SHOW_ME || EXERCISES) && <Fm1Panel lessonId={lesson.id} title={lesson.title} demo={SHOW_ME ? body.demo || [] : []}
           challenge={body.challenge || null} exercises={EXERCISES ? body.exercises : null} learner={learner} />}
-      </> : open && token ? (err ? <p className="sc-error" role="alert">{err}</p> : <p className="status">Loading the lesson…</p>) : null}
+      </> : open && token ? (err ? <p className="sc-error" role="alert">{err}</p> : <p className="status">{t("Loading the lesson…")}</p>) : null}
       {!token ? <>
           <section className="contest"><JoinBox learner={learner} compact /></section>
           {!open && <BuyTrack learner={learner} compact />}
@@ -737,8 +755,8 @@ function Lesson({ lesson, learner }) {
         : open ? <><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
           : me ? <BuyTrack learner={learner} compact /> : <p className="status">Loading…</p>}
       <nav className="sc-pager" aria-label="Lessons">
-        {prev ? <Link to={`/shrub-course/${prev.id}`}>← {prev.title}</Link> : <Link to="/shrub-course">← The course</Link>}
-        {next ? <Link to={`/shrub-course/${next.id}`}>{next.title} →</Link> : <Link to="/shrub-course">The course →</Link>}
+        {prev ? <Link to={`/shrub-course/${prev.id}`}>← {prev.title}</Link> : <Link to="/shrub-course">← {t("The course")}</Link>}
+        {next ? <Link to={`/shrub-course/${next.id}`}>{next.title} →</Link> : <Link to="/shrub-course">{t("The course")} →</Link>}
       </nav>
       <CreditLine />
     </div>

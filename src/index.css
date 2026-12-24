@@ -878,3 +878,7 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .sc-version { border-left: 4px solid #ffd36a; background: rgba(255, 211, 106, .08); padding: .6rem .9rem; border-radius: 8px; margin: .8rem 0; }
 .sc-version p { margin: 0; }
 .sc-version ul { margin: .4rem 0 0 1.1rem; padding: 0; }
+
+/* SHRUB course language picker (src/course/i18n.js) */
+.sc-lang { margin: 0 0 6px; text-align: right; }
+.sc-lang select { font-size: 18px; padding: 4px 8px; background: #16161d; color: #f5f5f5; border: 1px solid #44464d; border-radius: 8px; }

@@ -51,6 +51,28 @@ const dest = resolve(here, `../src/course/${c.id}.json`);
 writeFileSync(dest, out + "\n");
 console.log(`wrote ${dest}: ${pub.lessons.length} lessons (${free.length} free), no answers`);
 
+// The page in the FM-1 Big Screen app's 8 languages (src/course/i18n.js): for each language, the translations of only the
+// strings this public copy and the page itself show (site-i18n/ui.en.json), from ../shrub-course/site-i18n/<lang>.json
+// (made by shrub-course/tools/merge_site_i18n.py). Paid lessons' text is translated by the Worker, never shipped here.
+const i18nDir = resolve(dirname(src), "site-i18n");
+if (existsSync(i18nDir)) {
+  const shown = new Set();
+  const walk = (o) => { if (typeof o === "string") shown.add(o); else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") Object.values(o).forEach(walk); };
+  walk(pub);
+  const ui = resolve(i18nDir, "ui.en.json");
+  if (existsSync(ui)) JSON.parse(readFileSync(ui, "utf8")).forEach((x) => shown.add(x));
+  mkdirSync(resolve(here, "../src/course/i18n"), { recursive: true });
+  for (const lang of ["es", "pt", "fr", "de", "it", "ja", "ru"]) {
+    const f = resolve(i18nDir, `${lang}.json`);
+    if (!existsSync(f)) continue;
+    const all = JSON.parse(readFileSync(f, "utf8"));
+    const m = {};
+    for (const k of shown) if (all[k] && all[k] !== k) m[k] = all[k];
+    writeFileSync(resolve(here, `../src/course/i18n/shrub.${lang}.json`), JSON.stringify(m) + "\n");
+    console.log(`wrote src/course/i18n/shrub.${lang}.json: ${Object.keys(m).length} strings`);
+  }
+}
+
 // ---- static landing pages (the site is one page with "#" links, which search engines and link previews don't read):
 // title, description, Open Graph / Twitter tags and schema.org markup, then straight on to the page. Counts come from
 // the course files, never typed by hand.

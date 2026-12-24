@@ -46,6 +46,11 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   Each lesson passes with its quiz AND its FM-1 exercises, checked live from the learner's FM-1 (`src/course/checks.js`).
   It says which SHRUB version it was checked on (course.json `shrub_version`, now V2.73; `VersionNote`), and that FM-1
   Academy is not affiliated with SHRUB, Xfer Records or M-VAVE. The PDF book comes in 10 languages (`/course/pdf`).
+  The page comes in the FM-1 Big Screen app's 8 languages (en es pt fr de it ja ru; the globe picker, kept in localStorage):
+  `src/course/i18n.js` translates the course object in place before the first render (main.jsx) and gives `t()` for
+  the page's words; `src/course/i18n/shrub.<lang>.json` is made by gen_course.mjs from `~/claude-apps/shrub-course/site-i18n`
+  (merged by `shrub-course/tools/merge_site_i18n.py`: the books' translations + site-only strings). The Worker answers
+  lessons, quizzes and exercises in the same `lang`.
   Videos: `src/course/shrubVideos.js`. Transcript chart: the Enhanced Surveys radial chart + D3 v7 in `public/vendor/aikes/`.
   Test against a local Worker: `VITE_COURSE_API=http://localhost:8789 npx vite` (the default is https://dl.aikellogg.com).
 - `/verify-certificate?id=` (also `?certificate_id=`, `?ctid=`): the Certificate ID & QR Verifier's verification page
