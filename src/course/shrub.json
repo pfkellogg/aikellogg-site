@@ -4,7 +4,7 @@
  "subtitle": "A certification course: the history of wavetable synthesis, Steve Duda's Serum and SHRUB, then every page, knob and button of SHRUB V2.73, with a graded quiz after each lesson, a timed final exam and a verifiable certificate.",
  "version": "SHRUB V2.73 (December 2026)",
  "author": "Patrick Kellogg",
- "credit": "SHRUB is made by Steve Duda (Xfer Records). It is free, and copyright 2026 Xfer Inc. This course is an independent guide by Patrick Kellogg. Get SHRUB and its official guide at shrub.audio.",
+ "credit": "SHRUB is made by Steve Duda (Xfer Records). It is free, and copyright 2026 Xfer Inc. This course is an independent guide by Patrick Kellogg, not affiliated with SHRUB, Xfer Records or M-VAVE. Get SHRUB and its official guide at shrub.audio.",
  "pass_mark": 80,
  "shrub_version": "V2.73",
  "shrub_checked": "2026-12-23",
@@ -29,7 +29,7 @@
  "try_lesson": "filter",
  "kofi_url": "https://ko-fi.com/aikellogg/shop",
  "certificate_title": "SHRUB Certified Sound Designer",
- "certificate_note": "An independent certification by Patrick Kellogg. Not made or endorsed by Xfer Records or M-VAVE.",
+ "certificate_note": "FM-1 Academy is not affiliated with SHRUB, Steve Duda, Xfer Records or M-VAVE. This certificate is proof of completing the most comprehensive SHRUB course available, an independent course by Patrick Kellogg.",
  "final_exam": {
   "questions": 30,
   "minutes": 25,

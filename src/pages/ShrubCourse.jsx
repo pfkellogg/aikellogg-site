@@ -36,7 +36,7 @@ const FREE = COURSE.lessons.filter((l) => l.free);
 export const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
 export const PROMO = "The first SHRUB course that checks your playing live on your FM-1, and the most complete.";
 export const HEADLINE = `${PROMO} ${N} lessons, ${COURSE.exercises_total} FM-1 exercises (${COURSE.exercises_checked} checked live), ${Q} quiz questions, a final exam and a verifiable certificate.`;
-export const GIFT_LINE = `🎁 A Christmas gift: join before ${OPENS_DATE} and the whole course is yours, free, for good. From ${OPENS_DATE} it's ${priceText(PRICE)}.`;
+export const GIFT_LINE = `🎁 A Christmas gift, free until New Year's Day: join before ${OPENS_DATE} and the whole course is yours, free, for good. From ${OPENS_DATE} it's ${priceText(PRICE)}.`;
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 export const FREE_N = `${WORD[FREE.length] || FREE.length} lesson${FREE.length === 1 ? "" : "s"}`;   // "two lessons"
@@ -141,7 +141,7 @@ export function JoinBox({ learner, compact, heading, lead, button }) {
   return (
     <div className="sc-join">
       <h2 id="join">{heading || (GIFT ? "🎁 Join free: the whole course is yours" : compact ? "Join to take the quiz" : `Enroll: free to join, ${FREE_N} free`)}</h2>
-      {lead ? <p>{lead}</p> : GIFT ? <p>A Christmas gift: join before {OPENS_DATE} and all {N} lessons, the FM-1 exercises, the quizzes, the final exam,
+      {lead ? <p>{lead}</p> : GIFT ? <p>A Christmas gift, free until New Year's Day: join before {OPENS_DATE} and all {N} lessons, the FM-1 exercises, the quizzes, the final exam,
         your certificate and the PDF book in 10 languages are yours, free, for good. Just your name and email.</p> : <p>
         {FREE_N[0].toUpperCase() + FREE_N.slice(1)} {FREE_IS} free for everyone. Enroll to take the graded quizzes and the final exam, keep your
         transcript, appear on the leaderboard and earn your certificate.
