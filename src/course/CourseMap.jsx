@@ -103,13 +103,16 @@ export function LessonSteps({ lesson, next, me, token, fm1, local, hasExercises,
   const [read, setRead] = useState(() => sessionStorage.getItem(readKey) === "1");
   useEffect(() => {
     setRead(sessionStorage.getItem(readKey) === "1");
-    // "Read" is done once the end of "How to do it" has been on screen
-    const el = document.getElementById("sc-read-end");
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { sessionStorage.setItem(readKey, "1"); setRead(true); } });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [readKey, token]);
+    // "Read" is done once the end of "How to do it" has been on screen (the lesson text may load after this runs, so
+    // look on every scroll and twice a second rather than once)
+    const look = () => {
+      const el = document.getElementById("sc-read-end");
+      if (el && el.getBoundingClientRect().top < window.innerHeight) { sessionStorage.setItem(readKey, "1"); setRead(true); }
+    };
+    window.addEventListener("scroll", look, { passive: true });
+    const iv = setInterval(look, 500);
+    return () => { window.removeEventListener("scroll", look); clearInterval(iv); };
+  }, [readKey]);
   const [top, setTop] = useState(64);
   useEffect(() => {
     const bar = document.querySelector(".top");
