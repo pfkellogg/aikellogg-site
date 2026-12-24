@@ -13,7 +13,7 @@ import { priceText } from "../course/sales.js";
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const freeText = (c) => {
   const n = c.lessons.filter((l) => l.free).length;
-  return n === 0 ? "" : n === 1 ? " · first lesson free" : ` · ${WORD[n] || n} lessons free`;
+  return n === 0 ? "" : n === 1 ? " · one lesson free" : ` · ${WORD[n] || n} lessons free`;
 };
 
 export default function Academy() {

@@ -1,5 +1,6 @@
 // ShrubCourse.jsx: FM-1 Academy · SHRUB track (#/shrub-course), a certification course on the site itself (no WordPress).
-// The track is free (catalog.json price_usd 0, the user's call 2026-12-23): every lesson open to everyone who enrols.
+// The track costs US $15 (Ko-fi; the user's call 2026-12-23, again); its free lesson (catalog.json free_lessons: the Filter
+// lesson, with the live filter curve and FM-1-checked exercises) is open to everyone. Buyers also get the PDF book in 6 languages.
 //   #/shrub-course               overview: the rules, syllabus by category, your transcript, final exam, certificate, leaderboard
 //   #/shrub-course/<lesson id>   one lesson: goal, video, why it works, steps, tips, then its quiz
 //   #/shrub-course/final         the timed final exam
@@ -11,12 +12,12 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import COURSE from "../course/shrub.json";
 import VIDEOS from "../course/shrubVideos.js";
-import { courseGet, coursePost } from "../course/api.js";
+import { courseGet, coursePost, COURSE_API } from "../course/api.js";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
 import Fm1Panel from "../course/Fm1Panel.jsx";
-import { SHOW_ME } from "../course/showme.js";
+import { SHOW_ME, EXERCISES } from "../course/showme.js";
 import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
 import TEASER from "../course/teaser.json";
 
@@ -333,7 +334,7 @@ function Syllabus({ me }) {
                   <Link to={`/shrub-course/${l.id}`}>{l.title}</Link>
                   <span className="sc-score">
                     {l.questions} questions
-                    {s ? <> · {s.passed ? "passed" : "not passed yet"}, best {s.best}%{s.first_try ? " · first try" : ""}</> : ""}
+                    {s ? <> · {s.passed ? "passed" : s.quiz_passed ? `quiz passed, ${s.exercises_done} of ${s.exercises_needed} exercises` : "not passed yet"}, best {s.best}%{s.first_try ? " · first try" : ""}</> : ""}
                   </span>
                   {!open && (l.free ? <span className="sc-free">free</span> : <span className="sc-lock"><span aria-hidden="true">🔒 </span>in the track</span>)}
                   {!videoOf(l) && <span className="sc-soon">video soon</span>}
@@ -347,6 +348,41 @@ function Syllabus({ me }) {
   );
 }
 
+// The course book (PDF) in 6 languages: buyers only. The Worker checks the purchase (/course/pdf) and sends the file;
+// it is never a public link.
+const BOOK_LANGS = [["en", "English"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["ja", "日本語"], ["zh", "中文"]];
+function BookDownload({ learner }) {
+  const { me, token } = learner;
+  const [lang, setLang] = useState(() => { const n = (navigator.language || "en").slice(0, 2); return BOOK_LANGS.some(([k]) => k === n) ? n : "en"; });
+  const [say, setSay] = useState("");
+  if (!(me && (me.paid || !PRICE))) {
+    return PRICE ? <p className="sc-note">📄 The whole course as a PDF book, in English, Spanish, French, German, Japanese or Chinese, comes with the track.</p> : null;
+  }
+  async function get() {
+    setSay("Getting your book…");
+    try {
+      const r = await fetch(`${COURSE_API}/course/pdf`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, course: COURSE.id, lang }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); setSay(j.error || NET); return; }
+      const blob = await r.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || "SHRUB-Course.pdf";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      setSay("Your book is downloading.");
+    } catch { setSay(NET); }
+  }
+  return (
+    <div className="sc-book">
+      <label>📄 The whole course as a PDF book, in{" "}
+        <select value={lang} onChange={(e) => setLang(e.target.value)}>{BOOK_LANGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+      </label>{" "}
+      <button type="button" className="btn" onClick={get}>Download the book</button>
+      <p className="status" role="status" aria-live="polite">{say}</p>
+    </div>
+  );
+}
+
 function Overview({ learner }) {
   const { me, token } = learner;
   const next = me ? (COURSE.lessons.find((l) => !(me.scores[l.id] && me.scores[l.id].passed)) || null) : COURSE.lessons[0];
@@ -357,6 +393,7 @@ function Overview({ learner }) {
       <p className="sc-headline">{HEADLINE}</p>
       {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
       {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link></p>}
+      <BookDownload learner={learner} />
       <p><Link className="btn sc-test-link" to="/academy/test">⏱ {TEASER.title}: {TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free</Link></p>
       <p className="lead">{COURSE.subtitle}</p>
       <p className="sc-note">{COURSE.certificate_note}</p>
@@ -377,7 +414,7 @@ function Overview({ learner }) {
         <h2 id="sc-req">Requirements for the certificate</h2>
         <ol className="sc-req">
           {PRICE ? <li className={me && me.paid ? "done" : ""}>Get the {COURSE.track} ({priceText(PRICE)}){me && me.paid ? ": unlocked" : ""}.</li> : null}
-          <li className={me && me.lessons_passed === N ? "done" : ""}>Pass all {N} lesson quizzes ({COURSE.pass_mark}% or more each){me ? `: ${me.lessons_passed} of ${N} done` : ""}.</li>
+          <li className={me && me.lessons_passed === N ? "done" : ""}>Pass all {N} lessons: each quiz ({COURSE.pass_mark}% or more) and its FM-1 exercises{me ? `: ${me.lessons_passed} of ${N} done` : ""}.</li>
           <li className={me && me.final.passed ? "done" : ""}>Pass the final exam ({FX.pass_mark}% or more, {FX.minutes} minutes){me && me.final.best !== null ? `: your best is ${me.final.best}%` : ""}.</li>
           <li className={me && me.certificate ? "done" : ""}>Claim your certificate: it gets an ID and a QR code that open its verify page.</li>
         </ol>
@@ -472,7 +509,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
           <p className="sc-result-big">{res.passed ? "Passed!" : res.late ? "Time's up" : "Not passed yet"}: {res.score}%</p>
           {res.passed ? (
             <p>{final ? `You are a ${COURSE.certificate_title}. ` : `Your best for this lesson is ${res.best}%${res.first_try ? ", on your first try (+20 points)" : ""}. `}
-              {!final && `${res.lessons_passed} of ${res.lessons} lessons passed.`}</p>
+              {!final && `${res.lessons_passed} of ${res.lessons} lessons passed.${res.exercises_left ? ` Now do this lesson's FM-1 exercises (above the quiz): ${res.exercises_left} left, then this lesson counts.` : ""}`}</p>
           ) : (
             <p>You need {passMark}%. {res.late ? "The answers came in after the time limit, so they don't count. " : ""}
               Wrong: question{res.results.filter((x) => !x.correct).length === 1 ? "" : "s"} {res.results.map((x, i) => (x.correct ? null : i + 1)).filter(Boolean).join(", ")}.
@@ -557,10 +594,17 @@ function Lesson({ lesson, learner }) {
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · <Link to="/shrub-course">{COURSE.track}</Link>{cat ? <> · <span className="sc-swatch" style={{ background: cat.color }} aria-hidden="true" />{cat.name}</> : ""}</p>
       <h1>{lesson.title}</h1>
-      {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? `✓ Passed (best ${s.best}%)` : `Best so far: ${s.best}%`}</p>}
+      {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? `✓ Passed (best ${s.best}%)`
+        : s.quiz_passed ? `Quiz passed (${s.best}%). FM-1 exercises: ${s.exercises_done} of ${s.exercises_needed} done.` : `Best so far: ${s.best}%`}</p>}
       <p className="lead"><b>Goal:</b> {lesson.goal}</p>
       {vid ? <Video id={vid} title={lesson.title} /> : <div className="sc-video-soon" role="note">Video coming soon</div>}
       {body ? <>
+        {body.simple && body.simple.length > 0 && (
+          <section aria-labelledby="sc-simple" className="sc-simple">
+            <h2 id="sc-simple">In plain words</h2>
+            {body.simple.map((t, i) => <p key={i}>{t}</p>)}
+          </section>
+        )}
         {body.learn.length > 0 && (
           <section aria-labelledby="sc-learn">
             <h2 id="sc-learn">Why it works</h2>
@@ -577,7 +621,8 @@ function Lesson({ lesson, learner }) {
             <ul className="sc-tips">{body.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
         )}
-        {SHOW_ME && <Fm1Panel lessonId={lesson.id} title={lesson.title} demo={body.demo || []} challenge={body.challenge || null} />}
+        {(SHOW_ME || EXERCISES) && <Fm1Panel lessonId={lesson.id} title={lesson.title} demo={SHOW_ME ? body.demo || [] : []}
+          challenge={body.challenge || null} exercises={EXERCISES ? body.exercises : null} learner={learner} />}
       </> : open && token ? (err ? <p className="sc-error" role="alert">{err}</p> : <p className="status">Loading the lesson…</p>) : null}
       {!token ? <>
           <section className="contest"><JoinBox learner={learner} compact /></section>

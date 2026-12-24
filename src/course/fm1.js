@@ -18,13 +18,7 @@
 export const BTN = { "OCT-": 0, "OCT+": 1, FX: 2, SEL: 3, ENV: 4, LFO: 5, EDIT: 6, GLO: 7, HOME: 8, SAVE: 9, ARP: 10, SEQ: 11, PLAY: 12, REC: 13 };
 export const ENC = { SELECT: 0, ALGORITHM: 1, K1: 2, K2: 3, K3: 4, K4: 5, PRESETS: 6 };
 export const SAVE_ID = BTN.SAVE;
-export const SHRUB_CC = {
-  5: "PORTA TIME", 16: "MACRO 1", 17: "MACRO 2", 18: "MACRO 3", 19: "MACRO 4", 20: "A WT POS", 21: "B WT POS", 22: "A WARP",
-  23: "B WARP", 24: "A LEVEL", 25: "B LEVEL", 26: "SUB LEVEL", 27: "NOISE LEVEL", 28: "A DETUNE", 29: "B DETUNE", 30: "A BLEND",
-  70: "DRIVE", 71: "RES", 72: "ENV 1 RELEASE", 73: "ENV 1 ATTACK", 74: "CUTOFF", 75: "ENV 1 DECAY", 76: "LFO 1 RATE",
-  77: "LFO 2 RATE", 78: "ENV 1 SUSTAIN", 79: "FILTER FAT", 81: "ENV 2 ATTACK", 82: "ENV 2 DECAY", 83: "ENV 2 SUSTAIN",
-  85: "ENV 2 RELEASE", 86: "LFO 3 RATE", 87: "LFO 4 RATE", 113: "ARP RATE", 114: "ARP GATE",
-};
+export { SHRUB_CC, newTurnState, noteTurn, runCheck, gradeExercise } from "./checks.js";
 
 // ---------------------------------------------------------------- bytes
 export function buttonMsg(name, down) {
@@ -61,6 +55,9 @@ export function parseIn(m) {
   const st = m[0] & 0xF0;
   if (st === 0xB0 && m.length >= 3) return { kind: "cc", cc: m[1], value: m[2] };
   if (st === 0xC0 && m.length >= 2) return { kind: "program", slot: m[1] + 1 };
+  if (st === 0x90 && m.length >= 3) return m[2] ? { kind: "note", note: m[1], velocity: m[2] } : { kind: "off", note: m[1] };
+  if (st === 0x80 && m.length >= 3) return { kind: "off", note: m[1] };
+  if (st === 0xE0 && m.length >= 3) return { kind: "bend", value: m[1] | (m[2] << 7) };
   return null;
 }
 
@@ -85,52 +82,6 @@ export function paintRow(rgba, m) {
 // ---------------------------------------------------------------- checks ("Check my FM-1")
 /** What the learner has done since "Start my turn": the last program and, per CC, the first, last, lowest, highest
  *  values and whether it went low before going high. */
-export function newTurnState() { return { program: null, programs: 0, cc: {} }; }
-export function noteTurn(state, msg) {
-  if (!msg) return;
-  if (msg.kind === "program") { state.program = msg.slot; state.programs++; }
-  if (msg.kind === "cc") {
-    const c = state.cc[msg.cc] || (state.cc[msg.cc] = { n: 0, first: msg.value, last: msg.value, min: msg.value, max: msg.value });
-    c.n++; c.last = msg.value; c.min = Math.min(c.min, msg.value); c.max = Math.max(c.max, msg.value);
-    state.cc[msg.cc] = c;
-  }
-}
-/** One check against the state: {ok, say, why}. `why` explains a miss in plain words. */
-export function runCheck(check, state) {
-  const c = check.cc !== undefined ? state.cc[check.cc] : null;
-  const name = check.cc !== undefined ? (SHRUB_CC[check.cc] || `CC ${check.cc}`) : "";
-  const pct = (v) => `${Math.round((v / 127) * 100)}%`;
-  const notTurned = { ok: false, say: check.say, why: `We haven't seen ${name} move yet. Turn it on the FM-1.` };
-  switch (check.type) {
-    case "program":
-      return state.program === check.slot ? { ok: true, say: check.say }
-        : { ok: false, say: check.say, why: state.program ? `Your FM-1 is on preset ${state.program}. Turn PRESETS to ${check.slot}.` : `Turn PRESETS to preset ${check.slot}. (Already on it? Turn PRESETS one step away and back, so the FM-1 says it.)` };
-    case "program-any":
-      return state.programs > 0 ? { ok: true, say: check.say } : { ok: false, say: check.say, why: "We haven't seen a preset change yet. Turn PRESETS." };
-    case "cc-any":
-      return c ? { ok: true, say: check.say } : notTurned;
-    case "cc-max":
-      if (!c) return notTurned;
-      return c.last <= check.max ? { ok: true, say: check.say } : { ok: false, say: check.say, why: `${name} is at ${pct(c.last)}. Bring it down to ${pct(check.max)} or less.` };
-    case "cc-min":
-      if (!c) return notTurned;
-      return c.last >= check.min ? { ok: true, say: check.say } : { ok: false, say: check.say, why: `${name} is at ${pct(c.last)}. Bring it up to ${pct(check.min)} or more.` };
-    case "cc-between":
-      if (!c) return notTurned;
-      return c.last >= check.min && c.last <= check.max ? { ok: true, say: check.say }
-        : { ok: false, say: check.say, why: `${name} is at ${pct(c.last)}. Aim for ${pct(check.min)} to ${pct(check.max)}.` };
-    case "cc-span":
-      if (!c) return notTurned;
-      return c.max - c.min >= check.span ? { ok: true, say: check.say } : { ok: false, say: check.say, why: `${name} moved ${pct(c.max - c.min)} of its range. Turn it further.` };
-    case "cc-dip-then":
-      if (!c) return notTurned;
-      return c.min <= check.low && c.last >= check.min ? { ok: true, say: check.say }
-        : { ok: false, say: check.say, why: c.min > check.low ? `Turn ${name} all the way down first.` : `Now turn ${name} up to ${pct(check.min)} or more.` };
-    default:
-      return { ok: false, say: check.say, why: "This part can't be checked." };
-  }
-}
-
 // ---------------------------------------------------------------- which page is shown (closed loop)
 // SHRUB's EDIT, ENV, LFO, FX and GLO open the page used last, so pressing a button N times lands anywhere. We read
 // the page from the screen stream instead: the header's page name (top rows, left part; the level meter on the right

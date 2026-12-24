@@ -8,7 +8,7 @@
  "pass_mark": 80,
  "academy": "FM-1 Academy",
  "track": "SHRUB track",
- "price_usd": 0,
+ "price_usd": 15,
  "try_lesson": "filter",
  "kofi_url": "https://ko-fi.com/aikellogg/shop",
  "certificate_title": "SHRUB Certified Sound Designer",
@@ -81,60 +81,7 @@
    "category": "Foundations",
    "goal": "Know where wavetable synthesis came from, who Steve Duda is, and how Serum led to SHRUB.",
    "video": "",
-   "free": true,
-   "learn": [
-    "A wavetable is a row of single-cycle waveforms stored one after another, like frames of a flip book. Playing one frame over and over gives a steady tone; moving through the frames while a note sounds makes the tone change shape. That move is what WT POS does in SHRUB.",
-    "The idea of reading a stored wave from a table goes back to the 1970s. Hal Chamberlin wrote about table-lookup synthesis in Byte magazine in 1977. Around 1979 Wolfgang Palm, of PPG in Hamburg, Germany, published his version: many waves with different harmonics side by side, and the sound sweeping through them. Michael McNabb worked out the same sweeping idea independently.",
-    "PPG's Wave Computer 360 and then the PPG Wave synthesizers (1981 to 1987) made the sweeping wavetable sound famous: glassy, metallic, moving tones run through analog filters. After PPG, Palm's wavetable chip went into the Waldorf Microwave (1989), and Waldorf carried the idea on.",
-    "In software, wavetable synths grew through the 2000s. Then in September 2014 Steve Duda released Serum. Its big step was that you could SEE the wave: draw it, import audio and turn it into a table, and watch every warp and modulation move on screen. Serum became one of the most used synths in electronic music.",
-    "Steve Duda is a producer and programmer. In 2007 he and Joel Zimmerman (deadmau5) started the label Xfer Records to release their duo BSOD's music; Xfer also became Steve's plug-in company, with tools like LFO Tool and the free OTT compressor, before Serum.",
-    "Serum 2 arrived on March 17, 2025, free for Serum 1 owners, adding sample, multisample, granular and spectral oscillators to the wavetables.",
-    "SHRUB (2026) is Steve's free firmware that puts a stripped-down Serum inside the tiny M-VAVE FM-1: Serum's wavetables, warps, filters, envelopes, LFOs, matrix and effects, plus things Serum doesn't have, like a 303 bass voice, a drum machine and a motion sequencer, all in about 1 MB of memory. The whole course is about it."
-   ],
-   "steps": [
-    "Open shrub.audio and read the first page: who made SHRUB and what it is.",
-    "On the FM-1, press EDIT for OSC A and slowly turn KNOB 1 (WT POS) while holding a note: you are moving through a wavetable, the same idea as a PPG Wave in 1981.",
-    "Turn ALGORITHM to try a few wavetables. Notice how each one is a different family of shapes."
-   ],
-   "tips": [
-    "Wavetable is not the same as sample playback: a wavetable holds single cycles, so it can play any pitch and morph smoothly.",
-    "SHRUB is free and made by Steve Duda (Xfer Records); this course is an independent guide."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 42. Press EDIT for OSC A, hold a note, and slowly turn KNOB 1 (WT POS) across most of its range. Listen to the tone change shape.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 42,
-      "say": "preset 42 is chosen"
-     },
-     {
-      "type": "cc-span",
-      "cc": 20,
-      "span": 64,
-      "say": "WT POS (KNOB 1 on OSC A) moved across at least half its range"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "Here is SHRUB on a real FM-1, shown large on FM-1 Big Screen.",
-     "act": "home_hold"
-    },
-    {
-     "text": "Press EDIT for oscillator A, hold a note, and slowly turn knob one: wavetable position.",
-     "act": "hist_sweep"
-    },
-    {
-     "text": "That sweep, through a table of waves, is the same idea as a PPG Wave in 1981.",
-     "act": null
-    },
-    {
-     "text": "Turn ALGORITHM, and each wavetable is a different family of shapes.",
-     "act": "hist_tables"
-    }
-   ],
+   "free": false,
    "questions": 9
   },
   {
@@ -143,59 +90,7 @@
    "category": "Setup and control",
    "goal": "Install SHRUB from your browser, know what to do if it goes wrong, and know how to go back.",
    "video": "",
-   "free": true,
-   "learn": [
-    "Firmware is the program the FM-1's chip runs. M-VAVE's own firmware makes it an FM synth; SHRUB replaces that program with Steve's wavetable synth. The FM-1's boot code, the tiny program that loads firmware, is never changed, which is why you can always go back.",
-    "Web MIDI lets a web page talk to music hardware over USB. The installer uses it to send the firmware in small pieces and check each one."
-   ],
-   "steps": [
-    "Plug the FM-1 into your computer with a USB cable and turn it on.",
-    "Close anything that uses the FM-1: the SHRUB editor, M-VAVE's updater, your DAW, other FM-1 apps.",
-    "In Chrome or Edge (they have Web MIDI; Safari and Firefox don't), open shrub.audio/editor/install.",
-    "Press 'Use the SHRUB on this site' for the newest version, keep 'Also install factory presets' ticked, and press Install. Allow MIDI when the browser asks.",
-    "Leave the cable alone for about two minutes, until the firmware bar and the factory presets bar both finish. The FM-1 shows SHRUB UPDATE while it works.",
-    "The FM-1 restarts into SHRUB and opens on the HOME page. Play!"
-   ],
-   "tips": [
-    "Updating later is the same steps. Your own presets and wavetables are kept.",
-    "The installer knows M-VAVE's firmware and SHRUB. If your FM-1 runs some other custom firmware, put M-VAVE's firmware back first.",
-    "If it stops part way, run the installer again: it picks up where it left off.",
-    "Dark screen and nothing works? Hold OCT- and OCT+ while you turn the FM-1 on, with the cable in, for USB recovery mode.",
-    "Going back to M-VAVE's firmware is always possible: SHRUB's installer never touches the FM-1's boot code."
-   ],
-   "challenge": {
-    "task": "SHRUB is running? Turn PRESETS to preset 1 and play a few notes.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 1,
-      "say": "preset 1 is chosen"
-     }
-    ],
-    "self": "You hear preset 1 when you play."
-   },
-   "demo": [
-    {
-     "text": "Plug in the FM-1, close anything else that uses it, and open shrub.audio/editor/install.",
-     "act": null
-    },
-    {
-     "text": "Press Use the SHRUB on this site, keep the factory presets ticked, and press Install.",
-     "act": null
-    },
-    {
-     "text": "Two bars fill: the firmware, then the presets. About two minutes. Don't touch the cable.",
-     "act": null
-    },
-    {
-     "text": "It restarts into SHRUB and opens on HOME. You're in.",
-     "act": "home_hold"
-    },
-    {
-     "text": "If it ever stops part way, run the installer again. If the screen stays dark, hold both octave buttons while you turn it on, for recovery.",
-     "act": null
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -204,68 +99,7 @@
    "category": "Setup and control",
    "goal": "Know what every knob, button and part of the screen does.",
    "video": "",
-   "free": true,
-   "learn": [
-    "SHRUB copies Serum's layout so your hands learn one system: a type knob (ALGORITHM), a page knob (SELECT), and four value knobs that change meaning with every page. Once you know this pattern, every section works the same way.",
-    "The screen is drawn the way Serum draws: wavetables in 3D, envelopes with their curves, the filter's response. Reading the picture is faster than reading numbers."
-   ],
-   "steps": [
-    "MASTER is the volume. Its level shows as a caret on the meter in the top corner.",
-    "PRESETS browses sounds from any page and always takes you to HOME. The name shows at once; the sound loads when you stop turning.",
-    "SELECT turns the pages of the part you are on. The dots in the header show which page.",
-    "ALGORITHM is the 'type' knob: the wavetable, the filter type, an LFO's mode, an effect's mode, the arp pattern.",
-    "KNOB 1 to 4 are the four knobs drawn along the bottom of the screen. They change with every page.",
-    "Section buttons open a section; press again for its next part: EDIT (OSC A, OSC B, SUB/NOISE, FILTER), ENV, LFO, FX, GLO, SEL, HOME, ARP, SEQ, SAVE.",
-    "PLAY starts and stops the transport. REC records into the sequencer. OCT- and OCT+ shift three octaves each way; press both together for the latch (like a held sustain pedal)."
-   ],
-   "tips": [
-    "The knobs speed up when you spin them: turn slowly for 1% steps, flick for big moves.",
-    "Every page has the same layout: a header with the part's name and meter, the picture in the middle, and four knobs (the deck) at the bottom.",
-    "A knob with a blue ring is being modulated; the ring shows how far.",
-    "The 27 keys play at velocity 100 and light up for every note that sounds, from your fingers, MIDI or the arp.",
-    "Hold HOME while you turn the FM-1 on for a child lock: only keys, octave, PRESETS and volume work."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 24 (that also takes you HOME). Press EDIT, turn SELECT to page 2 and watch the dots in the header, then press HOME. Last, press both octave buttons for the latch, play a chord, and press both again.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 24,
-      "say": "preset 24 is chosen"
-     }
-    ],
-    "self": "The header dots moved with SELECT, HOME brought you back, and the latch held your chord."
-   },
-   "demo": [
-    {
-     "text": "The top of the screen shows the part's name, page dots, and the level meter. The middle is a picture. The bottom shows the four knobs.",
-     "act": "home_hold"
-    },
-    {
-     "text": "Section buttons open a section. Press again for its next part. EDIT goes oscillator A, oscillator B, sub and noise, filter.",
-     "act": "tour_edit"
-    },
-    {
-     "text": "SELECT turns the pages of that part. Watch the dots in the header.",
-     "act": "tour_select"
-    },
-    {
-     "text": "ENV opens the envelopes. LFO the LFOs. FX the effects rack.",
-     "act": "tour_sections"
-    },
-    {
-     "text": "GLO is voicing and the global settings.",
-     "act": "tour_glo"
-    },
-    {
-     "text": "And HOME brings you back. PRESETS also always brings you home.",
-     "act": "home_quick"
-    },
-    {
-     "text": "Press both octave buttons together for the latch, like holding a sustain pedal.",
-     "act": "tour_latch"
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -274,67 +108,7 @@
    "category": "Setup and control",
    "goal": "Browse, favorite and save sounds, and use the four macros.",
    "video": "",
-   "free": true,
-   "learn": [
-    "A preset is a full snapshot of every setting. Good sound designers start from a preset close to what they want, change a few things, and save a copy: that's why SHRUB suggests a free slot when you save an edited factory sound.",
-    "Macros are one knob that moves many settings at once through the mod matrix. Designing good macros is how you make a sound playable live."
-   ],
-   "steps": [
-    "Turn PRESETS to step through 128 slots. Slots 1 to 100 are factory sounds; 101 to 128 start as INIT for yours.",
-    "On HOME, turn ALGORITHM to jump between categories: BASS, LEAD, MISC, PAD, PLUCK, SEQ and SYNTH.",
-    "HOME's knobs are CUTOFF, RES, A POS and B POS. Press HOME again for MACRO 1 to 4. The view you pick stays.",
-    "Hold HOME for about a second to make the preset a favorite (a star shows). Then ALGORITHM also finds a FAVORITES group.",
-    "Edited a sound and bumped PRESETS? SHRUB says EDITED / TURN AGAIN. Turn again to move on, or press SAVE to keep it.",
-    "To save: press SAVE, pick a slot (KNOB 1), spell the name (CURSOR and LETTER), pick a category, then press SAVE again. It says SAVED."
-   ],
-   "tips": [
-    "Saving an edited factory preset suggests the first free INIT slot, so you don't overwrite the original by accident.",
-    "SHRUB remembers your working sound a couple of seconds after you stop editing, so turning off and on brings it back. SAVE keeps it for good.",
-    "A preset slot is 1 KB for the sound and its sequences. Messages like SAVED, NO LANES mean the lanes didn't fit.",
-    "A MIDI program change picks the slot with that number."
-   ],
-   "challenge": {
-    "task": "On HOME, turn ALGORITHM to the PAD category and pick a pad you like. Turn CUTOFF (KNOB 1) down to about a quarter. Then hold HOME for a second to make it a favorite. Don't save: just bump PRESETS and turn again to leave it.",
-    "checks": [
-     {
-      "type": "program-any",
-      "say": "you chose a preset"
-     },
-     {
-      "type": "cc-max",
-      "cc": 74,
-      "max": 40,
-      "say": "CUTOFF is down to a quarter or less"
-     }
-    ],
-    "self": "A star shows next to the name."
-   },
-   "demo": [
-    {
-     "text": "Turn PRESETS. The name shows at once. The sound loads when you stop.",
-     "act": "pre_browse"
-    },
-    {
-     "text": "On HOME, ALGORITHM jumps between categories: bass, lead, misc, pad, pluck, sequence and synth.",
-     "act": "pre_cats"
-    },
-    {
-     "text": "HOME's four knobs are cutoff, resonance, and both wavetable positions.",
-     "act": "pre_knobs"
-    },
-    {
-     "text": "Press HOME again for the four macros.",
-     "act": "pre_macros"
-    },
-    {
-     "text": "Hold HOME for a second to make the sound a favorite. A star appears.",
-     "act": "pre_fav"
-    },
-    {
-     "text": "Press SAVE: pick a slot, spell a name, pick a category, and press SAVE again. Pressing any other button leaves without saving.",
-     "act": "pre_save"
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -343,72 +117,7 @@
    "category": "Sound",
    "goal": "Shape sound with OSC A and OSC B: wavetables, position, warp, unison.",
    "video": "",
-   "free": true,
-   "learn": [
-    "Every sound is made of harmonics: a pure sine has one, a saw has all of them, a square only the odd ones. A wavetable lets you move between shapes with different harmonic recipes, which is why sweeping WT POS sounds like a filter moving, or a vowel changing.",
-    "Warp modes bend the wave in time before it plays: SYNC squeezes extra cycles in, BEND pushes the shape sideways, FM and AM let one oscillator change the other's pitch or volume very fast, which adds new harmonics.",
-    "Unison stacks copies of the voice slightly out of tune. The small pitch differences beat against each other and make the sound wide and thick: the classic supersaw."
-   ],
-   "steps": [
-    "Press EDIT for OSC A; press EDIT again for OSC B.",
-    "Turn ALGORITHM to pick a wavetable: 72 built in, plus ones you load from the editor, plus ADDITIVE (build a table from harmonics).",
-    "Page 1: WT POS (which frame plays), WARP (the warp mode), AMOUNT, LEVEL.",
-    "Page 2: VOICES (unison 1 to 8), DETUNE, BLEND, WIDTH.",
-    "Page 3: OCT, SEMI, FINE, and the unison detune RANGE.",
-    "Page 4: PAN, PHASE, RAND (random start phase) and SNAP (whole frames only)."
-   ],
-   "tips": [
-    "The warp modes are Serum's: SYNC, BEND, PWM, ASYM, FLIP, MIRROR, QUANTIZE, FM, AM, RM and more, plus 26 REMAP curves.",
-    "A thick unison sound plays fewer notes at once: SHRUB shares a pool of 16 voices.",
-    "Choose ADDITIVE and three more pages appear to set each harmonic's level and phase.",
-    "When you change a stepped value, its name shows big on the screen for a moment."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 84. Press EDIT for OSC A. Set WT POS (KNOB 1) near the middle, then turn SELECT to page 2 and turn DETUNE (KNOB 2) high for a wide unison sound.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 84,
-      "say": "preset 84 is chosen"
-     },
-     {
-      "type": "cc-between",
-      "cc": 20,
-      "min": 44,
-      "max": 84,
-      "say": "WT POS is near the middle"
-     },
-     {
-      "type": "cc-min",
-      "cc": 28,
-      "min": 90,
-      "say": "OSC A's unison DETUNE is high"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "Press EDIT for oscillator A. ALGORITHM picks one of seventy-two built in wavetables.",
-     "act": "osc_tables"
-    },
-    {
-     "text": "Knob one sweeps the wavetable position.",
-     "act": "osc_pos"
-    },
-    {
-     "text": "Knob two picks a warp mode, and knob three sets how much.",
-     "act": "osc_warp"
-    },
-    {
-     "text": "Page two is unison: voices, detune, blend and width.",
-     "act": "osc_unison"
-    },
-    {
-     "text": "Press EDIT again for oscillator B. Same controls, for the second oscillator.",
-     "act": "osc_b"
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -417,66 +126,7 @@
    "category": "Sound",
    "goal": "Add weight with the sub, texture with noise, and acid lines with the BASS voice.",
    "video": "",
-   "free": true,
-   "learn": [
-    "A sub oscillator plays one or two octaves under the main note, usually a sine or square, to give weight you feel more than hear. Keeping it unfiltered keeps the low end steady.",
-    "Noise has every frequency at once. Different colours tilt the balance: pink and brown are darker, blue and white are brighter. A little noise adds breath to pads and attack to plucks.",
-    "The Roland TB-303 (1981) was a bass machine that failed as a practice tool and then became the sound of acid house: a sawtooth into a resonant ladder filter, with slides between overlapping notes and accents that push the filter. SHRUB's BASS voice copies that behaviour."
-   ],
-   "steps": [
-    "Press EDIT three times for SUB/NOISE. ALGORITHM picks the sub's shape: SINE, TRIANGLE, SQUARE, SAW, ROUND RECT or PULSE.",
-    "Page 1: SHAPE, OCT (-4 to +4), SUB BUS (where it goes: FX A, DRY or AUX) and the SUB level.",
-    "Page 2: noise COLOR (WHITE, PINK, BROWN, BLUE, CRUSH, RADIO, SID), PITCH and the NOISE level.",
-    "Pages 3 and 4 are the BASS voice: a separate one-note 303-style bass with its own ladder filter. Hold SEQ and press EDIT to jump there.",
-    "BASS CUT, BASS RES, BASS ENV and BASS DCY shape the squelch; BASS LVL, BASS GLD (slide), BASS BUS and BASS ACC (accent) on page 4."
-   ],
-   "tips": [
-    "The BASS voice uses none of the 16 synth voices and not the shared filter, so it plays alongside any sound.",
-    "Overlap notes to make the bass slide; notes with velocity over 100 get the 303 accent.",
-    "SID noise is a chip-style noise that follows the keys: from clicks and waves to metallic hats.",
-    "Any sequencer note lane can be made a BASS lane (see the sequencer lesson)."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 10. Press EDIT three times for SUB/NOISE. Turn the SUB level (KNOB 4) right up, then turn SELECT to page 2 and turn the NOISE level (KNOB 3) right down.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 10,
-      "say": "preset 10 is chosen"
-     },
-     {
-      "type": "cc-min",
-      "cc": 26,
-      "min": 110,
-      "say": "the SUB level is up high"
-     },
-     {
-      "type": "cc-max",
-      "cc": 27,
-      "max": 10,
-      "say": "the NOISE level is down"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "Press EDIT three times for sub and noise. ALGORITHM picks the sub's shape.",
-     "act": "sub_page"
-    },
-    {
-     "text": "Page two is the noise. Seven colours, from white to SID.",
-     "act": "sub_noise"
-    },
-    {
-     "text": "Hold SEQ and press EDIT to jump to the bass voice: cutoff, resonance, envelope and decay.",
-     "act": "sub_bass"
-    },
-    {
-     "text": "It runs alongside the synth, with its own filter, and doesn't use any of the sixteen voices.",
-     "act": "sub_bass_play"
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -543,6 +193,207 @@
      "act": "flt_p3"
     }
    ],
+   "simple": [
+    "A filter takes away part of the sound.",
+    "Turn CUTOFF down and the high, bright part goes away, so the sound gets darker.",
+    "RES boosts the tone right at the cutoff, which gives a squelchy, whistling edge.",
+    "SHRUB has one filter shared by all the notes you play."
+   ],
+   "exercises": [
+    {
+     "id": "filter-1",
+     "level": "easy",
+     "title": "Darker and sharper",
+     "task": "Turn PRESETS to preset 84. Press EDIT four times for FILTER. Hold a chord. Turn KNOB 1 (CUTOFF) down to the bottom quarter. Turn KNOB 2 (RES) up past the middle.",
+     "listen": "Low CUTOFF makes it darker. High RES adds a sharp, singing edge at the cutoff.",
+     "hint": "FILTER page 1 is CUTOFF, RES, DRIVE, MIX.",
+     "checks": [
+      {
+       "type": "program",
+       "slot": 84,
+       "say": "preset 84 is chosen"
+      },
+      {
+       "type": "cc-max",
+       "cc": 74,
+       "max": 32,
+       "say": "CUTOFF is in the bottom quarter"
+      },
+      {
+       "type": "cc-min",
+       "cc": 71,
+       "min": 70,
+       "say": "RES is past the middle"
+      }
+     ]
+    },
+    {
+     "id": "filter-2",
+     "level": "easy",
+     "title": "Open and close",
+     "task": "Stay on FILTER. Hold a note. Turn KNOB 1 (CUTOFF) all the way down. Turn it all the way up again.",
+     "listen": "The sound goes from muffled to fully bright. That is subtractive synthesis: start bright, then carve.",
+     "hint": "Keep holding the note the whole time.",
+     "checks": [
+      {
+       "type": "cc-dip-then",
+       "cc": 74,
+       "low": 10,
+       "min": 117,
+       "say": "CUTOFF went all the way down, then all the way up"
+      }
+     ]
+    },
+    {
+     "id": "filter-3",
+     "level": "easy",
+     "title": "Filter from HOME",
+     "task": "Press HOME. Turn KNOB 1 (CUTOFF) to about half. Turn KNOB 2 (RES) to about a quarter.",
+     "listen": "CUTOFF and RES are on HOME too, so you can shape the filter from the start page.",
+     "hint": "These are the same CUTOFF and RES as on the FILTER page.",
+     "checks": [
+      {
+       "type": "cc-between",
+       "cc": 74,
+       "min": 48,
+       "max": 80,
+       "say": "CUTOFF is near half"
+      },
+      {
+       "type": "cc-between",
+       "cc": 71,
+       "min": 20,
+       "max": 44,
+       "say": "RES is near a quarter"
+      }
+     ]
+    },
+    {
+     "id": "filter-4",
+     "level": "medium",
+     "title": "The wah sweep",
+     "task": "Press EDIT four times for FILTER. Turn KNOB 2 (RES) to about three quarters. Hold a note. Sweep KNOB 1 (CUTOFF) slowly up and down a few times.",
+     "listen": "With high RES, moving CUTOFF makes a vowel-like wah, because the boosted peak slides through the harmonics.",
+     "hint": "Very high RES can whistle on its own: back it off if it gets too sharp.",
+     "checks": [
+      {
+       "type": "cc-min",
+       "cc": 71,
+       "min": 86,
+       "say": "RES is about three quarters or more"
+      },
+      {
+       "type": "cc-span",
+       "cc": 74,
+       "span": 80,
+       "say": "CUTOFF swept across a wide range"
+      }
+     ]
+    },
+    {
+     "id": "filter-5",
+     "level": "medium",
+     "title": "Drive it",
+     "task": "Stay on FILTER, page 1. Turn KNOB 1 (CUTOFF) to about half. Hold a chord. Turn KNOB 3 (DRIVE) up past three quarters.",
+     "listen": "DRIVE pushes the sound harder into the filter, so it gets louder, rougher and grittier.",
+     "hint": "DRIVE is the third knob on page 1.",
+     "checks": [
+      {
+       "type": "cc-between",
+       "cc": 74,
+       "min": 48,
+       "max": 80,
+       "say": "CUTOFF is near half"
+      },
+      {
+       "type": "cc-min",
+       "cc": 70,
+       "min": 96,
+       "say": "DRIVE is past three quarters"
+      }
+     ]
+    },
+    {
+     "id": "filter-6",
+     "level": "medium",
+     "title": "The FAT knob",
+     "task": "Stay on FILTER. Turn SELECT to page 2. Hold a note. Turn KNOB 1 (FAT) from left to right.",
+     "listen": "FAT is the filter type's extra knob, so what it does depends on the type ALGORITHM picked.",
+     "hint": "Try it again after turning ALGORITHM to a new filter type.",
+     "checks": [
+      {
+       "type": "cc-span",
+       "cc": 79,
+       "span": 64,
+       "say": "FAT swept across at least half"
+      }
+     ]
+    },
+    {
+     "id": "filter-7",
+     "level": "medium",
+     "title": "Keep the sub out",
+     "task": "Stay on FILTER. Turn SELECT to page 3. Turn the S switch off. Turn SELECT to page 1. Turn KNOB 1 (CUTOFF) down to the bottom quarter. Press OCT- once. Play a low note.",
+     "listen": "The top of the sound goes dark, but the sub stays full, because it no longer goes through the filter.",
+     "hint": "Page 3 has the switches A, B, N (noise) and S (sub).",
+     "checks": [
+      {
+       "type": "cc-max",
+       "cc": 74,
+       "max": 32,
+       "say": "CUTOFF is in the bottom quarter"
+      }
+     ],
+     "self": "The sub stayed strong while the rest went dark."
+    },
+    {
+     "id": "filter-8",
+     "level": "hard",
+     "title": "Pick a type and tune it",
+     "task": "Turn PRESETS to preset 84. Press EDIT four times for FILTER. Turn ALGORITHM a few steps to try a new filter type. Turn KNOB 1 (CUTOFF) to about a quarter. Turn KNOB 2 (RES) to about half. Turn KNOB 3 (DRIVE) to about half. Turn SELECT to page 2. Hold a chord of three keys. Sweep KNOB 1 (FAT) across its range.",
+     "listen": "You chose a type, set it, then explored its special knob. The whole chord shares the one filter, so it breathes together.",
+     "hint": "There are 76 filter types: low, high, band, notch, ladders, combs, flangers, phasers and dual filters.",
+     "checks": [
+      {
+       "type": "program",
+       "slot": 84,
+       "say": "preset 84 is chosen"
+      },
+      {
+       "type": "cc-between",
+       "cc": 74,
+       "min": 20,
+       "max": 44,
+       "say": "CUTOFF is near a quarter"
+      },
+      {
+       "type": "cc-between",
+       "cc": 71,
+       "min": 48,
+       "max": 80,
+       "say": "RES is near half"
+      },
+      {
+       "type": "cc-between",
+       "cc": 70,
+       "min": 48,
+       "max": 80,
+       "say": "DRIVE is near half"
+      },
+      {
+       "type": "cc-span",
+       "cc": 79,
+       "span": 64,
+       "say": "FAT swept across at least half"
+      },
+      {
+       "type": "chord",
+       "count": 3,
+       "say": "you held 3 notes at once"
+      }
+     ]
+    }
+   ],
    "questions": 8
   },
   {
@@ -551,62 +402,7 @@
    "category": "Movement",
    "goal": "Shape how notes start, hold and fade with three envelopes.",
    "video": "",
-   "free": true,
-   "learn": [
-    "An envelope is a shape in time that starts when you press a key: Attack (rise), Decay (fall), Sustain (level while held), Release (fade after you let go). Short attack and decay make plucks; long attack and release make pads.",
-    "The curve controls matter: a bowed curve makes an attack swell slowly and then rush, which sounds more natural than a straight line."
-   ],
-   "steps": [
-    "Press ENV for ENV 1; press again for ENV 2, ENV 3 and the MATRIX.",
-    "Page 1: ATTACK, DECAY, SUSTAIN, RELEASE.",
-    "Page 2: HOLD and the three curves (A CURVE, D CURVE, R CURVE).",
-    "ENV 1 is each note's volume. ENV 2 feeds the filter's ENV 2 knob and the matrix. ENV 3 goes to the matrix only."
-   ],
-   "tips": [
-    "A dot rides along the drawn envelope for the newest note, so you can see where it is.",
-    "ENV 1 is per note. ENV 2 and ENV 3 are shared: a new note restarts them from where they are, and they release when the last key is up."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 59. Press ENV for ENV 1 and make it a slow pad: turn ATTACK (KNOB 1) past the middle and RELEASE (KNOB 4) past the middle. Play a chord: it swells in and rings on.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 59,
-      "say": "preset 59 is chosen"
-     },
-     {
-      "type": "cc-min",
-      "cc": 73,
-      "min": 64,
-      "say": "ATTACK is past the middle"
-     },
-     {
-      "type": "cc-min",
-      "cc": 72,
-      "min": 64,
-      "say": "RELEASE is past the middle"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "Press ENV for envelope one: each note's volume. A dot rides along the shape.",
-     "act": "env_one"
-    },
-    {
-     "text": "Turn up the attack, and notes swell in.",
-     "act": "env_attack"
-    },
-    {
-     "text": "Turn up the release, and they ring after you let go.",
-     "act": "env_release"
-    },
-    {
-     "text": "Press ENV again for envelopes two and three, then the matrix.",
-     "act": "env_more"
-    }
-   ],
+   "free": false,
    "questions": 7
   },
   {
@@ -615,61 +411,7 @@
    "category": "Movement",
    "goal": "Make sounds move with LFOs, chaos and the 16-slot matrix.",
    "video": "",
-   "free": true,
-   "learn": [
-    "An LFO (low-frequency oscillator) is a wave too slow to hear, used to move something: vibrato on pitch, tremolo on volume, wah on the filter. Syncing it to tempo makes the movement lock to the beat.",
-    "The modulation matrix is a patch bay: any source to any destination, by an amount. Thinking 'what should move, and what should move it' is the heart of sound design.",
-    "Chaos sources come from equations (the Lorenz and Rössler attractors) that never repeat exactly, so the movement feels alive instead of looping."
-   ],
-   "steps": [
-    "Press LFO for LFO 1; press again for LFO 2, 3, 4, CHAOS and the MATRIX.",
-    "LFO page 1: RATE, SKEW, DEST (where it goes) and AMOUNT. Turning DEST on an unused LFO grabs a free matrix slot for you.",
-    "LFO page 2: BPM sync, MODE, PHASE, BIPOLAR. ALGORITHM picks FREE, RETRIG or ENVELOPE.",
-    "Draw your own shape on page 5 (DRAW): up to 17 points. Hold LFO and press OCT+ to add a point, OCT- to delete one.",
-    "CHAOS gives two strange attractors (Lorenz and Rossler), each with X and Y outputs for slow, never-repeating movement.",
-    "MATRIX: KNOB 1 picks the slot (1 to 16); then SOURCE, DEST and AMOUNT. Page 2 has BIPOLAR and CURVE; page 3 an AUX source that scales it."
-   ],
-   "tips": [
-    "Sources include the LFOs, envelopes, chaos, NOTE, RAND, VELOCITY, MOD WHEEL, AFTERTOUCH, BEND, the four macros, breath (CC 2) and VOICE MOD.",
-    "With BPM on, RATE steps through 43 note lengths, straight, dotted and triplet.",
-    "Matrix destinations LANE 1 to 8 can switch sequencer lanes on and off, for example from a macro."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 42. Press LFO for LFO 1. Turn RATE (KNOB 1) all the way down, hold a note, then turn it up past three quarters.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 42,
-      "say": "preset 42 is chosen"
-     },
-     {
-      "type": "cc-dip-then",
-      "cc": 76,
-      "low": 20,
-      "min": 96,
-      "say": "LFO 1 RATE went right down, then up past three quarters"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "Press LFO for LFO one. You can see the shape and where it's playing.",
-     "act": "lfo_one"
-    },
-    {
-     "text": "Knob one is the rate. Knob three, destination, sends it somewhere, and knob four sets how much.",
-     "act": "lfo_rate"
-    },
-    {
-     "text": "You can even draw your own shape, point by point, on page five.",
-     "act": "lfo_draw"
-    },
-    {
-     "text": "Keep pressing LFO for chaos, and then the sixteen slot matrix.",
-     "act": "lfo_matrix"
-    }
-   ],
+   "free": false,
    "questions": 9
   },
   {
@@ -678,54 +420,7 @@
    "category": "Movement",
    "goal": "Build an effects chain and send parts of the sound to different places.",
    "video": "",
-   "free": true,
-   "learn": [
-    "Effects order matters: distortion before a reverb sounds very different from after it. A rack lets you choose the order.",
-    "Parallel processing means keeping a clean copy and blending in a processed one. It keeps punch and clarity while adding character; mixing engineers do it on drums all the time ('New York compression').",
-    "OTT is a three-band compressor that pushes quiet details up and loud parts down, making sounds dense and bright. It started as an Ableton preset; Xfer's free OTT plug-in made it famous, and SHRUB has it built in."
-   ],
-   "steps": [
-    "Press FX for the FX RACK: 7 slots. KNOB 1 picks the slot, MODULE what's in it, MOVE up or down, ON on or off.",
-    "Modules: HYPER/DIM, DISTORTION, FLANGER, PHASER, CHORUS, DELAY, COMPRESSOR, REVERB, EQ, FX FILTER, PUMP, AUX INPUT and BUS MERGE.",
-    "Press FX again to step through each effect's own page. ALGORITHM is its mode (for example 15 distortion types, PLATE or HALL reverb).",
-    "COMPRESSOR with OTT on is a three-band upward and downward compressor. PUMP is tempo-synced ducking.",
-    "Routing: SHRUB has four stems (SYN, SUB, DRUMS, BASS). Each has a BUS knob from FX A (rack slot 1) through DRY (no effects) to AUX (enters at AUX INPUT).",
-    "Put AUX INPUT in SPLIT mode to run two chains in parallel; BUS MERGE joins them again so the last effects glue everything."
-   ],
-   "tips": [
-    "A classic: kick and sub DRY, bass through distortion and delay, drums sent to a reverb after AUX INPUT.",
-    "Each of the 12 drums can have its own route (TRK OUT) on the DRUMS page.",
-    "On an effect's page, the rack runs across the top as chips, lit when on."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 41. Press FX for the rack. Turn KNOB 1 to the slot with REVERB, and turn ON (KNOB 4) off and on again while you play. Hear the room come and go.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 41,
-      "say": "preset 41 is chosen"
-     }
-    ],
-    "self": "The reverb went away and came back."
-   },
-   "demo": [
-    {
-     "text": "Press FX for the rack: seven slots. Knob one picks the slot, knob two what's in it.",
-     "act": "fx_rack"
-    },
-    {
-     "text": "Press FX again to step through each effect's own page.",
-     "act": "fx_step"
-    },
-    {
-     "text": "ALGORITHM is each effect's mode, like the fifteen kinds of distortion.",
-     "act": "fx_mode"
-    },
-    {
-     "text": "SHRUB has four stems: synth, sub, drums and bass. Each can go into the rack, skip it, or enter halfway at AUX INPUT.",
-     "act": null
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -734,62 +429,7 @@
    "category": "Setup and control",
    "goal": "Set mono or poly, per-note random, tempo, MIDI, USB and Bluetooth.",
    "video": "",
-   "free": true,
-   "learn": [
-    "Polyphony is how many notes play at once. On a small chip every voice costs processing time, so SHRUB measures as you play and steals voices smoothly instead of glitching.",
-    "Mono and legato modes are for leads and basses: one note at a time, with glide between them, like a classic monosynth."
-   ],
-   "steps": [
-    "Press GLO for VOICING: MONO, LEGATO, GLIDE, ALWAYS on page 1; per-note random (cutoff, tune, pan, volume) on page 2; voice control steps on pages 3 and 4.",
-    "Press GLO again for GLOBAL, a list of pages: PLAY, MIDI IN, MIDI OUT, KEYS, PORTS, SYSTEM, INIT, INFO. SELECT moves the page, ALGORITHM the row, any knob edits it.",
-    "PLAY: TEMPO, LEVEL, CLICK (metronome), ARP+SCALE (per preset or global), SEQ KEEP.",
-    "PORTS: USB MODE (DEVICE or HOST for a USB keyboard), USB LEVEL, BLUETOOTH (OFF, ON, LEAD) and LINK.",
-    "SYSTEM: A4 TUNING (415 to 466 Hz), QUALITY (DRAFT plays more notes), CPU MHZ.",
-    "INFO shows the version, the notes that fit, the battery and the Bluetooth name."
-   ],
-   "tips": [
-    "SHRUB plays up to 8 notes from 16 voices; VOICING shows how many fit for this sound, measured as you play.",
-    "BLUETOOTH ON makes the FM-1 a wireless MIDI device; LEAD links two SHRUBs and syncs their clocks.",
-    "Hold GLOBAL for a second for the shrub: a tree that lights with the sound. Turn SELECT there for a random or hybrid sound; SAVE keeps one you like.",
-    "INIT can reset the preset, the bass, the drums, or all: turn right twice to confirm."
-   ],
-   "challenge": {
-    "task": "Turn on SHRUB's MIDI out: press GLO twice, turn SELECT to MIDI OUT, set CC ON and PROGRAM ON. Then press HOME, turn CUTOFF (KNOB 1) a little, and turn PRESETS one step.",
-    "checks": [
-     {
-      "type": "cc-any",
-      "cc": 74,
-      "say": "a CUTOFF turn came out of the FM-1"
-     },
-     {
-      "type": "program-any",
-      "say": "a preset change came out of the FM-1"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "Press GLO for voicing: mono, legato and glide. The page shows how many notes fit right now.",
-     "act": "glo_voicing"
-    },
-    {
-     "text": "Press GLO again for the global list. SELECT moves the page, ALGORITHM the row, any knob changes it.",
-     "act": "glo_list"
-    },
-    {
-     "text": "Here are tempo, MIDI, the keys, the ports with Bluetooth, tuning and quality.",
-     "act": "glo_pages"
-    },
-    {
-     "text": "Now hold GLO for a second. This is the shrub.",
-     "act": "glo_shrub"
-    },
-    {
-     "text": "Play, and its leaves light up with the sound. Turn SELECT, and it rolls a brand new random sound.",
-     "act": "glo_shrub_play"
-    }
-   ],
+   "free": false,
    "questions": 9
   },
   {
@@ -798,62 +438,7 @@
    "category": "Playing",
    "goal": "Play in key, play chords with one finger, and arpeggiate.",
    "video": "",
-   "free": true,
-   "learn": [
-    "A scale is a set of notes that sound good together. Snapping every note to a scale means you can't play a wrong note, which is great for live jamming and learning.",
-    "An arpeggiator plays the notes of a held chord one at a time in a pattern. It turns a simple chord into a moving part instantly."
-   ],
-   "steps": [
-    "Press SEL for SCALE. Pick a KEY and one of 51 scales: every note snaps to it, from the keys, MIDI, the sequencer and the arp.",
-    "Page 2: OUT OF KEY (CORRECT, MUTE, THRU), KEYS LIT (light the scale on every page), ARP+SCALE.",
-    "Turn on CHORD: white keys play the scale's steps as chords; black keys choose the chord type (triad, 7th, 9th, sus, power and more).",
-    "Press ARP to open the arp, and ARP again to turn it on. Hold some notes.",
-    "ALGORITHM picks the pattern (UP, DOWN, CONVERGE, RANDOM and more). Page 1: RATE, GATE, OCTAVES, CHANCE. Page 2: OFFSET, REPEATS, RETRIG, LATCH. Page 3: SWING."
-   ],
-   "tips": [
-    "Set KEY to -- to turn the scale off.",
-    "SWING is shared with the sequencer and drums: 66.5% gives a triplet feel.",
-    "LATCH keeps the arp going after you let go."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 59. Press ARP to open the arp and ARP again to turn it on. Hold a chord, and change RATE (KNOB 1) and GATE (KNOB 2).",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 59,
-      "say": "preset 59 is chosen"
-     },
-     {
-      "type": "cc-any",
-      "cc": 113,
-      "say": "the arp RATE was turned"
-     },
-     {
-      "type": "cc-any",
-      "cc": 114,
-      "say": "the arp GATE was turned"
-     }
-    ],
-    "self": "The arp plays your chord."
-   },
-   "demo": [
-    {
-     "text": "Press SEL for scales. Pick a key, and one of fifty-one scales.",
-     "act": "sc_scale"
-    },
-    {
-     "text": "Turn on chord, and each key plays a whole chord from the scale.",
-     "act": "sc_chord"
-    },
-    {
-     "text": "Press ARP to open the arp, and ARP again to turn it on. Hold a chord.",
-     "act": "arp_on"
-    },
-    {
-     "text": "ALGORITHM changes the pattern. Knob one the rate, knob three the octaves.",
-     "act": "arp_change"
-    }
-   ],
+   "free": false,
    "questions": 8
   },
   {
@@ -862,59 +447,7 @@
    "category": "Playing",
    "goal": "Record knob moves and notes into loops, and play patterns from the keys.",
    "video": "",
-   "free": true,
-   "learn": [
-    "A motion sequencer records knob movements, not just notes, and loops them. It's how a static sound becomes a groove: the filter opening on every second bar, the wavetable sweeping in time.",
-    "Lanes of different lengths drifting against each other (a 7-step lane over a 16-step one) is called polymeter: simple parts that keep making new combinations."
-   ],
-   "steps": [
-    "Press REC. Playing, recording starts at the next bar; from stop you get a one-bar count-in.",
-    "Turn a knob: its moves go into a lane and loop. Play keys: notes go into a note lane. Press REC again (or PLAY) to finish.",
-    "Press SEQ to see the 8 lanes. SELECT picks a lane; ALGORITHM halves or doubles its length (hold SEQ for 1/16 steps).",
-    "Step input: stop, hold SEQ and press REC. Each key puts a note at the cursor; knobs set CURSOR, STEP, GATE and TEMPO.",
-    "Hold SEQ and press one of the lower 19 keys to pick sequences 1 to 19. Press SEQ twice quickly to pick with one hand.",
-    "Hold SEQ and press SEL to transpose the running sequence from the keys; turn ALGORITHM to make it permanent."
-   ],
-   "tips": [
-    "Hold SEQ and press ENV to make a lane POLY for chords; SEQ + GLO makes it a BASS lane for the 303 voice.",
-    "On a BASS lane, hold SEL and turn ALGORITHM right to roll a random acid bassline in your key (RND BASS).",
-    "Hold SEQ: OCT- deletes a point, OCT+ clears the lane, both held clear everything.",
-    "Each lane loops at its own length, so a 7/8 lane drifts against 4/4 and comes back round."
-   ],
-   "challenge": {
-    "task": "Turn PRESETS to preset 71 and press PLAY. Press REC, turn CUTOFF (KNOB 1) on HOME while it records, and press REC again. Your cutoff move now loops.",
-    "checks": [
-     {
-      "type": "program",
-      "slot": 71,
-      "say": "preset 71 is chosen"
-     },
-     {
-      "type": "cc-any",
-      "cc": 74,
-      "say": "CUTOFF was turned"
-     }
-    ],
-    "self": "Your cutoff move loops with the sequence."
-   },
-   "demo": [
-    {
-     "text": "Many presets come with a sequence. Press PLAY.",
-     "act": "seq_play"
-    },
-    {
-     "text": "Press SEQ to see the eight lanes. SELECT picks a lane.",
-     "act": "seq_lanes"
-    },
-    {
-     "text": "To record, press REC, turn a knob, and its moves loop with the lane.",
-     "act": "seq_rec"
-    },
-    {
-     "text": "Hold SEQ and press a key to switch between nineteen sequences.",
-     "act": "seq_switch"
-    }
-   ],
+   "free": false,
    "questions": 9
   },
   {
@@ -923,49 +456,7 @@
    "category": "Playing",
    "goal": "Program beats on the 12-voice drum machine.",
    "video": "",
-   "free": true,
-   "learn": [
-    "X0X step programming comes from Roland's drum machines like the TR-808 and TR-909: 16 buttons, one per sixteenth note of a bar.",
-    "Parameter locks (made famous by Elektron machines) change a sound on one step only, so a hi-hat can open on just the last step of the bar.",
-    "Conditional trigs (play on pass 3 of 4) make a pattern change over several bars without writing new patterns."
-   ],
-   "steps": [
-    "Hold SEQ and press HOME for DRUMS. SELECT steps through 12 drums: two kicks, two snares, clap, toms, hats, cowbell, FM perc and rim.",
-    "X0X mode: the 16 white keys switch steps on and off for the selected drum; black keys choose the drum.",
-    "Press SEQ + HOME again for LIVE PADS: the middle octave plays the drums live, and records while REC runs.",
-    "ALGORITHM sets the length (1 to 64 steps). OCT- and OCT+ move between bars.",
-    "Tap SEL to switch the knobs between SOUND (the drum's 4 settings) and STEP EDIT (STEP, VELO, CHANCE, TEMPO).",
-    "Hold a step key and turn a knob for a parameter lock on that step only."
-   ],
-   "tips": [
-    "8 patterns per preset: hold SEQ and press the top 8 keys. PATCHAIN chains them (ABCD, AABB, FILL 8, VERSE and more).",
-    "Hold SEL and turn PRESETS to load one of 6 kits: CLASSIC, 808, 909, ELECTRO, LO-FI, TECHNO.",
-    "Hold SEL and turn ALGORITHM for a random beat (RND BEAT).",
-    "The drums use none of the 16 synth voices."
-   ],
-   "challenge": {
-    "task": "Hold SEQ and press HOME for DRUMS. Hold SEL and turn ALGORITHM to roll a new beat, press PLAY, then hold SEL and turn PRESETS to the 808 kit.",
-    "checks": [],
-    "self": "A new beat plays on the 808 kit."
-   },
-   "demo": [
-    {
-     "text": "Hold SEQ and press HOME for the drums. Twelve voices, from kick down to rim.",
-     "act": "dr_open"
-    },
-    {
-     "text": "Hold SEL and turn ALGORITHM, and SHRUB rolls a fresh beat.",
-     "act": "dr_beat"
-    },
-    {
-     "text": "Press PLAY.",
-     "act": "dr_play"
-    },
-    {
-     "text": "Hold SEL and turn PRESETS for the six kits: classic, eight oh eight, nine oh nine, electro, lo-fi and techno.",
-     "act": "dr_kits"
-    }
-   ],
+   "free": false,
    "questions": 9
   },
   {
@@ -974,44 +465,7 @@
    "category": "Setup and control",
    "goal": "Control SHRUB from a computer, edit everything at once, and move sounds to and from Serum.",
    "video": "",
-   "free": true,
-   "learn": [
-    "MIDI is the language synths speak: notes, knob moves (CC), and preset changes. NRPNs are a finer kind of CC with more parameters and more steps.",
-    "The editor runs the exact same synth code as the FM-1, sample for sample, so a sound you design on the computer plays identically on the hardware."
-   ],
-   "steps": [
-    "SHRUB listens on USB MIDI and the MIDI jack: notes, bend, mod wheel, aftertouch, sustain, CCs, 424 NRPNs, program changes and MIDI clock. MPE works too.",
-    "Open shrub.audio/editor in Chrome or Edge and press Connect FM-1. Every knob is on one screen and both ways follow each other.",
-    "The editor plays SHRUB in the browser with no FM-1 at all, sample for sample the same synth.",
-    "File menu: open Serum 1 presets (.fxp), Export to Serum 2, share a preset as a link, render a note to a WAV, load your own wavetables.",
-    "LIBRARY: all 128 slots; drag to reorder, rename, set categories, load and save whole banks (.shrubbank), Send to FM-1.",
-    "shrub.audio/colorhack recolours SHRUB's screen and makes a firmware file with your colours."
-   ],
-   "tips": [
-    "Right-click a knob in the editor for MIDI Learn.",
-    "The FM-1's screen shows in the editor's corner and can go full screen; a Voice button reads it aloud.",
-    "SHRUB also works with FM-1 Big Screen, which shows its screen large and can press its buttons from the app.",
-    "With SHRUB's MIDI OUT CC turned on, its knobs can drive other synths."
-   ],
-   "challenge": {
-    "task": "Open shrub.audio/editor in Chrome or Edge and press Connect FM-1. Turn CUTOFF in the editor and watch it move on the FM-1, then turn it on the FM-1 and watch the editor.",
-    "checks": [],
-    "self": "The editor and the FM-1 follow each other both ways."
-   },
-   "demo": [
-    {
-     "text": "Open shrub.audio/editor. Every knob is on one screen, laid out like Serum.",
-     "act": null
-    },
-    {
-     "text": "Press Connect FM-1, and the editor and the FM-1 follow each other both ways.",
-     "act": null
-    },
-    {
-     "text": "The File menu opens Serum one presets and exports to Serum 2. The library holds all one hundred twenty-eight slots.",
-     "act": null
-    }
-   ],
+   "free": false,
    "questions": 9
   },
   {
@@ -1020,58 +474,7 @@
    "category": "Going bigger",
    "goal": "Take SHRUB past the FM-1's limits: a big screen, big sounds, and full Serum 2 played from the FM-1.",
    "video": "",
-   "free": true,
-   "learn": [
-    "Small hardware is great to play but limited by its chip and memory. Pairing it with a computer gives the best of both: the hands-on instrument and the unlimited engine.",
-    "Because SHRUB is built from Serum, its sounds translate to Serum 2 naturally: the same oscillators, filters and knob names. That's what makes the FM-1 Shrub Bridge possible."
-   ],
-   "steps": [
-    "FM-1 Big Screen (free, by Patrick Kellogg) shows SHRUB's screen large on a Mac, PC or Android tablet over USB, and turns its knobs and presses its buttons from the app.",
-    "FM-1 Shrub Bridge (beta, by Patrick Kellogg, not released yet): the FM-1 runs SHRUB as the controller and screen, while full Serum 2 on the computer makes the sound.",
-    "Set SHRUB's GLOBAL > MIDI OUT: CC ON and PROGRAM ON. Now real knob turns and preset changes go out over USB.",
-    "The bridge maps 34 SHRUB knobs to the matching Serum 2 knobs, and a preset change on the FM-1 loads the same preset, exported from the SHRUB editor, in Serum 2.",
-    "Why: Serum 2 on a computer has no 1 MB memory limit: 32 notes, 16 unison, two filters per voice, samples, granular, more effects. SHRUB stays the hands-on instrument.",
-    "Tested in FL Studio 2026 with Serum 2 as a plug-in. Close the Big Screen app while you use the bridge: SHRUB's screen stream crowds out its notes and knobs."
-   ],
-   "tips": [
-    "The same idea runs through the FM-1 Big Screen apps: the FM-1 triggers large sounds the computer plays, like the Studio Effects, guitars and sitar.",
-    "Every SHRUB factory preset exports to Serum 2 from the editor (File > Export to Serum2).",
-    "The bridge is beta: it is shown here so you know what's coming."
-   ],
-   "challenge": {
-    "task": "With MIDI OUT CC ON (lesson 11), press HOME twice for the macros and turn MACRO 1 and MACRO 2 (KNOB 1 and 2). This is what the Shrub Bridge sends to Serum 2.",
-    "checks": [
-     {
-      "type": "cc-any",
-      "cc": 16,
-      "say": "MACRO 1 was turned"
-     },
-     {
-      "type": "cc-any",
-      "cc": 17,
-      "say": "MACRO 2 was turned"
-     }
-    ],
-    "self": null
-   },
-   "demo": [
-    {
-     "text": "FM-1 Big Screen, by Patrick Kellogg, shows SHRUB large, and turns its knobs and presses its buttons from the app.",
-     "act": "home_hold"
-    },
-    {
-     "text": "The FM-1 Shrub Bridge, in beta, makes the FM-1 the controller and the screen, while full Serum 2 on the computer makes the sound.",
-     "act": null
-    },
-    {
-     "text": "Turn a knob on the FM-1, and the same knob moves in Serum 2. Change the preset, and Serum 2 loads the same sound.",
-     "act": null
-    },
-    {
-     "text": "No one megabyte limit: thirty-two notes, filters per voice, samples, granular. SHRUB stays the instrument in your hands.",
-     "act": null
-    }
-   ],
+   "free": false,
    "questions": 8
   }
  ]

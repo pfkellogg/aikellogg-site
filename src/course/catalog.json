@@ -17,7 +17,7 @@
     {
       "id": "shrub", "group": "firmware", "status": "live", "course": "shrub", "path": "/shrub-course",
       "title": "SHRUB track", "one_line": "Steve Duda's free wavetable synth for the FM-1: wavetable history, Serum, and every page of SHRUB V2.70.",
-      "price_usd": 0, "free_lessons": ["history", "filter"], "try_lesson": "filter",
+      "price_usd": 15, "free_lessons": ["filter"], "try_lesson": "filter",
       "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
     },
     {

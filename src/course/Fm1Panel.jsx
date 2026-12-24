@@ -1,17 +1,21 @@
 // Fm1Panel.jsx: "Try it on your FM-1" under a lesson: Connect my FM-1 (Web MIDI, only from the button), Show me (the
 // lesson video's demo, played on the learner's own FM-1, whole or one part at a time), Stop, the FM-1's screen live in
-// the page (optional), and Your turn: the lesson's challenge, checked from what the FM-1 sends where that is honest
-// (GLOBAL > MIDI OUT: CC / PROGRAM), else a self-check. Practice only: nothing here touches quizzes or points.
+// the page (optional), and Exercises: the lesson's drills, watched live from what the FM-1 sends (GLOBAL > MIDI OUT:
+// CC / PROGRAM) and, when every check passes, graded again by the course Worker (/course/exercise), which saves it.
+// A lesson counts as passed only with its quiz AND every exercise the FM-1 can prove. Self-checks are practice only.
 import { useEffect, useRef, useState } from "react";
-import { connectFm1, connected, disconnectFm1, listen, midiSupported, Fm1Driver, Stopped, NeedHand, HELLO, HELLO_ALL, SIZE, sharedScreen, newTurnState, noteTurn, runCheck } from "./fm1.js";
+import { coursePost } from "./api.js";
+import { connectFm1, connected, disconnectFm1, listen, midiSupported, Fm1Driver, Stopped, NeedHand, HELLO, HELLO_ALL, SIZE, sharedScreen, newTurnState, noteTurn, gradeExercise } from "./fm1.js";
 import PAGES from "./shrubPages.json";
 import { playable, runDemo, TELL_ONLY } from "./shrubDemos.js";
+import FilterScope from "./FilterScope.jsx";
 
 export const NEED = "An FM-1 running SHRUB V2.70 (free from shrub.audio), Chrome or Edge on a computer, and a USB cable.";
 
 let running = null;           // the demo playing now (one per tab): its Fm1Driver
 
-export default function Fm1Panel({ lessonId, demo = [], challenge = null, headingLevel = 2 }) {
+export default function Fm1Panel({ lessonId, demo = [], challenge = null, exercises = null, learner = null, headingLevel = 2 }) {
+  const list = exercises && exercises.length ? exercises : challenge ? [{ id: `${lessonId}-1`, title: "Your turn", ...challenge }] : [];
   const H = `h${headingLevel}`, H3 = `h${Math.min(6, headingLevel + 1)}`;
   const [link, setLink] = useState(() => (connected() ? { name: connected().output.name, canHear: !!connected().input } : null));
   const [choices, setChoices] = useState(null);
@@ -22,12 +26,12 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, headin
   const [sound, setSound] = useState("");
   const [turn, setTurn] = useState(null);            // null, or {started: true}
   const [results, setResults] = useState(null);
-  const [selfDone, setSelfDone] = useState(false);
   const [hand, setHand] = useState(null);           // {text, go}: the learner is asked to go to a page by hand
   const canvas = useRef(null);
   const turnState = useRef(newTurnState());
   const turnOn = useRef(false);
   const dirty = useRef(false);
+  const live = useRef({ cc: {}, held: [], at: 0 });   // the FM-1's knobs and held keys right now (the Filter lesson's live picture)
 
   // what the FM-1 sends: screen rows, the sound's name, and (during Your turn) CCs and program changes
   useEffect(() => listen((m) => {
@@ -36,8 +40,12 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, headin
       dirty.current = true;                           // (fm1.js paints it into sharedScreen)
     } else if (m.kind === "sound") {
       setSound((old) => { if (old !== m.name && m.name) setSay(`Your FM-1 is playing ${m.name}.`); return m.name; });
-    } else if (turnOn.current && !running) {
-      noteTurn(turnState.current, m);
+    } else {
+      const L = live.current;
+      if (m.kind === "cc") { L.cc[m.cc] = m.value; L.at = Date.now(); }
+      if (m.kind === "note" && !L.held.includes(m.note)) { L.held = [...L.held, m.note]; L.at = Date.now(); }
+      if (m.kind === "off") L.held = L.held.filter((n) => n !== m.note);
+      if (turnOn.current && !running) noteTurn(turnState.current, m);
     }
   }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -101,27 +109,66 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, headin
     setSay("Stopped. All notes are off.");
   }
 
-  function startTurn() {
+  const [cur, setCur] = useState(null);              // the exercise being watched (its index)
+  const [saved, setSaved] = useState({});            // exercise id -> "saved" | "self" | "local"
+  const sending = useRef(false);
+  const serverDone = (learner && learner.me && learner.me.exercises) || {};
+
+  function startTurn(i) {
     turnState.current = newTurnState();
     turnOn.current = true;
     setScreenOn(false);                       // (while SHRUB streams its screen, its knob messages don't get out)
-    setTurn({ started: true }); setResults(null); setSelfDone(false);
-    setSay("Your turn: go! When you're done, press Check my FM-1.");
+    setCur(i); setTurn({ started: true }); setResults(null);
+    setSay(`Exercise ${i + 1}: go! We're watching your FM-1.`);
   }
 
-  function check() {
+  async function passed(ex) {
+    if (sending.current) return;
+    sending.current = true;
+    turnOn.current = false;
+    if (!learner || !learner.token) {
+      setSaved((o) => ({ ...o, [ex.id]: "local" }));
+      setSay("All checks passed. Well done! Join the course (top of the page) and your exercises count toward the lesson.");
+    } else {
+      const r = await coursePost("/course/exercise", { token: learner.token, exercise: ex.id, state: turnState.current }).catch(() => ({ ok: false }));
+      if (r.ok && r.passed) {
+        setSaved((o) => ({ ...o, [ex.id]: "saved" }));
+        setSay(`All checks passed, and saved. ${r.left ? `${r.left} exercise${r.left === 1 ? "" : "s"} left in this lesson.` : "Every exercise in this lesson is done!"}`);
+        learner.refresh();
+      } else {
+        setSay(r.error || "All checks passed here, but the course server didn't confirm it. Press Check again in a moment.");
+        turnOn.current = true;
+      }
+    }
+    sending.current = false;
+  }
+
+  function check(quiet = false) {
+    if (cur === null) return;
+    const ex = list[cur];
     const st = turnState.current;
-    const heard = st.programs > 0 || Object.keys(st.cc).length > 0;
-    const rs = challenge.checks.map((c) => runCheck(c, st));
-    setResults({ rs, heard });
-    const good = rs.filter((r) => r.ok).length;
-    setSay(rs.every((r) => r.ok) ? `All ${rs.length} checks passed. Well done!`
-      : !heard ? "We haven't heard anything from your FM-1 yet. See the note under the results."
-        : `${good} of ${rs.length} checks passed. ${rs.find((r) => !r.ok).why}`);
+    const heard = st.programs > 0 || Object.keys(st.cc).length > 0 || st.notes.length > 0;
+    const g = gradeExercise(ex, st);
+    if (quiet && !g.ok) return;
+    setResults({ rs: g.results, heard });
+    const good = g.results.filter((r) => r.ok).length;
+    if (g.ok) { passed(ex); return; }
+    setSay(!heard ? "We haven't heard anything from your FM-1 yet. See the note under the results."
+      : `${good} of ${g.results.length} checks passed. ${g.results.find((r) => !r.ok).why}`);
   }
 
-  if (!playable(demo) && !challenge) return null;
-  const checks = challenge && challenge.checks && challenge.checks.length && link && link.canHear ? challenge.checks : [];
+  // watch: while an exercise is on, grade what the FM-1 sent twice a second, and finish it the moment it is right
+  useEffect(() => {
+    if (cur === null || !turn) return;
+    const t = setInterval(() => { if (turnOn.current) check(true); }, 500);
+    return () => clearInterval(t);
+  }, [cur, turn]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (!playable(demo) && !list.length) return null;
+  const hear = !!(link && link.canHear);
+  const isDone = (ex) => serverDone[ex.id] || saved[ex.id];
+  const nDone = list.filter((ex) => ex.checks && ex.checks.length && serverDone[ex.id]).length;
+  const nCheck = list.filter((ex) => ex.checks && ex.checks.length).length;
 
   return (
     <section className="fm1p" aria-labelledby={`fm1p-${lessonId}`}>
@@ -192,35 +239,56 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, headin
         </div>
       )}
 
-      {challenge && (
+      {lessonId === "filter" && link && hear && (
+        <div className="fm1p-scope">
+          {screenOn && <p className="fm1p-note">While the FM-1's screen is shown here, SHRUB doesn't send its knobs. Hide the screen to see the curve move.</p>}
+          <FilterScope live={live} />
+        </div>
+      )}
+      {list.length > 0 && (
         <div className="fm1p-turn">
-          <H3>Your turn</H3>
-          <p className="fm1p-task">{challenge.task}</p>
-          {checks.length > 0 ? (
-            <>
-              <p>We check from what your FM-1 sends: {checks.map((c) => c.say).join("; ")}.{challenge.self ? ` You check: ${challenge.self}` : ""}</p>
-              <p className="fm1p-note">Checks need SHRUB's MIDI out on, once: press GLO twice, turn SELECT to MIDI OUT, set CC ON and PROGRAM ON. While the screen is shown here, SHRUB can't send them, so Start my turn hides it.</p>
-              <div className="row">
-                <button type="button" className="fm1p-big" onClick={startTurn} disabled={busy}>{turn ? "Start again" : "Start my turn"}</button>
-                <button type="button" className="fm1p-big" onClick={check} disabled={!turn || busy}>Check my FM-1</button>
-              </div>
-              {results && (
-                <ul className="fm1p-results">
-                  {results.rs.map((r, i) => <li key={i} className={r.ok ? "ok" : "no"}><span aria-hidden="true">{r.ok ? "✓ " : "✗ "}</span><span className="sr-only">{r.ok ? "Done: " : "Not yet: "}</span>{r.say}{r.ok ? "" : `. ${r.why}`}</li>)}
-                </ul>
-              )}
-              {results && !results.heard && <p className="fm1p-note">Nothing came from your FM-1. Is MIDI OUT set to CC ON and PROGRAM ON? Is FM-1 Big Screen closed? If the preset is already the right one, turn PRESETS one step away and back so the FM-1 says it.</p>}
-              {challenge.self && <button type="button" className="ghost" onClick={() => { setSelfDone(true); setSay("Self-check noted. Nice work!"); }}>{selfDone ? "✓ I checked the rest myself" : "I checked the rest myself"}</button>}
-            </>
-          ) : challenge.checks && challenge.checks.length && !link ? (
-            <p className="fm1p-note">Connect your FM-1 above, and we can check this for you from what it sends.</p>
-          ) : (
-            <>
-              <p><b>Self-check.</b> {link && !link.canHear ? "We can't hear your FM-1, so " : "Your FM-1 doesn't send what this needs, so "}you check it: {challenge.self || "you did each part of the task."}</p>
-              <button type="button" className="fm1p-big" onClick={() => { setSelfDone(true); setSay("Self-check noted. Nice work!"); }}>{selfDone ? "✓ Done" : "I did it"}</button>
-            </>
-          )}
-          <p className="status">Practice only: it doesn't change your quiz or your points.</p>
+          <H3>Exercises ({list.length})</H3>
+          <p>{nCheck ? <>Connect your FM-1, start an exercise, and do it: we watch what your FM-1 sends and tell you the moment it's right. To pass this lesson you need its quiz <b>and</b> the {nCheck} exercise{nCheck === 1 ? "" : "s"} we can check{learner && learner.me ? `: ${nDone} of ${nCheck} done` : ""}.</> : "These exercises are self-checks: your FM-1 doesn't send what they need, so you judge them yourself."}</p>
+          {nCheck > 0 && <p className="fm1p-note">Checks need SHRUB's MIDI out on, once: press GLO twice, turn SELECT to MIDI OUT, set CC ON and PROGRAM ON. Close FM-1 Big Screen and the SHRUB editor. While the screen is shown here SHRUB can't send, so starting an exercise hides it.</p>}
+          <ol className="fm1p-exlist">
+            {list.map((ex, i) => {
+              const can = ex.checks && ex.checks.length;
+              const done = isDone(ex);
+              return (
+                <li key={ex.id} className={`fm1p-ex${cur === i ? " now" : ""}${done ? " done" : ""}`}>
+                  <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {ex.level}</span> : null}
+                    {done ? <span className="fm1p-done"> · ✓ {done === "self" ? "you checked it" : done === "local" ? "passed (join to count it)" : "passed"}</span> : null}</p>
+                  <p className="fm1p-task">{ex.task}</p>
+                  {ex.listen && <p className="fm1p-listen"><b>Listen:</b> {ex.listen}</p>}
+                  {ex.hint && <details><summary>Hint</summary><p>{ex.hint}</p></details>}
+                  {can ? (
+                    !link ? <p className="fm1p-note">Connect your FM-1 above to do this one.</p>
+                      : !hear ? <p className="fm1p-note">We can send to your FM-1 but can't hear it, so this can't be checked yet.</p>
+                        : (
+                          <>
+                            <p className="fm1p-note">We check: {ex.checks.map((c) => c.say).join("; ")}.{ex.self ? ` You check: ${ex.self}` : ""}</p>
+                            <div className="row">
+                              <button type="button" className="fm1p-big" onClick={() => startTurn(i)} disabled={busy}>{cur === i ? "Start again" : done ? "Do it again" : "Start"}</button>
+                              {cur === i && <button type="button" className="fm1p-big" onClick={() => check()} disabled={busy}>Check now</button>}
+                            </div>
+                            {cur === i && results && (
+                              <ul className="fm1p-results">
+                                {results.rs.map((r, k) => <li key={k} className={r.ok ? "ok" : "no"}><span aria-hidden="true">{r.ok ? "✓ " : "✗ "}</span><span className="sr-only">{r.ok ? "Done: " : "Not yet: "}</span>{r.say}{r.ok ? "" : `. ${r.why}`}</li>)}
+                              </ul>
+                            )}
+                            {cur === i && results && !results.heard && <p className="fm1p-note">Nothing came from your FM-1. Is MIDI OUT set to CC ON and PROGRAM ON? Is FM-1 Big Screen closed? If the preset is already the right one, turn PRESETS one step away and back so the FM-1 says it.</p>}
+                          </>
+                        )
+                  ) : (
+                    <>
+                      <p><b>Self-check.</b> {ex.self || "Check each part of the task yourself."}</p>
+                      <button type="button" className="ghost" onClick={() => setSaved((o) => ({ ...o, [ex.id]: "self" }))}>{saved[ex.id] ? "✓ I did it" : "I did it"}</button>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       )}
     </section>

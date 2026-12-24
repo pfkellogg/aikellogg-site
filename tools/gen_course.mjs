@@ -18,6 +18,8 @@ const src = process.argv[2] || resolve(here, "../../shrub-course/course.json");
 const c = JSON.parse(readFileSync(src, "utf8"));
 const demoFile = resolve(dirname(src), "demos.json");   // "Show me" lines, made by tools/gen_demos.py
 const demos = existsSync(demoFile) ? JSON.parse(readFileSync(demoFile, "utf8")) : {};
+const exFile = resolve(dirname(src), "exercises.json");   // the FM-1 drills + "In plain words" per lesson
+const exs = existsSync(exFile) ? JSON.parse(readFileSync(exFile, "utf8")).lessons || {} : {};
 const catalog = JSON.parse(readFileSync(resolve(here, "../src/course/catalog.json"), "utf8"));
 const track = catalog.tracks.find((t) => t.course === c.id && t.status === "live") || {};
 const price = track.price_usd || 0;
@@ -33,7 +35,8 @@ const pub = {
     const open = free.includes(l.id);
     return {
       id: l.id, title: l.title, category: l.category || "", goal: l.goal, video: l.video || "", free: open,
-      ...(open ? { learn: l.learn || [], steps: l.steps || [], tips: l.tips || [], challenge: l.challenge || null, demo: demos[l.id] || [] } : {}),
+      ...(open ? { learn: l.learn || [], steps: l.steps || [], tips: l.tips || [], challenge: l.challenge || null, demo: demos[l.id] || [],
+        simple: (exs[l.id] && exs[l.id].simple) || [], exercises: (exs[l.id] && exs[l.id].exercises) || [] } : {}),
       questions: l.quiz.length,   // (the questions themselves come from the server, shuffled)
     };
   }),
@@ -94,7 +97,7 @@ const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 // (run this again after that date to drop "from January 1").
 const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : 0;
 const from = Date.now() < opens ? ` from ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}` : "";
-const priceText = price ? `US $${price}${from}, with ${nFree === 1 ? "the first lesson" : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
+const priceText = price ? `US $${price}${from}, with ${nFree === 1 ? "one lesson (Filter, with a live filter you play on your FM-1)" : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
 const headline = `The ${pub.track}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
 const cImage = `https://aikellogg.com/${slug}/certificate-background.jpg`;
 const courseLd = (t, u, d) => ({

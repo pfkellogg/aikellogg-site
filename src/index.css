@@ -848,3 +848,20 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .dbg-dev.on { border-color: #ffd34d; background: rgba(255, 211, 77, .12); }
 .dbg-dev input { width: 1.3rem; height: 1.3rem; }
 .dbg-dev span { opacity: .7; font-size: .9rem; }
+
+/* FM-1 exercises (Fm1Panel): one card each, the one being watched outlined, passed ones ticked */
+.fm1p-exlist { list-style: none; padding: 0; display: grid; gap: 14px; counter-reset: ex; }
+.fm1p-ex { border: 1px solid #2c3442; border-radius: 12px; padding: 14px 16px; background: #141a24; }
+.fm1p-ex.now { border-color: #ffd36a; box-shadow: 0 0 0 2px rgba(255, 211, 106, .25); }
+.fm1p-ex.done { border-color: #3f8f4f; }
+.fm1p-ex-head { font-size: 1.2rem; margin: 0 0 6px; }
+.fm1p-lvl { font-weight: 400; color: #aab4c4; text-transform: capitalize; }
+.fm1p-lvl.hard { color: #ffb48a; }
+.fm1p-done { color: #9ef09e; font-weight: 600; }
+.fm1p-listen { color: #cfd8e6; }
+.sc-simple { background: #17202c; border-left: 4px solid #ffd36a; padding: 10px 16px; border-radius: 8px; font-size: 1.2rem; }
+
+/* the Filter lesson's live curve (FilterScope.jsx) */
+.fscope { margin: 14px 0; }
+.fscope svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+.fscope figcaption { font-size: 1.05em; margin-bottom: 8px; }
