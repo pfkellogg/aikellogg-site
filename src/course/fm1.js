@@ -338,6 +338,7 @@ export async function connectFm1(chosenName) {
   catch { return { ok: false, error: "The browser wasn't allowed to use MIDI. Press Connect again and choose Allow." }; }
   const outs = [...access.outputs.values()].filter(looksLikeFm1);
   const ins = [...access.inputs.values()].filter(looksLikeFm1);
+  watchAccess(access);
   if (!outs.length) return { ok: false, error: "No FM-1 found. Plug it in with a USB cable, turn it on, close other FM-1 apps (the SHRUB editor, FM-1 Big Screen), then press Connect again." };
   const want = chosenName || sessionStorage.getItem(PORT_KEY);
   if (outs.length > 1 && !outs.some((o) => o.name === want)) return { ok: false, choices: outs.map((o) => o.name) };
@@ -351,11 +352,43 @@ export async function connectFm1(chosenName) {
     for (const f of listeners) f(m, e.data);
   };
   sessionStorage.setItem(PORT_KEY, output.name);
+  watchAccess(access);
+  tellConn();
   return { ok: true, name: output.name, canHear: !!input };
 }
 export function disconnectFm1() {
   if (conn && conn.input) conn.input.onmidimessage = null;
   conn = null;
+  tellConn();
+}
+
+// ---- the lookout: the course watches for the FM-1 (it is a hands-on course: no FM-1, no quiz or exercises).
+// Once the browser has allowed MIDI for this site, the FM-1 is found by itself, and found again when it is plugged
+// back in; before that, only a button press asks (connectFm1). onConn(f): f(connection or null) on every change.
+const connWatch = new Set();
+function tellConn() { const c = connected(); for (const f of connWatch) f(c); }
+export function onConn(f) { connWatch.add(f); return () => connWatch.delete(f); }
+let watching = null;
+function watchAccess(access) {
+  if (!access || watching === access) return;
+  watching = access;
+  access.onstatechange = async (e) => {
+    const p = e.port;
+    if (!looksLikeFm1(p)) return;
+    if (p.state === "disconnected" && conn && conn.output && conn.output.id === p.id) { disconnectFm1(); return; }
+    if (p.state === "connected" && !connected()) { await connectFm1(); }
+  };
+}
+/** Connect without asking when this site may already use MIDI; returns the connection or null. */
+export async function lookForFm1() {
+  if (connected()) return connected();
+  if (!midiSupported() || !navigator.permissions) return null;
+  try {
+    const st = await navigator.permissions.query({ name: "midi", sysex: true });
+    if (st.state !== "granted") return null;
+  } catch { return null; }
+  const r = await connectFm1();
+  return r.ok ? connected() : null;
 }
 export function listen(f) {
   listeners.add(f);

@@ -6,7 +6,7 @@
 import { t, LANG } from "./i18n.js";
 import { useEffect, useRef, useState } from "react";
 import { coursePost } from "./api.js";
-import { connectFm1, connected, disconnectFm1, listen, midiSupported, Fm1Driver, Stopped, NeedHand, HELLO, HELLO_ALL, SIZE, sharedScreen, newTurnState, noteTurn, gradeExercise } from "./fm1.js";
+import { connectFm1, connected, disconnectFm1, listen, onConn, midiSupported, Fm1Driver, Stopped, NeedHand, HELLO, HELLO_ALL, SIZE, sharedScreen, newTurnState, noteTurn, gradeExercise } from "./fm1.js";
 import PAGES from "./shrubPages.json";
 import { playable, runDemo, TELL_ONLY } from "./shrubDemos.js";
 import FilterScope from "./FilterScope.jsx";
@@ -21,6 +21,8 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
   const list = exercises && exercises.length ? exercises : challenge ? [{ id: `${lessonId}-1`, title: t("Your turn"), ...challenge }] : [];
   const H = `h${headingLevel}`, H3 = `h${Math.min(6, headingLevel + 1)}`;
   const [link, setLink] = useState(() => (connected() ? { name: connected().output.name, canHear: !!connected().input } : null));
+  // the lesson's lookout (Fm1Gate) may connect the FM-1, or see it unplugged: follow it
+  useEffect(() => onConn((c) => setLink(c ? { name: c.output.name, canHear: !!c.input } : null)), []);
   const [choices, setChoices] = useState(null);
   const [say, setSay] = useState("");
   const [busy, setBusy] = useState(false);

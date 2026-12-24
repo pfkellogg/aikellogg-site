@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import COURSE from "../course/shrub.json";
 import { LANG, LANGS, setLang, t } from "../course/i18n.js";
+import { Fm1Gate, useFm1 } from "../course/Fm1Gate.jsx";
 import VIDEOS from "../course/shrubVideos.js";
 import { courseGet, coursePost, COURSE_API } from "../course/api.js";
 import Video from "../components/Video.jsx";
@@ -33,7 +34,7 @@ const LABEL = `${COURSE.academy} · ${COURSE.track}`;
 const PRICE = COURSE.price_usd;
 const FREE = COURSE.lessons.filter((l) => l.free);
 // The Christmas gift (catalog "gift": true): until sales open (January 1), everyone who joins gets the whole track, free,
-// for good (the Worker keeps it for them); from then on it is US $15 with the Filter lesson free.
+// for good (the Worker keeps it for them); from then on it is US $25 with the Filter lesson free.
 export const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
 export const PROMO = "The first SHRUB course that checks your playing live on your FM-1, and the most complete.";
 export const HEADLINE = `${PROMO} ${N} lessons, ${COURSE.exercises_total} FM-1 exercises (${COURSE.exercises_checked} checked live), ${Q} quiz questions, a final exam and a verifiable certificate.`;
@@ -696,6 +697,7 @@ function VersionNote({ full = false }) {
 
 function Lesson({ lesson, learner }) {
   const { me, token } = learner;
+  const fm1 = useFm1();   // hands-on: the quiz, exercises and Mark Complete wait for the FM-1
   const [body, setBody] = useState(lesson.free ? lesson : null);   // {learn, steps, tips}
   const [err, setErr] = useState("");
   const open = lesson.free || !PRICE || (me && me.paid);
@@ -721,6 +723,7 @@ function Lesson({ lesson, learner }) {
         : s.quiz_passed ? t("Quiz passed ({n}%). FM-1 exercises: {a} of {b} done.", { n: s.best, a: s.exercises_done, b: s.exercises_needed }) : t("Best so far: {n}%", { n: s.best })}</p>}
       <p className="lead"><b>{t("Goal:")}</b> {lesson.goal}</p>
       <VersionNote />
+      {open && <Fm1Gate conn={fm1} />}
       {vid ? <Video id={vid} title={lesson.title} /> : <div className="sc-video-soon" role="note">{t("Video coming soon")}</div>}
       {body ? <>
         {body.simple && body.simple.length > 0 && (
@@ -752,7 +755,8 @@ function Lesson({ lesson, learner }) {
           <section className="contest"><JoinBox learner={learner} compact /></section>
           {!open && <BuyTrack learner={learner} compact />}
         </>
-        : open ? <><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
+        : open ? (fm1 ? <><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
+          : <p className="sc-closed">🔒 {t("The quiz and Mark Complete open when your FM-1 is connected (see the top of the page).")}</p>)
           : me ? <BuyTrack learner={learner} compact /> : <p className="status">Loading…</p>}
       <nav className="sc-pager" aria-label="Lessons">
         {prev ? <Link to={`/shrub-course/${prev.id}`}>← {prev.title}</Link> : <Link to="/shrub-course">← {t("The course")}</Link>}
@@ -765,6 +769,7 @@ function Lesson({ lesson, learner }) {
 
 function Final({ learner }) {
   const { me, token } = learner;
+  const fm1 = useFm1();
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <div className="detail sc">
@@ -778,7 +783,8 @@ function Final({ learner }) {
           : !me.final.open ? <p>The final exam opens when you have passed all {N} lessons. You have passed {me.lessons_passed}. <Link to="/shrub-course">Back to the syllabus</Link>.</p>
             : <>
                 {me.final.passed && <p className="fyf-sent">You passed already (best {me.final.best}%). You can take it again to raise your points. <Link to="/shrub-course/certificate">Your certificate</Link></p>}
-                <QuizRunner learner={learner} kind="final" />
+                <Fm1Gate conn={fm1} />
+                {fm1 ? <QuizRunner learner={learner} kind="final" /> : <p className="sc-closed">🔒 {t("The final exam opens when your FM-1 is connected.")}</p>}
               </>}
     </div>
   );
