@@ -27,7 +27,9 @@ const free = price ? (track.free_lessons || [c.lessons[0].id]) : c.lessons.map((
 
 const pub = {
   id: c.id, title: c.title, subtitle: c.subtitle, version: c.version, author: c.author, credit: c.credit, pass_mark: c.pass_mark,
-  academy: catalog.academy, track: track.title || "", price_usd: price, try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,
+  academy: catalog.academy, track: track.title || "", price_usd: price, gift: !!track.gift,
+  exercises_total: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).length, 0),
+  exercises_checked: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).filter((e) => e.checks && e.checks.length).length, 0), try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,
   certificate_title: c.certificate_title || c.title, certificate_note: c.certificate_note || "",
   final_exam: c.final_exam || null, categories: c.categories || [],
   questions: c.lessons.reduce((a, l) => a + l.quiz.length, 0),
@@ -97,14 +99,15 @@ const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 // (run this again after that date to drop "from January 1").
 const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : 0;
 const from = Date.now() < opens ? ` from ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}` : "";
-const priceText = price ? `US $${price}${from}, with ${nFree === 1 ? "one lesson (Filter, with a live filter you play on your FM-1)" : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
-const headline = `The ${pub.track}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
+const gifting = price && track.gift && Date.now() < opens;
+const priceText = gifting ? `a Christmas gift: free for everyone who joins before ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}, and it stays theirs (then US $${price})` : price ? `US $${price}${from}, with ${nFree === 1 ? "one lesson (Filter, with a live filter you play on your FM-1)" : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
+const headline = `The ${pub.track}: the first SHRUB course that checks your playing live on your FM-1, and the most complete. ${N} lessons, ${pub.exercises_total} FM-1 exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`;
 const cImage = `https://aikellogg.com/${slug}/certificate-background.jpg`;
 const courseLd = (t, u, d) => ({
   "@type": "Course", name: t, description: d, url: u,
   provider: { "@type": "EducationalOrganization", name: ACAD, url: "https://aikellogg.com/academy/", founder: { "@type": "Person", name: pub.author } },
-  isAccessibleForFree: !price, inLanguage: "en", educationalCredentialAwarded: pub.certificate_title,
-  offers: { "@type": "Offer", price, priceCurrency: "USD", category: price ? "Paid" : "Free", url: u },
+  isAccessibleForFree: !price || !!gifting, inLanguage: "en", educationalCredentialAwarded: pub.certificate_title,
+  offers: { "@type": "Offer", price: gifting ? 0 : price, priceCurrency: "USD", category: price && !gifting ? "Paid" : "Free", url: u },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${Math.max(2, Math.round(N * 0.5))}H` },
 });
 const cDesc = `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis, Steve Duda's Serum and SHRUB on the M-VAVE FM-1, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`;

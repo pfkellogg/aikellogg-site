@@ -30,12 +30,17 @@ const PAGE_URL = "https://aikellogg.com/shrub-course/";       // the static land
 const LABEL = `${COURSE.academy} · ${COURSE.track}`;
 const PRICE = COURSE.price_usd;
 const FREE = COURSE.lessons.filter((l) => l.free);
-export const HEADLINE = `The ${COURSE.track}${PRICE ? "" : ", free"}: ${N} lessons, ${Q} quiz questions, a final exam and a verifiable certificate.`;
+// The Christmas gift (catalog "gift": true): until sales open (January 1), everyone who joins gets the whole track, free,
+// for good (the Worker keeps it for them); from then on it is US $15 with the Filter lesson free.
+export const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
+export const PROMO = "The first SHRUB course that checks your playing live on your FM-1, and the most complete.";
+export const HEADLINE = `${PROMO} ${N} lessons, ${COURSE.exercises_total} FM-1 exercises (${COURSE.exercises_checked} checked live), ${Q} quiz questions, a final exam and a verifiable certificate.`;
+export const GIFT_LINE = `🎁 A Christmas gift: join before ${OPENS_DATE} and the whole course is yours, free, for good. From ${OPENS_DATE} it's ${priceText(PRICE)}.`;
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
 export const FREE_N = `${WORD[FREE.length] || FREE.length} lesson${FREE.length === 1 ? "" : "s"}`;   // "two lessons"
 const FREE_IS = FREE.length === 1 ? "is" : "are";
-export const PRICE_LINE = PRICE ? `${priceText(PRICE)} for the whole track. ${andList(FREE.map((l) => `"${short(l.title)}"`))} ${FREE_IS} free to try.` : "Free.";
+export const PRICE_LINE = GIFT ? GIFT_LINE : PRICE ? `${priceText(PRICE)} for the whole track. ${andList(FREE.map((l) => `"${short(l.title)}"`))} ${FREE_IS} free to try.` : "Free.";
 const videoOf = (l) => VIDEOS[l.id] || l.video || "";
 const NET = "We couldn't reach the course server. Your progress is safe; please try again in a minute.";
 
@@ -134,8 +139,9 @@ export function JoinBox({ learner, compact, heading, lead, button }) {
 
   return (
     <div className="sc-join">
-      <h2 id="join">{heading || (compact ? "Join to take the quiz" : `Enroll: free to join, ${FREE_N} free`)}</h2>
-      {lead ? <p>{lead}</p> : <p>
+      <h2 id="join">{heading || (GIFT ? "🎁 Join free: the whole course is yours" : compact ? "Join to take the quiz" : `Enroll: free to join, ${FREE_N} free`)}</h2>
+      {lead ? <p>{lead}</p> : GIFT ? <p>A Christmas gift: join before {OPENS_DATE} and all {N} lessons, the FM-1 exercises, the quizzes, the final exam,
+        your certificate and the PDF book in 10 languages are yours, free, for good. Just your name and email.</p> : <p>
         {FREE_N[0].toUpperCase() + FREE_N.slice(1)} {FREE_IS} free for everyone. Enroll to take the graded quizzes and the final exam, keep your
         transcript, appear on the leaderboard and earn your certificate.
       </p>}
@@ -227,6 +233,12 @@ export function BuyTrack({ learner, compact }) {
   const [email, setEmail] = useState("");
   const [state, setState] = useState(null);
   if (!PRICE || (me && me.paid)) return null;
+  if (GIFT) return token ? null : (
+    <section className="contest sc-buy" aria-labelledby="sc-buy-h">
+      <h2 id="sc-buy-h">🎁 Free until {OPENS_DATE}</h2>
+      <p>{GIFT_LINE} Join above with your name and email.</p>
+    </section>
+  );
   async function claim(e) {
     e.preventDefault();
     setState("sending");

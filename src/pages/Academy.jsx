@@ -13,6 +13,7 @@ import { priceText } from "../course/sales.js";
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const freeText = (c) => {
   const n = c.lessons.filter((l) => l.free).length;
+  if (c.gift && c.price_usd && Date.now() < Date.parse("2027-01-01T00:00:00-05:00")) return " · 🎁 free until January 1 (a Christmas gift)";
   return n === 0 ? "" : n === 1 ? " · one lesson free" : ` · ${WORD[n] || n} lessons free`;
 };
 
