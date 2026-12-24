@@ -42,7 +42,7 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   `src/course/shrub.json`, made WITHOUT the quizzes by `node tools/gen_course.mjs` from `~/claude-apps/shrub-course/course.json`
   (that script also writes the SEO landing page `public/shrub-course/index.html`: meta, Open Graph, Course JSON-LD).
   A paid track ships only its free lessons' text; buyers get the rest from the Worker (`/course/lesson`).
-  A Christmas gift: everyone who joins before New Year's Day (2027-01-01) keeps it free for good; then US $15.
+  A Christmas gift: everyone who joins before New Year's Day (2027-01-01) keeps it free for good; then US $25.
   Each lesson passes with its quiz AND its FM-1 exercises, checked live from the learner's FM-1 (`src/course/checks.js`).
   It says which SHRUB version it was checked on (course.json `shrub_version`, now V2.73; `VersionNote`), and that FM-1
   Academy is not affiliated with SHRUB, Xfer Records or M-VAVE. The PDF book comes in 10 languages (`/course/pdf`).
