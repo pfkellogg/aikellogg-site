@@ -24,7 +24,7 @@
  "track": "SHRUB track",
  "price_usd": 25,
  "gift": true,
- "exercises_total": 117,
+ "exercises_total": 122,
  "exercises_checked": 99,
  "try_lesson": "filter",
  "kofi_url": "https://ko-fi.com/aikellogg/shop",
@@ -79,7 +79,8 @@
    "lessons": [
     "scalearp",
     "seq",
-    "drums"
+    "drums",
+    "song"
    ]
   },
   {
@@ -90,7 +91,7 @@
    ]
   }
  ],
- "questions": 133,
+ "questions": 142,
  "lessons": [
   {
    "id": "install",
@@ -493,6 +494,15 @@
    "video": "",
    "free": false,
    "questions": 8
+  },
+  {
+   "id": "song",
+   "title": "17. Song mode: arrange a whole song",
+   "category": "Playing",
+   "goal": "Chain your sequences and drum patterns into a song that plays from start to finish.",
+   "video": "",
+   "free": false,
+   "questions": 9
   }
  ]
 }

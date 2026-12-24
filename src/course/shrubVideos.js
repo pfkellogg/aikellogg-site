@@ -17,4 +17,5 @@ export default {
   drums: "",
   editor: "",
   bigger: "",
+  song: "",
 };
