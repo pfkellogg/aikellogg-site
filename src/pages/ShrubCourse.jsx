@@ -1,6 +1,6 @@
 // ShrubCourse.jsx: FM-1 Academy · SHRUB track (#/shrub-course), a certification course on the site itself (no WordPress).
-// The track costs US $15 (Ko-fi; the user's call 2026-12-23, again); its free lesson (catalog.json free_lessons: the Filter
-// lesson, with the live filter curve and FM-1-checked exercises) is open to everyone. Buyers also get the PDF book in 6 languages.
+// The SHRUB track is FREE (the user's final call, 2026-12-23: this one free for impact, every other track paid): every
+// lesson open to everyone who enrols, and the PDF book in 10 languages for everyone who joins (from the course server).
 //   #/shrub-course               overview: the rules, syllabus by category, your transcript, final exam, certificate, leaderboard
 //   #/shrub-course/<lesson id>   one lesson: goal, video, why it works, steps, tips, then its quiz
 //   #/shrub-course/final         the timed final exam
@@ -348,15 +348,15 @@ function Syllabus({ me }) {
   );
 }
 
-// The course book (PDF) in 6 languages: buyers only. The Worker checks the purchase (/course/pdf) and sends the file;
+// The course book (PDF) in 10 languages: for joined learners (and buyers, on a paid track). The Worker checks (/course/pdf) and sends the file;
 // it is never a public link.
-const BOOK_LANGS = [["en", "English"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["ja", "日本語"], ["zh", "中文"]];
+const BOOK_LANGS = [["en", "English"], ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["pt", "Português"], ["it", "Italiano"], ["ru", "Русский"], ["ja", "日本語"], ["ko", "한국어"], ["zh", "中文"]];
 function BookDownload({ learner }) {
   const { me, token } = learner;
   const [lang, setLang] = useState(() => { const n = (navigator.language || "en").slice(0, 2); return BOOK_LANGS.some(([k]) => k === n) ? n : "en"; });
   const [say, setSay] = useState("");
   if (!(me && (me.paid || !PRICE))) {
-    return PRICE ? <p className="sc-note">📄 The whole course as a PDF book, in English, Spanish, French, German, Japanese or Chinese, comes with the track.</p> : null;
+    return <p className="sc-note">📄 The whole course as a PDF book, in 10 languages (English, Spanish, French, German, Portuguese, Italian, Russian, Japanese, Korean and Chinese): {PRICE ? "it comes with the track." : "join the course (free, just your email) and it's yours to download."}</p>;
   }
   async function get() {
     setSay("Getting your book…");
