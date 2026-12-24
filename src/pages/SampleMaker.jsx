@@ -283,7 +283,7 @@ export default function SampleMaker() {
               <h2>3b. On FM-1 Big Screen</h2>
               <p>For long or rich sounds: full quality (44.1 kHz), up to {MAX_STRIP_SECONDS} seconds, the FM-1's keys play
                 it through your computer. Makes a sound file for the{" "}
-                <Link to="/fm1-big-screen">FM-1 Big Screen</Link> app, like its own 25 sounds.</p>
+                <Link to="/fm1-big-screen">FM-1 Big Screen</Link> app, like its own 40 sounds.</p>
               <p className="smk-small">Play it at full quality:</p>
               <Keys t={2} />
               <button className="btn" onClick={makeZip} disabled={zipBusy}>Make it for Big Screen</button>
