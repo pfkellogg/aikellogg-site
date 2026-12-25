@@ -18,7 +18,7 @@ const pc = (name) => { const n = String(name).toUpperCase().replace("♯", "#").
 
 /** A fresh "your turn" record. Plain JSON, so it can be sent to the Worker as it is. */
 export function newTurnState() {
-  return { program: null, programs: 0, seen: [], cc: {}, notes: [], held: [], chord: 0, bend: 0, params: {} };
+  return { program: null, programs: 0, seen: [], cc: {}, notes: [], held: [], chord: 0, bend: 0, params: {}, played: false };
 }
 
 /** Note one parsed message ({kind: "program" | "cc" | "note" | "off" | "bend", ...}) in the record. */
@@ -37,6 +37,7 @@ export function noteTurn(state, msg) {
   }
   if (msg.kind === "off") state.held = state.held.filter((n) => n !== msg.note);
   if (msg.kind === "bend" && Math.abs(msg.value - 8192) > 1200) state.bend++;
+  if (msg.kind === "played") state.played = true;   // Serum course, no MIDI keyboard: the learner ticks "I played it"
   if (msg.kind === "param") {
     state.params = state.params || {};
     const p = state.params[msg.name];
@@ -66,6 +67,8 @@ export function cleanState(s) {
     if (c.min > c.last || c.max < c.last) return null;
     out.cc[Number(k)] = { n: c.n, first: int(c.first, 0, 127) ? c.first : c.last, last: c.last, min: c.min, max: c.max };
   }
+  if (s.played !== undefined && typeof s.played !== "boolean") return null;
+  out.played = s.played === true;
   if (s.params !== undefined) {
     if (!s.params || typeof s.params !== "object" || Object.keys(s.params).length > 64) return null;
     for (const [k, p] of Object.entries(s.params)) {
@@ -78,7 +81,8 @@ export function cleanState(s) {
 }
 
 /** One check against the record: {ok, say, why}. `why` explains a miss in plain words. */
-export function runCheck(check, state) {
+export function runCheck(check, state, opts = {}) {
+  if (opts.allowPlayed && state.played && (check.type === "notes" || check.type === "chord")) return { ok: true, say: check.say, self: true };
   const c = check.cc !== undefined ? state.cc[check.cc] : null;
   const name = check.cc !== undefined ? (SHRUB_CC[check.cc] || `CC ${check.cc}`) : "";
   const pct = (v) => `${Math.round((v / 127) * 100)}%`;
@@ -156,7 +160,7 @@ export function runCheck(check, state) {
 }
 
 /** Every check of an exercise: {ok, results}. An exercise with no checks is never "ok" here (it's a self-check). */
-export function gradeExercise(ex, state) {
-  const results = (ex.checks || []).map((c) => runCheck(c, state));
+export function gradeExercise(ex, state, opts = {}) {
+  const results = (ex.checks || []).map((c) => runCheck(c, state, opts));
   return { ok: results.length > 0 && results.every((r) => r.ok), results };
 }

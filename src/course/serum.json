@@ -10,7 +10,7 @@
  "shrub_checked": "",
  "shrub_changes": [],
  "serum_version": "2.1.5",
- "host": "FL Studio 2026 (26.2.1)",
+ "host": "FL Studio 2026 (26.2.3)",
  "serum_checked": "2026-12-25",
  "serum_changes": [
   {
@@ -21,11 +21,11 @@
  ],
  "academy": "FM-1 Academy",
  "track": "Serum 2 track",
- "price_usd": 25,
- "gift": true,
+ "price_usd": 0,
+ "gift": false,
  "exercises_total": 142,
  "exercises_checked": 133,
- "try_lesson": "filters",
+ "try_lesson": "",
  "kofi_url": "https://ko-fi.com/aikellogg/shop",
  "certificate_title": "Serum 2 Certified Sound Designer",
  "certificate_note": "FM-1 Academy is not affiliated with Xfer Records, Steve Duda or Image-Line. This certificate is proof of completing the course, an independent course by Patrick Kellogg.",
@@ -105,7 +105,154 @@
    "category": "Foundations",
    "goal": "Install Serum 2.1.5, load it in FL Studio as a VST3, hear it, and connect the course checker.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Serum 2 is a plug-in: a synth that lives inside another program, called the host. In this course the host is FL Studio. FL sends notes to Serum, Serum makes the sound, and the sound goes through FL's Mixer to your speakers.",
+    "Plug-ins come in formats. On a Mac, Serum 2 installs as VST3, Audio Unit (AU) and AAX. FL Studio loads VST3, so that is the one we use. Every format makes the same sound.",
+    "Serum 2 is its own plug-in, separate from the first Serum. If you also own Serum 1, both can sit side by side, and old projects that use Serum 1 still open. This course is written for Serum 2 version 2.1.5.",
+    "In this course a knob's name in brackets, like (Filter 1 Freq), is the name FL Studio shows for that knob when you automate it. The course checker reads the same names through the Serum Course Link, so it can tell when you have done an exercise."
+   ],
+   "steps": [
+    "Log in at xferrecords.com, download the Serum 2 installer for macOS and run it. Make sure you get version 2.1.5 or newer.",
+    "Open FL Studio. Go to Options > Manage plugins and let FL scan for new plugins, so it finds Serum 2.",
+    "In the Channel Rack, click the + button and pick Serum 2. A new channel appears and Serum's window opens.",
+    "If FL offers more than one format, pick the VST3 one.",
+    "Turn on FL's typing keyboard to piano (the keyboard icon in the toolbar), then press letter keys to play. Or plug in a MIDI keyboard and switch it on in Options > MIDI settings.",
+    "Install the Serum Course Link (see the box on this page).",
+    "Click GLOBAL at the top of Serum and look in the Xfer section for the version number. It should say 2.1.5.",
+    "Save your project with File > Save as, so you can come back to the same setup every lesson."
+   ],
+   "tips": [
+    "No sound? Check FL's audio device in Options > Audio settings, and check that the Mixer track for the Serum channel is not muted.",
+    "Closed Serum's window by mistake? Click the channel's name in the Channel Rack and it opens again.",
+    "Typing keyboard to piano uses letter keys that are normally FL shortcuts. Turn it off when you want your shortcuts back.",
+    "Make sure the channel says Serum 2, not Serum. They are different plug-ins and the checker only reads Serum 2.",
+    "Many exercises start from Serum 2's default sound. The quickest way to get it is to add a fresh Serum 2 channel, or choose MENU, Init Preset."
+   ],
+   "challenge": {
+    "task": "Serum 2 is loaded? Play five notes into it from your keyboard.",
+    "checks": [
+     {
+      "type": "notes",
+      "count": 5,
+      "say": "you played at least 5 notes into Serum 2"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "Serum 2 is a synth that runs inside FL Studio.",
+    "You add it to a channel, then play it with your computer keys or a MIDI keyboard.",
+    "The checker watches what you play and which knobs you turn."
+   ],
+   "exercises": [
+    {
+     "id": "setup-1",
+     "level": "easy",
+     "title": "First notes",
+     "task": "Open your Serum 2 channel. Play any five notes, one after another.",
+     "listen": "Serum's default sound is a plain, bright tone. That is the blank canvas you will shape in this course.",
+     "hint": "No sound? Make sure typing keyboard to piano is on, or your MIDI keyboard is enabled in Options > MIDI settings.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 5,
+       "say": "you played at least 5 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "setup-2",
+     "level": "easy",
+     "title": "Your first chord",
+     "task": "Hold down three notes at the same time.",
+     "listen": "Serum plays every note you hold, so chords work out of the box.",
+     "hint": "On the typing keyboard, try three keys a little apart on the same row.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "setup-3",
+     "level": "easy",
+     "title": "Turn it down",
+     "task": "Find Serum's main volume knob at the top of its window. Turn it down to below 40%. Play a note.",
+     "listen": "The whole sound gets quieter. This knob is the last stop inside Serum before FL's Mixer.",
+     "hint": "Hover over a knob to see its value.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Main Vol",
+       "below": 0.4,
+       "say": "Main Vol is below 40%"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "setup-4",
+     "level": "easy",
+     "title": "Back to the middle",
+     "task": "Set the main volume knob back to about the middle (around 50%).",
+     "listen": "50% is Serum's default level. It leaves room for loud sounds later.",
+     "hint": "Cmd-click a knob (or right-click it and choose Reset Control) to put it back to its default. Double-click opens a box where you can type a value.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Main Vol",
+       "between": [
+        0.45,
+        0.55
+       ],
+       "say": "Main Vol is near the middle"
+      }
+     ]
+    },
+    {
+     "id": "setup-5",
+     "level": "easy",
+     "title": "Four fingers",
+     "task": "Hold a chord of four notes.",
+     "listen": "Four notes make a fuller chord. Serum has plenty of voices for this.",
+     "hint": "Hold all four keys down at the same time.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 4,
+       "say": "you played a 4-note chord"
+      }
+     ]
+    },
+    {
+     "id": "setup-6",
+     "level": "medium",
+     "title": "Check your version",
+     "task": "Click GLOBAL at the top of Serum and find the version number.",
+     "listen": "Knowing your version matters: Xfer adds features in updates, and this course follows 2.1.5.",
+     "hint": "The GLOBAL page shows the Serum version and build date.",
+     "checks": [],
+     "self": "It says Serum 2 version 2.1.5 or newer."
+    },
+    {
+     "id": "setup-7",
+     "level": "easy",
+     "title": "Save your setup",
+     "task": "Save your FL Studio project with File > Save as. Call it Serum Course.",
+     "listen": "Now every lesson can start from the same project, with Serum already loaded.",
+     "hint": "Pick a folder you will remember.",
+     "checks": [],
+     "self": "The project is saved."
+    }
+   ],
    "questions": 8
   },
   {
@@ -114,7 +261,177 @@
    "category": "Foundations",
    "goal": "Know where wavetable synthesis came from, who Steve Duda is, and how Serum grew into Serum 2.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "A wavetable is a set of single-cycle waves stored in a row, like the pages of a flip book. Play one page over and over and you get a steady tone. Flip through the pages while a note plays and the tone changes shape. In Serum, the WT POS knob does the flipping.",
+    "Reading a stored wave from a table is an idea from the 1970s. Hal Chamberlin described table-lookup synthesis in Byte magazine in 1977. Around 1979 Wolfgang Palm of PPG in Hamburg, Germany, put many waves with different harmonics side by side and swept through them. Michael McNabb came up with the same sweeping idea on his own.",
+    "The PPG Wave synths (1981 to 1987) made that sweeping sound famous: glassy, metallic tones running through analog filters. Palm's wavetable chip later went into the Waldorf Microwave (1989), and Waldorf kept the idea alive.",
+    "Software wavetable synths grew through the 2000s. In September 2014 Steve Duda released Serum. Its big step was that you could see the wave: draw it, turn audio into a table, and watch every warp and modulation move on screen. Serum became one of the most used synths in electronic music.",
+    "Steve Duda is a producer and programmer. In 2007 he and Joel Zimmerman (deadmau5) started the label Xfer Records. Xfer also became Steve's plug-in company, with tools like LFO Tool and the free OTT compressor, before Serum.",
+    "Serum 2 came out on March 17, 2025, free for Serum 1 owners. Its credits list a team: Oli Cash, Nick Dowell, Steve Duda, Dave Gamble, Damon Hancock and Lance Thackeray. It keeps the wavetables and adds sample, multisample, granular and spectral oscillators, a third main oscillator, two filters, a mixer, more effects, an arpeggiator and a clip sequencer.",
+    "FL Studio, the host in this course, started in 1997 as FruityLoops, written by Didier Dambrin at Image-Line in Belgium. It became FL Studio in 2003 and is famous for free lifetime updates."
+   ],
+   "steps": [
+    "Add a fresh Serum 2 channel so you start from the default sound.",
+    "On the OSC page, find oscillator A and its WT POS knob.",
+    "Hold a note and slowly turn WT POS from one end to the other. You are flipping through a wavetable, the same idea as a PPG Wave in 1981.",
+    "Click the wavetable name on oscillator A to open the table menu. Pick another table and sweep WT POS again.",
+    "Notice the picture of the wave changing as you turn. Seeing the wave is what made Serum different.",
+    "Visit xferrecords.com and read about Serum 2 in Xfer's own words."
+   ],
+   "tips": [
+    "A wavetable is not a long recording. It holds single cycles, so it can play any pitch and morph smoothly.",
+    "Serum 2 is made by Xfer Records (Steve Duda and team). This course is an independent guide, and it never shares Xfer's presets or wavetables.",
+    "Turn WT POS slowly. Fast flicks jump over the in-between frames."
+   ],
+   "challenge": {
+    "task": "Add a fresh Serum 2 channel. Hold a note and turn WT POS on oscillator A from near the start to near the end.",
+    "checks": [
+     {
+      "type": "swept",
+      "name": "A WT Pos",
+      "from_below": 0.1,
+      "to_above": 0.9,
+      "say": "WT POS on oscillator A moved from near the start to near the end"
+     },
+     {
+      "type": "notes",
+      "count": 1,
+      "say": "you played at least 1 notes into Serum 2"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "A wavetable is a row of single waves.",
+    "Turning WT POS moves through them, so the tone changes shape.",
+    "Steve Duda's Serum made this easy to see and hear."
+   ],
+   "exercises": [
+    {
+     "id": "history-1",
+     "level": "easy",
+     "title": "Your first wavetable sweep",
+     "task": "Add a fresh Serum 2 channel. Hold one note. Slowly turn WT POS on oscillator A from the bottom to the top.",
+     "listen": "The tone changes shape as you turn, because each spot plays a different frame of the table.",
+     "hint": "WT POS is the big knob next to oscillator A's wave picture.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "A WT Pos",
+       "from_below": 0.1,
+       "to_above": 0.9,
+       "say": "WT POS moved across the whole table"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "history-2",
+     "level": "easy",
+     "title": "Park in the middle",
+     "task": "Set WT POS on oscillator A to about the middle. Play three notes.",
+     "listen": "The middle of a table is often a blend of the shapes at each end.",
+     "hint": "Watch the wave picture while you turn.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A WT Pos",
+       "between": [
+        0.4,
+        0.6
+       ],
+       "say": "WT POS is near the middle"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played at least 3 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "history-3",
+     "level": "easy",
+     "title": "Sweep a chord",
+     "task": "Hold a three-note chord. Sweep WT POS on oscillator A from low to high while the chord rings.",
+     "listen": "Every note in the chord changes shape together. That is the PPG-style sweep.",
+     "hint": "Hold the chord with one hand and move the knob with the mouse.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      },
+      {
+       "type": "swept",
+       "name": "A WT Pos",
+       "from_below": 0.2,
+       "to_above": 0.8,
+       "say": "WT POS swept across most of the table"
+      }
+     ]
+    },
+    {
+     "id": "history-4",
+     "level": "medium",
+     "title": "A new table",
+     "task": "Click the wavetable name on oscillator A and pick a different table. Then turn WT POS to about three quarters and play.",
+     "listen": "Each table is a different family of shapes. Same knob, new sound.",
+     "hint": "If the menu is long, try one from a different folder.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A WT Pos",
+       "above": 0.7,
+       "say": "WT POS is past three quarters"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ],
+     "self": "You picked a different wavetable."
+    },
+    {
+     "id": "history-5",
+     "level": "easy",
+     "title": "Start and end",
+     "task": "Turn WT POS on oscillator A all the way down and play a note. Then turn it all the way up and play again.",
+     "listen": "The first and last frames of a table can sound like two different instruments.",
+     "hint": "The frame number shows in the lower left of the waveform picture.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "A WT Pos",
+       "from_below": 0.05,
+       "to_above": 0.95,
+       "say": "WT POS went from the very start to the very end"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "history-6",
+     "level": "easy",
+     "title": "Read the source",
+     "task": "Visit xferrecords.com and find the Serum 2 page.",
+     "listen": "Going to the maker's site is the best habit: updates, manuals and news start there.",
+     "hint": "Look for the products menu.",
+     "checks": [],
+     "self": "You read Xfer's Serum 2 page."
+    }
+   ],
    "questions": 8
   },
   {
@@ -123,7 +440,199 @@
    "category": "Finding your way",
    "goal": "Know Serum 2's five pages, the top bar, the bottom panel and undo, so you can find any control fast.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Serum 2 is split into pages, picked with tabs at the top: OSC for the sound sources and filters, MIX for the mixer, FX for effects, MATRIX for the list of modulations, and GLOBAL for whole-patch settings.",
+    "The OSC page holds the three main oscillators A, B and C, the SUB and NOISE oscillators, and the two filters. Each part has a power button, so you can switch it on or off.",
+    "Below the main area are the modulators: four envelopes, the LFOs, eight macros, and the VELO and NOTE sources. There are also the pitch and mod wheels, voicing settings, the keyboard, and the CLIP and ARP modules.",
+    "The top bar has the preset name and arrows, the preset browser, the main menu and the main volume. Serum 2 also has undo and redo that cover nearly every change, so you can try things without fear."
+   ],
+   "steps": [
+    "Add a fresh Serum 2 channel.",
+    "Click each page tab in turn: OSC, MIX, FX, MATRIX, GLOBAL. Just look for now.",
+    "Back on OSC, find oscillators A, B and C, then SUB, NOISE and the two filters.",
+    "Click the power button on oscillator B to switch it on. Play a note and hear it get louder and fuller.",
+    "Switch on the SUB oscillator and the NOISE oscillator the same way.",
+    "Find the envelopes, LFOs and macros below the oscillators.",
+    "Change any knob, then press Serum's undo arrow. The knob jumps back.",
+    "Find the main volume knob in the top bar."
+   ],
+   "tips": [
+    "Lost? Click OSC: most sound design starts there.",
+    "For changes inside Serum, use Serum's own undo and redo arrows.",
+    "Drag any knob and Serum shows its exact value as you turn it. Hover over a control to see what it does.",
+    "If the text is too small, click the Serum 2 logo and pick a bigger size, or drag the window's lower-right corner."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, switch on oscillator B, the SUB and the NOISE. Play a note.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "B Enable",
+      "is": "On",
+      "say": "oscillator B is on"
+     },
+     {
+      "type": "param_text",
+      "name": "Sub Enable",
+      "is": "On",
+      "say": "SUB is on"
+     },
+     {
+      "type": "param_text",
+      "name": "Noise Enable",
+      "is": "On",
+      "say": "NOISE is on"
+     },
+     {
+      "type": "notes",
+      "count": 1,
+      "say": "you played at least 1 notes into Serum 2"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "Serum 2 has five pages: OSC, MIX, FX, MATRIX and GLOBAL.",
+    "Each oscillator and filter has a power button.",
+    "Undo is always there if you get lost."
+   ],
+   "exercises": [
+    {
+     "id": "tour-1",
+     "level": "easy",
+     "title": "Wake up oscillator B",
+     "task": "On a fresh Serum 2, click the power button on oscillator B. Play a note.",
+     "listen": "Two oscillators together sound louder and fuller than one.",
+     "hint": "Oscillator B sits next to A on the OSC page.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "tour-2",
+     "level": "easy",
+     "title": "And C",
+     "task": "Switch on oscillator C too. Play a chord.",
+     "listen": "Three oscillators stacked. Serum 2 is the first Serum with three.",
+     "hint": "C is the third oscillator panel.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "C Enable",
+       "is": "On",
+       "say": "oscillator C is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "tour-3",
+     "level": "easy",
+     "title": "Sub and noise",
+     "task": "Switch on the SUB oscillator and the NOISE oscillator. Play a note.",
+     "listen": "SUB adds weight underneath. NOISE adds hiss on top.",
+     "hint": "They have their own small panels on the OSC page.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Noise Enable",
+       "is": "On",
+       "say": "NOISE is on"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "tour-4",
+     "level": "easy",
+     "title": "Filter power",
+     "task": "Click the power button on Filter 1. Play a note.",
+     "listen": "On the default sound the filter starts off. Switching it on can make the tone darker, because its cutoff starts fairly low.",
+     "hint": "The filters are on the OSC page next to the oscillators.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "tour-5",
+     "level": "easy",
+     "title": "Undo it",
+     "task": "Switch Filter 1 off again with Serum's undo arrow, not the power button.",
+     "listen": "Undo steps back through your changes one at a time.",
+     "hint": "The undo and redo arrows are in Serum's top area.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "Off",
+       "say": "Filter 1 is off again"
+      }
+     ],
+     "self": "You used Serum's undo, not the power button."
+    },
+    {
+     "id": "tour-6",
+     "level": "easy",
+     "title": "Visit every page",
+     "task": "Click OSC, MIX, FX, MATRIX and GLOBAL in turn.",
+     "listen": "Knowing the pages is half of learning a synth.",
+     "hint": "The page tabs are along the top.",
+     "checks": [],
+     "self": "You opened all five pages."
+    },
+    {
+     "id": "tour-7",
+     "level": "easy",
+     "title": "Find a macro",
+     "task": "Find MACRO 1 and turn it to the top.",
+     "listen": "On the default sound a macro does nothing yet. Later you will connect it to knobs.",
+     "hint": "The eight macros sit with the modulators.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Macro 1",
+       "above": 0.9,
+       "say": "Macro 1 is near the top"
+      }
+     ]
+    }
+   ],
    "questions": 8
   },
   {
@@ -132,7 +641,182 @@
    "category": "Finding your way",
    "goal": "Find sounds fast in the preset browser, tweak them with macros, rate and tag them, and save your own.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "A preset is a saved sound: every knob, table and modulation at once. Serum 2 comes with a big factory library, and you can save your own.",
+    "The preset browser has search by name, categories and tags, folders, artist packs, ratings and a ratings filter, and a metadata panel. Previews can play a short clip so you hear the sound as the designer meant it.",
+    "Macros are eight big knobs that each control several settings at once. Preset designers set them up so you can change a sound quickly. You can turn macros while you preview a preset in the browser.",
+    "The browser's menu also has hybridize, which mixes presets to make new ones, plus auto-play and rescan. A quick trick: hover over the preset name and use the mouse wheel to step through presets."
+   ],
+   "steps": [
+    "Open the preset browser from Serum's top bar.",
+    "Pick the top folder, type bass in the search box, press Enter, and click a few results while you play.",
+    "Filter by a category or tag, such as pads.",
+    "Pick a preset you like and give it a rating.",
+    "Close the browser. Hover over the preset name and roll the mouse wheel to step through presets.",
+    "Turn each macro on your chosen preset and listen to what it does.",
+    "Change a few knobs, then save the sound as your own preset with a new name.",
+    "Open the browser again and find your preset among your user presets."
+   ],
+   "tips": [
+    "Rate presets you like as you browse. Later you can filter by rating and find them again fast.",
+    "Save your own sounds as Serum presets with the disk button left of the preset name, not only in FL's plugin wrapper. Serum presets work in any host.",
+    "Hybridize is a quick way to find new ideas. Save the ones you like right away.",
+    "Factory presets belong to Xfer and the sound designers. Use them in your music, but don't share the files."
+   ],
+   "challenge": {
+    "task": "Load any factory preset that uses macros. Play a note and turn MACRO 1 from the bottom to the top.",
+    "checks": [
+     {
+      "type": "swept",
+      "name": "Macro 1",
+      "from_below": 0.1,
+      "to_above": 0.9,
+      "say": "Macro 1 moved from bottom to top"
+     },
+     {
+      "type": "notes",
+      "count": 1,
+      "say": "you played at least 1 notes into Serum 2"
+     }
+    ],
+    "self": "You loaded a factory preset from the browser."
+   },
+   "demo": [],
+   "simple": [
+    "A preset is a whole saved sound.",
+    "The browser helps you find one fast, and macros change it with one knob.",
+    "Save your own sounds so you can use them again."
+   ],
+   "exercises": [
+    {
+     "id": "presets-1",
+     "level": "easy",
+     "title": "Search and play",
+     "task": "Open the preset browser. Search for bass. Load a result and play four notes.",
+     "listen": "Search is the fastest way into a big library.",
+     "hint": "The browser opens from the top bar.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "You loaded a bass preset from the search results."
+    },
+    {
+     "id": "presets-2",
+     "level": "easy",
+     "title": "Sweep a macro",
+     "task": "On the preset you loaded, hold a note and turn MACRO 1 from the bottom to the top.",
+     "listen": "The designer chose what MACRO 1 does. Often it is brightness, movement or size.",
+     "hint": "If you hear no change, the preset may not use MACRO 1. Try another preset.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "Macro 1",
+       "from_below": 0.1,
+       "to_above": 0.9,
+       "say": "Macro 1 moved across its range"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "presets-3",
+     "level": "easy",
+     "title": "Two macros",
+     "task": "Turn MACRO 2 past three quarters and MACRO 3 below a quarter. Play a chord.",
+     "listen": "Mixing macro settings gives you many sounds from one preset.",
+     "hint": "Drag a macro and Serum shows its value as you turn it.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Macro 2",
+       "above": 0.75,
+       "say": "Macro 2 is past three quarters"
+      },
+      {
+       "type": "param",
+       "name": "Macro 3",
+       "below": 0.25,
+       "say": "Macro 3 is below a quarter"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "presets-4",
+     "level": "easy",
+     "title": "Wheel through",
+     "task": "Close the browser. Hover over the preset name and roll the mouse wheel to step through five presets. Play a note on each.",
+     "listen": "Quick browsing like this helps you choose by ear.",
+     "hint": "Keep the pointer on the preset name while you scroll.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 5,
+       "say": "you played at least 5 notes into Serum 2"
+      }
+     ],
+     "self": "You stepped through presets with the mouse wheel."
+    },
+    {
+     "id": "presets-5",
+     "level": "medium",
+     "title": "Rate it",
+     "task": "Find a preset you love and give it a rating. Then set the ratings filter to the number of stars you gave it.",
+     "listen": "Ratings turn a huge library into your own short list.",
+     "hint": "Ratings are in the browser next to the preset details.",
+     "checks": [],
+     "self": "Your preset shows up when the filter is set to its star rating."
+    },
+    {
+     "id": "presets-6",
+     "level": "medium",
+     "title": "Hybridize",
+     "task": "Use hybridize from the browser's menu to make a new sound. Play it.",
+     "listen": "Hybridize mixes settings from presets, so you get something new to start from.",
+     "hint": "Look in the browser's menu.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played at least 3 notes into Serum 2"
+      }
+     ],
+     "self": "You made a hybrid preset."
+    },
+    {
+     "id": "presets-7",
+     "level": "medium",
+     "title": "Save your own",
+     "task": "Change a sound a little: turn MACRO 4 to the middle. Save it with your own name. Find it again in the browser.",
+     "listen": "Your presets live with your user content, ready in any project.",
+     "hint": "Use a clear name, like MyFirstBass.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Macro 4",
+       "between": [
+        0.4,
+        0.6
+       ],
+       "say": "Macro 4 is near the middle"
+      }
+     ],
+     "self": "Your preset is saved and shows up in the browser."
+    }
+   ],
    "questions": 8
   },
   {
@@ -141,7 +825,269 @@
    "category": "Sound sources",
    "goal": "Use WT POS, unison, detune, blend, pitch, phase and warp to shape a wavetable oscillator.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Each main oscillator starts in Wavetable mode. WT POS picks the frame, the wave picture shows it, and the table menu picks a different table. LEVEL sets its volume and PAN puts it left or right.",
+    "Pitch has OCT for octaves, SEM for semitones and FIN for small amounts in cents. Turning FIN a little on one oscillator against another makes a slow beating sound.",
+    "Unison stacks copies of the same oscillator, up to 16, each slightly out of tune. DETUNE sets how far apart they are, BLEND sets how loud the outer voices are, and WIDTH spreads them in stereo. Unison is how you get a wide, thick supersaw. Serum 2 also has stack options that add octave and fifth copies.",
+    "Warp bends the shape of the wave. Serum 2 has two warp slots per oscillator, so you can use two warps at once. Modes include Sync, Bend, PWM, Asym, Mirror, Quantize, filters and distortions, and FM, PD, AM and RM from another source.",
+    "Phase sets where the wave starts on each new note, and RAND randomises it. A random start sounds natural for pads. A fixed start gives the same punchy attack every time, which helps basses and plucks."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Hold a note and sweep WT POS on oscillator A.",
+    "Set the UNISON number to 7 and play a chord. Then raise DETUNE and listen to it spread out.",
+    "Turn BLEND down and up. Low BLEND puts the middle voice in front and sounds focused. High BLEND makes the outer, detuned voices louder and sounds thicker.",
+    "Set OCT to -1 and play low notes.",
+    "Pick Sync from the warp menu and turn the warp knob up while holding a note.",
+    "Switch on oscillator B and turn its FIN a few cents away from A.",
+    "Turn RAND (random phase) down to zero and play short notes. Then turn it back up.",
+    "Try copying oscillator A and pasting it onto B from the oscillator's menu."
+   ],
+   "tips": [
+    "Serum keeps the volume about the same when you add unison voices, so more voices means thicker, not louder.",
+    "Lots of unison on low bass notes can sound muddy. Keep bass voices narrow, or use the SUB for the low end.",
+    "Small FIN moves between two oscillators give movement for free.",
+    "Drag an audio file onto the waveform picture and Serum turns it into a wavetable."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, set oscillator A's UNISON to 7 or more and raise DETUNE above the default. Play a chord.",
+    "checks": [
+     {
+      "type": "param",
+      "name": "A Unison",
+      "above": 0.38,
+      "say": "UNISON on A is 7 or more"
+     },
+     {
+      "type": "param",
+      "name": "A Uni Detune",
+      "above": 0.6,
+      "say": "DETUNE is raised"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "An oscillator makes the raw sound.",
+    "Unison stacks copies to make it big, and detune spreads them.",
+    "Warp bends the wave into new shapes."
+   ],
+   "exercises": [
+    {
+     "id": "wavetable-1",
+     "level": "easy",
+     "title": "Seven voices",
+     "task": "On a fresh Serum 2, set UNISON on oscillator A to 7. Play a chord.",
+     "listen": "Seven slightly detuned copies make the sound thicker right away.",
+     "hint": "Click and drag on the UNISON number.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Unison",
+       "above": 0.38,
+       "say": "UNISON is 7 or more"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-2",
+     "level": "easy",
+     "title": "Spread it",
+     "task": "With UNISON at 7 or more, raise DETUNE well past the default. Hold a note.",
+     "listen": "More detune means a wider, more shimmering sound. Too much starts to sound out of tune.",
+     "hint": "DETUNE sits next to the UNISON number.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Unison",
+       "above": 0.38,
+       "say": "UNISON is 7 or more"
+      },
+      {
+       "type": "param",
+       "name": "A Uni Detune",
+       "above": 0.65,
+       "say": "DETUNE is well past the default"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-3",
+     "level": "medium",
+     "title": "Blend down",
+     "task": "Keep unison on. Turn BLEND below a quarter, play, then turn it past three quarters.",
+     "listen": "Low BLEND keeps the middle voice loud and focused. High BLEND brings up the outer voices.",
+     "hint": "Watch the BLEND value while you turn.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "A Uni Blend",
+       "from_below": 0.25,
+       "to_above": 0.75,
+       "say": "BLEND moved from low to high"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-4",
+     "level": "easy",
+     "title": "One octave down",
+     "task": "Set OCT on oscillator A to -1. Play some low notes.",
+     "listen": "Same wave, one octave lower. Great for basses.",
+     "hint": "OCT is one of the pitch fields on the oscillator.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Octave",
+       "between": [
+        0.36,
+        0.39
+       ],
+       "say": "OCT on A is -1"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played at least 3 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-5",
+     "level": "easy",
+     "title": "A fifth up",
+     "task": "Switch on oscillator B. Set B's SEM to +7. Play a note.",
+     "listen": "A plus a fifth gives a classic power-chord sound from one key.",
+     "hint": "SEM counts semitones: +7 is a fifth.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "param",
+       "name": "B Semi",
+       "between": [
+        0.78,
+        0.8
+       ],
+       "say": "SEMI on B is +7"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-6",
+     "level": "medium",
+     "title": "Sync warp",
+     "task": "On oscillator A, choose Sync in the first warp menu. Hold a note and sweep the warp knob from low to high.",
+     "listen": "Sync squeezes the wave and gives that tearing, vocal sweep.",
+     "hint": "The warp menu is on the oscillator, next to its warp knob.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "A Warp Mode",
+       "is": "Sync",
+       "say": "warp mode on A is Sync"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ],
+     "self": "You hear the sync sweep as you turn the warp knob."
+    },
+    {
+     "id": "wavetable-7",
+     "level": "medium",
+     "title": "Slow beating",
+     "task": "Switch on oscillator B. Turn B's FIN to about +10 cents. Hold a note.",
+     "listen": "Two oscillators a little out of tune beat against each other. It sounds alive.",
+     "hint": "FINE is in cents. The middle is 0.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "param",
+       "name": "B Fine",
+       "between": [
+        0.53,
+        0.6
+       ],
+       "say": "FINE on B is a few cents sharp"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-8",
+     "level": "medium",
+     "title": "Same start every time",
+     "task": "On oscillator A, turn RAND (random phase) all the way down. Play short notes quickly.",
+     "listen": "Every note now starts at the same point of the wave, so the attack sounds the same each time.",
+     "hint": "RAND is next to PHASE on the oscillator.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Rand Phase",
+       "below": 0.05,
+       "say": "random phase on A is at zero"
+      },
+      {
+       "type": "notes",
+       "count": 6,
+       "say": "you played at least 6 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "wavetable-9",
+     "level": "hard",
+     "title": "Two warps",
+     "task": "On oscillator A, pick a mode in the first warp slot and a different mode in the second. Turn both warp knobs up. Hold a note.",
+     "listen": "Two warps stack, so you can bend the wave in two ways at once.",
+     "hint": "Serum 2 shows two warp menus per oscillator.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "A Warp Mode",
+       "say": "the first warp mode was picked"
+      },
+      {
+       "type": "changed",
+       "name": "A Warp 2 Mode",
+       "say": "the second warp mode was picked"
+      }
+     ],
+     "self": "Both warps change the sound."
+    }
+   ],
    "questions": 8
   },
   {
@@ -150,7 +1096,236 @@
    "category": "Sound sources",
    "goal": "Add low weight with the SUB oscillator and texture with the NOISE oscillator.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "The SUB is a simple oscillator for the low end. Its shapes are Sine, RoundRect, Triangle, Saw, Square and Pulse. Set it an octave below the main sound and it adds weight you feel more than hear.",
+    "A sine sub is the cleanest. It adds pure low end without extra buzz, which keeps bass lines tight.",
+    "The NOISE oscillator plays a noise sample. It is great for the breath of a pad, the click of a pluck, or a riser. Its pitch knob changes the colour of the noise.",
+    "Noise can follow the keyboard or stay the same on every key, with the keytrack switch. With tracking off, every note gets the same noise."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Switch on SUB.",
+    "Set the SUB's octave to -1 and play low notes.",
+    "Try each SUB shape and listen to how the low end changes.",
+    "Switch on NOISE and turn its level up until you hear the hiss.",
+    "Turn the noise pitch knob down and up while holding a note.",
+    "Click the noise name to open its menu and pick another noise.",
+    "Balance SUB and NOISE against oscillator A with their level knobs."
+   ],
+   "tips": [
+    "Check the sub on headphones or good speakers. Small laptop speakers can't play it.",
+    "If the bass sounds muddy, try SUB on Sine and turn oscillator A's unison down on low notes.",
+    "A little noise on a pluck's attack makes it sound more real.",
+    "SUB and NOISE have their own levels in the MIX page too."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, switch on SUB, set it an octave down, and play some low notes.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Sub Enable",
+      "is": "On",
+      "say": "SUB is on"
+     },
+     {
+      "type": "param",
+      "name": "Sub Octave",
+      "between": [
+       0.36,
+       0.39
+      ],
+      "say": "SUB octave is -1"
+     },
+     {
+      "type": "notes",
+      "count": 3,
+      "say": "you played at least 3 notes into Serum 2"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "SUB adds deep low notes under your sound.",
+    "NOISE adds hiss, breath or crunch.",
+    "Use a little of each to make sounds feel full and real."
+   ],
+   "exercises": [
+    {
+     "id": "subnoise-1",
+     "level": "easy",
+     "title": "Switch on the sub",
+     "task": "On a fresh Serum 2, switch on SUB. Play low notes.",
+     "listen": "The sound gets heavier at the bottom.",
+     "hint": "SUB has its own panel on the OSC page.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played at least 3 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-2",
+     "level": "easy",
+     "title": "One octave down",
+     "task": "Set the SUB's octave to -1.",
+     "listen": "Now the sub sits under the main sound like a floor.",
+     "hint": "The octave setting is on the SUB panel.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "param",
+       "name": "Sub Octave",
+       "between": [
+        0.36,
+        0.39
+       ],
+       "say": "SUB octave is -1"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-3",
+     "level": "easy",
+     "title": "Triangle sub",
+     "task": "Change the SUB shape to Triangle. Play a low note.",
+     "listen": "Triangle is still soft, but a little brighter than Sine.",
+     "hint": "The shape menu is on the SUB panel.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Shape",
+       "is": "Triangle",
+       "say": "SUB shape is Triangle"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-4",
+     "level": "medium",
+     "title": "Buzzy sub",
+     "task": "Change the SUB shape to Saw. Turn the SUB level up near the top. Play a low note.",
+     "listen": "Saw adds buzz and grit to the low end. Fun, but it fights a busy mix.",
+     "hint": "SUB has its own level knob.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Shape",
+       "is": "Saw",
+       "say": "SUB shape is Saw"
+      },
+      {
+       "type": "param",
+       "name": "Sub Level",
+       "above": 0.85,
+       "say": "SUB level is near the top"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-5",
+     "level": "easy",
+     "title": "Add some hiss",
+     "task": "Switch on NOISE and turn its level past 40%. Hold a note.",
+     "listen": "Hiss on top of the tone. Pads get breath, leads get edge.",
+     "hint": "NOISE has its own panel and level.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Noise Enable",
+       "is": "On",
+       "say": "NOISE is on"
+      },
+      {
+       "type": "param",
+       "name": "Noise Level",
+       "above": 0.4,
+       "say": "NOISE level is past 40%"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-6",
+     "level": "medium",
+     "title": "Colour the noise",
+     "task": "Hold a note. Sweep the noise pitch knob from low to high.",
+     "listen": "Low pitch makes dark rumble, high pitch makes bright fizz.",
+     "hint": "The pitch knob is on the NOISE panel.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "Noise Pitch",
+       "from_below": 0.15,
+       "to_above": 0.85,
+       "say": "noise pitch swept from low to high"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-7",
+     "level": "medium",
+     "title": "Noise follows keys",
+     "task": "Switch on the NOISE keytrack switch. Play a low note, then a high note.",
+     "listen": "With tracking on, the noise follows the keyboard like an oscillator.",
+     "hint": "The keytrack switch is on the NOISE panel.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Noise Pitch Track",
+       "is": "On",
+       "say": "noise pitch tracking is on"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "subnoise-8",
+     "level": "hard",
+     "title": "Pick a new noise",
+     "task": "Open the noise menu and choose a different noise sample. Set the noise level to about half and play a chord.",
+     "listen": "Each noise sample has its own character: hiss, vinyl, texture or hits.",
+     "hint": "Click the noise sample name to open the menu.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Noise Level",
+       "between": [
+        0.4,
+        0.6
+       ],
+       "say": "NOISE level is near half"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "You picked a different noise sample."
+    }
+   ],
    "questions": 8
   },
   {
@@ -159,7 +1334,204 @@
    "category": "Sound sources",
    "goal": "Know what Multisample, Sample, Granular and Spectral modes do and try each one on an oscillator.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Each of the main oscillators A, B and C can switch mode. Wavetable is the classic. The other four play recorded audio in different ways.",
+    "Multisample plays an instrument made of many recordings across the keyboard, like a sampled piano. Serum 2 can also load SFZ instruments.",
+    "Sample is a sampler. You set start and end points, loop points and a crossfade so loops sound smooth, choose a loop mode, slice the sample, and even warp it like a wavetable.",
+    "Granular chops a sample into tiny grains, up to 256 at once, and plays them back in new ways. It turns a short sound into long clouds and textures.",
+    "Spectral analyses the sample's frequencies and rebuilds it. That lets you change speed and pitch separately and shift the timbre. The SCAN knob sets how fast, and which way, it moves through the sample."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. On oscillator A, open the mode choice and pick Multisample. Load a factory instrument and play.",
+    "Switch oscillator A to Sample. Load a factory sample and play a few keys.",
+    "Move the sample start point later and hear the attack disappear.",
+    "Set the loop mode to a forward loop and hold a long note.",
+    "Switch to Granular with the same sample. Hold a chord and listen to the texture.",
+    "Switch to Spectral. Turn the SCAN knob and hear the speed change while the pitch stays put.",
+    "Go back to Wavetable when you are done."
+   ],
+   "tips": [
+    "Settings like WT POS only matter in Wavetable mode. Each mode shows its own controls.",
+    "Granular and Spectral share many Sample controls, like start, end and loops.",
+    "Your own recordings work too: drag in a sound to make something nobody else has.",
+    "Granular and Spectral can use more CPU. Freeze or render the track in FL if your computer struggles."
+   ],
+   "challenge": {
+    "task": "Switch oscillator A to Sample mode and load a sample. Move the start point later, then play four notes.",
+    "checks": [
+     {
+      "type": "param",
+      "name": "A Start",
+      "above": 0.15,
+      "say": "the sample start point moved later"
+     },
+     {
+      "type": "notes",
+      "count": 4,
+      "say": "you played at least 4 notes into Serum 2"
+     }
+    ],
+    "self": "Oscillator A is in Sample mode."
+   },
+   "demo": [],
+   "simple": [
+    "Oscillators can play more than wavetables.",
+    "Sample, Multisample, Granular and Spectral modes play recorded audio in different ways.",
+    "Try each one to hear what it can do."
+   ],
+   "exercises": [
+    {
+     "id": "modes-1",
+     "level": "easy",
+     "title": "A real instrument",
+     "task": "On a fresh Serum 2, switch oscillator A to Multisample. Load any factory instrument. Play a chord.",
+     "listen": "Multisample plays real recordings, so it can sound like an acoustic instrument.",
+     "hint": "The mode choice is on the oscillator panel.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "Oscillator A is in Multisample mode."
+    },
+    {
+     "id": "modes-2",
+     "level": "easy",
+     "title": "Start later",
+     "task": "Switch oscillator A to Sample and load a sample. Move the start point past 20%. Play.",
+     "listen": "Skipping the start removes the attack, which can make a hit sound soft or strange.",
+     "hint": "Drag the start marker or turn the start control.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Start",
+       "above": 0.2,
+       "say": "the start point is past 20%"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ],
+     "self": "Oscillator A is in Sample mode."
+    },
+    {
+     "id": "modes-3",
+     "level": "medium",
+     "title": "Loop it",
+     "task": "Still in Sample mode, set the loop mode to Fwd Loop. Hold a long note.",
+     "listen": "Now the sound repeats instead of stopping, so you can hold it as long as you like.",
+     "hint": "Loop mode is a menu in the Sample controls.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "A Loop Mode",
+       "is": "Fwd Loop",
+       "say": "loop mode is Fwd Loop"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "modes-4",
+     "level": "medium",
+     "title": "Smooth the loop",
+     "task": "Keep the loop on. Raise the loop crossfade past 30%. Hold a note.",
+     "listen": "A crossfade blends the loop end into its start, so clicks at the loop point go away.",
+     "hint": "Look for the crossfade control near the loop points.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Loop X-Fade",
+       "above": 0.3,
+       "say": "loop crossfade is past 30%"
+      }
+     ]
+    },
+    {
+     "id": "modes-5",
+     "level": "medium",
+     "title": "Backwards",
+     "task": "In Sample mode, switch the sample to Reverse. Play a note.",
+     "listen": "Reversed sounds swell in instead of hitting. Great for risers.",
+     "hint": "Right-click the SCAN knob and choose Reverse. (Right-clicking the sample itself has a Reverse too, but that one edits the sample and won't pass this check.)",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "A Reverse",
+       "is": "Reverse",
+       "say": "the sample plays in reverse"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "modes-6",
+     "level": "medium",
+     "title": "Grain cloud",
+     "task": "Switch oscillator A to Granular with a sample loaded. Hold a three-note chord for a few seconds.",
+     "listen": "Grains turn the sample into a moving cloud of sound.",
+     "hint": "Try a longer, sustained sample for smoother clouds.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "Oscillator A is in Granular mode."
+    },
+    {
+     "id": "modes-7",
+     "level": "hard",
+     "title": "Slow it down",
+     "task": "Switch oscillator A to Spectral. Turn the SCAN knob down to about a quarter of its default, but still above zero. Hold a note.",
+     "listen": "The sound plays slower but keeps its pitch. That is what spectral mode is for.",
+     "hint": "SCAN starts at 100%. Try about 25%.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Scan Rate",
+       "between": [
+        0.53,
+        0.6
+       ],
+       "say": "scan rate is low but still forward"
+      }
+     ],
+     "self": "Oscillator A is in Spectral mode."
+    },
+    {
+     "id": "modes-8",
+     "level": "easy",
+     "title": "Back home",
+     "task": "Switch oscillator A back to Wavetable mode. Sweep WT POS while holding a note.",
+     "listen": "Wavetable is home base. Knowing when to leave it is the skill.",
+     "hint": "WT POS only shows in Wavetable mode.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "A WT Pos",
+       "from_below": 0.2,
+       "to_above": 0.8,
+       "say": "WT POS swept across the table"
+      }
+     ],
+     "self": "Oscillator A is in Wavetable mode again."
+    }
+   ],
    "questions": 8
   },
   {
@@ -173,7 +1545,7 @@
     "A filter takes away part of the sound. A low-pass filter keeps the lows and removes the highs above the cutoff, so turning cutoff down makes it darker. Resonance boosts the tone right at the cutoff for a squelchy, whistling edge.",
     "Starting bright and carving with a filter is called subtractive synthesis. Most classic synth sounds are made this way.",
     "Serum 2 has two filters. You can use one or both, in series (one after the other) or in parallel (side by side). In the default patch both filters start switched off, and the type is MG Low 12.",
-    "There are many filter types: plain Low, High, Band, Peak and Notch filters in 6, 12, 18 or 24 dB slopes, combs, flangers, phasers, formants, and new virtual analog types such as MG Ladder, Acid Ladder, EMS Ladder, PZ SVF and K35. The number after a type is its slope: 24 cuts more steeply than 12.",
+    "There are many filter types: plain Low and High filters in 6, 12, 18 or 24 dB slopes, Band, Peak and Notch in 12 or 24, combs, flangers, phasers, formants, and new virtual analog types such as MG Ladder, Acid Ladder, EMS Ladder and K35, plus drawable filters such as PZ SVF. The number after a type is its slope: 24 cuts more steeply than 12.",
     "DRIVE pushes the sound into the filter for grit. Serum 2 adds a clean mode for the drive. MIX blends the filtered and dry sound. You can also drag the dot in the filter's graph to move cutoff and resonance together."
    ],
    "steps": [
@@ -183,7 +1555,7 @@
     "Open the filter type menu and try High 12, then Band 12.",
     "Turn DRIVE up on a low-pass type.",
     "Turn MIX to the middle and hear the dry sound come back.",
-    "Switch on Filter 2 and pick a different type. Try series and parallel routing.",
+    "Switch on Filter 2 and pick a different type. On MIX, set FILTER 1's channel to Filter 2 for series, or use an oscillator's balance knob to split it between both filters for parallel.",
     "Drag the dot in the filter graph to move cutoff and resonance at once."
    ],
    "tips": [
@@ -413,7 +1785,7 @@
      "title": "Two filters",
      "task": "Switch on Filter 2 and set its type to Band 12. Try series and parallel routing and keep the one you like. Play a chord.",
      "listen": "Two filters give shapes one filter can't, like a band-pass after a low-pass.",
-     "hint": "Routing is set where the two filters meet.",
+     "hint": "Filter 2 does nothing until a sound goes into it. Series: on MIX, send FILTER 1 into Filter 2. Parallel: on oscillator A's MIX channel, turn the top knob to share A between Filter 1 and Filter 2.",
      "checks": [
       {
        "type": "param_text",
@@ -439,9 +1811,9 @@
      "id": "filters-9",
      "level": "medium",
      "title": "Talking filter",
-     "task": "Set Filter 1's type to Formant-I. Hold a note and sweep the filter's extra control (Var) from low to high.",
-     "listen": "Formant filters imitate vowel sounds, so the synth starts to talk.",
-     "hint": "The extra control changes meaning with each filter type.",
+     "task": "Set Filter 1's type to Formant-I. Hold a note and sweep its FORMNT knob from low to high, then sweep CUTOFF too.",
+     "listen": "Formant filters imitate vowel sounds. CUTOFF morphs between vowels and FORMNT shifts them, so the synth starts to talk.",
+     "hint": "The third knob changes name and job with each filter type. On Formant-I it is FORMNT.",
      "checks": [
       {
        "type": "param_text",
@@ -467,7 +1839,253 @@
    "category": "Shaping",
    "goal": "Shape volume over time with Env 1 and use Env 2 to 4 to move other knobs.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "An envelope is a shape that plays once each time you press a key. ATTACK is the fade in, HOLD keeps it at the top, DECAY falls to the SUSTAIN level while you hold the key, and RELEASE is the fade out after you let go.",
+    "Env 1 is wired to the volume of every note. A slow attack makes a pad swell in. A short decay with low sustain makes a pluck. A long release lets notes ring on after you let go.",
+    "Env 2, 3 and 4 do nothing until you connect them to a knob. Drag one onto the filter cutoff and every note opens and closes the filter. That is how most plucks and basses get their snap.",
+    "Attack, decay and release each have a curve you drag with the mouse, so the fades can be fast at first or slow at first. Serum 2 envelopes can also follow the song tempo in BPM, and an invert legato option makes an envelope restart on every note even when legato is on."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Hold a chord and raise Env 1's ATTACK until it swells in.",
+    "Raise RELEASE and let go of the keys. Hear the tail.",
+    "Set the attack short, DECAY short and SUSTAIN low. Play quick notes: a pluck.",
+    "Raise HOLD a little and hear the top of the note last longer.",
+    "Switch on Filter 1 and turn the cutoff low.",
+    "Drag Env 2 onto the cutoff knob, then set the amount on the MATRIX page.",
+    "Shorten Env 2's DECAY and play. The filter snaps open and closes on each note.",
+    "Change an envelope curve and hear how the fade changes."
+   ],
+   "tips": [
+    "Envelope times can go up to 32 seconds. Short times are at the low end of each knob.",
+    "Pads: slow attack, high sustain, long release. Plucks: fast attack, short decay, low sustain.",
+    "If a sound clicks at the start, raise the attack a tiny bit."
+   ],
+   "challenge": {
+    "task": "Make a pad shape on Env 1: slow attack and long release. Hold a chord and let go.",
+    "checks": [
+     {
+      "type": "param",
+      "name": "Env 1 Attack",
+      "above": 0.43,
+      "say": "attack is slow (about half a second or more)"
+     },
+     {
+      "type": "param",
+      "name": "Env 1 Release",
+      "above": 0.45,
+      "say": "release is long"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "An envelope shapes a note from start to end.",
+    "Env 1 shapes the volume.",
+    "Env 2 to 4 can move any knob you connect them to."
+   ],
+   "exercises": [
+    {
+     "id": "env-1",
+     "level": "easy",
+     "title": "Swell in",
+     "task": "On a fresh Serum 2, raise Env 1's ATTACK to about half a second or more. Hold a chord.",
+     "listen": "The chord fades in slowly, like strings or a pad.",
+     "hint": "Env 1 is in the envelope area below the oscillators.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 1 Attack",
+       "above": 0.43,
+       "say": "attack is about half a second or more"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "env-2",
+     "level": "easy",
+     "title": "Let it ring",
+     "task": "Raise Env 1's RELEASE past one second. Play a note and let go.",
+     "listen": "The note keeps sounding after you let go, then fades.",
+     "hint": "RELEASE is the last of the A H D S R knobs.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 1 Release",
+       "above": 0.5,
+       "say": "release is past one second"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "env-3",
+     "level": "easy",
+     "title": "A pluck",
+     "task": "Set Env 1's ATTACK short, DECAY to about a third of a second or less, and SUSTAIN near the bottom. Play quick notes.",
+     "listen": "The note jumps in and dies away: a pluck.",
+     "hint": "Sustain is a level. Turn it right down.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 1 Attack",
+       "below": 0.2,
+       "say": "attack is short"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Decay",
+       "below": 0.4,
+       "say": "decay is short"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Sustain",
+       "below": 0.2,
+       "say": "sustain is low"
+      },
+      {
+       "type": "notes",
+       "count": 6,
+       "say": "you played at least 6 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "env-4",
+     "level": "medium",
+     "title": "Hold the top",
+     "task": "Raise Env 1's HOLD to a short time, about a tenth of a second or more. Keep the pluck settings. Play notes.",
+     "listen": "HOLD keeps the note at full level before it decays, so the pluck gets a longer body.",
+     "hint": "HOLD sits between ATTACK and DECAY.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 1 Hold",
+       "above": 0.33,
+       "say": "hold is raised"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "env-5",
+     "level": "medium",
+     "title": "Filter envelope",
+     "task": "Switch on Filter 1 and turn the cutoff low. Drag Env 2 onto the cutoff knob. On the MATRIX page, set that row's amount to about +50. Play notes.",
+     "listen": "Every note opens the filter, then it closes as Env 2 decays.",
+     "hint": "Start from a fresh Serum 2 so the new routing is the first MATRIX row.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.45,
+       "say": "cutoff is low"
+      },
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.6,
+       "say": "the first matrix row has a positive amount"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "Env 2 is the source on that row and the cutoff is the destination."
+    },
+    {
+     "id": "env-6",
+     "level": "medium",
+     "title": "Snappy filter",
+     "task": "Keep the filter envelope. Shorten Env 2's DECAY to under a third of a second and pull Env 2's SUSTAIN down. Play notes.",
+     "listen": "A short filter decay gives a quick snap at the start of each note, the sound of many basses.",
+     "hint": "Env 2 has its own A H D S R knobs.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 2 Decay",
+       "below": 0.4,
+       "say": "Env 2 decay is short"
+      },
+      {
+       "type": "param",
+       "name": "Env 2 Sustain",
+       "below": 0.3,
+       "say": "Env 2 sustain is low"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "env-7",
+     "level": "medium",
+     "title": "Curve it",
+     "task": "Change Env 1's attack curve. Set a slow attack and hear the shape of the fade.",
+     "listen": "Curves change how a fade feels: a quick start then slow, or slow then quick.",
+     "hint": "There is no curve knob: drag the attack line in the envelope picture up or down with the mouse.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Env 1 Atk Curve",
+       "say": "the attack curve changed"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Attack",
+       "above": 0.4,
+       "say": "attack is slow enough to hear the curve"
+      }
+     ]
+    },
+    {
+     "id": "env-8",
+     "level": "hard",
+     "title": "Tempo envelope",
+     "task": "Switch Env 2 to BPM mode and set its decay to a note length. Use it on the cutoff as before and play along with FL's metronome.",
+     "listen": "In BPM mode the envelope follows FL's tempo, so its timing fits the song.",
+     "hint": "Look for BPM on the envelope.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "Env 2 is in BPM mode."
+    }
+   ],
    "questions": 8
   },
   {
@@ -476,7 +2094,232 @@
    "category": "Shaping",
    "goal": "Use LFOs to add movement: rate, tempo sync, rise, delay, smooth, phase, drawing and chaos modes.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "An LFO (low frequency oscillator) is a slow wave that moves a knob up and down for you. It does not make sound itself. Connect it to cutoff for a wobble, to pitch for vibrato, or to WT POS for a moving tone.",
+    "Serum 2 has up to 10 LFOs. LFO 7 to 10 appear once you have used LFO 6. You can draw any shape, pick from presets, and set an independent grid for drawing.",
+    "With BPM on, the rate is a note length like 1/4 or 1/8, so the movement locks to FL Studio's tempo. With BPM off (HZ mode), right-click RATE and choose 10x and rates go up to 1000 Hz, fast enough to work like an audio effect.",
+    "RISE fades the LFO in over time. DELAY waits before it starts. SMOOTH rounds off sharp corners. PHASE sets where in the shape it starts. In BPM mode, right-click RATE for Swing.",
+    "Serum 2 adds chaos modes, Lorenz and Rossler. They make movement that never quite repeats, which feels organic."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Switch on Filter 1 and set the cutoff near the middle.",
+    "Drag LFO 1 onto the cutoff and set the amount on the MATRIX page.",
+    "Hold a note. Change LFO 1's rate to 1/8, then 1/16.",
+    "Draw a new shape in LFO 1, or load an LFO preset.",
+    "Set RISE so the wobble fades in over a bar.",
+    "Set DELAY so it waits before starting.",
+    "Raise SMOOTH and hear the sharp edges round off.",
+    "Try a chaos mode and listen to the movement wander."
+   ],
+   "tips": [
+    "LFO to pitch at a small amount gives vibrato. Add some RISE so it comes in like a singer's.",
+    "For dubstep wobbles, use BPM rates and change them in the song with automation.",
+    "Use one LFO on several knobs at once for linked movement."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, switch on Filter 1, drag LFO 1 onto its cutoff, give it a positive amount in MATRIX, and set LFO 1's rate to 1/8. Hold a note.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Filter 1 On",
+      "is": "On",
+      "say": "Filter 1 is on"
+     },
+     {
+      "type": "param",
+      "name": "Mod 1 Amount",
+      "above": 0.6,
+      "say": "the first matrix row has a positive amount"
+     },
+     {
+      "type": "param_text",
+      "name": "LFO 1 Rate",
+      "is": "1/8",
+      "say": "LFO 1 rate is 1/8"
+     },
+     {
+      "type": "notes",
+      "count": 1,
+      "say": "you played at least 1 notes into Serum 2"
+     }
+    ],
+    "self": "You hear the filter wobble in time."
+   },
+   "demo": [],
+   "simple": [
+    "An LFO moves a knob for you, over and over.",
+    "Hook it to the filter for a wobble or to pitch for vibrato.",
+    "Rate sets how fast, and BPM keeps it in time."
+   ],
+   "exercises": [
+    {
+     "id": "lfo-1",
+     "level": "easy",
+     "title": "First wobble",
+     "task": "On a fresh Serum 2, switch on Filter 1 and put the cutoff near the middle. Drag LFO 1 onto the cutoff. On MATRIX set the amount to about +50. Hold a note.",
+     "listen": "The filter opens and closes over and over. That is an LFO at work.",
+     "hint": "Start fresh so the routing is on the first MATRIX row.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.6,
+       "say": "the first matrix row has a positive amount"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ],
+     "self": "LFO 1 is the source and cutoff is the destination."
+    },
+    {
+     "id": "lfo-2",
+     "level": "easy",
+     "title": "Eighth notes",
+     "task": "Set LFO 1's rate to 1/8. Hold a note while FL plays its metronome.",
+     "listen": "The wobble now moves twice per beat, locked to FL's tempo.",
+     "hint": "Make sure BPM is on for LFO 1.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 Rate",
+       "is": "1/8",
+       "say": "LFO 1 rate is 1/8"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "lfo-3",
+     "level": "easy",
+     "title": "Faster",
+     "task": "Set LFO 1's rate to 1/16. Hold a note.",
+     "listen": "Twice as fast. Changing the rate during a song is a classic move.",
+     "hint": "Rates are note lengths when BPM is on.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 Rate",
+       "is": "1/16",
+       "say": "LFO 1 rate is 1/16"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "lfo-4",
+     "level": "medium",
+     "title": "Fade it in",
+     "task": "Set LFO 1's RISE to a bar or longer. Hold a long note.",
+     "listen": "The wobble starts small and grows, so the note has time to breathe first.",
+     "hint": "RISE is one of the LFO's knobs.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "LFO 1 Rise",
+       "above": 0.6,
+       "say": "RISE is a bar or longer"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "lfo-5",
+     "level": "medium",
+     "title": "Wait for it",
+     "task": "Set LFO 1's DELAY to 1/4 or longer. Play notes.",
+     "listen": "Each note starts still, then the movement kicks in.",
+     "hint": "DELAY is next to RISE.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "LFO 1 Delay",
+       "above": 0.48,
+       "say": "DELAY is a quarter note or longer"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "lfo-6",
+     "level": "medium",
+     "title": "Round the corners",
+     "task": "Draw or load a sharp shape like a square in LFO 1. Raise SMOOTH well above zero. Hold a note.",
+     "listen": "Sharp jumps become soft slides.",
+     "hint": "SMOOTH rounds off the shape.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "LFO 1 Smooth",
+       "above": 0.1,
+       "say": "SMOOTH is raised"
+      }
+     ]
+    },
+    {
+     "id": "lfo-7",
+     "level": "medium",
+     "title": "Moving wavetable",
+     "task": "Drag LFO 2 onto WT POS on oscillator A. Set the amount on MATRIX (this will be the second row if lfo-1's routing is still there). Set LFO 2's rate to 1/2. Hold a note.",
+     "listen": "The tone changes shape over time on its own.",
+     "hint": "Slow rates work best on WT POS.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 2 Rate",
+       "is": "1/2",
+       "say": "LFO 2 rate is 1/2"
+      },
+      {
+       "type": "changed",
+       "name": "Mod 2 Amount",
+       "say": "the second matrix row has an amount"
+      }
+     ],
+     "self": "LFO 2 moves WT POS on oscillator A."
+    },
+    {
+     "id": "lfo-8",
+     "level": "hard",
+     "title": "Chaos",
+     "task": "Set LFO 1 to a chaos mode (Lorenz or Rossler). Hold a note for ten seconds.",
+     "listen": "Chaos movement never quite repeats, so it feels alive.",
+     "hint": "Chaos: Lorenz and Chaos: Rossler are in the LFO's TYPE menu, next to Normal and Path.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ],
+     "self": "LFO 1 is in a chaos mode and the movement wanders."
+    }
+   ],
    "questions": 8
   },
   {
@@ -485,7 +2328,229 @@
    "category": "Shaping",
    "goal": "Connect any source to any knob, read and edit it on the MATRIX page, and build macros that do many things.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Modulation means one thing moves another. Sources are envelopes, LFOs, macros, velocity (VELO), the note you play (NOTE), the wheels, and in Serum 2 even an oscillator or a filter. Destinations are almost any knob.",
+    "The quick way is drag and drop: drag a source onto a knob. Every connection is also a row on the MATRIX page, with source, amount, curve, destination and output.",
+    "The amount can be positive or negative. Negative turns the knob down when the source goes up. The curve bends how the source moves the knob. An aux source can scale a row, for example the mod wheel deciding how much LFO you get.",
+    "In MATRIX you can bypass a row to compare, remove rows you don't need, drag rows to reorder them, and open a bigger view.",
+    "Serum 2 has eight macros, and each macro can also be a destination. Connect one macro to many knobs and you have one big knob for a whole change in sound."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Drag VELO onto oscillator A's level. Set the amount in MATRIX.",
+    "Play soft and hard. Soft notes are quieter.",
+    "Open MATRIX and find the row. Change its amount to negative and hear it flip.",
+    "Bypass the row, then turn it back on.",
+    "Drag MACRO 1 onto the filter cutoff and onto WT POS.",
+    "Turn MACRO 1 and hear both move together.",
+    "Edit a row's curve and hear the response change.",
+    "Remove a row you don't need."
+   ],
+   "tips": [
+    "Write down what each macro does in the preset's description, so you remember.",
+    "Velocity needs a keyboard that plays soft and loud. On the typing keyboard, set velocities in FL's piano roll instead.",
+    "If something moves and you don't know why, look at MATRIX. Every connection is listed there."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, drag MACRO 1 onto two knobs and give both rows an amount in MATRIX. Then hold a note and turn MACRO 1 from bottom to top.",
+    "checks": [
+     {
+      "type": "changed",
+      "name": "Mod 1 Amount",
+      "say": "the first matrix row has an amount"
+     },
+     {
+      "type": "changed",
+      "name": "Mod 2 Amount",
+      "say": "the second matrix row has an amount"
+     },
+     {
+      "type": "swept",
+      "name": "Macro 1",
+      "from_below": 0.1,
+      "to_above": 0.9,
+      "say": "Macro 1 moved from bottom to top"
+     }
+    ],
+    "self": "Both knobs move when you turn MACRO 1."
+   },
+   "demo": [],
+   "simple": [
+    "Modulation means one thing moves another.",
+    "Drag a source onto a knob, then check MATRIX to see and change it.",
+    "A macro can move many knobs at once."
+   ],
+   "exercises": [
+    {
+     "id": "matrix-1",
+     "level": "easy",
+     "title": "Play soft, play loud",
+     "task": "On a fresh Serum 2, drag VELO onto oscillator A's level. On MATRIX set the amount to about +50. Play soft and hard notes.",
+     "listen": "Hard notes are louder than soft ones, like a real instrument.",
+     "hint": "You need a velocity keyboard, or notes with different velocities in FL's piano roll.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.6,
+       "say": "the first matrix row has a positive amount"
+      },
+      {
+       "type": "notes",
+       "count": 6,
+       "say": "you played at least 6 notes into Serum 2"
+      }
+     ],
+     "self": "VELO is the source and A's level is the destination."
+    },
+    {
+     "id": "matrix-2",
+     "level": "easy",
+     "title": "Flip it",
+     "task": "On the same row, change the amount to about -50. Play soft and hard notes.",
+     "listen": "Now hard notes are quieter. Negative amounts flip the direction.",
+     "hint": "Drag the amount below zero.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "below": 0.4,
+       "say": "the first matrix row has a negative amount"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "matrix-3",
+     "level": "easy",
+     "title": "Bypass and back",
+     "task": "Bypass the row, play, then turn it back on.",
+     "listen": "Bypass is the quickest way to hear what a modulation adds.",
+     "hint": "Each row has a bypass switch.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ],
+     "self": "You bypassed the row and turned it back on."
+    },
+    {
+     "id": "matrix-4",
+     "level": "medium",
+     "title": "One knob, two jobs",
+     "task": "Start fresh. Switch on Filter 1. Drag MACRO 1 onto the cutoff and onto oscillator A's WT POS. Give both rows a positive amount. Turn MACRO 1 up while holding a note.",
+     "listen": "Brighter filter and new wave shape together, from one knob.",
+     "hint": "Each drag makes a new MATRIX row.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.55,
+       "say": "row 1 has a positive amount"
+      },
+      {
+       "type": "param",
+       "name": "Mod 2 Amount",
+       "above": 0.55,
+       "say": "row 2 has a positive amount"
+      },
+      {
+       "type": "swept",
+       "name": "Macro 1",
+       "from_below": 0.1,
+       "to_above": 0.9,
+       "say": "Macro 1 moved from bottom to top"
+      }
+     ]
+    },
+    {
+     "id": "matrix-5",
+     "level": "medium",
+     "title": "Bend the curve",
+     "task": "On one of the rows, edit the curve. Turn MACRO 1 slowly and hear the response change.",
+     "listen": "A curve can make a knob move slowly at first and fast at the end.",
+     "hint": "The curve is in the row on the MATRIX page.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Macro 1",
+       "say": "Macro 1 moved"
+      }
+     ],
+     "self": "You changed a row's curve."
+    },
+    {
+     "id": "matrix-6",
+     "level": "medium",
+     "title": "Brighter by note",
+     "task": "Start fresh. Drag NOTE onto Filter 1's cutoff with Filter 1 on. Give it a positive amount. Play low, then high notes.",
+     "listen": "Higher notes open the filter more, so the tone stays even across the keyboard.",
+     "hint": "NOTE is a source next to VELO.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.55,
+       "say": "row 1 has a positive amount"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "NOTE is the source on row 1."
+    },
+    {
+     "id": "matrix-7",
+     "level": "hard",
+     "title": "Wheel controls the wobble",
+     "task": "Start fresh. Set up LFO 1 on the cutoff (row 1). Set the row's aux source to the mod wheel. Play a note and push the mod wheel up.",
+     "listen": "With the wheel down there is no wobble. Push it up and the wobble grows.",
+     "hint": "The aux source column is on the MATRIX row.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "changed",
+       "name": "Mod 1 Amount",
+       "say": "row 1 has an amount"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ],
+     "self": "The wobble grows as you raise the mod wheel."
+    },
+    {
+     "id": "matrix-8",
+     "level": "easy",
+     "title": "Tidy up",
+     "task": "Remove a row you no longer need from MATRIX.",
+     "listen": "Clean matrices make presets easier to understand later.",
+     "hint": "Each row can be removed from MATRIX.",
+     "checks": [],
+     "self": "You removed a row."
+    }
+   ],
    "questions": 8
   },
   {
@@ -494,7 +2559,257 @@
    "category": "Mix and FX",
    "goal": "Use the MIX page to balance oscillators and filters, pan them, route them, and send them to the FX buses.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "The MIX page is new in Serum 2. It shows a channel for each sound source you have switched on (A, B, C, NOISE, SUB), each filter, the two FX buses BUS 1 and BUS 2, and the MAIN and DIRECT outputs.",
+    "On each oscillator channel you set level, pan and routing. Routing is a menu that decides where the sound goes next: Filter, Main, Direct or None. With Filter chosen, a balance knob shares the sound between Filter 1 and Filter 2. Separate BUS knobs send some of it to the FX buses.",
+    "Sends put some of a channel into BUS 1 or BUS 2. Each bus has its own effects rack on the FX page. That means you can add reverb to one oscillator only, while the others stay dry.",
+    "The bus channels and the outputs have their own levels. You can also bypass effects and move filter cutoff and resonance right from the mixer."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Switch on oscillators B and C.",
+    "Open MIX. Turn each oscillator's level until they balance.",
+    "Pan B left and C right. Play a chord and hear the width.",
+    "Send oscillator A to BUS 1 with its send control.",
+    "On the FX page, add a reverb to BUS 1. Play: only A gets reverb.",
+    "Turn BUS 1's level up and down.",
+    "New presets send only oscillator A into Filter 1; B, C, SUB and NOISE go straight to MAIN. Change A's routing to Main and back, and hear the difference with a low cutoff."
+   ],
+   "tips": [
+    "Keep the low end centred. Pan bright parts, not the bass.",
+    "A bus is a smart way to share one reverb between several sources.",
+    "If a sound gets too loud inside Serum, turn down levels in MIX before turning up FL's Mixer."
+   ],
+   "challenge": {
+    "task": "Switch on oscillator B. Pan A left and B right on the MIX page. Play a chord.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "B Enable",
+      "is": "On",
+      "say": "oscillator B is on"
+     },
+     {
+      "type": "param",
+      "name": "A Pan",
+      "below": 0.35,
+      "say": "A is panned left"
+     },
+     {
+      "type": "param",
+      "name": "B Pan",
+      "above": 0.65,
+      "say": "B is panned right"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "The MIX page is where you balance your sounds.",
+    "Set level, pan and where each sound goes.",
+    "Send sounds to BUS 1 or BUS 2 to give them their own effects."
+   ],
+   "exercises": [
+    {
+     "id": "mixer-1",
+     "level": "easy",
+     "title": "Wide stereo",
+     "task": "On a fresh Serum 2, switch on oscillator B. On MIX, pan A left and B right. Play a chord.",
+     "listen": "The sound spreads across your speakers.",
+     "hint": "Pan knobs are on each channel in MIX.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "param",
+       "name": "A Pan",
+       "below": 0.35,
+       "say": "A is panned left"
+      },
+      {
+       "type": "param",
+       "name": "B Pan",
+       "above": 0.65,
+       "say": "B is panned right"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "mixer-2",
+     "level": "easy",
+     "title": "Balance",
+     "task": "Turn oscillator B's level down below half so A leads. Play a note.",
+     "listen": "Balancing levels is most of mixing.",
+     "hint": "Level is on each oscillator channel.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "B Level",
+       "below": 0.5,
+       "say": "B's level is below half"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "mixer-3",
+     "level": "easy",
+     "title": "Send to BUS 1",
+     "task": "Send oscillator A to BUS 1 by raising its BUS 1 send past 30%. Play a note.",
+     "listen": "Now part of A also flows into BUS 1.",
+     "hint": "The send controls are on A's channel.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A>BUS1",
+       "above": 0.3,
+       "say": "A's send to BUS 1 is past 30%"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "mixer-4",
+     "level": "medium",
+     "title": "Reverb on one oscillator",
+     "task": "Keep A sent to BUS 1. On the FX page, add a reverb to the BUS 1 rack. Play a chord with A and B on.",
+     "listen": "Only A gets reverb, so B stays dry and clear.",
+     "hint": "Pick BUS 1 at the top of the FX page.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A>BUS1",
+       "above": 0.3,
+       "say": "A is sent to BUS 1"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "The reverb is on BUS 1, not MAIN."
+    },
+    {
+     "id": "mixer-5",
+     "level": "medium",
+     "title": "Bus level",
+     "task": "Turn BUS 1's level down below a quarter, then back up past half, while playing.",
+     "listen": "The bus level sets how much of the effect you hear.",
+     "hint": "BUS 1 has its own channel in MIX.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "Bus 1 Vol",
+       "from_below": 0.25,
+       "to_above": 0.5,
+       "say": "BUS 1 level moved from low to past half"
+      }
+     ]
+    },
+    {
+     "id": "mixer-6",
+     "level": "medium",
+     "title": "Sub to BUS 2",
+     "task": "Switch on the SUB. Send it to BUS 2 past 30%.",
+     "listen": "Any source can feed a bus, so you can treat the sub on its own.",
+     "hint": "The SUB has a channel in MIX too.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "param",
+       "name": "Sub Osc>BUS2",
+       "above": 0.3,
+       "say": "SUB's send to BUS 2 is past 30%"
+      }
+     ]
+    },
+    {
+     "id": "mixer-7",
+     "level": "hard",
+     "title": "Split between filters",
+     "task": "Switch on both filters, a low-pass on Filter 1 and a high-pass on Filter 2. Move oscillator A's filter balance all the way to Filter 2.",
+     "listen": "The balance control decides how much of A goes into each filter.",
+     "hint": "The balance control is on A's channel in MIX.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 2 On",
+       "is": "On",
+       "say": "Filter 2 is on"
+      },
+      {
+       "type": "param",
+       "name": "A>Filter Balance",
+       "above": 0.9,
+       "say": "A's filter balance is turned to the other end"
+      }
+     ],
+     "self": "You hear A through the high-pass only."
+    },
+    {
+     "id": "mixer-8",
+     "level": "medium",
+     "title": "Skip the filter",
+     "task": "Switch on Filter 1 with a low cutoff. Switch on oscillator B. On MIX, leave A going to Filter and B going to Main (the default). Play with A and B on.",
+     "listen": "A sounds dark through the filter. B stays bright because new presets send it straight to MAIN.",
+     "hint": "Routing is a menu on each MIX channel. Set B to Filter for a moment to hear it go dark too, then back to Main.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.45,
+       "say": "cutoff is low"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ],
+     "self": "B skips the filter and A goes through it."
+    }
+   ],
    "questions": 8
   },
   {
@@ -503,7 +2818,207 @@
    "category": "Mix and FX",
    "goal": "Build effect chains on MAIN, BUS 1 and BUS 2, reorder and bypass modules, and know what each effect does.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "The FX page holds effect racks. MAIN processes the whole sound. BUS 1 and BUS 2 have their own racks for whatever you send to them from the MIX page.",
+    "Serum 2 has 13 effects: Bode (a frequency shifter), Chorus, Compressor, Convolve (convolution, using recorded spaces or sounds), Delay, Distortion, Equalizer, Filter, Flanger, Hyper/Dimension, Phaser, Reverb and Utility.",
+    "There are also three splitters. Splitter L/H splits lows from highs, L/M/H splits lows, mids and highs, and M/S splits the middle from the sides. Each part gets its own effects, so you can distort the mids and leave the bass clean.",
+    "Order matters: distortion before reverb sounds very different from reverb before distortion. Drag modules to reorder them, bypass one to compare, and add more than one of the same effect if you like. Racks and single modules have presets, and there is a bigger expanded view.",
+    "A few things new in Serum 2: the Delay has an HQ mode, now the default. Distortion adds an Overdrive mode and a DC bias control. Reverb adds three types: Vintage, Nitrous and Basin."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2 and open the FX page with MAIN selected.",
+    "Add a Reverb. Play a chord and turn its mix up and down.",
+    "Add a Distortion. Drag it above the Reverb, then below it, and compare.",
+    "Bypass the Distortion and switch it back on.",
+    "Add a Splitter L/H and put a Distortion on the highs only.",
+    "Select BUS 1 and add a Delay there.",
+    "On MIX, send oscillator A to BUS 1 and hear the delay on A only.",
+    "Load an FX rack preset and look at how it is built."
+   ],
+   "tips": [
+    "Effects can make a sound much louder. Turn Serum's main volume down after adding distortion.",
+    "A Compressor near the end of the chain evens out levels.",
+    "Use Splitter L/H when distortion makes the bass muddy: distort only the highs.",
+    "Keep reverb on a bus if you only want it on part of the sound."
+   ],
+   "challenge": {
+    "task": "Add a Reverb and a Distortion on MAIN. Turn Serum's main volume down a little to make up for the louder sound. Play a chord.",
+    "checks": [
+     {
+      "type": "param",
+      "name": "Main Vol",
+      "below": 0.48,
+      "say": "main volume is a little lower than default"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": "MAIN has a Reverb and a Distortion."
+   },
+   "demo": [],
+   "simple": [
+    "Effects change the sound after it is made.",
+    "MAIN treats everything, BUS 1 and BUS 2 treat only what you send.",
+    "The order of effects changes the result."
+   ],
+   "exercises": [
+    {
+     "id": "fx-1",
+     "level": "easy",
+     "title": "Add space",
+     "task": "On a fresh Serum 2, open FX with MAIN selected. Add a Reverb. Play a chord and let go.",
+     "listen": "Reverb puts the sound in a room, so notes ring on after you let go.",
+     "hint": "Add a module from the FX rack.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "MAIN has a Reverb."
+    },
+    {
+     "id": "fx-2",
+     "level": "easy",
+     "title": "Crunch",
+     "task": "Add a Distortion to MAIN. Turn Serum's main volume down below 45% to keep the level safe. Play a note.",
+     "listen": "Distortion adds harmonics and grit, and it makes things louder.",
+     "hint": "The main volume knob is in the top bar.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Main Vol",
+       "below": 0.45,
+       "say": "main volume is below 45%"
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ],
+     "self": "MAIN has a Distortion."
+    },
+    {
+     "id": "fx-3",
+     "level": "medium",
+     "title": "Order matters",
+     "task": "Put the Distortion before the Reverb, play, then drag it after the Reverb and play again. Keep the order you like.",
+     "listen": "Distortion then reverb is a clean room around a dirty sound. Reverb then distortion is a dirty, washy wall.",
+     "hint": "Drag a module by its header.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "You heard both orders."
+    },
+    {
+     "id": "fx-4",
+     "level": "easy",
+     "title": "Bypass",
+     "task": "Bypass the Distortion, play, then switch it back on.",
+     "listen": "Bypass is the honest way to judge an effect.",
+     "hint": "Each module has a bypass switch.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ],
+     "self": "You bypassed and restored the Distortion."
+    },
+    {
+     "id": "fx-5",
+     "level": "medium",
+     "title": "Clean lows, dirty highs",
+     "task": "Add a Splitter L/H to MAIN. Put a Distortion on the highs only. Switch on the SUB and play low notes.",
+     "listen": "The top gets gritty while the bass stays round and solid.",
+     "hint": "Right-click inside the splitter's HIGHS panel and choose Distortion. Effects added there only touch that band.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played at least 3 notes into Serum 2"
+      }
+     ],
+     "self": "The Distortion is on the high band only."
+    },
+    {
+     "id": "fx-6",
+     "level": "medium",
+     "title": "Delay on A only",
+     "task": "Select BUS 1 on the FX page and add a Delay. On MIX, send oscillator A to BUS 1 past 30%. Play short notes.",
+     "listen": "Echoes on A, while the rest stays tight.",
+     "hint": "Pick BUS 1 at the top of the FX page.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A>BUS1",
+       "above": 0.3,
+       "say": "A is sent to BUS 1"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "BUS 1 has a Delay."
+    },
+    {
+     "id": "fx-7",
+     "level": "medium",
+     "title": "Shift it",
+     "task": "Add Bode to MAIN. Hold a note and slowly change its shift amount.",
+     "listen": "A frequency shifter moves every harmonic by the same number of hertz, so it sounds metallic and strange.",
+     "hint": "Start with small amounts.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played at least 1 notes into Serum 2"
+      }
+     ],
+     "self": "You heard Bode change the sound."
+    },
+    {
+     "id": "fx-8",
+     "level": "hard",
+     "title": "Wide chorus, mono bass",
+     "task": "Add a Splitter M/S to MAIN and put a Chorus on the sides only. Play a chord with the SUB on.",
+     "listen": "The sides get wide and lush while the middle, where the bass lives, stays solid.",
+     "hint": "M/S splits middle and sides.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "The Chorus is on the sides band."
+    }
+   ],
    "questions": 8
   },
   {
@@ -512,7 +3027,290 @@
    "category": "Playing",
    "goal": "Set mono, legato and portamento, pitch bend range, transpose, key, scale and swing.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Voicing decides how Serum handles more than one note. Poly plays chords. Mono plays one note at a time, the way many basses and leads work. Legato means a new note held over an old one doesn't restart the envelopes.",
+    "Portamento, or glide, slides the pitch from one note to the next. The time sets how long the slide takes, and a curve shapes it. Always glides on every note, not only on overlapping ones, and Scaled makes longer jumps take longer.",
+    "The pitch bend range is set with bend up and bend down, in semitones, up to 24 each way.",
+    "Serum 2's keyboard has transpose (up to two octaves up or down), key and scale, swing, and oscillator mapping. Key and scale apply to the notes you play and to what CLIP and ARP send out. Oscillator mapping lets each oscillator and the ARP answer only to the note and velocity ranges you choose."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Switch Mono on and play two overlapping notes.",
+    "Set a glide time and play again. Hear the slide.",
+    "Switch Legato on. Play overlapping notes and notice the envelope doesn't restart.",
+    "Switch Always on and play separate notes: they glide too.",
+    "Set bend up and bend down to 12 and move your pitch wheel.",
+    "Transpose the keyboard up 12 and play.",
+    "Set the key to A and the scale to Minor. Play every key in an octave.",
+    "Open the oscillator mapping editor and limit an oscillator to the low keys."
+   ],
+   "tips": [
+    "For bass lines, Mono plus Legato plus a short glide gives that classic slide.",
+    "Scale is handy when you don't know theory yet: every key you play fits.",
+    "Transpose in Serum changes this sound only. FL's own transpose changes the whole channel.",
+    "Oscillator mapping can split the keyboard: a bass on the low keys and a lead on the high keys from one patch."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, switch Mono on and set a glide time. Play overlapping notes.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Mono Toggle",
+      "is": "On",
+      "say": "Mono is on"
+     },
+     {
+      "type": "param",
+      "name": "Porta Time",
+      "above": 0.05,
+      "say": "glide time is set"
+     },
+     {
+      "type": "notes",
+      "count": 4,
+      "say": "you played at least 4 notes into Serum 2"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "Mono plays one note at a time. Glide slides between notes.",
+    "Key and scale keep your notes in tune with the song.",
+    "Transpose moves the whole keyboard up or down."
+   ],
+   "exercises": [
+    {
+     "id": "voicing-1",
+     "level": "easy",
+     "title": "One at a time",
+     "task": "On a fresh Serum 2, switch Mono on. Hold one note and press another.",
+     "listen": "The first note stops. Mono is how most bass and lead sounds behave.",
+     "hint": "Mono is in the voicing settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played at least 2 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-2",
+     "level": "easy",
+     "title": "Slide",
+     "task": "With Mono on, set a glide (portamento) time. Play overlapping notes far apart.",
+     "listen": "The pitch slides from one note to the next.",
+     "hint": "Glide time is in the voicing settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "param",
+       "name": "Porta Time",
+       "above": 0.05,
+       "say": "glide time is set"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-3",
+     "level": "medium",
+     "title": "Legato",
+     "task": "Switch Mono on, then Legato. Use a slow attack on Env 1 so you can hear it. Play overlapping notes.",
+     "listen": "Overlapping notes don't restart the attack, so the line flows.",
+     "hint": "Legato only works while Mono is on. Both are in the VOICING section.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Legato",
+       "is": "On",
+       "say": "Legato is on"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Attack",
+       "above": 0.4,
+       "say": "attack is slow enough to hear"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-4",
+     "level": "medium",
+     "title": "Always glide",
+     "task": "Switch Always on. Play separate, short notes.",
+     "listen": "Now every note glides, even when you lift your finger in between.",
+     "hint": "Always is with the glide settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Porta Always",
+       "is": "On",
+       "say": "glide Always is on"
+      },
+      {
+       "type": "param",
+       "name": "Porta Time",
+       "above": 0.05,
+       "say": "glide time is set"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-5",
+     "level": "easy",
+     "title": "Octave bends",
+     "task": "Set bend up to 12 and bend down to -12. Move your pitch wheel.",
+     "listen": "The wheel now bends a whole octave each way.",
+     "hint": "No pitch wheel? Set the ranges anyway and try it later.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Bend Up",
+       "between": [
+        0.74,
+        0.76
+       ],
+       "say": "bend up is 12"
+      },
+      {
+       "type": "param",
+       "name": "Bend Down",
+       "between": [
+        0.24,
+        0.26
+       ],
+       "say": "bend down is -12"
+      }
+     ]
+    },
+    {
+     "id": "voicing-6",
+     "level": "easy",
+     "title": "Up an octave",
+     "task": "Set Serum's keyboard transpose to +12. Play a few notes.",
+     "listen": "Everything plays an octave higher without changing your MIDI.",
+     "hint": "Transpose is in the keyboard settings.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Transpose",
+       "between": [
+        0.74,
+        0.76
+       ],
+       "say": "transpose is +12"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played at least 3 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-7",
+     "level": "medium",
+     "title": "A minor",
+     "task": "Set the key to A and the scale to Minor. Play every white and black key across one octave.",
+     "listen": "Serum applies the key and scale to what you play, so every note fits A minor.",
+     "hint": "Key and scale are in the keyboard settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Key",
+       "is": "A",
+       "say": "key is A"
+      },
+      {
+       "type": "param_text",
+       "name": "Scale",
+       "is": "Minor",
+       "say": "scale is Minor"
+      },
+      {
+       "type": "notes",
+       "count": 12,
+       "say": "you played at least 12 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-8",
+     "level": "medium",
+     "title": "Pentatonic",
+     "task": "Change the scale to Minor Pentatonic. Play fast up and down the keyboard.",
+     "listen": "Five notes per octave: hard to play a wrong note.",
+     "hint": "Same scale menu.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Scale",
+       "is": "Minor Pentatonic",
+       "say": "scale is Minor Pentatonic"
+      },
+      {
+       "type": "notes",
+       "count": 10,
+       "say": "you played at least 10 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "voicing-9",
+     "level": "hard",
+     "title": "Split keyboard",
+     "task": "Open the oscillator mapping editor. Limit oscillator B to the high keys. Switch B on with a different wave. Play low, then high.",
+     "listen": "Low notes play A only. High notes add B. One patch, two sounds.",
+     "hint": "Find oscillator mapping in the keyboard settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "B only plays on the high keys."
+    }
+   ],
    "questions": 8
   },
   {
@@ -521,7 +3319,252 @@
    "category": "Playing",
    "goal": "Switch on the arpeggiator, pick and edit patterns, use slots and banks, and shape it with gate, chance and swing.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "An arpeggiator plays the notes of a chord one after another in a pattern. Hold a chord and the ARP turns it into a moving line.",
+    "Serum 2's ARP has banks of 12 slots, each holding its own arp. A play button starts a slot. Banks can be factory or your own.",
+    "The shape sets the order of notes. Set the shape to Pattern and click its edit button, and a pattern editor opens so you can draw your own.",
+    "Playback controls include offset, repeats, gate (how long each note lasts) and chance (how likely each note is to play). Transpose has SHIFT (how far each repeat moves) and RANGE (how many times it repeats), so SHIFT 12 with RANGE 2 climbs two octaves, retrigger sets when the pattern restarts, and velocity controls can raise or lower note velocity over time.",
+    "The keyboard's key, scale and swing apply to the ARP too, and the ARP can send its notes out as MIDI."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Show the ARP module and switch it on.",
+    "Hold a chord and listen.",
+    "Try other slots in the bank.",
+    "Change the shape, then set it to Pattern and edit the pattern.",
+    "Turn gate down for short notes, then up for long ones.",
+    "Lower chance so some notes skip.",
+    "Set SHIFT to 12 and raise RANGE so the pattern climbs by octaves.",
+    "Set swing on the keyboard and hear the ARP groove."
+   ],
+   "tips": [
+    "Short gate plus a pluck sound gives a crisp, classic arp.",
+    "Chance below 100% makes patterns feel less robotic.",
+    "Set a key and scale and even random patterns stay in tune.",
+    "With RATE set to BPM, the ARP follows FL's tempo, so set your song tempo first."
+   ],
+   "challenge": {
+    "task": "On a fresh Serum 2, switch the ARP on. Hold a three-note chord.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Arp Enable",
+      "is": "On",
+      "say": "ARP is on"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": "You hear the chord played as a pattern."
+   },
+   "demo": [],
+   "simple": [
+    "The ARP plays the notes of your chord one by one.",
+    "Pick a slot, then change the pattern, gate and chance.",
+    "Key, scale and swing work on the ARP too."
+   ],
+   "exercises": [
+    {
+     "id": "arp-1",
+     "level": "easy",
+     "title": "First arp",
+     "task": "On a fresh Serum 2, show the ARP module and switch it on. Hold a chord.",
+     "listen": "Your chord becomes a moving pattern.",
+     "hint": "Look for ARP near the bottom of Serum's window.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "arp-2",
+     "level": "easy",
+     "title": "Try the slots",
+     "task": "Play a few different slots in the ARP bank while holding a chord.",
+     "listen": "Each slot is a different arp idea.",
+     "hint": "Each bank has 12 slots.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "You tried at least three slots."
+    },
+    {
+     "id": "arp-3",
+     "level": "medium",
+     "title": "Draw a pattern",
+     "task": "Set the ARP shape to Pattern. Edit a few steps in the pattern editor. Hold a chord.",
+     "listen": "Now the arp plays your own rhythm and order.",
+     "hint": "With the shape on Pattern, click the edit button to open the pattern editor.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "You edited the pattern."
+    },
+    {
+     "id": "arp-4",
+     "level": "medium",
+     "title": "Short and crisp",
+     "task": "Turn the ARP gate down so notes are short. Make a pluck on Env 1: short decay, low sustain. Hold a chord.",
+     "listen": "Short notes with a pluck sound are the classic trance arp.",
+     "hint": "Gate is in the ARP's playback controls.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Sustain",
+       "below": 0.25,
+       "say": "Env 1 sustain is low"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "The ARP gate is short."
+    },
+    {
+     "id": "arp-5",
+     "level": "medium",
+     "title": "Arp in key",
+     "task": "Set the key to C and the scale to Minor Pentatonic. With the ARP on, hold any chord, even a clashing one.",
+     "listen": "The ARP's notes are kept in the scale, so it always sounds in tune.",
+     "hint": "Key and scale are in the keyboard settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Key",
+       "is": "C",
+       "say": "key is C"
+      },
+      {
+       "type": "param_text",
+       "name": "Scale",
+       "is": "Minor Pentatonic",
+       "say": "scale is Minor Pentatonic"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "arp-6",
+     "level": "medium",
+     "title": "Swing it",
+     "task": "With the ARP on, turn the keyboard SWING up well past straight. Hold a chord.",
+     "listen": "Every other note is pushed late, so the arp grooves.",
+     "hint": "SWING is in the keyboard settings and starts at OFF (straight). FL Studio shows swing from -150% to 150%, so turn it clearly up.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "param",
+       "name": "Swing",
+       "above": 0.63,
+       "say": "swing is turned up"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "arp-7",
+     "level": "medium",
+     "title": "Leave some out",
+     "task": "Lower the ARP's chance to about 70%. Hold a chord for a few bars.",
+     "listen": "Random gaps make the pattern feel human.",
+     "hint": "Chance is in the ARP's playback controls.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "Some arp notes are skipped."
+    },
+    {
+     "id": "arp-8",
+     "level": "hard",
+     "title": "Climb",
+     "task": "Set the ARP's SHIFT to 12 (one octave) and RANGE to 2 or more, so the pattern climbs two or more octaves. Hold a chord.",
+     "listen": "The same chord now spans the keyboard.",
+     "hint": "SHIFT and RANGE are in the ARP's transpose settings. SHIFT 12 means each repeat goes up an octave.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Arp Enable",
+       "is": "On",
+       "say": "ARP is on"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "The pattern climbs across octaves."
+    }
+   ],
    "questions": 8
   },
   {
@@ -530,7 +3573,205 @@
    "category": "Playing",
    "goal": "Use the CLIP module: slots and banks, recording, the piano roll, markers, automation lanes and the grid.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "CLIP is a small sequencer inside Serum 2. It plays saved musical clips, so one preset can hold its own riff or chord pattern.",
+    "Clips live in banks of 12 slots. Banks can be factory or your own. Each clip has settings, and the CLIP module has global settings too.",
+    "You can record a clip in Overdub mode (add to what's there) or Extend mode (make it longer), or draw notes in the CLIP piano roll. The grid can be set to fit what you are writing.",
+    "Flags at the left and right set the clip's start and length, and a start offset marker sets where playback begins. Automation lanes record knob moves, like macros, inside the clip.",
+    "The keyboard's key, scale and transpose apply to CLIP's output too, and CLIP can send its notes out as MIDI (set MIDI OUT to On to keep the key and scale). Preset previews in the browser can use clips to show off a sound."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Show the CLIP module and switch it on.",
+    "Load a factory clip into a slot and play it.",
+    "Open the CLIP piano roll and look at its notes.",
+    "Add a note, move a note, and delete a note.",
+    "Set the loop markers to repeat only the first half.",
+    "Record a few notes in Overdub mode.",
+    "Add an automation lane for MACRO 1 and draw a rise.",
+    "Save your clip to your own bank."
+   ],
+   "tips": [
+    "CLIP is handy for sound design: a clip plays while both hands tweak knobs.",
+    "For full songs, write notes in FL's piano roll. Use CLIP for riffs that belong to the sound.",
+    "Set a key and scale and CLIP stays in key when you transpose it."
+   ],
+   "challenge": {
+    "task": "Switch the CLIP module on, load a clip and play it. Turn MACRO 1 while it plays.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Clip Player Enable",
+      "is": "On",
+      "say": "CLIP is on"
+     },
+     {
+      "type": "changed",
+      "name": "Macro 1",
+      "say": "Macro 1 moved"
+     }
+    ],
+    "self": "The clip plays."
+   },
+   "demo": [],
+   "simple": [
+    "CLIP plays little patterns stored in the sound.",
+    "Pick a slot, edit notes in its piano roll, or record your own.",
+    "It is great for trying sounds while your hands are free."
+   ],
+   "exercises": [
+    {
+     "id": "clip-1",
+     "level": "easy",
+     "title": "Switch it on",
+     "task": "On a fresh Serum 2, show the CLIP module and switch it on.",
+     "listen": "CLIP is ready to play clips from its slots.",
+     "hint": "Look for CLIP near the bottom of Serum's window.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      }
+     ]
+    },
+    {
+     "id": "clip-2",
+     "level": "easy",
+     "title": "Play a factory clip",
+     "task": "Load a factory clip bank and play a clip.",
+     "listen": "One preset, its own riff.",
+     "hint": "Banks are in the CLIP global settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      }
+     ],
+     "self": "A clip plays."
+    },
+    {
+     "id": "clip-3",
+     "level": "medium",
+     "title": "Edit notes",
+     "task": "Open the CLIP piano roll. Add two notes, move one, delete one. Play the clip.",
+     "listen": "Editing is faster than re-recording.",
+     "hint": "The piano roll opens from the CLIP module.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      }
+     ],
+     "self": "You edited the clip's notes."
+    },
+    {
+     "id": "clip-4",
+     "level": "medium",
+     "title": "Loop a part",
+     "task": "Move the loop markers to repeat only part of the clip.",
+     "listen": "Short loops are a quick way to find a new riff in an old clip.",
+     "hint": "Loop markers are on the clip's timeline.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      }
+     ],
+     "self": "Only part of the clip repeats."
+    },
+    {
+     "id": "clip-5",
+     "level": "medium",
+     "title": "Record your own",
+     "task": "Choose an empty slot. Record a clip in Overdub mode by playing eight notes.",
+     "listen": "Your own riff, saved inside the sound.",
+     "hint": "Press record in the CLIP module first.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      },
+      {
+       "type": "notes",
+       "count": 8,
+       "say": "you played at least 8 notes into Serum 2"
+      }
+     ],
+     "self": "You recorded a clip."
+    },
+    {
+     "id": "clip-6",
+     "level": "medium",
+     "title": "Automate a macro",
+     "task": "Add an automation lane for MACRO 1 in your clip. Move MACRO 1 from bottom to top while recording, or draw it.",
+     "listen": "The clip now moves the sound as well as playing notes.",
+     "hint": "Automation lanes are in the clip editor.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      },
+      {
+       "type": "swept",
+       "name": "Macro 1",
+       "from_below": 0.1,
+       "to_above": 0.9,
+       "say": "Macro 1 moved from bottom to top"
+      }
+     ],
+     "self": "The lane plays back the macro move."
+    },
+    {
+     "id": "clip-7",
+     "level": "hard",
+     "title": "Clip in key",
+     "task": "Set the key to D and the scale to Dorian. Play your clip.",
+     "listen": "Key and scale apply to CLIP's output, so the clip fits D Dorian.",
+     "hint": "Key and scale are in the keyboard settings.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Clip Player Enable",
+       "is": "On",
+       "say": "CLIP is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Key",
+       "is": "D",
+       "say": "key is D"
+      },
+      {
+       "type": "param_text",
+       "name": "Scale",
+       "is": "Dorian",
+       "say": "scale is Dorian"
+      }
+     ]
+    },
+    {
+     "id": "clip-8",
+     "level": "easy",
+     "title": "Save it",
+     "task": "Save your own clip bank.",
+     "listen": "Saved clips can be used in any preset.",
+     "hint": "In CLIP's global settings, click the BANK field and choose Save Clip Bank.",
+     "checks": [],
+     "self": "Your clip is saved."
+    }
+   ],
    "questions": 8
   },
   {
@@ -539,7 +3780,196 @@
    "category": "In FL Studio",
    "goal": "Write parts in FL's piano roll, automate Serum's knobs, route Serum to a Mixer insert, and export your sound.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "FL Studio drives Serum. Notes come from the piano roll or a MIDI keyboard. Serum's sound goes to a Mixer insert, where you can add FL effects and set the level.",
+    "Automation makes a knob move during the song. Turn the Serum knob first, then use Tools > Last tweaked > Create automation clip. FL makes a clip in the Playlist with that knob's moves. You can also open the plugin wrapper's menu, choose Browse parameters, and find the knob by name.",
+    "Those names are Serum's own parameter names, like Filter 1 Freq or A WT Pos, the same names you see in brackets in this course.",
+    "The piano roll lets you draw notes, set their velocity, slide them and change their length. Serum's tempo-synced LFOs, envelopes, ARP and CLIP follow FL's tempo.",
+    "When the part is done, export with File > Export (for example WAV file). Rendering to audio also saves CPU when a project gets big."
+   ],
+   "steps": [
+    "Right-click your Serum channel and open its Piano roll. Draw a four-bar bass line.",
+    "Change some note velocities in the piano roll and hear the difference with VELO connected.",
+    "In Serum, turn the Filter 1 cutoff knob. Then choose Tools > Last tweaked > Create automation clip.",
+    "In the Playlist, edit the automation clip so the cutoff rises over four bars.",
+    "Set the Serum channel to its own Mixer insert with the channel's Mixer track number.",
+    "Add an FL effect, such as a reverb or EQ, to that insert.",
+    "Play the song and check the level in the Mixer.",
+    "Export the result with File > Export as a WAV file."
+   ],
+   "tips": [
+    "Automate macros instead of many single knobs: one clip, many changes.",
+    "Name your Mixer insert after the sound so big projects stay clear.",
+    "If CPU gets high, render the Serum part to audio and keep the channel muted for later edits.",
+    "Save often. A Serum preset saves the sound, and the FL project saves everything."
+   ],
+   "challenge": {
+    "task": "Turn Serum's Filter 1 cutoff from low to high. Then create an automation clip for it with Tools > Last tweaked > Create automation clip, and play your part.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Filter 1 On",
+      "is": "On",
+      "say": "Filter 1 is on"
+     },
+     {
+      "type": "swept",
+      "name": "Filter 1 Freq",
+      "from_below": 0.3,
+      "to_above": 0.8,
+      "say": "cutoff moved from low to high"
+     },
+     {
+      "type": "notes",
+      "count": 4,
+      "say": "you played at least 4 notes into Serum 2"
+     }
+    ],
+    "self": "An automation clip for Filter 1 Freq is in the Playlist."
+   },
+   "demo": [],
+   "simple": [
+    "FL Studio sends notes to Serum and records its knob moves.",
+    "Use the piano roll for notes and automation clips for knobs.",
+    "Export the result as audio when you are done."
+   ],
+   "exercises": [
+    {
+     "id": "fl-1",
+     "level": "easy",
+     "title": "Piano roll bass line",
+     "task": "Open the Piano roll for your Serum channel. Draw eight notes and play the pattern.",
+     "listen": "FL plays the notes into Serum, just like a keyboard would.",
+     "hint": "Right-click the channel name in the Channel Rack.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 8,
+       "say": "you played at least 8 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "fl-2",
+     "level": "easy",
+     "title": "Chords from the piano roll",
+     "task": "Draw a three-note chord in the piano roll and play it.",
+     "listen": "The piano roll can play chords as easily as single notes.",
+     "hint": "Stack notes on top of each other at the same time.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "fl-3",
+     "level": "medium",
+     "title": "Velocity matters",
+     "task": "Connect VELO to oscillator A's level (MATRIX row 1, positive amount). In the piano roll, set some notes loud and some soft. Play.",
+     "listen": "The soft notes are quieter, so the line has shape.",
+     "hint": "Velocity is in the piano roll's lower pane.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.55,
+       "say": "row 1 has a positive amount"
+      },
+      {
+       "type": "notes",
+       "count": 8,
+       "say": "you played at least 8 notes into Serum 2"
+      }
+     ],
+     "self": "VELO goes to A's level."
+    },
+    {
+     "id": "fl-4",
+     "level": "medium",
+     "title": "Automate the cutoff",
+     "task": "Switch on Filter 1. Sweep its cutoff from low to high. Then choose Tools > Last tweaked > Create automation clip.",
+     "listen": "FL now has a clip that can move the cutoff during the song.",
+     "hint": "Move the knob right before using Last tweaked.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "swept",
+       "name": "Filter 1 Freq",
+       "from_below": 0.3,
+       "to_above": 0.8,
+       "say": "cutoff swept from low to high"
+      }
+     ],
+     "self": "An automation clip for Filter 1 Freq is in the Playlist."
+    },
+    {
+     "id": "fl-5",
+     "level": "medium",
+     "title": "Find a knob by name",
+     "task": "Open the plugin wrapper's menu and choose Browse parameters. Find Macro 1 and create an automation clip for it. Then turn MACRO 1 in Serum.",
+     "listen": "Every Serum knob is listed by name, so you can automate anything.",
+     "hint": "Right-click the parameter name in the browser for options.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Macro 1",
+       "say": "Macro 1 moved"
+      }
+     ],
+     "self": "An automation clip for Macro 1 exists."
+    },
+    {
+     "id": "fl-6",
+     "level": "easy",
+     "title": "Its own insert",
+     "task": "Set your Serum channel to a free Mixer insert with the channel's Mixer track number. Play and watch the meter move.",
+     "listen": "Now the sound has its own fader and effect slots in FL.",
+     "hint": "The track number is on the channel in the Channel Rack.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "The Serum channel plays on its own Mixer insert."
+    },
+    {
+     "id": "fl-7",
+     "level": "medium",
+     "title": "FL effect after Serum",
+     "task": "Add an FL reverb or EQ to Serum's Mixer insert. Play a chord.",
+     "listen": "FL's effects come after Serum's own FX rack.",
+     "hint": "Use an empty slot on the insert.",
+     "checks": [
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "An FL effect is on Serum's insert."
+    },
+    {
+     "id": "fl-8",
+     "level": "medium",
+     "title": "Export",
+     "task": "Export your pattern with File > Export as a WAV file.",
+     "listen": "A WAV file plays anywhere: phones, other DAWs, video editors.",
+     "hint": "Pick a folder you will find again.",
+     "checks": [],
+     "self": "You exported a WAV file."
+    }
+   ],
    "questions": 8
   },
   {
@@ -548,7 +3978,471 @@
    "category": "In FL Studio",
    "goal": "Build five classic sounds from scratch: supersaw, reese bass, pluck, pad and growl, plus a wobble and an acid line.",
    "video": "",
-   "free": false,
+   "free": true,
+   "learn": [
+    "Every big sound is made of the same parts you have learned: oscillators, unison, filters, envelopes, LFOs, the matrix and FX. A recipe is just a choice of settings.",
+    "Supersaw: many detuned voices of a saw-like wave, often with a second oscillator, a little reverb and chords. Reese bass: two oscillators slightly out of tune, so they beat slowly, in mono, both through a low-pass filter, with a sub.",
+    "Pluck: a fast envelope on volume and on the filter. Pad: slow attack, long release, gentle unison and slow movement.",
+    "Growl: a low mono sound with movement in its harmonics, made with warps, formant filters and LFOs. Wobble: an LFO in time with the song moving a low-pass filter.",
+    "Start each recipe from a fresh Serum 2. Then save it as your own preset so you have your own library."
+   ],
+   "steps": [
+    "Supersaw: set A's unison to 7 or more with plenty of detune. Switch on B with unison too. Play chords.",
+    "Reese: A and B an octave down, B a few cents sharp. Mono on. On MIX, route B to Filter too (only A goes there by default). Filter 1 low-pass in the middle. Sub on.",
+    "Pluck: Env 1 short decay, low sustain. Env 2 on the cutoff with a short decay.",
+    "Pad: Env 1 slow attack and long release. Gentle unison. A slow LFO on WT POS.",
+    "Growl: mono, an octave down, a formant filter whose extra control is moved by an LFO.",
+    "Add reverb or delay on a bus to finish each one.",
+    "Save each sound as your own preset."
+   ],
+   "tips": [
+    "Copy a preset you love by ear: listen for unison, filter movement and the envelope shape.",
+    "Make it simple first, then add. Most great sounds use fewer parts than you think.",
+    "Check bass sounds on headphones. The low end is easy to overdo.",
+    "Never share Xfer's factory presets or wavetables. Your own recipes are yours to share."
+   ],
+   "challenge": {
+    "task": "Build a supersaw from a fresh Serum 2: A's unison at 7 or more with high detune, oscillator B on, and a long-ish release. Play a chord.",
+    "checks": [
+     {
+      "type": "param",
+      "name": "A Unison",
+      "above": 0.38,
+      "say": "A's unison is 7 or more"
+     },
+     {
+      "type": "param",
+      "name": "A Uni Detune",
+      "above": 0.6,
+      "say": "detune is high"
+     },
+     {
+      "type": "param_text",
+      "name": "B Enable",
+      "is": "On",
+      "say": "oscillator B is on"
+     },
+     {
+      "type": "param",
+      "name": "Env 1 Release",
+      "above": 0.4,
+      "say": "release is longer than default"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "Big sounds are made from the parts you already know.",
+    "Each recipe is a short list of settings.",
+    "Save every sound you make so you build your own library."
+   ],
+   "exercises": [
+    {
+     "id": "recipes-1",
+     "level": "medium",
+     "title": "Supersaw",
+     "task": "From a fresh Serum 2: set A's unison to 7 or more and detune high. Switch on B, set its unison to 5 or more. Raise Env 1's release. Play chords.",
+     "listen": "Wide, shimmering, huge. The sound of trance and big room chords.",
+     "hint": "Pick a saw-like frame with WT POS if the default table has one.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Unison",
+       "above": 0.38,
+       "say": "A's unison is 7 or more"
+      },
+      {
+       "type": "param",
+       "name": "A Uni Detune",
+       "above": 0.6,
+       "say": "A's detune is high"
+      },
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "param",
+       "name": "B Unison",
+       "above": 0.25,
+       "say": "B's unison is 5 or more"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Release",
+       "above": 0.4,
+       "say": "release is longer"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "recipes-2",
+     "level": "medium",
+     "title": "Reese bass",
+     "task": "From a fresh Serum 2: set A and B to octave -1, switch B on, and tune B's FIN about 10 cents sharp. Switch Mono on. On MIX, set B's routing to Filter (new presets send only A there). Switch on Filter 1 with the cutoff in the middle. Switch on the SUB. Play long low notes.",
+     "listen": "A slow, dark beating under the note. The sound of drum and bass.",
+     "hint": "The beating comes from the small FIN difference. If B sounds brighter than A, B is not going through the filter yet.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "A Octave",
+       "between": [
+        0.36,
+        0.39
+       ],
+       "say": "A's octave is -1"
+      },
+      {
+       "type": "param",
+       "name": "B Octave",
+       "between": [
+        0.36,
+        0.39
+       ],
+       "say": "B's octave is -1"
+      },
+      {
+       "type": "param_text",
+       "name": "B Enable",
+       "is": "On",
+       "say": "oscillator B is on"
+      },
+      {
+       "type": "param",
+       "name": "B Fine",
+       "between": [
+        0.53,
+        0.6
+       ],
+       "say": "B is a few cents sharp"
+      },
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.65,
+       "say": "cutoff is not wide open"
+      },
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      }
+     ]
+    },
+    {
+     "id": "recipes-3",
+     "level": "medium",
+     "title": "Pluck",
+     "task": "From a fresh Serum 2: Env 1 short attack, short decay, low sustain. Switch on Filter 1 with a low cutoff. Drag Env 2 onto the cutoff (row 1, positive amount) and give Env 2 a short decay and low sustain. Play a melody.",
+     "listen": "Bright snap, quick fade. Great for melodies and arps.",
+     "hint": "Both envelopes should be short.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 1 Decay",
+       "below": 0.4,
+       "say": "Env 1 decay is short"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Sustain",
+       "below": 0.15,
+       "say": "Env 1 sustain is low"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.5,
+       "say": "cutoff is low"
+      },
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.6,
+       "say": "row 1 has a positive amount"
+      },
+      {
+       "type": "param",
+       "name": "Env 2 Decay",
+       "below": 0.4,
+       "say": "Env 2 decay is short"
+      },
+      {
+       "type": "param",
+       "name": "Env 2 Sustain",
+       "below": 0.2,
+       "say": "Env 2 sustain is low"
+      },
+      {
+       "type": "notes",
+       "count": 8,
+       "say": "you played at least 8 notes into Serum 2"
+      }
+     ],
+     "self": "Env 2 moves the cutoff on row 1."
+    },
+    {
+     "id": "recipes-4",
+     "level": "medium",
+     "title": "Pad",
+     "task": "From a fresh Serum 2: Env 1 slow attack and long release. A's unison at 5 or more with some detune. Switch on Filter 1 with the cutoff a bit above the middle. Hold four-note chords.",
+     "listen": "Soft, wide and slow. A pad fills the space behind a song.",
+     "hint": "Add a slow LFO on WT POS for movement.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Env 1 Attack",
+       "above": 0.43,
+       "say": "attack is slow"
+      },
+      {
+       "type": "param",
+       "name": "Env 1 Release",
+       "above": 0.5,
+       "say": "release is long"
+      },
+      {
+       "type": "param",
+       "name": "A Unison",
+       "above": 0.25,
+       "say": "A's unison is 5 or more"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "between": [
+        0.55,
+        0.85
+       ],
+       "say": "cutoff is a bit above the middle"
+      },
+      {
+       "type": "chord",
+       "size": 4,
+       "say": "you played a 4-note chord"
+      }
+     ]
+    },
+    {
+     "id": "recipes-5",
+     "level": "hard",
+     "title": "Growl",
+     "task": "From a fresh Serum 2: Mono on, A's octave -1. Switch on Filter 1 and set the type to Formant-I. Drag LFO 1 onto the filter's FORMNT knob, give row 1 an amount, and set LFO 1's rate to 1/8. Play low notes.",
+     "listen": "The bass talks and growls as the formant moves.",
+     "hint": "Try a warp on A too for extra grit.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "param",
+       "name": "A Octave",
+       "between": [
+        0.36,
+        0.39
+       ],
+       "say": "A's octave is -1"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "is": "Formant-I",
+       "say": "Filter 1 type is Formant-I"
+      },
+      {
+       "type": "changed",
+       "name": "Mod 1 Amount",
+       "say": "row 1 has an amount"
+      },
+      {
+       "type": "param_text",
+       "name": "LFO 1 Rate",
+       "is": "1/8",
+       "say": "LFO 1 rate is 1/8"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ],
+     "self": "LFO 1 moves the filter's Var control."
+    },
+    {
+     "id": "recipes-6",
+     "level": "medium",
+     "title": "Wobble",
+     "task": "From a fresh Serum 2: Mono on, SUB on. Switch on Filter 1 (a type with Low in its name, such as MG Low 24) with resonance past 40. Drag LFO 1 onto the cutoff (row 1, positive amount). Set LFO 1's rate to 1/8. Hold a low note.",
+     "listen": "Wub, wub, wub, in time with FL's tempo.",
+     "hint": "Change the rate to 1/16 for a faster wobble.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Sub Enable",
+       "is": "On",
+       "say": "SUB is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "contains": "Low",
+       "say": "Filter 1 is a low-pass type"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Res",
+       "above": 0.4,
+       "say": "resonance is past 40%"
+      },
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.6,
+       "say": "row 1 has a positive amount"
+      },
+      {
+       "type": "param_text",
+       "name": "LFO 1 Rate",
+       "is": "1/8",
+       "say": "LFO 1 rate is 1/8"
+      }
+     ],
+     "self": "LFO 1 moves the cutoff on row 1."
+    },
+    {
+     "id": "recipes-7",
+     "level": "hard",
+     "title": "Acid line",
+     "task": "From a fresh Serum 2: Mono and Legato on, a short glide. Filter 1 on, type Acid Ladder, resonance past 60, cutoff low. Env 2 on the cutoff (row 1, positive amount). Play a busy line with some overlapping notes.",
+     "listen": "Squelchy, sliding, rubbery. The 303 acid sound, made in Serum.",
+     "hint": "Overlapping notes slide; separate notes don't.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Mono Toggle",
+       "is": "On",
+       "say": "Mono is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Legato",
+       "is": "On",
+       "say": "Legato is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Porta Time",
+       "above": 0.05,
+       "say": "glide time is set"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "is": "Acid Ladder",
+       "say": "Filter 1 type is Acid Ladder"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Res",
+       "above": 0.6,
+       "say": "resonance is past 60%"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.5,
+       "say": "cutoff is low"
+      },
+      {
+       "type": "param",
+       "name": "Mod 1 Amount",
+       "above": 0.6,
+       "say": "row 1 has a positive amount"
+      },
+      {
+       "type": "notes",
+       "count": 8,
+       "say": "you played at least 8 notes into Serum 2"
+      }
+     ],
+     "self": "Env 2 moves the cutoff on row 1."
+    },
+    {
+     "id": "recipes-8",
+     "level": "easy",
+     "title": "Save your library",
+     "task": "Save each recipe you made as your own preset with a clear name.",
+     "listen": "Now you have your own sound library, made by you.",
+     "hint": "Use names like My Reese or My Pluck.",
+     "checks": [],
+     "self": "Your recipe presets are saved."
+    }
+   ],
    "questions": 8
   }
  ]

@@ -22,6 +22,8 @@ export const linked = () => (plugin && Date.now() - lastSeen < 8000 ? { plugin }
 export const valueOf = (name) => values[name] || null;
 /** Whether FL Studio's Serum Course Link answered in the last few seconds (even with no Serum 2 in the project). */
 export const flHeard = () => Date.now() - lastSeen < 8000;
+/** Whether a MIDI keyboard (any input that isn't the loopback bus) is plugged in, for the notes and chord checks. */
+export const hasKeyboard = () => !!access && [...access.inputs.values()].some((i) => !LOOPBACK.test(i.name));
 export function onLink(fn) { linkListeners.add(fn); return () => linkListeners.delete(fn); }
 /** Every parsed message: {kind: "param", name, v, text} | {kind: "note" | "off", note}. */
 export function listen(fn) { listeners.add(fn); return () => listeners.delete(fn); }

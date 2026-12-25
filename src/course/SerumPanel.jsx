@@ -6,8 +6,9 @@
 // 90 seconds, so Start first grades that (and passes at once if it's already right), then keeps watching.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { coursePost } from "./api.js";
-import { gradeExercise, newTurnState, noteTurn } from "./checks.js";
-import { listen, valueOf, watch } from "./serumLink.js";
+import { gradeExercise as grade, newTurnState, noteTurn } from "./checks.js";
+const gradeExercise = (ex, st) => grade(ex, st, { allowPlayed: true });
+import { hasKeyboard, listen, valueOf, watch } from "./serumLink.js";
 import { setSelfCheck, useLocalProgress } from "./localProgress.js";
 
 const COURSE = "serum";
@@ -31,6 +32,7 @@ export default function SerumPanel({ lessonId, exercises = [], learner = null, l
   const recentFrom = useRef(0);                      // an exercise passed: what came before it doesn't count again
   const timer = useRef(null);
   const sending = useRef(false);
+  const playedFor = useRef(null);                    // no MIDI keyboard: the exercise the learner ticked "I played it" for
 
   // watch this lesson's knobs as soon as FL Studio is there (FL Studio sends their values now, and every change)
   useEffect(() => { if (linkOk && names.length) watch(names); }, [linkOk, names]);
@@ -50,6 +52,7 @@ export default function SerumPanel({ lessonId, exercises = [], learner = null, l
     watch(names);
     const st = newTurnState(), from = Math.max(Date.now() - RECENT_MS, recentFrom.current);
     for (const e of recent.current) if (e.at >= from) noteTurn(st, e.m);
+    if (playedFor.current === ex.id) st.played = true;
     turnState.current = st;
     turnOn.current = true;
     setCur(i); setResults(null);
@@ -63,6 +66,13 @@ export default function SerumPanel({ lessonId, exercises = [], learner = null, l
       setSay("Time's up for this check. Press Start again when you're ready.");
     }, CHECK_MS);
     setSay(`Exercise ${i + 1}: go! We're watching Serum 2. What you did in the last 90 seconds counts too.`);
+  }
+
+  function iPlayed(i) {
+    playedFor.current = list[i].id;
+    if (cur !== i || !turnOn.current) { startTurn(i); return; }
+    noteTurn(turnState.current, { kind: "played" });
+    check();
   }
 
   function stopCheck() { turnOn.current = false; clearTimeout(timer.current); setChecking(false); setSay("Stopped checking."); }
@@ -163,9 +173,13 @@ export default function SerumPanel({ lessonId, exercises = [], learner = null, l
                     })}
                   </ul>
                   {ex.self && <p className="fm1p-note">You check: {ex.self}</p>}
+                  {linkOk && !hasKeyboard() && ex.checks.some((c) => c.type === "notes" || c.type === "chord") && (
+                    <p className="fm1p-note">No MIDI keyboard plugged in? Play the notes with FL Studio's typing keyboard or the piano roll, then tick:{" "}
+                      <button type="button" className="ghost" aria-pressed={playedFor.current === ex.id} onClick={() => iPlayed(i)}>
+                        {playedFor.current === ex.id ? "✓ I played it" : "I played it"}</button></p>)}
                   {!linkOk ? <p className="fm1p-note">Connect FL Studio above to do this one.</p>
                     : <p className="fm1p-note">Did it already? Press Start: the last 90 seconds count.</p>}
-                  {live && !results.heard && <p className="fm1p-note">Nothing came from Serum 2 yet. Is the Serum Course Link enabled in FL Studio, with Serum 2 on the selected channel? Notes and chords come from a MIDI keyboard plugged into this computer.</p>}
+                  {live && !results.heard && <p className="fm1p-note">Nothing came from Serum 2 yet. Is the Serum Course Link enabled in FL Studio, with Serum 2 on the selected channel? Notes and chords come from a MIDI keyboard plugged into this computer (no keyboard? use the "I played it" box).</p>}
                 </>
               ) : (
                 <>

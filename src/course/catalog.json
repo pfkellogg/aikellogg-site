@@ -49,8 +49,7 @@
     {
       "id": "serum", "group": "daw", "status": "live", "course": "serum", "path": "/serum-course",
       "title": "Serum 2 track", "one_line": "Xfer Records' Serum 2 in FL Studio: wavetable history, then every page of Serum 2, checked live while you turn its knobs.",
-      "price_usd": 25, "gift": true, "free_lessons": ["filters"], "try_lesson": "filters",
-      "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
+      "price_usd": null
     }
   ]
 }
