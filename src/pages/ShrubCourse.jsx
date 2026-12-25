@@ -619,7 +619,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
       <h2 id="sc-quiz-h">{final ? t("Final exam") : t("Quiz")}</h2>
       {res && (
         <div className={`sc-result ${res.passed ? "pass" : "fail"}`} tabIndex={-1} ref={head} role="status">
-          <p className="sc-result-big">{res.passed ? t("Passed!") : res.late ? t("Time's up") : t("Not passed yet")}: {res.score}%</p>
+          <p className="sc-result-big">{res.passed ? t("Passed!") : res.late ? t("Time's up") : t("Not passed yet")}{res.passed ? " " : ": "}{res.score}%</p>
           {res.passed ? (
             <p>{final ? t("You are a {title}.", { title: COURSE.certificate_title }) + " " : t("Your best for this lesson is {n}%.", { n: res.best }) + (res.first_try ? " " + t("First try: +20 points.") : "") + " "}
               {!final && t("{a} of {b} lessons passed.", { a: res.lessons_passed, b: res.lessons }) + (res.exercises_left ? " " + t("Now do this lesson's FM-1 exercises (above the quiz): {n} left, then this lesson counts.", { n: res.exercises_left }) : "")}</p>
