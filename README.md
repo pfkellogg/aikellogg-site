@@ -25,6 +25,7 @@ from FM-1 Big Screen made from scratch, its whole recipe as sliders, for the flu
   Paid plugins ($129/yr) are bought on Ko-fi (ko-fi.com/aikellogg); every purchase supports the Foundation.
 - `/fm1-knobs` (`src/pages/Fm1Knobs.jsx`): FM-1 Knobs for Live, a paid Max for Live device ($15 once, Ko-fi, the device is emailed;
   private repo pfkellogg/fm1-knobs-live). `BuyCard` takes `price`, `per` and `what` for it.
+- `/manual/` (static, `public/manual/`): the FM-1 Big Screen user manual, 8 PDFs (130 numbered functions; source in pfkellogg/fm1-big-screen docs/manual) + the video WsIs4RFERko.
 - `/ratings` (`?item=` for one thing): ratings and comments, stored by the Worker at dl.aikellogg.com
   (private repo pfkellogg/bigscreen-dl-counter).
 - `/academy` (= `/fm1-academy`): FM-1 Academy, every track in `src/course/catalog.json` (title, one-liner, price, status,
