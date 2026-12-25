@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FM-1 Academy Investigates: The Firmware Files</title>
+<meta name="description" content="Is FM-1 firmware code really a mess? Seven claims, four codebases, one yardstick. The full audit, file by file, with the scripts.">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--navy:#0b1220;--ink:#131c2e;--red:#e0262e;--gold:#f5c850;--wh:#eef1f6;--gr:#9aa6ba;--green:#4cd07d;--orange:#f5a623}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--wh);font:17px/1.6 "Avenir Next",Avenir,system-ui,sans-serif}
+header{border-top:6px solid var(--red);padding:28px 20px 10px;max-width:1000px;margin:auto}
+.bug{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:4px 12px;letter-spacing:.04em}
+h1{font-size:clamp(34px,6vw,64px);margin:.2em 0 .1em;line-height:1.05}.sub{color:var(--gr);font-style:italic}
+main{max-width:1000px;margin:auto;padding:0 20px 60px}
+.video{position:relative;padding-top:56.25%;margin:22px 0;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:20px 0}
+.card{background:var(--ink);border-left:6px solid var(--gr);padding:12px 16px}.card b{display:block;font-size:13px;letter-spacing:.06em}
+.ns{border-color:var(--green)}.ns b{color:var(--green)}.pt{border-color:var(--orange)}.pt b{color:var(--orange)}.ct b{color:var(--gr)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 0}.tabs button{background:var(--ink);color:var(--wh);border:1px solid #2a3550;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.report{background:var(--ink);padding:10px 26px 26px;border-top:4px solid var(--gold)}.report[hidden]{display:none}
+.report h1{font-size:28px}.report h2{color:var(--gold);border-bottom:1px solid #2a3550;padding-bottom:4px}.report h3{color:#fff}
+code{font:14px Menlo,monospace;background:#0b1220;padding:1px 5px;border-radius:3px}pre{overflow:auto;background:#0b1220;padding:12px}pre code{padding:0}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:15px}td,th{border:1px solid #2a3550;padding:6px 10px;text-align:left;vertical-align:top}th{background:#1b2640}
+a{color:var(--gold)}.note{color:var(--gr);font-size:15px}.chal{background:#2a0d10;border:2px solid var(--red);padding:16px 20px;margin:24px 0}.chal h2{margin:0;color:var(--red)}
+</style></head><body>
+<header><span class="bug">FM-1 ACADEMY INVESTIGATES</span><h1>The Firmware Files</h1>
+<p class="sub">An anonymous post said the code inside FM-1 custom firmwares is a mess. We didn't argue. We measured.</p></header>
+<main>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Pu6lakSt2MU" title="FM-1 Academy Investigates: The Firmware Files" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+<h2>The scorecard</h2>
+<div class="score">
+<div class="card pt"><b>PARTLY TRUE</b>1. About six 2,000–3,000 line files. Big files are real but rare: about one per codebase (SLOOP seq.c 3,577; fm1_open screen.c 3,036). fm1-base had none over 2,000 on the day of the post; the real issue there is two functions over 300 lines.</div>
+<div class="card ns"><b>NOT SUPPORTED</b>2. Wrong, forgotten AI comments everywhere. 48 of 50 checkable comments exactly right, 1 out of date, 1 can't be checked.</div>
+<div class="card ns"><b>NOT SUPPORTED</b>3. Arbitrary limits patched in the worst way. 0 hack markers; the worst find is one unexplained 400 ms pause.</div>
+<div class="card pt"><b>PARTLY TRUE</b>4. Duplication and dead code. Real but small: 0.17–2.48% duplicated, a handful of dead functions.</div>
+<div class="card ns"><b>NOT SUPPORTED</b>5. malloc allocating a byte at a time. fm1-base rounds to 8-byte blocks; Felucca and SLOOP don't use malloc at all. memcpy copies byte by byte, which is copying, not allocating.</div>
+<div class="card pt"><b>PARTLY TRUE</b>6. No docs, not even whether there's a libc. Felucca and SLOOP say it in libc.c; fm1_open says it in THIRD_PARTY.md; fm1-base's docs never answer it.</div>
+<div class="card ct"><b>CAN'T TELL</b>7. Moving the display to core 2 would fix things. Code RAM is tight; nobody has shown measurements.</div>
+</div>
+<p class="note">Measured 2026-12-25 with one yardstick for everyone: fm1-base at 3a13209 (Dec 19, the day of the post) and current main, Felucca main, SLOOP 2.8.5, M-VAVE's fm1_open V14, and our own CLASSICAL and SFX firmwares (made with Claude), blooper included. The anonymous post is paraphrased; its author and the people who commented are not named.</p>
+<div class="chal"><h2>Put up or pipe down</h2><p>Think we got something wrong? Show us the file and the line, and we'll air the correction. Every number below comes with the file, the line, and the scripts to check it: <a href="scripts/audit.py">audit.py</a> · <a href="scripts/dead.py">dead.py</a> · <a href="scripts/funclen.py">funclen.py</a> · <a href="scripts/refs.py">refs.py</a>. Reports as Markdown: <a href="audit-fm1-base.md">fm1-base</a> · <a href="audit-felucca-sloop.md">Felucca + SLOOP</a> · <a href="audit-open-and-forks.md">fm1_open + our forks</a>.</p></div>
+<h2>The case files</h2>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="r1">fm1-base</button><button role="tab" aria-selected="false" data-t="r2">Felucca + SLOOP</button><button role="tab" aria-selected="false" data-t="r3">fm1_open + our forks</button></div>
+<section class="report" id="r1"><h1>fm1-base code audit: an objective check of six public claims</h1>
+<p><strong>Repo:</strong> github.com/charlesvestal/fm1-base. <strong>Measured at two commits:</strong></p>
+<ul>
+<li><strong>3a13209</strong> (2026-12-19 12:29, the last commit on main on or before the day the claims were posted). Its submodule is felucca-bsp 033f827.</li>
+<li><strong>6701f09</strong> (2026-12-23, current origin/main). Its submodule is felucca-bsp c29b169.</li>
+</ul>
+<p>Both trees were exported with <code>git archive</code>. Nothing in the repo was changed.</p>
+<p><strong>Method.</strong> Line counts come from <code>wc -l</code>. Duplication was measured with jscpd 4 (<code>--min-lines 10 --min-tokens 50</code>). Dead code was found with a Python script: it finds function definitions in project files and counts each name as a whole word across fm1-base and felucca-bsp (C, headers, assembly, linker scripts, Python, JS, TOML and shell). Function length was measured by brace matching. Comments were checked by hand. The scripts are linked at the top of this page.</p>
+<p>The two commits differ very little: about 760 more firmware lines in current main, and the same duplication and dead-code numbers. Unless a number is marked (old), it is from current main.</p>
+<h2>Size and project facts</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>3a13209 (Dec 19)</th>
+<th>6701f09 (now)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C/H/S/inc files in the repo</td>
+<td>375</td>
+<td>378</td>
+</tr>
+<tr>
+<td>Lines of vendored third-party code (FatFs 23.8k; micro-ecc 35.4k, mostly asm <code>.inc</code>; AOSP SBC 3.0k; SBC decoder reference used by tests 6.8k)</td>
+<td>68,989</td>
+<td>68,906</td>
+</tr>
+<tr>
+<td>Lines of tests (C)</td>
+<td>25,917</td>
+<td>26,013</td>
+</tr>
+<tr>
+<td>Lines of host simulator (<code>host/</code>)</td>
+<td>5,699</td>
+<td>5,731</td>
+</tr>
+<tr>
+<td><strong>Project-authored firmware C</strong> (device, lib, include, ble, bt, wifi, link, template, examples)</td>
+<td><strong>183 files / 52,781 lines</strong></td>
+<td><strong>186 files / 53,540 lines</strong></td>
+</tr>
+<tr>
+<td>felucca-bsp submodule, C total, tests included</td>
+<td>25,163</td>
+<td>25,299</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Commits on main:</strong> 309, from 2026-10-29 to 2026-12-23.</li>
+<li><strong>Contributors</strong> (<code>git shortlog -sn</code>): Charles Vestal 217, henri 54, w0ts 16, Julius Vitkauskas 6, agCepeda 5, Drew Robinson 2, dependabot 2, k8ie 2, Gabriel Gavilan 1, Simon Tokumine 1.</li>
+<li><strong>AI-assisted commits:</strong> 22 commits (about 7%) carry <code>Co-Authored-By: Claude</code>. They are by Charles 11, w0ts 8 and Julius 5. The repo also ships a Claude skill (<code>skill/felucca-to-fm1-base/</code>). So AI tooling is used openly, in a minority of commits.</li>
+<li><strong>Tests:</strong> 135 entries in <code>tests/</code>, made of 102 C test files and 61 Python/JS tests. CI (<code>.github/workflows/host-tests.yml</code>) builds the template with the pinned JieLi toolchain and runs <code>tests/run_tests.sh</code> on each push and PR. There is also a <code>supply-chain.yml</code> workflow (osv-scanner, pinned hashes). The last 10 <code>host tests</code> runs on main all passed. Of the last 88 recorded runs, 57 passed, 21 failed and 10 were cancelled.</li>
+</ul>
+<h2>Verdicts</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Claim</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>About 6 files of 2-3k lines each</td>
+<td><strong>PARTLY</strong>: true only if the host simulator, the build script and the BSP submodule are counted</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Forgotten AI comments that are factually wrong all over the place</td>
+<td><strong>NOT SUPPORTED</strong> as stated. There is a real, smaller problem: about 20 stale comments carried over from ported code</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Arbitrary limitations that patch issues in the worst way</td>
+<td><strong>NOT SUPPORTED</strong> in general. A few unexplained delays and &quot;for now&quot; limits exist</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Duplication, dead code, context misuse</td>
+<td><strong>PARTLY</strong>: duplication is low, there is a small amount of dead code, and &quot;context misuse&quot; is undefined</td>
+</tr>
+<tr>
+<td>5a</td>
+<td>Base firmwares vibecoded; malloc allocating a single byte at a time</td>
+<td><strong>NOT SUPPORTED</strong> for fm1-base</td>
+</tr>
+<tr>
+<td>5b</td>
+<td>No documentation of basic toolchain facts such as whether there is a libc</td>
+<td><strong>PARTLY</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Display on core 2 from RAM so audio stops waiting on flash reads</td>
+<td>fm1-base&#39;s design is described below. <strong>CAN&#39;T TELL</strong> whether the poster&#39;s version is better</td>
+</tr>
+</tbody></table>
+<h3>1. &quot;About 6 files with 2-3k lines each&quot;: PARTLY</h3>
+<p>These are the files of 2,000 lines or more:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Lines (old / now)</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>lib/fatfs/ffunicode.c</td>
+<td>15,593</td>
+<td>vendored (ChaN FatFs)</td>
+</tr>
+<tr>
+<td>lib/fatfs/ff.c</td>
+<td>7,295</td>
+<td>vendored</td>
+</tr>
+<tr>
+<td>host/plat_host.c</td>
+<td>4,295 / 4,327</td>
+<td>host simulator, not firmware</td>
+</tr>
+<tr>
+<td>tools/build.py</td>
+<td>2,669 / 2,712</td>
+<td>Python build tool</td>
+</tr>
+<tr>
+<td><strong>device/main_fm1.c</strong></td>
+<td><strong>1,907 / 2,012</strong></td>
+<td><strong>project firmware: the only one, and only now</strong></td>
+</tr>
+<tr>
+<td>bsp: chip/usb.c</td>
+<td>4,391</td>
+<td>felucca-bsp (a separate repo: Leo Kuroshita&#39;s code plus contributors)</td>
+</tr>
+<tr>
+<td>bsp: tests/usb_host_test.c</td>
+<td>2,236</td>
+<td>felucca-bsp test</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>At 3a13209 (the day of the post), no project-authored firmware file reached 2,000 lines.</strong> The largest were main_fm1.c 1,907, wifi_own.c 1,713, cstore.c 1,704 and sd.c 1,361.</li>
+<li>Counting everything non-vendored (simulator, build.py, BSP usb.c and its test) gives about 5-6 files of 2k lines or more. Read that way, &quot;about 6&quot; is a fair rough count. But two of those are over 4k, and only one is firmware in fm1-base itself.</li>
+<li>Big functions are the stronger form of this criticism:<ul>
+<li><code>log_frame</code> in main_fm1.c:632 is 362 lines.</li>
+<li><code>fm1_main</code> in main_fm1.c:1600 is 326 lines.</li>
+<li>In total, 25 functions run past 100 lines and 3 past 200, out of about 2,027.</li>
+</ul>
+</li>
+</ul>
+<h3>2. &quot;Forgotten AI comments that are factually wrong all over the place&quot;: NOT SUPPORTED as stated</h3>
+<p><strong>Sample of 20 comments with checkable numeric or behaviour claims</strong> (main_fm1.c, misc.c, wifi_shim.c, plat.h, unity.c, cstream.c, sense.c, backup.c, lcd.c, docs/SECOND-CORE.md). All 20 are accurate. Examples:</p>
+<ul>
+<li>main_fm1.c:143 <code>/* over 90 % of its time */</code> sits on <code>us &gt; budget * 9u / 10u</code>. Correct.</li>
+<li>main_fm1.c:144-147 says the CPU reading is smoothed over about 16 blocks, the +8 rounds, and it wraps above about 1 s. The code is an EMA of 15/16 with +8, and 2^32/4096 µs = 1.05 s. All three statements are correct.</li>
+<li>main_fm1.c:1915 <code>&gt;= 16u</code> with &quot;~60 frames/s at most&quot;. Correct.</li>
+<li>plat.h:27 says RAMTEXT is 32 KiB, 24 KiB with WiFi. app.ld gives 0x01C00000..0x01C08000 and app_wifi.ld gives <code>LENGTH = 0x6000</code>. Correct.</li>
+<li>misc.c:50 says &quot;first-fit heap with a size word before each block and a free list&quot;. The code matches, including address-ordered merging. wifi_shim.c:231 &quot;the heap&#39;s size word, header included&quot; also matches.</li>
+<li>unity.c:138 <code>FLS_SLICES_MAX 1000u /* 200 ms of erasing at 200 us */</code>, cstream.c:243 <code>2205u (50 ms)</code> and sense.c:75 <code>48 samples ~105 ms at 2.2 ms</code> are all arithmetically right.</li>
+<li>lcd.c:20 <code>LCD_BAUD_NEWER 4u /* 12 MHz */</code> with lcd.c:11 <code>lsb/(BAUD+1): 0 = 60 MHz</code>: 60/5 = 12. Correct.</li>
+<li>SECOND-CORE.md says the default cpu2 stack is 2816. tools/build.py:246 says the same. Correct.</li>
+<li>backup.c:18 says &quot;161 wire bytes, 54 packets&quot;. With BU_CHUNK = 128, 132 bytes encoded as 7-bit SysEx plus framing is about 161, and 161/3 = 54 USB-MIDI packets. Correct.</li>
+</ul>
+<p><strong>A targeted search for wrong comments found a real but limited problem: stale references left from porting.</strong> 1,217 file names appear in comments in project code, and 112 of them name files that exist in neither fm1-base nor felucca-bsp. Most of those 112 are legitimate provenance notes (&quot;from Optimist&#39;s wifi_conn.c&quot;, JieLi SDK file names). About 20 lines in <code>bt/</code> (Henri David&#39;s stack from Optimist) describe Optimist&#39;s firmware rather than fm1-base:</p>
+<ul>
+<li>bt/ble/ble_hw_wl82.c:1211 says <code>/* once at boot ... (midi_ble.c) */</code>. There is no midi_ble.c in fm1-base, and the function <code>ble_hw_wl82_attach</code> below this comment is never called: fm1-base does the same work in device/bt_own.c:283.</li>
+<li>bt/ble/ble_hw_wl82.c:253 says &quot;the firmware keeps it in its settings: midi_ble.c&quot;. That file does not exist here; the settings live in device/bt_own.c.</li>
+<li>bt/br/bta_mem.c:21 <code>(op_bt.c bt_poll ...)</code>, bt/br/bt_audio.c:6 <code>ui/optimist/op_bt.c</code>, and bt/br/bt_audio.h:2 <code>SYSTEM &gt; Bluetooth, op_project.c ... felucca.c</code> all point at Optimist files.</li>
+<li>bt/ble/ble.h:2 points at <code>docs/BLE-STACK.md</code>. The real path is <code>docs/bt/BLE-STACK.md</code>.</li>
+<li>main_fm1.c:385 says <code>/* declared in main.c */</code>. That is Felucca&#39;s file name; in fm1-base it is main_fm1.c and bootguard.h.</li>
+<li>DESIGN.md says plat.h has &quot;68 functions&quot;. plat.h now declares about 270 <code>plat_*</code> functions. The design doc is stale.</li>
+</ul>
+<p><strong>AI-style markers</strong> in project code: &quot;As an AI&quot;, &quot;language model&quot;, &quot;Let&#39;s&quot;, &quot;This function&quot;, &quot;comprehensive/robust/seamless/leverage&quot;, emoji, and &quot;TODO: implement&quot; stubs all return 0. &quot;Note:&quot; appears once. &quot;placeholder&quot; appears 9 times, all describing data placeholders, not unfinished code. The comment style is unusual: dense, parenthetical, and with no articles at the start. Whether a model wrote any particular comment cannot be shown from the text.</p>
+<p><strong>Conclusion.</strong> The wrong comments are concentrated in the ported <code>bt/</code> stack, and they come from porting, not from wrong statements about behaviour. &quot;All over the place&quot; is not borne out by sampling.</p>
+<h3>3. &quot;Arbitrary limitations that patch an issue in the worst way possible&quot;: NOT SUPPORTED as a pattern</h3>
+<p>In project code there are 0 occurrences each of <code>hack</code>, <code>workaround</code> and <code>temporary</code>. <code>TODO</code> appears 2 times, and &quot;for now&quot; 2 times. Most fixed caps carry their reason. The top 10 limits and delays:</p>
+<ol>
+<li><strong>main_fm1.c:1755 <code>fm1_delay_ms(400)</code> on every boot, with no stated reason.</strong> It is the one clearly unexplained magic delay. It is long-standing: it was already present at 1284206, 2026-11-16.</li>
+<li>main_fm1.c:1716 <code>fm1_delay_ms(2500)</code> shows &quot;RESTARTED AFTER A CRASH&quot;, with watchdog feeds around it. This is a deliberate UI pause. Justified.</li>
+<li>unity.c:484 <code>fm1_delay_ms(1500)</code> after &quot;DRY RUN OK/FAILED&quot;. A UI message hold. Fine.</li>
+<li>panel.c:100 <code>fm1_delay_ms(300)</code> in the encoder-mapping setup mode, entered by holding OCT- and OCT+ at power-on. A debounce in an interactive setup. Acceptable, though no comment says so.</li>
+<li>include/plat.h:487 <code>rate_slow /* everything at 1 Mb/s for now */</code> and bt/br/bt_lmp.c:116 &quot;For now, they return NOT_ACCEPTED&quot;. These are declared feature gaps, not patches.</li>
+<li>The second-core job must return within 8 ms or it counts as a failure (docs/SECOND-CORE.md). It is documented with its reason: some units misread memory on core 2, so fm1-base checks each job and has a fallback. Justified.</li>
+<li>misc.c:60 <code>SHIM_BLE_HEAP_KB 24u</code>, sized from measurement (&quot;one link with MIDI both ways took 7 KB&quot;) and configurable through <code>ble_heap_kb</code>. Justified.</li>
+<li>mirror.c:54 <code>MR_PUMP_MS 150</code> waits up to 150 ms for room before a mirror frame is dropped. It is measured: &quot;h1 at ~88 KB/s, ~350 waits a second&quot;. Justified. This is the h1 fix merged as fm1-base#93.</li>
+<li>lcd.c:20 an optional 12 MHz LCD clock for newer panels that show noise. Hardware reason documented (h1 0.3.1, Dinghy docs). Justified.</li>
+<li>README: &quot;WiFi ... <code>wifi = true</code> (not with <code>ble</code>, yet)&quot; on JieLi&#39;s libraries. A documented limitation, with a workaround: the own Wi-Fi stack runs beside the own BLE stack.</li>
+</ol>
+<p>Smaller caps such as <code>ANN_MAX 240</code> (speech cut at a word), <code>BJ_MAX 120</code> (DAW clock look-ahead of about 100 ms), <code>CP_WRITE_MAX 512</code> (fits the 640-byte frame) and <code>CF_READ_MAX 120</code> (guarded by a compile-time check) all carry their reason.</p>
+<p><strong>Patches that are genuine fixes, with a stated cause:</strong> wifi.c:436 frees scan results because &quot;kept, every scan leaked 2.3 KB ... ran the heap out overnight&quot;. app_wifi.ld:50 notes that shrinking pools &quot;by even 4.6 KiB broke its reception&quot;. These are empirical and documented, not arbitrary.</p>
+<h3>4. Duplication, dead code, context misuse: PARTLY</h3>
+<p><strong>Duplication</strong> (jscpd, at least 10 lines):</p>
+<ul>
+<li><strong>Firmware C</strong> (device, lib, include, ble, bt, wifi, link, template, examples; vendored excluded): 887 duplicated lines of 35,819 scanned = <strong>2.48%</strong>, in 16 clones. The old commit gives 2.51%.</li>
+<li><strong>Everything including headers, tests and host</strong>: <strong>2.26%</strong> (1,463 of 64,847 lines, 52 clones).</li>
+<li>Top duplicate pairs:<ul>
+<li>template/app.c:107-505 against examples/ble_own/app.c:104-503, 399 lines plus 100 more. This is intentional: an example is a copy of the template.</li>
+<li>ble/shim/rf_const.c:39-172 against ble/wifi/rf_moderate.c:34-162, 134 lines plus 53, 34 and 18 more. Two radio calibration tables/routines (BLE shim and WiFi shim) that could share code. This is the one real duplication.</li>
+<li>bt/ble/ble_aes.c:10-28 against wifi/wifi_crypto.c:206-221, 19 lines (two AES helpers in two stacks).</li>
+<li>device/companion.c:80-97 against device/mirror.c:220-237, 18 lines.</li>
+<li>device/backup.c:132-146 against companion.c:222-235, 15 lines.</li>
+</ul>
+</li>
+<li>Hand-inlined string copies (<code>for (l = &quot;heap &quot;; *l;) *q++ = *l++;</code>) appear 13 times in main_fm1.c&#39;s <code>log_frame</code>. This is a small pattern-level duplicate that jscpd does not count.</li>
+<li>By common thresholds (below 3-5% is good), duplication is <strong>low</strong>.</li>
+</ul>
+<p><strong>Dead code</strong> (grep-based method; it does not see macro-generated names):</p>
+<ul>
+<li>Of 1,904 function definitions in project firmware, 56 names never appear anywhere else (56 of 1,881 at the old commit).</li>
+<li>About 34 of those 56 are <strong>not dead</strong>. They live in <code>ble/shim/misc.c</code> and <code>ble/wifi/wifi_shim.c</code> (lbuf_*, cbuf_*, low_power_*, sprintf, realloc, strncpy and others) and are called from JieLi&#39;s closed binary BT/WiFi libraries. The file header says so: &quot;the rest of what the BT libraries call&quot;.</li>
+<li><strong>About 16 static functions are probably dead.</strong> Examples:<ul>
+<li>bt/ble/ble_hw_wl82.c:1213 <code>ble_hw_wl82_attach</code></li>
+<li>bt/br/bt_inq_con.c:297-373 <code>con_btrx/btclk/btrun/bttrace</code>, Optimist console commands that nothing registers, inside <code>#if FELUCCA_BT_DIAG</code></li>
+<li>bt/br/bt_page.c:1054 <code>con_btpage</code></li>
+<li>device/gfx.c:106 <code>cv_blit_from</code></li>
+<li>lib/sense.c:280/310/319 <code>sense_cal_ceil_all/get/set</code></li>
+<li>device/sd_ahead.h:361/378</li>
+<li>device/wifi_own_ap.c:394 <code>wa_nclients</code></li>
+<li>lib/cards/cdd.h:112</li>
+<li>include/fastmath.h:252/287 (header helpers available to apps, so arguably API)</li>
+</ul>
+</li>
+<li>Also probably dead: lib/cards/cstore.c:1735 <code>cse_chunks_dump</code>, which is non-static.</li>
+<li>There are <strong>0 <code>#if 0</code> blocks</strong>.</li>
+<li>Roughly 1% of functions are dead. That is small, and concentrated in the ported Bluetooth stack.</li>
+</ul>
+<p><strong>&quot;Context misuse&quot;</strong> is not defined by the poster, so it can&#39;t be measured. The closest structural concern: the firmware is a unity build. <code>device/unity.c</code> includes 34 <code>.c</code> files, and the project has 125 <code>#include &quot;x.c&quot;</code> lines in total (for example lib/touch.c:6 <code>#include &quot;sense.c&quot;</code>). Everything shares one translation unit, so the module boundaries are by convention, not enforced by the compiler. This is a deliberate choice for code size and inlining on a flash-limited chip, but it does weaken encapsulation.</p>
+<h3>5a. &quot;Vibecoded, never cleaned up; malloc allocating one byte at a time&quot;: NOT SUPPORTED for fm1-base</h3>
+<ul>
+<li>fm1-base has one general allocator, ble/shim/misc.c:114-170, used only for JieLi&#39;s BT/WiFi libraries and lwIP. It is a standard first-fit free list: the request is rounded to 8 bytes plus a 4-byte header (<code>need = (n + 4 + 7) &amp; ~7</code>), a block is split when 16 bytes or more remain, and <code>free</code> coalesces neighbours in address order. Interrupts are masked during the walk, and use and peak are tracked (<code>shim_heap_peak</code>, which is logged). It does not allocate byte by byte.</li>
+<li><code>calloc</code> (misc.c:178) does not check <code>a*b</code> for overflow. This is a minor robustness gap.</li>
+<li>wifi_shim.c:225 <code>realloc</code> is correct: it copies the old size from the header, then frees.</li>
+<li>lib/cards/cstore.c:370 <code>alloc()</code> is a sector allocator for flash, not a heap. It scans sector by sector, which is normal for a bitmap of at most 64 sectors.</li>
+<li>What does go one byte at a time: misc.c:30 <code>memmove</code> and the shim&#39;s strlen/strcmp are plain byte loops, and so are the hand string copies in <code>log_frame</code>. felucca-bsp&#39;s chip/libc.c <code>memset</code> and <code>memcpy</code> are word-wise, with a comment explaining the cycle cost. A reader could mistake the byte-loop <code>memmove</code> for an allocator problem, but it isn&#39;t one.</li>
+<li>The poster spoke of &quot;base firmwares&quot; generally. Other bases, such as Felucca or SLOOP, were not audited here.</li>
+</ul>
+<h3>5b. &quot;No documentation of basic toolchain things like whether it has a libc&quot;: PARTLY</h3>
+<p><strong>What exists:</strong></p>
+<ul>
+<li>README.md (355 lines) covers the JieLi toolchain: <code>tools/get_toolchain.sh</code> or the pinned <code>tools/setup_toolchain.sh</code> with <code>tools/toolchain.lock</code> SHA-256, the macOS container, and a table of every optional part.</li>
+<li>DESIGN.md (100 lines) covers layers, licence and the plat.h groups.</li>
+<li>LICENSING.md and CREDITS.md give per-file provenance.</li>
+<li>docs/: SECOND-CORE, SD, COMPANION, MAPPS, CARD-SAMPLES, FIRMWARE-JSON (with a JSON schema), and docs/bt/ (6 files, including BLE-HW-FACTS at 594 lines and RF-CALIBRATION at 448 lines) plus docs/wifi/.</li>
+<li>plat.h is heavily commented (1,267 lines).</li>
+<li><code>tools/build.py</code> documents every fm1.toml key.</li>
+</ul>
+<p><strong>The libc gap:</strong></p>
+<ul>
+<li>fm1-base&#39;s own README and DESIGN never say whether there is a libc.</li>
+<li>The answer is in felucca-bsp&#39;s README (&quot;<code>libc.c</code> (the few routines a freestanding build needs)&quot;) and in chip/libc.c:3 (&quot;Freestanding: no other libc&quot;).</li>
+<li>fm1-base also provides its own libc pieces for the radio libraries in ble/shim/misc.c (&quot;libc and a heap&quot;) and wifi_shim.c.</li>
+<li>The skill&#39;s PORTING.md maps Felucca&#39;s libc.c to felucca-bsp&#39;s chip/libc.c.</li>
+</ul>
+<p>So the fact is documented, but one level down, in the submodule, and split across three places. A newcomer reading only fm1-base&#39;s README would not find it. The criticism is fair on discoverability, not on total absence.</p>
+<h3>6. Display on the second core, running from RAM, so audio does not wait on flash: what fm1-base does</h3>
+<ul>
+<li><strong>Audio runs on core 1 (core 0 in code).</strong> <code>app_render</code> runs in the audio interrupt (DESIGN.md: &quot;called by the platform&#39;s audio interrupt&quot;; main_fm1.c:120-150). The UI and display (<code>app_frame</code>, at most every 16 ms) run in the main loop on the <strong>same first core</strong> (main_fm1.c:1915-1922). The audio interrupt pre-empts the display.</li>
+<li><strong>The second core is off by default.</strong> When it is on (<code>cpu2 = true</code>), it is a worker for part of the audio render, not for the display (docs/SECOND-CORE.md; LOOM-8 uses it this way).</li>
+<li><strong>Code runs from flash (XIP) by default.</strong> The docs acknowledge cache-miss stalls and provide <code>PLAT_RAM_CODE</code>: &quot;out of the way of the XIP cache&#39;s misses: an audio path&quot; (plat.h:27-36). The RAM code region is 32 KiB, or 24 KiB with WiFi, and the build verifies that RAM code does not call into flash (<code>tools/ramcode.py</code>).</li>
+<li>SECOND-CORE.md:90 says &quot;Both cores share one instruction cache&quot;, and offers <code>.c1_text</code> to put core-2 jobs in RAM.</li>
+<li><strong>Flash erases and writes silence the sound,</strong> or with <code>FM1B_ERASE_SLICED</code> the erase is split into windows of about 1 ms with the render running in between (main_fm1.c:244-249). Flash reads from the main loop wait for a core-2 job first (SECOND-CORE.md).</li>
+<li><strong>So the poster has a point:</strong> audio code left in flash can be stalled by I-cache misses that the display code in the main loop, also in flash, causes.</li>
+<li><strong>But fm1-base already gives apps the tool for this</strong> (put the render in RAM with <code>PLAT_RAM_CODE</code> and <code>.c1_text</code>) and documents the trade-off. Moving the display to core 2 from RAM is a valid alternative design.</li>
+<li>Whether it is better can&#39;t be judged without the poster&#39;s code and measurements. RAM is limited (32 KiB of code RAM, shared), so the display code would compete with the audio code for it. And the shared I-cache means core-2 code in flash would still compete for the cache.</li>
+</ul>
+<h2>Good practices found</h2>
+<ul>
+<li><strong>Strict per-file licensing and provenance.</strong> SPDX headers are on every file. LICENSING.md has a table of where each piece came from and the permission recorded for it.</li>
+<li><strong>CI on every push and PR.</strong> It builds the firmware with a pinned toolchain whose hashes are checked, and runs about 160 host tests. A supply-chain scan runs too. The last 10 main runs are green.</li>
+<li><strong>A host simulator and a browser emulator</strong> run the same app (DESIGN.md). Every app can be tested off-device.</li>
+<li><strong>The build enforces rules:</strong> no <code>double</code>, no hardware access outside the BSP and device files, and a RAM-code call check across the disassembly.</li>
+<li><strong>Numeric comments were accurate</strong> in 20 of 20 sampled. Hardware facts are documented with measurements: docs/bt/BLE-HW-FACTS.md and RF-CALIBRATION.md.</li>
+<li><strong>Clear layering:</strong> the app sees only plat.h, and the device and host each implement it. Optional parts are compiled in only on request.</li>
+<li><strong>No <code>#if 0</code> blocks.</strong> TODO and FIXME counts are near zero, and duplication is about 2.3-2.5%.</li>
+</ul>
+<h2>Weak spots found (fair criticism)</h2>
+<ul>
+<li>One firmware file passed 2k lines after the post (main_fm1.c, 2,012). Two functions run past 300 lines (<code>log_frame</code> and <code>fm1_main</code>).</li>
+<li>About 20 stale comment references to Optimist and Felucca files in <code>bt/</code>. The DESIGN.md function count is out of date.</li>
+<li>About 16 dead static functions, mostly ported Bluetooth console and diagnostic code.</li>
+<li>The rf_const.c and rf_moderate.c duplication, about 240 lines.</li>
+<li>The unity build: 125 <code>#include &quot;*.c&quot;</code> lines, so module boundaries are only conventions.</li>
+<li>The libc fact is not stated in fm1-base&#39;s own docs.</li>
+<li>The unexplained <code>fm1_delay_ms(400)</code> at boot.</li>
+<li><code>calloc</code> does not check for overflow.</li>
+</ul>
+</section>
+<section class="report" id="r2" hidden><h1>Audit: Felucca and SLOOP (FM-1 firmware), measured on 2026-12-25</h1>
+<p>Read-only audit. Nothing was committed, pushed or changed in any repo.</p>
+<h2>Sources and versions</h2>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Source</th>
+<th>Revision</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Felucca (app)</td>
+<td>fresh clone of github.com/hugelton/Felucca</td>
+<td>HEAD, last commit 2026-12-22</td>
+</tr>
+<tr>
+<td>felucca-bsp (hardware layer, a Felucca submodule)</td>
+<td>~/claude-apps/felucca-bsp-033f</td>
+<td>033f827, 2026-12-17</td>
+</tr>
+<tr>
+<td>Felucca-Engines (MIT submodule: ANALOG/LOFI/TRIO/WHEEL/NOISE/PHASE, dsp.c)</td>
+<td><strong>not audited</strong> (not cloned)</td>
+<td>–</td>
+</tr>
+<tr>
+<td>SLOOP</td>
+<td>~/claude-apps/sloop_src, <code>origin/main</code> (isod89/sloop-fm1), exported with <code>git archive</code></td>
+<td>bac9c05, 2026-11-03 (SLOOP 2.8.5)</td>
+</tr>
+</tbody></table>
+<p><code>examples/felucca</code> in felucca-bsp is a single file (ota_hw.c). It is not the app. The full Felucca app lives in hugelton/Felucca and pulls in <code>firmware/bsp</code> and <code>firmware/engines</code> as git submodules (<code>.gitmodules</code>). SLOOP was forked before that split, so it is self-contained: its own <code>firmware/hal</code> takes the place of the bsp.</p>
+<h2>Size: project code vs vendored or generated code</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Felucca app</th>
+<th>felucca-bsp</th>
+<th>SLOOP</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>firmware C/H/S lines (project)</td>
+<td>34,029 (src) + 314 loader + 81 hal</td>
+<td>25,163 (chip+boards+loader+tests)</td>
+<td>28,659 src + 1,948 hal + 321 loader</td>
+</tr>
+<tr>
+<td>.c files in firmware/src</td>
+<td>76</td>
+<td>–</td>
+<td>66</td>
+</tr>
+<tr>
+<td>host tests</td>
+<td>73 C files, 47,273 lines</td>
+<td>yes</td>
+<td>53 C files, 18,926 lines</td>
+</tr>
+<tr>
+<td>vendored/ported code</td>
+<td>phys_dsp.c (MIT, DaisySP/Rings ports), adpcm_dsp.c (LGPL), FM6 (Dexed/msfa port); engines in a submodule</td>
+<td>usb host port (from Melodee)</td>
+<td>same ports, copied in</td>
+</tr>
+<tr>
+<td>generated</td>
+<td>tables, icons, fonts made by tools/*.py at build time</td>
+<td></td>
+<td>same, plus 2 Terminus .bdf fonts (31k lines each) and a .wasm</td>
+</tr>
+</tbody></table>
+<p>Build style: a unity build. <code>firmware/src/felucca.c</code> <code>#include</code>s 34 .c files, in both projects.</p>
+<h2>Claim checks</h2>
+<h3>(1) &quot;about 6 files with 2-3k lines each&quot;</h3>
+<p>Project firmware files of 2,000 lines or more:</p>
+<ul>
+<li><strong>Felucca:</strong> 1, <code>firmware/src/ui_graph.c</code> (2,360). Next largest: ui_input.c 1,991, ui.c 1,860, ui_draw.c 1,701.</li>
+<li><strong>SLOOP:</strong> 1, <code>firmware/src/seq.c</code> (3,577). Next: ui_input.c 1,385, usb.c 1,362.</li>
+<li><strong>felucca-bsp:</strong> 1, <code>chip/usb.c</code> (4,391).</li>
+<li>Outside firmware: test files <code>tests/ui_test.c</code> 10,136 (Felucca), <code>tests/seq2_test.c</code> 2,170 and <code>tests/ui_pages_test.c</code> 2,129 (SLOOP). Single-page web editors <code>web/editor.html</code>: 5,063 (Felucca), 11,557 (SLOOP).</li>
+<li>Functions: Felucca has 1,263 functions with a median of 12 lines; 3 are over 200 lines (editor.c:427 <code>ed_handle</code> 481, ui_draw.c:979 <code>draw_columns</code> 375, ui_input.c:1548 <code>ui_input</code> 354). SLOOP has 928 functions, median 12, 6 over 200 (editor.c:673 <code>ed_handle</code> 511, seq.c:3274 <code>events_block</code> 304).</li>
+</ul>
+<p><strong>Verdict: NOT SUPPORTED</strong> for both. Each has many smallish files and one big one. The long functions are real: protocol and input dispatch switches.</p>
+<h3>(2) &quot;wrong leftover AI comments all over&quot;</h3>
+<ul>
+<li><strong>AI use is declared.</strong> Felucca README.md:36: &quot;Felucca is developed with the assistance of AI coding agents (code, tests, documentation, translation, maintenance).&quot; CONTRIBUTING.md:25 accepts AI-assisted pull requests. A merged branch was named <code>keremimo/codex/white-key-scales</code>. Felucca&#39;s own history has 0 AI co-author trailers. SLOOP has 0 trailers and no AI statement. felucca-bsp has 10 <code>Co-Authored-By: Claude</code> trailers (Charles Vestal, Julius Vitkauskas, Denis Sablic).</li>
+<li><strong>Stale references (automated).</strong> Comments name other files 899 times in Felucca and 595 times in SLOOP. Every name that did not resolve turned out to be legitimate: a generated header (felucca_tables.h, sloop_logo.h, ui_icons.h), the engines submodule, a JieLi SDK file (startup.S), or a credit to another project&#39;s file (keytouch.h:2 &quot;fm1-base lib/sense.c&quot;). <code>name()</code> references: 14 in Felucca and 53 in SLOOP, 0 missing.</li>
+<li><strong>Hand-checked comments (all accurate unless marked):</strong><ol>
+<li>Felucca slice_store.c:8 &quot;up to 77,312 bytes of ADPCM (about 7.0 s at the 22.05 kHz…; a slot holds 7.4 s)&quot;. 0x14000 − 0x1000 − 512 = 77,312, and ×2 ÷ 22,050 = 7.01 s. The slot: (0x14000 − 512) × 2 ÷ 22,050 = 7.4 s. ✓</li>
+<li>slice_store.c record layout: 152 bytes, enforced by <code>_Static_assert</code>. ✓ (67 static asserts across both projects.)</li>
+<li>voice.c:186 &quot;0 = nothing to take (soft)&quot;. The code returns <code>!soft</code>. ✓</li>
+<li>bsp libc.c:7 &quot;memset and memcpy move 32-bit words where they can… ends go byte by byte&quot;. Matches the code. ✓</li>
+<li>Felucca core.h:24 says FELUCCA_CPU2 lives in &quot;src/felucca.c&quot;. felucca.c:44 has it. ✓ (The macro is defined in two places, each behind <code>#ifndef</code>. A small duplication.)</li>
+<li>app.ld:5-9 RAM map (RAMTEXT 0x01C00000/0x6000, RAM 72K). Matches the MEMORY block. ✓</li>
+<li>main.c:137-142: the second core starts at power-on and is off by default. Matches. ✓</li>
+<li>main.c:179-184: when core 1 gives up, the code turns the pref off. ✓</li>
+<li>SLOOP core.h:16 &quot;HALF_FRAMES 256 … 5.8 ms at 44.1 kHz&quot;. ✓</li>
+<li>SLOOP core.h:11-13: NPART 3, NTRK 4, drum = 3. ✓</li>
+<li>SLOOP engines.c:46 arena per part, <code>eng_arena[NPART]</code>. ✓</li>
+<li>SLOOP engines.c:5 &quot;GRAIN, FM6 and PHYS share one arena&quot;. <strong>Slightly stale:</strong> the union (engines.c:40-45) also holds DRAWBAR.</li>
+<li>SLOOP cpu1.c:7: core 1 idles in RAM (.c1_text). app.ld:27 places it in RAMTEXT. ✓</li>
+<li>SLOOP libc.c:3 &quot;Freestanding: no other libc&quot;. There is no other libc. ✓</li>
+<li>Felucca lcd.c:137 &quot;~1 ms per unit&quot;. This is an uncalibrated spin loop, so the timing is an estimate and can&#39;t be checked from the source. ?</li>
+</ol>
+</li>
+<li><strong>Fair criticism:</strong> the comments are dense, run-on prose and carry changelog history inline (&quot;1.5.5 (#209): …&quot;, &quot;(after Jangada, X0X)&quot;). They are hard to read, but the sample shows them to be accurate.</li>
+</ul>
+<p><strong>Verdict:</strong> AI assistance: <strong>SUPPORTED</strong> for Felucca, which declares it. &quot;Wrong comments all over&quot;: <strong>NOT SUPPORTED</strong>. In about 15 sampled comments plus 1,494 automated references, 1 was slightly stale and none was wrong.</p>
+<h3>(3) &quot;arbitrary limitations patched in the worst way&quot;</h3>
+<ul>
+<li>TODO / FIXME / HACK / workaround / &quot;for now&quot; / kludge markers in firmware: <strong>0</strong> in Felucca, <strong>0</strong> in SLOOP. The only <code>XXX</code> hits are drum-pattern art in slicer.c.</li>
+<li>&quot;cannot happen&quot; / guess / &quot;by ear&quot; comments: 5 in Felucca, all explained (for example, panel.c:5 &quot;a best guess, overridable by HARDWARE CALIBRATION&quot;), and 2 in SLOOP.</li>
+<li>Top limits and workarounds:<ol>
+<li>NPART 4 in Felucca vs 3 synth parts + drums in SLOOP (core.h:12 vs :11). These are CPU/RAM budgets and are documented.</li>
+<li>NVOICE 8, one budget shared by all parts. voice.c:186-198 steals voices; the comment argues why the hard case can&#39;t happen.</li>
+<li>NLOCK 24 parameter locks per track (SLOOP core.h:224). A fixed table, no heap.</li>
+<li>A user sample slot is 7.4 s, and its slices are only saved for samples up to 7.0 s (&quot;TOO LONG TO SAVE&quot;, slice_store.c:9). This is a workaround, but it is explained: the header has no room and every flash sector is taken.</li>
+<li>lcd.c:17-19, 134-137: a <code>for (volatile…)</code> spin loop as the LCD init delay. The one real &quot;magic delay&quot;; a timer would be better.</li>
+<li>Fixed <code>fm1_delay_ms</code> calls at boot and update: main.c:154/161 (30, 10), ota_hw.c:47 (1500, so the message can be read), SLOOP main.c:253 (900, the logo). Cosmetic or settle times; normal in embedded code.</li>
+<li>RAM: Felucca kept 0x01C06000-0x01C08000 free for RAM-run debug (app.ld:7). SLOOP measured that space and reclaimed it as <code>.lowram</code>, cutting its RAM region from 96,524 to 73,756 B (DUALCORE.md, app.ld:5-9). A measured fix, not a patch.</li>
+<li>Second core: beta, off by default in Felucca, with an automatic fall back to one core (main.c:179-184). Defensive.</li>
+</ol>
+</li>
+</ul>
+<p><strong>Verdict: NOT SUPPORTED.</strong> Limits exist and are hard-coded, as they must be on a no-heap MCU, but each one comes with a stated reason. One spin delay is weak.</p>
+<h3>(4) &quot;duplication, dead code&quot;</h3>
+<ul>
+<li>jscpd (<code>--min-lines 10</code>, C):<ul>
+<li>Felucca firmware: <strong>0.31%</strong> (8 clones, 106 lines)</li>
+<li>SLOOP firmware: <strong>0.20%</strong> (5 clones, 56 lines)</li>
+<li>felucca-bsp: 1.36%</li>
+<li>test code: 2.60% Felucca, 2.57% SLOOP</li>
+</ul>
+</li>
+<li>Repo-level duplication in SLOOP: three copies of the web editor of about 11.5k lines each (<code>web/editor.html</code>, <code>docs/webapp/editor/index.html</code>, <code>sloop-editor.html</code>). They are GitHub Pages deploy copies, not identical (38 diff lines between two of them), so about 23k lines of HTML are duplicated.</li>
+<li>Dead functions. Method: a regex finds function definitions, and a function counts as dead when its name appears only once in all firmware sources (cross-checked against tests/web).<ul>
+<li>Felucca app: <strong>3</strong> (gfx.c:222 <code>cv_blit_from</code>, panel.c:107 <code>leds_step</code>, upreset.c:451 <code>up_rename</code>).</li>
+<li>SLOOP: <strong>6</strong> in the app (panel.c:53 <code>panel_led</code>, ui.c:584 <code>seq_is_empty</code>; 4 more used only by tests: <code>div_samples</code>, <code>fm6_bank_has</code>, <code>mi_row</code>, <code>up_pat_empty</code>). The 19 <code>preview_*</code> functions in host/preview.c are WASM exports, not dead.</li>
+<li>felucca-bsp: about 60 header API helpers (BLE, Wi-Fi, flash) that Felucca does not call. They are library surface for other firmwares (fm1-base), not dead code.</li>
+</ul>
+</li>
+<li><code>#if 0</code> blocks: <strong>0</strong> in both. Features turned off by flag stay in the tree on purpose: FELUCCA_FM4 0 and FELUCCA_ADPCM 0 (core.h:20, :30).</li>
+</ul>
+<p><strong>Verdict: NOT SUPPORTED</strong> for the firmware code. The one real duplication is SLOOP&#39;s deploy copies of the editor.</p>
+<h3>(5) &quot;malloc allocating a single byte at a time&quot;</h3>
+<ul>
+<li><code>malloc</code>, <code>calloc</code>, <code>realloc</code>, <code>free</code> and <code>sbrk</code>: <strong>0 uses</strong> in Felucca, SLOOP or felucca-bsp. Everything is statically allocated: <code>.data/.bss</code>, a <code>.pool</code> section, and in SLOOP a per-part engine <strong>union</strong> arena (engines.c:40-47).</li>
+<li>A likely source of the claim: <strong>SLOOP&#39;s libc.c:5-11 memset (and memcpy) copy one byte per loop.</strong> That is the old Felucca code. felucca-bsp libc.c has since replaced it with word copies, and its comment explains the cost (7 to 10 cycles a byte).</li>
+</ul>
+<p><strong>Verdict: NOT SUPPORTED</strong> as stated (there is no malloc). PARTLY true for byte-loop memset/memcpy in SLOOP.</p>
+<h3>(6) &quot;no documentation of whether there&#39;s a libc&quot;</h3>
+<ul>
+<li>SLOOP libc.c:3-4 and bsp libc.c:3-4: &quot;The few libc routines the compiler may call implicitly… Freestanding: no other libc.&quot;</li>
+<li>bsp README.md:51 says the same. BUILDING.md in both projects names the toolchain (JieLi clang 4.0.1 for pi32v2, <code>tools/get_toolchain.sh</code>).</li>
+<li>Docs: Felucca has README, BUILDING (161 lines, including test instructions), CONTRIBUTING, CREDITS, LICENSING and docs/*.md. SLOOP adds GUIDE, RAM.md, DUALCORE.md and a French quick start. felucca-bsp has docs/BOARD_IO, CPU, EXPERIMENTAL, FLASH and USB_HOST.</li>
+</ul>
+<p><strong>Verdict: NOT SUPPORTED.</strong></p>
+<h3>&quot;vibecoded and never cleaned up&quot;</h3>
+<p>Vibecoded: Felucca says openly that AI agents help write it, so that part is fair. Never cleaned up is contradicted by:</p>
+<ul>
+<li>host tests larger than the firmware itself (47k test lines vs 34k in Felucca), including a regression suite that hashes every engine/preset render against <code>tests/golden.txt</code> (BUILDING.md:133)</li>
+<li>67 static asserts</li>
+<li>under 0.5% duplication</li>
+<li>no TODO or <code>#if 0</code></li>
+</ul>
+<p><strong>Verdict: PARTLY</strong> (AI-assisted, yes; uncleaned, no evidence).</p>
+<h2>Dual core and RAM execution</h2>
+<ul>
+<li><strong>Felucca:</strong> core 2 renders some <em>synth parts</em> (audio: fx.c <code>mix_block</code> hands parts to it). It does not run the display or UI. It is BETA and OFF by default (MENU &gt; SYSTEM &gt; 2ND CORE), and Felucca drops back to one core if core 2 misses a deadline.</li>
+<li><strong>SLOOP:</strong> starts core 1 at boot (main.c:231 <code>cpu1_boot</code>) and splits <code>mix_block</code> so the result is bit-identical. The UI stays on core 0.</li>
+<li><strong>Code from RAM:</strong> only the flash driver (<code>RAMFN</code>, section <code>.ram_text</code>) and core 1&#39;s idle loop (<code>.c1_text</code>) run from RAM (app.ld:25-27). Audio and UI code run in place from flash (XIP) through the cache.</li>
+</ul>
+<h2>Git history and AI trailers</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Commits</th>
+<th>First – last</th>
+<th>Authors</th>
+<th>AI trailers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Felucca</td>
+<td>108</td>
+<td>2026-10-02 – 2026-12-22</td>
+<td>Leo Kuroshita (kurogedelic) 94, plus 8 contributors</td>
+<td>0 (declared in README instead)</td>
+</tr>
+<tr>
+<td>felucca-bsp</td>
+<td>89</td>
+<td>2026-10-29 – 2026-12-17</td>
+<td>Charles Vestal 59, henri 12, w0ts 5, kurogedelic 4, others</td>
+<td>10 Claude</td>
+</tr>
+<tr>
+<td>SLOOP (origin/main)</td>
+<td>28</td>
+<td>2026-10-04 – 2026-11-03</td>
+<td>isod89/Sodwave 27, Mario Faúndez Vidal 1</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p>The history is coarse. Felucca has 32 &quot;Felucca x.y&quot; release commits and averages about 1,500 inserted lines per commit. SLOOP&#39;s first commit is 66,070 lines over 221 files, and 17 of its commits are release commits. That makes the history hard to review line by line.</p>
+<h2>How much of SLOOP is Felucca</h2>
+<p>Method: share of normalized firmware lines in SLOOP that also appear in Felucca&#39;s firmware (multiset match, lines over 3 characters). This is an approximation: trivial lines also match.</p>
+<ul>
+<li>SLOOP 2.0 (first commit) vs Felucca 0.9 (1e838e1, the day before): <strong>70.6%</strong> of 14,228 lines shared; 32 of 73 files identical. So SLOOP began as a fork of Felucca 0.9.</li>
+<li>SLOOP main (2.8.5) vs Felucca 1.0 (727f272): 43.7%; vs 1.1.5.1 (ac6bfcb): 44.8%; vs today&#39;s Felucca + bsp: 41.3%. 10 of 93 files are identical to Felucca 1.0.</li>
+<li><code>git diff</code> from SLOOP&#39;s first commit to main in firmware/: 75 files changed, +15,457 / −1,551.</li>
+<li>So roughly <strong>55% of SLOOP&#39;s current firmware is its own or rewritten</strong>. Many later features were ported back from newer Felucca releases, and the README credits them (&quot;From Felucca 1.4 / 1.5 (Leo Kuroshita)&quot;).</li>
+</ul>
+<h2>Good practices seen</h2>
+<ul>
+<li>No heap at all: static, budgeted memory with named sections and union arenas.</li>
+<li>Large host test suite with golden hashes, plus a WASM/host preview.</li>
+<li><code>_Static_assert</code> on persisted layouts; CRCs on flash records; saves that survive a power cut.</li>
+<li>Second core is optional, falls back to one core, and its result is bit-identical.</li>
+<li>Licences tracked per file with SPDX headers, plus CREDITS/NOTICE for ported DSP code.</li>
+</ul>
+<h2>Weak spots seen</h2>
+<ul>
+<li>Long dispatch functions (300-500 lines).</li>
+<li>Changelog-style comments mixed into the code.</li>
+<li>One spin-loop LCD delay.</li>
+<li>SLOOP&#39;s byte-loop memset/memcpy.</li>
+<li>SLOOP&#39;s triplicated editor HTML.</li>
+<li>Coarse release-sized commits.</li>
+<li>One stale comment (engines.c:5).</li>
+<li>Not audited here: the Felucca-Engines submodule.</li>
+</ul>
+</section>
+<section class="report" id="r3" hidden><h1>Audit: fm1_open + the user&#39;s forks (fm1-classical, fm1-sfx, fm1-kids)</h1>
+<p>Read-only audit, 2026-12-25. Same yardstick for every repo. Tools: <code>wc -l</code>, <code>npx jscpd --min-lines 10</code>, a script that hashes normalized 10-line windows (<code>scripts/audit.py</code>), a script that finds defined-but-never-called functions with prototypes removed (<code>scripts/dead.py</code>), <code>nm</code> on the SDK archives, and grep.</p>
+<h2>1. fm1_open (M-VAVE&#39;s official open release, ~/claude-apps/repos/fm1_open)</h2>
+<p><strong>What it contains</strong></p>
+<ul>
+<li>Project-authored C: <code>app/</code> (29 files, 7,081 lines; .c/.inc about 6,270) and <code>web/engine</code> (the browser simulator).</li>
+<li>Vendored or adapted code: <code>third_party/synth</code> (Open303, DaisySP, emu2149), <code>web/synth</code> (a DX7 port of MSFA/Dexed, 29 files), and <code>sdk/include/libc</code> (Newlib 2.2.0 headers, 41 files).</li>
+<li>Binary only: <code>sdk/lib/libfm1_engine.a</code> (1.4 MB, closed engine), <code>libc.a</code>, <code>libcompiler_rt.a</code>.</li>
+<li>Total tracked text is 43k lines, but the C the project actually wrote is about 9k lines.</li>
+</ul>
+<p><strong>Git history.</strong> 9 commits. The first is &quot;Initial FM1 Open V12 release&quot; (3be7fbd, 2026-10-16), a squashed import. Authors: cream100 ×5, wangjing ×2, markus.wagner ×1, Patrick ×1 (f54aa1f, the screen-mirror commit, which has a <code>Co-Authored-By: Claude</code> trailer). Because the import was squashed, the real authoring history is hidden. The code was published in 2026, when AI coding tools were already common. So whether it was written before AI: <strong>CAN&#39;T TELL</strong>.</p>
+<p><strong>Is it Chinese-commented SDK code?</strong> No. 25 lines in the whole tree contain CJK characters: 2 are copyright lines, and 23 are DX7 comments in <code>web/synth</code> (e.g. <code>web/synth/dx7note.c:163  // ---- GLIDE(滑音) ----</code>). The app comments are terse English.</p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Evidence</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Very big files (2–3k lines)</td>
+<td>Two project files are 2,000 lines or more: <code>app/screen.c</code> 3,036 and <code>web/engine/sound.c</code> 2,104. The next biggest is <code>app/project.c</code> at 860. The 4,743-line <code>libfm1_engine.a</code> is a binary.</td>
+<td><strong>PARTLY</strong>: one god-file (screen.c) plus the simulator. Not &quot;each file&quot;.</td>
+</tr>
+<tr>
+<td>Duplication</td>
+<td>jscpd on app+web+third_party: 0.17% (25 lines, 2 clones, both inside the vendored <code>web/synth/dx7core.c:98/149</code>). Hashed 10-line windows: 0.0%.</td>
+<td><strong>NOT SUPPORTED</strong></td>
+</tr>
+<tr>
+<td>Dead code</td>
+<td>No <code>#if 0</code> blocks. 5 functions are defined and never called: <code>app/track_session.inc:48 static void session_init</code> (static, so certainly dead), <code>app/fm_library.c:61 groove_fm_pack</code>, <code>app/midi_router.c:300 groove_midi_fader</code>, and <code>third_party/synth/bass303.c:20,84</code> (<code>bass303_nparams</code>, <code>bass303_all_off</code>). Others that look unused are called by the engine blob as weak hooks (<code>fm1_app_sysex</code>, <code>fm1_io_trs_midi_enabled</code> are <code>W</code> symbols in <code>libfm1_engine.a</code>) or by the web simulator.</td>
+<td><strong>PARTLY</strong> (a little)</td>
+</tr>
+<tr>
+<td>Wrong leftover AI comments</td>
+<td>AI-phrase grep (Claude, &quot;Here&#39;s&quot;, placeholder, &quot;for brevity&quot;, &quot;in a real implementation&quot;…): 0 hits. I sampled about 15 comments (screen.c:137, 333, 742, 1653, 2016, 2583; project.c:41, 305, 471; samples.c:9; midi_router.c:17, 286; presets.c:97; transfer.c:78) and found none clearly wrong. Example: <code>/* A new session replaces the old one; equal sizes need no new block. */</code> matches the code. Comment density is low: 93 comments in 3,036 lines of screen.c.</td>
+<td><strong>NOT SUPPORTED</strong> (no wrong comments found; the sample is small)</td>
+</tr>
+<tr>
+<td>Arbitrary limits patched badly</td>
+<td>Magic numbers in the validation: <code>transfer.c:71</code> (<code>size != 156</code>, <code>size != 4096</code>), <code>screen.c:1498</code> (<code>parameter == 136 || parameter == 141</code>). There is a legacy-SDK compatibility branch at <code>project.c:41</code>. 8 slots share about 19.55 s of sample storage (README). The user&#39;s own mirror commit had to remove boot-logo bars &quot;to fit the flash limit&quot;. Offsetting this, there are good guards: <code>_Static_assert(sizeof record == 4096, …)</code> at project.c:31, plus samples.c:21 and project.c:166.</td>
+<td><strong>PARTLY</strong></td>
+</tr>
+<tr>
+<td>Style</td>
+<td>Dense code: several statements per line (e.g. <code>track_session.inc:51</code>), 9 lines over 150 characters, longest 212. Hard to read, but consistent.</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>malloc one byte at a time</td>
+<td>The app allocates whole objects: <code>project.c:206 malloc(sizeof *data)</code> (a 4 KB tuning sector), <code>fm_library.c:165</code> (one bank), <code>track_session.inc:99</code>, and <code>transfer.c:81 calloc(1, size)</code> (the whole transfer at once, reused when the size is the same). <code>malloc</code> itself is a weak symbol in the closed <code>libfm1_engine.a</code> (<code>engine_startup.S.o: W malloc</code>, <code>RAM_MALLOC_SIZE</code>). The heap is set up in <code>sdk/config/linker.ld.in:363-367</code> (HEAP_BEGIN..HEAP_END). The allocator&#39;s source is closed.</td>
+<td><strong>NOT SUPPORTED</strong> for the app code. <strong>CAN&#39;T TELL</strong> for the allocator internals.</td>
+</tr>
+<tr>
+<td>No docs on basics (is there a libc?)</td>
+<td>README.md (66 lines, EN + ZH) names the toolchain (JieLi 2.5.3, PI32v2 clang 4.0.1, r3), the build commands, and a pinned SHA-256. <code>THIRD_PARTY.md:14</code> says &quot;<code>sdk/lib/libc.a</code>, Newlib-derived routines&quot;, and <code>newlib.h:14</code> defines <code>_NEWLIB_VERSION &quot;2.2.0&quot;</code>. There is no <code>docs/</code> folder and no API guide beyond the headers. Windows-only build.</td>
+<td><strong>NOT SUPPORTED</strong> for the libc question. <strong>PARTLY</strong> for docs in general (thin).</td>
+</tr>
+</tbody></table>
+<p><strong>Good practices:</strong> the toolchain is pinned by hash (<code>sdk/manifest.json</code>, 22 files), layouts are checked with <code>_Static_assert</code>, Flash writes use CRC plus a commit word (samples.c:9), unchanged Flash is never erased (project.c:471), third-party licences are documented in detail, and the same C builds both the firmware and the web simulator.</p>
+<h2>2. The user&#39;s forks (same yardstick, lighter)</h2>
+<p>All of them fork <strong>fm1-base</strong>: <code>base/</code> is a git submodule pointing at <code>github.com/charlesvestal/fm1-base</code>, at 0a31f39.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>fm1-classical</th>
+<th>fm1-sfx</th>
+<th>fm1-kids</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Commits / Claude trailers</td>
+<td>22 / <strong>22</strong> (2026-12-03 to 12-14)</td>
+<td>3 / <strong>3</strong></td>
+<td>no git, <code>PLAN.md</code> only (no C yet)</td>
+</tr>
+<tr>
+<td>Biggest hand-written file</td>
+<td><code>app/app.c</code> 1,047, <code>app/engine.c</code> 985</td>
+<td><code>app/app.c</code> 1,096, <code>app/sfx.c</code> 880</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Files of 2,000 lines or more</td>
+<td><code>app/samples.c</code> 17,827, <strong>generated</strong> (&quot;Generated by tools/build_samples.py: do not edit&quot;)</td>
+<td><code>app/icons.c</code> 7,304, <strong>generated</strong> (build_icons.py, Noto Emoji)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Duplication (C, without the generated file)</td>
+<td>0.0% (jscpd and the hash script)</td>
+<td>0.0% (jscpd&#39;s 27% figure was all test <code>.txt</code> scripts)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Dead functions / <code>#if 0</code></td>
+<td>0 / 0 (checked against base/ as the caller)</td>
+<td>0 / 0</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>AI-phrase leftovers</td>
+<td>0</td>
+<td>0 (1 false positive: &quot;Nothing here is a recording&quot;)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Tests / docs</td>
+<td><code>app/tests/*.txt</code> scripted host-simulator runs (keys, waits, wav/png captures), README, <code>docs/guide</code> (HTML + PDF), generator tools</td>
+<td><code>app/tests/*.txt</code> (4 scripts), README</td>
+<td>plan only</td>
+</tr>
+</tbody></table>
+<p><strong>One real AI-era bug, for honesty:</strong> fm1-classical commit 97873bf (&quot;the timer&#39;s reset sat inside a comment&quot;). A multi-line trailing comment swallowed a statement, so <code>named_t = now;</code> sat inside <code>/* … */</code> at <code>app/app.c</code> (old lines 79–80, which the diff removed). It was found and fixed in the next release. This matches the &quot;wrong comments&quot; kind of problem, made in an assisted commit.</p>
+<h2>3. &quot;Is the slop coming from the AI or from posts like this?&quot;</h2>
+<ul>
+<li><strong>AI trailers:</strong> 100% of the forks&#39; commits (25/25) carry <code>Co-Authored-By: Claude</code>, and so does the user&#39;s one fm1_open commit. Yet the forks have the <em>best</em> numbers on this yardstick: no hand-written file over about 1.1k lines, 0% duplication, no dead functions, and scripted tests. In fm1-base, 26 of 309 commits carry trailers (Charles 11, w0ts 8, Julius 5, 2 others). A missing trailer does <strong>not</strong> prove no AI was used.</li>
+<li><strong>Problems that do not need AI to explain them:</strong> fm1_open&#39;s 3,036-line <code>screen.c</code>, its magic numbers, and its dead <code>session_init</code> are M-VAVE code, and their history is hidden by the squashed import. fm1-base&#39;s largest files are vendored FatFs (15.6k and 7.3k lines) and uECC; its biggest original files are <code>host/plat_host.c</code> 4,327 and <code>device/main_fm1.c</code> 2,012 (&quot;adapted from Felucca&quot;). Big vendored files are normal in embedded work.</li>
+<li><strong>Verdict:</strong> within these repos, AI assistance shows <strong>no correlation</strong> with big files, duplication or dead code. The one AI-linked defect found was a comment-formatting bug that was fixed quickly. The general post overstates things: the &quot;2–3k-line files&quot; point is <strong>PARTLY</strong> true (one or two files per repo), and the &quot;malloc byte at a time&quot; and &quot;no libc docs&quot; points are <strong>NOT SUPPORTED</strong> for fm1_open. Whether they hold for fm1-base is left to the fm1-base audit. Whether fm1_open was &quot;vibecoded&quot;: <strong>CAN&#39;T TELL</strong> (squashed history).</li>
+</ul>
+</section>
+<p class="note">FM-1 Academy is independent of M-VAVE. <a href="/">aikellogg.com</a> · Support the Patrick Kellogg Foundation for the Performing Arts in Colombia: <a href="https://ko-fi.com/aikellogg">ko-fi.com/aikellogg</a></p>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.report').forEach(s=>s.hidden=s.id!==b.dataset.t)});
+</script></body></html>
