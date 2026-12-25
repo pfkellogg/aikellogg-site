@@ -4,7 +4,11 @@
 // "Certificate could not be verified". Asks the site's Worker (GET dl.aikellogg.com/course/verify).
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import COURSE from "../course/shrub.json";
+import SHRUB from "../course/shrub.json";
+import SERUM from "../course/serum.json";
+// The certificate's own course (its title from the Worker, else its ID prefix: SHRUB-..., SERUM-...); SHRUB by default.
+const COURSES = [SHRUB, SERUM];
+const courseFor = (r, id) => COURSES.find((c) => r && c.title === r.course) || COURSES.find((c) => id && id.toUpperCase().startsWith(String(c.id).toUpperCase() + "-")) || SHRUB;
 import { courseGet } from "../course/api.js";
 import Transcript from "../course/Transcript.jsx";
 import { fmtDate } from "../course/CertificateCard.jsx";
@@ -28,6 +32,7 @@ export default function VerifyCertificate() {
     return () => { document.title = "AIKellogg"; };
   }, [r]);
   const valid = r && r.valid;
+  const COURSE = courseFor(r, id);
   const checked = new Date();
 
   return (
