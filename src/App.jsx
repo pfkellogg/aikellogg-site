@@ -38,6 +38,7 @@ import Ratings from "./pages/Ratings.jsx";
 import ScreenProtocols from "./pages/ScreenProtocols.jsx";
 import ShrubCourse from "./pages/ShrubCourse.jsx";
 import SerumCourse from "./pages/SerumCourse.jsx";
+import FirmwareCourse from "./pages/FirmwareCourse.jsx";
 import Academy from "./pages/Academy.jsx";
 import AcademyTry from "./pages/AcademyTry.jsx";
 import AcademyTest from "./pages/AcademyTest.jsx";
@@ -150,6 +151,8 @@ export default function App() {
           <Route path="/shrub" element={<Navigate to="/shrub-course" replace />} />
           <Route path="/serum-course" element={<SerumCourse />} />
           <Route path="/serum-course/:lesson" element={<SerumCourse />} />
+          <Route path="/firmware-course" element={<FirmwareCourse />} />
+          <Route path="/firmware-course/:lesson" element={<FirmwareCourse />} />
           <Route path="/verify-certificate" element={<VerifyCertificate />} />
           <Route path="/certificate-library" element={<Navigate to="/certificate-verifier" replace />} /> {/* no longer sold (2026-12-06) */}
           <Route path="*" element={<Home />} />

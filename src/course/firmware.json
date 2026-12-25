@@ -1,0 +1,1305 @@
+{
+ "id": "firmware",
+ "title": "FM-1 Academy Investigates: The Firmware Files",
+ "subtitle": "Is FM-1 custom firmware code really a mess? Put an anonymous post's seven claims on trial with real measurements, then go to the bench: flash a firmware from each parent, walk every file, load two sounds into slots and watch them go in, send hellos, run the protocol analyzer, macros and breakpoints. Then the full firmware-developer track: the chip and its memory, licences, the toolchain, every screen protocol byte by byte, the debugger and disassembler, and releasing.",
+ "version": "1.0",
+ "author": "Patrick Kellogg",
+ "credit": "Felucca is by Leo Kuroshita (Hügelton Instruments); fm1-base, the FM-1 screen reader and fm1-base's mirror are by Charles Vestal; Big Screen v2 is by David Konsumer; SLOOP is by isod89; Melodee by Kerem Kılıç (Ellic Studio); Erik37 by genkigenki; h1 by Jake Handy; Dinghy by zvenson; S1Vave by Andrew GG; InfeKt-FM1 by J0kerpack; Blueberry by Jonathon-S; SHRUB by Steve Duda (Xfer Records); fm1-emu and fm1-dock by Joakim Eriksson; M-Flasher and m-bootloader by Julius Vitkauskas; Henri David's Bluetooth and Wi-Fi stacks come from Optimist. FM-1 Big Screen v1, FM-1 Big Screen, FM-1 Debugger, the FM-1 Disassembler, the Big Screen factory and FM-1 Squeeze are by Patrick Kellogg. M-VAVE and FM-1 are M-VAVE's names. This course is an independent guide by Patrick Kellogg.",
+ "pass_mark": 80,
+ "shrub_version": "",
+ "shrub_checked": "",
+ "shrub_changes": [],
+ "academy": "FM-1 Academy",
+ "track": "The Firmware Files",
+ "price_usd": 0,
+ "gift": false,
+ "exercises_total": 0,
+ "exercises_checked": 0,
+ "try_lesson": "",
+ "kofi_url": "https://ko-fi.com/aikellogg/shop",
+ "certificate_title": "FM-1 Certified Firmware Investigator",
+ "certificate_note": "Measured the claims, worked the bench, and passed the firmware-developer track.",
+ "final_exam": {
+  "questions": 30,
+  "minutes": 30,
+  "pass_mark": 85,
+  "attempts_per_day": 3
+ },
+ "categories": [
+  {
+   "name": "The investigation",
+   "color": "#e0262e",
+   "lessons": [
+    "case",
+    "stock",
+    "size",
+    "comments",
+    "limits",
+    "verdict"
+   ]
+  },
+  {
+   "name": "On the bench",
+   "color": "#f5c850",
+   "lessons": [
+    "bench-parents",
+    "bench-files",
+    "bench-slots",
+    "bench-hellos",
+    "bench-macros"
+   ]
+  },
+  {
+   "name": "Foundations",
+   "color": "#ffd36a",
+   "lessons": [
+    "hardware",
+    "flash",
+    "parents",
+    "licences"
+   ]
+  },
+  {
+   "name": "Build and flash",
+   "color": "#7fb3ff",
+   "lessons": [
+    "toolchain",
+    "flashing"
+   ]
+  },
+  {
+   "name": "The wire",
+   "color": "#8fd16a",
+   "lessons": [
+    "midi",
+    "bigscreen",
+    "dialects",
+    "whose"
+   ]
+  },
+  {
+   "name": "Debugging",
+   "color": "#f2a65a",
+   "lessons": [
+    "debugger",
+    "inside"
+   ]
+  },
+  {
+   "name": "Building it right",
+   "color": "#e87fb4",
+   "lessons": [
+    "budget",
+    "factory",
+    "sound",
+    "samplespace"
+   ]
+  },
+  {
+   "name": "Shipping",
+   "color": "#c8a2ff",
+   "lessons": [
+    "testing",
+    "releasing"
+   ]
+  }
+ ],
+ "questions": 248,
+ "lessons": [
+  {
+   "id": "case",
+   "title": "1. The case: an anonymous tip, and how we measure",
+   "category": "The investigation",
+   "goal": "Know exactly what the anonymous post claimed, and how to test claims about code with measurements instead of opinions.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "On December 19, 2026, an anonymous post in a busy FM-1 group said the code inside FM-1 custom firmwares is a mess: about six files of 2,000 to 3,000 lines each, wrong leftover AI comments everywhere, arbitrary limits patched in the worst way, duplication and dead code. Commenters added two more: malloc hands out memory one byte at a time, and nobody documents even whether there is a libc. Another said moving the display to the second core would fix things. In this course the post is paraphrased, and neither its author nor the commenters are named: we judge claims, not people.",
+    "A claim about code is a measurement waiting to happen. 'Files are too big' becomes 'count the lines of every file' (wc -l). 'Duplication' becomes 'run a copy-paste detector' (jscpd, at least 10 lines and 50 tokens). 'Dead code' becomes 'list every function that is defined and never called' (dead.py). 'Wrong comments' becomes 'pick comments that make a checkable claim and check each one by hand'.",
+    "One yardstick for everyone. The same tools, the same thresholds, on every codebase: fm1-base (Charles Vestal), Felucca (Leo Kuroshita), SLOOP (isod89), M-VAVE's own open release fm1_open, and our own firmwares, which were made with Claude. If a rule only gets applied to the people you disagree with, it is not a measurement.",
+    "Measure the code as it was. fm1-base was measured at commit 3a13209, the last commit on or before the day of the post, and again at current main. Code changes every week; a fair audit says which version it read.",
+    "Vendored code is not the project's code. fm1-base carries ChaN's FatFs (ffunicode.c is 15,593 lines) and micro-ecc. Generated files (CLASSICAL's samples.c, 17,827 lines, says 'Generated by tools/build_samples.py: do not edit') are not hand-written either. Count them separately, or every audit finds 'giant files' that nobody wrote.",
+    "Repo counts don't decide who is right. Charles Vestal has 219 public repositories since 2011, Leo Kuroshita 48, isod89 16, and Patrick Kellogg 127 (63 public) since 2010. That says who has shipped code; it does not say whether a claim is true. Only the file and the line can do that."
+   ],
+   "steps": [
+    "Open the audit page, aikellogg.com/firmware-files/, and read the scorecard.",
+    "Download dead.py and funclen.py from the page. Read them: each is under 100 lines. Say in one sentence what each one counts.",
+    "Clone fm1-base and check out 3a13209: git clone https://github.com/charlesvestal/fm1-base && cd fm1-base && git checkout 3a13209.",
+    "Count lines: find device lib include -name '*.c' | xargs wc -l | sort -n | tail. Write down the three biggest files."
+   ],
+   "tips": [
+    "Write the claim down word for word before you measure: claims drift when you argue about them.",
+    "Always record the commit you measured. 'main' is not a version.",
+    "A measurement that confirms your side is the one to double-check."
+   ],
+   "challenge": {
+    "task": "Pick one claim from the post. Write it word for word, then write the exact command or check that would test it, the threshold you'll use, and the commit you'll measure.",
+    "checks": [],
+    "self": "I wrote the claim down before measuring. My test is a command or a by-hand check anyone can repeat. I named the commit I measured.",
+    "self_check": [
+     "I wrote the claim down before measuring.",
+     "My test is a command or a by-hand check anyone can repeat.",
+     "I named the commit I measured."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "stock",
+   "title": "2. Stock vs custom, open vs closed: which code can anyone audit?",
+   "category": "The investigation",
+   "goal": "Know the FM-1's stock and custom firmwares, which are open and which are closed, and why only open code can be put on trial.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Stock firmware is what M-VAVE ships: V15, the original, and V16 (it answers to the identity FM-1_016). Both are closed: you get the .fwsc file, not the source. Nobody outside M-VAVE can measure their files, comments or allocator.",
+    "M-VAVE also published FM1 Open V14 (fm1_open): the app's C source under GPL-3.0 with a linking exception, but the sound engine is a closed binary, sdk/lib/libfm1_engine.a (1.4 MB), and the libc is Newlib-derived routines (THIRD_PARTY.md:14). It is open around a closed heart.",
+    "Custom firmwares come from two open parents. Felucca (Leo Kuroshita, GPL-3.0) is the parent of SLOOP, Skiff, JIANT, Melodee and ChoralRoot. fm1-base (Charles Vestal, MPL-2.0) is the parent of CLASSICAL, SFX, h1, LOOM-8 and InfeKt; it sits on felucca-bsp, the bridge between the two families. CLASSICAL is MIT.",
+    "Free is not open. SHRUB (Steve Duda) is free to download but closed: like V16, nobody outside can audit it, and it has no children.",
+    "This is the first hole in the post: it talked about 'FM-1 firmwares' as one thing. The closed ones can't be checked at all, and the open ones are different codebases by different people with different habits. An honest claim says which code it means.",
+    "Open code is what makes the whole conversation possible. Every number in this course can be checked because Leo, Charles, isod89 and M-VAVE published source. Criticise the code, but notice that the people you can criticise are the ones who showed their work."
+   ],
+   "steps": [
+    "Open the LICENSE file of Felucca, fm1-base, SLOOP and fm1_open on GitHub. Write the licence next to each name.",
+    "In fm1_open, open sdk/lib/ and THIRD_PARTY.md. Find the closed engine library and the line about the libc.",
+    "Open the FM-1 Big Screen debugger (the bug button), connect your FM-1, and read the 'identity' row: FM-1_016 means stock V16.",
+    "Draw two columns, open and closed, and put V15, V16, fm1_open, SHRUB, Felucca, SLOOP, fm1-base and CLASSICAL in the right one (fm1_open goes on the line)."
+   ],
+   "tips": [
+    "'Can I see the source?' is the first question for any claim about firmware quality.",
+    "A licence file is a promise; the credits file is the family tree."
+   ],
+   "challenge": {
+    "task": "Make the open/closed chart for ten firmwares you know, with the licence and where you found it.",
+    "checks": [],
+    "self": "Every firmware on my chart has a licence or a 'closed' I can point to. fm1_open is marked as open with a closed engine. I can say which parent each open custom came from.",
+    "self_check": [
+     "Every firmware on my chart has a licence or a 'closed' I can point to.",
+     "fm1_open is marked as open with a closed engine.",
+     "I can say which parent each open custom came from."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "size",
+   "title": "3. Claims 1 and 4: giant files, copied code and dead code",
+   "category": "The investigation",
+   "goal": "Test the size, duplication and dead-code claims yourself and say exactly how true they are.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Claim 1: 'about six files of 2,000 to 3,000 lines each'. On the day of the post, fm1-base had no hand-written firmware file over 2,000 lines: its biggest, device/main_fm1.c, was 1,907 (2,012 four days later). To reach six you must count the PC simulator (host/plat_host.c, 4,295), a Python build script (2,669) and felucca-bsp's chip/usb.c (4,391).",
+    "Across the four codebases, big files are real but rare: SLOOP's seq.c is 3,577 lines, Felucca's ui_graph.c 2,360, fm1_open's app/screen.c 3,036 (plus its web simulator's sound.c, 2,104). About one per codebase, not six. Verdict: partly true.",
+    "The stronger form of the criticism is long functions: fm1-base's log_frame is 362 lines and fm1_main 326. In all, 25 of about 2,027 functions run past 100 lines. A 2,000-line file of small functions is easier to read than a 300-line function.",
+    "Claim 4: duplication and dead code. jscpd found 2.48% duplicated in fm1-base (the biggest pair: rf_const.c vs rf_moderate.c, about 240 lines), 0.31% in Felucca, 0.20% in SLOOP, 0.17% in fm1_open. Dead functions: about 16 in fm1-base, 3 in Felucca, 6 in SLOOP, 5 in fm1_open. Real but small: verdict, partly true.",
+    "Our own forks, made with Claude, on the same yardstick: biggest hand-written file 1,096 lines (SFX app.c), 0% duplication, 0 dead functions. The generated files (samples.c, icons.c) are marked as generated.",
+    "How dead.py works: it finds every function definition in project files, then counts the name as a whole word across the whole tree, C, headers, assembly, linker scripts and build scripts. A name seen only once is defined and never used. Check every hit by hand: a function called from a table or from assembly can look dead to a lazy script."
+   ],
+   "steps": [
+    "In fm1-base at 3a13209: find . -name '*.c' -not -path './lib/fatfs/*' | xargs wc -l | sort -n | tail -8.",
+    "Run jscpd: npx jscpd --min-lines 10 --min-tokens 50 device lib include. Read the percentage and the biggest clone pair.",
+    "Run python3 dead.py on the tree. Open three of the hits and confirm by hand that nothing calls them.",
+    "Run python3 funclen.py device/main_fm1.c and find log_frame."
+   ],
+   "tips": [
+    "Exclude vendored and generated files before you count, and say that you did.",
+    "Long functions hurt more than long files."
+   ],
+   "challenge": {
+    "task": "Measure a firmware the audit didn't cover (Skiff, Melodee, or another open one): biggest hand-written file, jscpd %, and dead functions, with the commit.",
+    "checks": [],
+    "self": "I left vendored and generated files out, and said which. I checked at least three dead-function hits by hand. I wrote down the commit.",
+    "self_check": [
+     "I left vendored and generated files out, and said which.",
+     "I checked at least three dead-function hits by hand.",
+     "I wrote down the commit."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "comments",
+   "title": "4. Claim 2 and the big question: wrong AI comments, and is the slop coming from AI?",
+   "category": "The investigation",
+   "goal": "Check comments against code, find where AI was used, and answer the AI question with evidence, not feelings.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Claim 2: 'forgotten AI comments, factually wrong, all over the place'. The test: take comments that make a checkable claim (a size, an address, a timing, a 'this matches that') and check each against the code. 50 were checked across the four codebases: 48 exactly right, 1 out of date (SLOOP engines.c:5 lists three engines in a shared arena; DRAWBAR is there too), 1 that can't be checked from source (a spin-loop timing in Felucca lcd.c:137).",
+    "Example of a right one: Felucca slice_store.c:8 says a slot holds up to 77,312 bytes of ADPCM. 0x14000 - 0x1000 - 512 = 77,312. It checks out to the byte. Another: fm1-base backup.c:18 says '161 wire bytes, 54 packets'; 132 bytes as 7-bit SysEx plus framing is 161, and 161/3 = 54 USB-MIDI packets.",
+    "The worst smell found: about 20 stale file names in fm1-base's Bluetooth code, left from where it was ported (ble_hw_wl82.c:253 points to midi_ble.c, which doesn't exist; the settings live in device/bt_own.c). Untidy, not 'factually wrong all over'. Verdict: not supported.",
+    "Was AI used? Yes, openly. Felucca's README line 36 says it is developed with the help of AI coding agents. In fm1-base, 22 of 309 commits (about 7%) carry 'Co-Authored-By: Claude', by three different people, and the repo ships a Claude skill. Our own forks: 25 of 25 commits. fm1_open's history is a squashed import, so it can't be told.",
+    "So: is the slop coming from AI? Line up the numbers. The most AI-marked code (our forks, 100%) has the cleanest numbers measured: no hand-written file over 1.1k lines, 0% duplication, 0 dead functions, scripted tests. The biggest problems (3,000+ line files, magic numbers, long hand-written functions) are in code that is not AI-marked: SLOOP's seq.c, M-VAVE's screen.c. Within these repos, AI help shows no link to the problems the post named.",
+    "Fairness both ways: AI does make mistakes. Our one AI-era bug: in CLASSICAL, a multi-line comment swallowed a statement, so named_t = now; sat inside /* ... */ and never ran. It was caught and fixed in the next release (97873bf). A missing AI note doesn't prove no AI was used. What the repos show is what we can say."
+   ],
+   "steps": [
+    "Open Felucca's slice_store.c and do the 77,312 sum yourself.",
+    "In fm1-base: git log --grep='Co-Authored-By: Claude' --oneline | wc -l, and git rev-list --count HEAD.",
+    "Pick five comments in any open firmware that state a number. Check each against the code: right, out of date, or can't tell.",
+    "Read Felucca's README around line 36."
+   ],
+   "tips": [
+    "Only comments that make a checkable claim count. 'Handle the buttons' can't be wrong.",
+    "An AI trailer is a disclosure, not a confession."
+   ],
+   "challenge": {
+    "task": "Audit ten comments in one open firmware file of your choice: quote the line number, what it claims, and right / out of date / can't tell, with your working.",
+    "checks": [],
+    "self": "Every comment I scored makes a checkable claim. I showed the arithmetic or the code line for each. I said honestly how many were wrong.",
+    "self_check": [
+     "Every comment I scored makes a checkable claim.",
+     "I showed the arithmetic or the code line for each.",
+     "I said honestly how many were wrong."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "limits",
+   "title": "5. Claims 3, 5, 6 and 7: limits, malloc, libc and the second core",
+   "category": "The investigation",
+   "goal": "Tell a reasoned limit from a hack, read an allocator, find the libc, and know what 'can't tell' means.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Claim 3: 'arbitrary limitations that patch issues in the worst way'. Search for the words hackers leave: hack, workaround, temporary, for now, TODO. fm1-base: 0 hacks, 0 workarounds, 2 TODO, 2 'for now'. Felucca and SLOOP: none at all. Most limits give a reason: a 24 KB Bluetooth heap, a 150 ms mirror wait, a 12 MHz clock for newer screens.",
+    "The one exhibit: fm1_delay_ms(400) in device/main_fm1.c (line 1650 on Dec 19), a 400 ms pause at every boot with no reason given. The comment nearby is about REC, not the pause. One unexplained pause is not a pattern. Verdict: not supported.",
+    "Claim 5: 'malloc allocating a single byte at a time'. fm1-base has exactly one allocator, ble/shim/misc.c:114: first-fit, blocks rounded up to 8 bytes (need = (n + 4 + 7) & ~7), freed blocks merged back. Felucca and SLOOP don't call malloc at all. The likely source of the claim: SLOOP's firmware/src/libc.c has memset and memcpy loops that copy byte by byte. That is copying, not allocating, and the bsp version moves 32-bit words where it can. Verdict: not supported.",
+    "Claim 6: 'no documentation, not even whether there's a libc'. SLOOP libc.c lines 3-4: 'The few libc routines the compiler may call implicitly... Freestanding: no other libc.' fm1_open THIRD_PARTY.md:14: Newlib-derived routines (version 2.2.0). fm1-base has 13 docs, but none answers the libc question. Verdict: partly true.",
+    "Claim 7: 'moving the display to the second core would fix things'. In Felucca and SLOOP the second core runs audio, not the UI. fm1-base runs audio in the interrupt and screen plus UI in the main loop; its second core is optional and off by default. Code RAM is tight (PLAT_RAM_CODE: 32 KiB of RAM code, 24 KiB with Wi-Fi). Nobody posted measurements either way. Verdict: can't tell, and that's an honest verdict, not a dodge.",
+    "Memory differs by firmware, and that's design, not slop: Skiff gives RAM code 24 KB (0x6000) and its pool 348 KB; SLOOP 31.75 KB (0x7F00) and 336 KB (0x54000); fm1-base 32 KiB. Each author tuned the linker script (app.ld) to what their engines need."
+   ],
+   "steps": [
+    "grep -rniE 'hack|workaround|temporary|for now|TODO' device lib | wc -l in fm1-base.",
+    "Open ble/shim/misc.c and find the line that rounds a request to 8 bytes. Work out what malloc(1) really takes.",
+    "Open SLOOP's firmware/src/libc.c and read lines 1-20.",
+    "Open SLOOP's firmware/app.ld and Skiff's, and compare the RAMTEXT and POOL lengths."
+   ],
+   "tips": [
+    "A limit with a reason in the comment is engineering. A limit with no reason is a question to ask the author, politely.",
+    "'Can't tell' is the right answer when nobody has measured."
+   ],
+   "challenge": {
+    "task": "Find one limit in an open firmware (a size, a delay, a count). Say where it is, whether the code gives a reason, and what you'd ask the author.",
+    "checks": [],
+    "self": "I quoted the file and line. I said whether a reason is given. My question for the author is polite and specific.",
+    "self_check": [
+     "I quoted the file and line.",
+     "I said whether a reason is given.",
+     "My question for the author is polite and specific."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "verdict",
+   "title": "6. The verdict, the scorecard and how to challenge an audit",
+   "category": "The investigation",
+   "goal": "Sum up the case fairly, own your own bugs, and know how to prove an audit wrong.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The scorecard: seven claims. Not supported: 3 (wrong AI comments everywhere; arbitrary limits patched badly; malloc a byte at a time). Partly true: 3 (big files; duplication and dead code; no libc docs). Can't tell: 1 (display on core 2). Fully true: 0.",
+    "Some truth? Yes: long functions, a little dead code, one copied block, one missing line in fm1-base's docs. Those are worth fixing, and the authors can fix them in an afternoon. 'Throwing tokens down the drain'? Not supported.",
+    "Audit yourself first. Our own forks were measured with the same tools, and the blooper (a comment swallowing a statement) is shown in the episode and on the page. An audit that hides its own author's bugs is a sales pitch.",
+    "How to challenge this audit: show the file and the line. Every number on aikellogg.com/firmware-files/ comes with the commit, the file, the line, and the scripts. If a number is wrong, the correction gets aired.",
+    "How to give useful criticism to a firmware author: name the repo and commit, the file and line, what you measured, and a suggested fix. Open an issue or a pull request. A specific, polite issue gets fixed; a vague anonymous post gets argued about.",
+    "The challenge stands: put up or pipe down. Anyone who thinks this code is slop can take this course, measure it themselves, and post their numbers. There's a seat on the leaderboard reserved for 'Anonymous Tipster'."
+   ],
+   "steps": [
+    "Re-read the scorecard on aikellogg.com/firmware-files/ and pick the verdict you most disagree with.",
+    "Find its evidence in the reports (the tabs at the bottom of the page) and re-run the measurement.",
+    "Write a one-paragraph issue you could post on that repo: commit, file, line, what you found, a suggested fix."
+   ],
+   "tips": [
+    "Specific beats loud.",
+    "Credit what's good while you report what's wrong."
+   ],
+   "challenge": {
+    "task": "Write the issue you'd open for the most real problem the audit found (for example the 400 ms pause, or the stale Bluetooth file names): repo, commit, file, line, evidence and a suggested fix. Don't post it unless you mean it.",
+    "checks": [],
+    "self": "My issue names the repo, commit, file and line. It suggests a fix. It's polite and credits what works.",
+    "self_check": [
+     "My issue names the repo, commit, file and line.",
+     "It suggests a fix.",
+     "It's polite and credits what works."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "bench-parents",
+   "title": "7. On the bench: a firmware from each parent",
+   "category": "On the bench",
+   "goal": "Back up your FM-1, flash one Felucca child (SLOOP) and one fm1-base child (CLASSICAL), confirm each by its own answer, and get back to where you started.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Rule one, every time: back up before you flash. M-Flasher reads the whole 1 MB flash into a .bin file. That file is your way home, including your sounds and settings.",
+    "SLOOP is a Felucca child; CLASSICAL is an fm1-base child. They boot differently and answer differently, so the FM-1 Big Screen debugger can tell you which family is running without opening the case.",
+    "Ask a Felucca firmware who it is with the INFO message, F0 7D 46 4C 01 F7. SLOOP answers F0 7D 46 4C 01 followed by 'FELUCCA SLOOP 2.8.5' and its engine and preset counts.",
+    "An fm1-base firmware answers in the updater framing: F0, then packed 7-bit bytes of 00 59 cmd len body checksum, then F7. Command 17 asks its identity (CLASSICAL reports FM-1_434), command 49 its build.",
+    "Flashing: put the FM-1 in download mode, open M-Flasher, choose the .fwsc file, flash, and power-cycle. A .fwsc is the firmware with the loader's header and checksum around the code; the .bin is the raw image.",
+    "Then restore. Flash your backup (or your usual firmware) and check by reading what's really there: the INFO answer and the sound names, not your memory of what you did."
+   ],
+   "steps": [
+    "Back up: in M-Flasher, read the flash to a file named with the date and the firmware on it now.",
+    "Flash SLOOP 2.8.5 (a Big Screen build from aikellogg.com, Big Screen FWs). Power-cycle.",
+    "Open FM-1 Big Screen, open the debugger (the bug button), and in Send bytes to an FM-1 send F0 7D 46 4C 01 F7. Read the answer in the Messages log.",
+    "Flash CLASSICAL. Power-cycle. In the debugger's state panel read the identity and build rows.",
+    "Flash your backup back. Confirm with INFO and by looking at your sound names."
+   ],
+   "tips": [
+    "Name backups with date + firmware: fm1-20261225-0930-SLOOP.bin.",
+    "One flash at a time, and check after each.",
+    "Never flash a file you haven't read the source page for."
+   ],
+   "challenge": {
+    "task": "Do the round trip: backup, SLOOP, CLASSICAL, restore. Save the debugger log of both identity answers.",
+    "checks": [],
+    "self": "I made a dated backup first. I saved the INFO answer from SLOOP and the identity from CLASSICAL. After the restore, my FM-1 shows my own sounds again.",
+    "self_check": [
+     "I made a dated backup first.",
+     "I saved the INFO answer from SLOOP and the identity from CLASSICAL.",
+     "After the restore, my FM-1 shows my own sounds again."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "bench-files",
+   "title": "8. On the bench: every file that makes up a firmware",
+   "category": "On the bench",
+   "goal": "Walk through a Felucca-family and an fm1-base-family source tree and know what every folder and output file is for.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "SLOOP (github.com/isod89/sloop-fm1): firmware/src holds about 70 .c files, the app (felucca.c, the engines, upreset.c for user presets, storage.c, screen_mirror.c, editor.c). firmware/hal holds the hardware headers (fm1_flash.h, fm1_guard.h) and the assembly vectors. firmware/app.ld is the linker script: where code and data go. firmware/crt0.S is the first code that runs. firmware/loader is the update loader.",
+    "SLOOP's build: build.sh calls tools/build.py, which needs the JieLi toolchain and the AC79 SDK (in Docker). tools/ also has gen_samples.py and the uploaders. assets/ (7.2 MB) holds samples and icons; web/ (1.2 MB) is the browser installer and editor, with EDITOR_PROTOCOL.md describing every SysEx command.",
+    "SLOOP's outputs, in build/: felucca.elf (with symbols, for the disassembler), felucca.bin (578,040 bytes, the raw image), felucca.fwsc (610,076 bytes, what you flash).",
+    "CLASSICAL (fm1-base family): app/ holds the app (app.c, engine.c, samples.c, pieces.h), fm1.toml (its name, mirror = true, id_prefix FM-1_434, resources = res.bin), and res.bin (260,860 bytes of extra instruments). base/ is the fm1-base git submodule, with bsp/ (felucca-bsp), device/ (app.ld, storage.c, mirror.c, res.c), include/plat.h and tools/build.py.",
+    "CLASSICAL's outputs, in app/build/: big-screen-classical.fwsc (878,868 bytes, with resources), the .bin (552,460), -res.bin, .elf and .dis, and sizes.json: flash 552,460; RAM 48,808; pool 161,008; ramtext 16,984; app slot 581,564. sizes.json is how you know you still fit.",
+    "The difference in one line: a Felucca child is a fork, the whole parent copied and changed; an fm1-base child is an app on a platform, its own app/ folder plus the platform as a submodule."
+   ],
+   "steps": [
+    "Clone SLOOP and list firmware/, firmware/src and tools/. Open app.ld and find RAMTEXT, RAM and POOL.",
+    "Open web/EDITOR_PROTOCOL.md and find the INFO command and the user-preset commands (UP_LIST to UP_ERASE).",
+    "Clone CLASSICAL with its submodule (git clone --recursive). Open app/fm1.toml and base/include/plat.h.",
+    "If you have a build, open sizes.json and say how much room is left in the app slot."
+   ],
+   "tips": [
+    "Read the linker script before the C: it tells you where everything lives.",
+    "Keep the .elf of every build you flash: it turns crash addresses into function names."
+   ],
+   "challenge": {
+    "task": "Make a one-page map of SLOOP's tree and CLASSICAL's tree: every top-level folder and output file, with one line on what it does.",
+    "checks": [],
+    "self": "Every top-level folder is on my map. I marked which files are generated or vendored. I can say which file to keep for crash addresses.",
+    "self_check": [
+     "Every top-level folder is on my map.",
+     "I marked which files are generated or vendored.",
+     "I can say which file to keep for crash addresses."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "bench-slots",
+   "title": "9. On the bench: two sounds into SLOOP's slots, and watching them go in",
+   "category": "On the bench",
+   "goal": "Load two sounds into SLOOP's user slots, know exactly where in flash they land, and watch it happen in the debugger.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "SLOOP has 32 user preset slots (UP_SLOTS 32 in core.h) and 4 tracks: three synth parts and the drum track. A preset record is 192 bytes: the engine, a 12-character name, up to 72 parameters and a 16-step pattern.",
+    "Where they live: two banks of 16 records at flash 0xDC000 to 0xDFFFF, each bank with A/B sectors so a power cut during a save never loses both copies. The firmware reads them in place through the XIP window, without copying them to RAM.",
+    "Sample sounds need sample room too: the user sample slots USR1-USR3 sit at 0xA0000, 0xB4000 and 0xC8000, USR4 at 0xE7000, 80 KiB each. Projects live at 0x97000, settings at 0xFC000.",
+    "Sound one, AIK GRAND, from aikellogg.com/grand-piano/: the page asks INFO and the lists, writes the piano sample into an empty USR slot (SMP_BEGIN, 256-byte SMP_WRITEs, SMP_END), then writes the preset 'AIK GRAND' with UP_PUT (command 18) and loads it with UP_LOAD (command 20).",
+    "Sound two, from the FM-1 itself: shape a sound, then use the app's macro 'Save the sound to U31'. It sends UP_STORE, F0 7D 46 4C 13 slot 00 F7 (0x13 = 19), and waits 1.2 s for the flash write.",
+    "Watching it: the app has no memory view, but the debugger sees every byte. Set a breakpoint on bytes F0 7D 46 4C 12 (UP_PUT) and another on F0 7D 46 4C 13 (UP_STORE). The debugger files all 46 4C traffic under 'Which firmware? (ask)', so the byte pattern is the precise way. After the save, the Sound name message and the state panel's sound row show the new name.",
+    "Afterwards, put the slots back the way you keep them: U01 AIK GRAND, U02 SYNC LEAD, U03 SOUL ORGAN, U30 TAJ MAHAL, and tracks T1 AIK GRAND, T2 SYNC LEAD, T3 TAJ MAHAL (or your own known layout), and check them on the screen."
+   ],
+   "steps": [
+    "With SLOOP on the FM-1 and FM-1 Big Screen open, open the debugger and add two Bytes breakpoints: F0 7D 46 4C 12 and F0 7D 46 4C 13.",
+    "Install AIK GRAND from aikellogg.com/grand-piano/. When the debugger stops on UP_PUT, read the slot byte, then press Continue (F5).",
+    "On the FM-1, change a sound. Open Macros (K) and run 'Save the sound to U31'. Read the UP_STORE stop and the slot byte (31 = 0x1F).",
+    "After each, read the Sound name in the log. Then restore your known slot layout and check it."
+   ],
+   "tips": [
+    "A save that's interrupted is why the A/B sectors exist: don't power off during the 1.2 s wait anyway.",
+    "Write down which slots you used before you start, so you know what to restore."
+   ],
+   "challenge": {
+    "task": "Load two sounds into two slots, catch both writes in the debugger, save the log, and restore your known layout.",
+    "checks": [],
+    "self": "My debugger log shows the UP_PUT and the UP_STORE with their slot bytes. I can say where in flash each sound landed. My slots are back to my known layout, checked on the screen.",
+    "self_check": [
+     "My debugger log shows the UP_PUT and the UP_STORE with their slot bytes.",
+     "I can say where in flash each sound landed.",
+     "My slots are back to my known layout, checked on the screen."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "bench-hellos",
+   "title": "10. On the bench: hellos, responses and the protocol analyzer",
+   "category": "On the bench",
+   "goal": "Send a hello by hand, read every kind of answer, and measure a screen protocol's cost with the protocol analyzer.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Every Big Screen conversation starts with a hello. Big Screen v1: the app sends F0 7D 46 53 00 F7 (with 01 it also asks for the whole screen; 02 asks only for the sound's name). The FM-1 answers with screen rows, F0 7D 46 53 01 rowLo rowHi colLo colHi then pixels, and the sound name, F0 7D 46 53 02 'T1 FM6 ICE BELL' F7. It stops sending 3 seconds after the last hello, which is why the app keeps saying hello.",
+    "Big Screen v2: the app's hello is F0 7D 42 53 00 02 flags F7; the firmware answers INFO, F0 7D 42 53 01 version width height format F7. With no INFO after 3 hellos, the app falls back to v1.",
+    "fm1-base's own mirror speaks in the updater framing: the app sends command 0x50 with 2 (on, whole screen), 1 (keep-alive) or 0 (off); the firmware answers 0x50 with its version, then sends 0x51 rectangles, 0x52 fills, 0x53 input, and 0x54 is the remote.",
+    "In the debugger every message gets a kind: Hello (Big Screen 1), Hello (Big Screen 2), Hello (fm1-base mirror), Firmware says hello: its name, FM-1 identity, Screen row, Sound name, Key Lights and more, 33 in all. The first reply after a hello is tagged '(hello answer)'.",
+    "The protocol analyzer (in the debugger since 1.4.3) prints a live line every 2 seconds: bytes per second to and from the FM-1, how many pictures arrived, and how many 'changed nothing'. A picture changed nothing when the screen's checksum (FNV-1a) is the same before and after it: those bytes were wasted.",
+    "Its table shows, per kind and direction, the messages, bytes, share of the total, and 'changed nothing'. Copy report gives you the whole thing as text, Start again resets it. This is how the KickSide bug was measured: a redraw loop cost about 54 KB/s; fixed, a still screen cost 75 bytes/s."
+   ],
+   "steps": [
+    "Open the debugger. Click 'Stop when the firmware says hello', then Continue (F5) until it stops. Read the hello answer.",
+    "Stop the app's hellos with a breakpoint on Hello (Big Screen 1), to the FM-1. Wait 3 seconds and watch the FM-1 stop sending.",
+    "In Send bytes to an FM-1, send F0 7D 46 53 02 F7 and read the Sound name that comes back.",
+    "Open the Protocol analyzer, press Start again, leave the FM-1 still for 30 s, then play for 30 s. Copy report and compare the bytes per second."
+   ],
+   "tips": [
+    "A still screen should cost almost nothing. If 'changed nothing' climbs while you do nothing, the firmware is resending.",
+    "Save the log (Save the log...) before you change anything, so you can compare."
+   ],
+   "challenge": {
+    "task": "Run the analyzer on two firmwares (for example SLOOP and CLASSICAL) for 30 s still and 30 s playing. Compare bytes per second and 'changed nothing'.",
+    "checks": [],
+    "self": "I have two analyzer reports, copied with Copy report. I can say which firmware wastes fewer bytes on a still screen. I sent at least one hello by hand and read its answer.",
+    "self_check": [
+     "I have two analyzer reports, copied with Copy report.",
+     "I can say which firmware wastes fewer bytes on a still screen.",
+     "I sent at least one hello by hand and read its answer."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "bench-macros",
+   "title": "11. On the bench: macros and a breakpoint",
+   "category": "On the bench",
+   "goal": "Run the useful macros, read and write a macro file, and stop a macro mid-step with a breakpoint.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "A macro is 'one click does a job that takes many presses on the FM-1'. Open Macros in the bar or press K; click one to run it. Macros marked confirm ask 'Yes, do it' first. The app shows only the macros of the firmware family that's running: SLOOP has 72, SHRUB 26.",
+    "Useful ones for a firmware developer: 'Back to the tracks' (a known starting screen), 'Tempo 120' (set global 0 120), 'Save the sound to U31' (store sound 31), 'Undo', and SHRUB's '3. Find your way around', which tours every page, a free smoke test after a flash.",
+    "Macros live in text files compiled into the app (macros/sloop.txt, macros/shrub.txt). They can't be recorded; you write them. Header lines: family, match, group, then a macro line with name, safe or confirm, and an about text. Steps, one per indented line: tap, hold or release a BUTTON; key N or C4; turn KNOB N; wait MS; set global|track ID V; store sound N.",
+    "What a step sends: a press is F0 7D 46 53 07 id down F7 (down 120 ms, then a 160 ms gap), a knob turn uses 04, set uses SLOOP's editor SET (F0 7D 46 4C 03 scope id lo hi F7, value + 8192), store uses UP_STORE.",
+    "Every macro step appears in the debugger's log, e.g. 'macro Undo: press EDIT'. So a breakpoint on presses, bytes F0 7D 46 53 07 ??, stops a macro between steps. Then Next to the FM-1 (Shift+F11) steps it one press at a time while you watch the FM-1's screen change.",
+    "A macro that steps presets ('turn PRESETS 1' plus a wait, repeated) is a quick way to make every preset draw once: run it with the analyzer open to find the preset whose screen costs the most."
+   ],
+   "steps": [
+    "Press K, run 'Back to the tracks', then 'Tempo 120'. Check the FM-1's screen after each.",
+    "Open the debugger, add a Bytes breakpoint F0 7D 46 53 07 ??, then run 'Undo'. When it stops, press Shift+F11 to step each press.",
+    "Read macros/sloop.txt in the app's source and find 'Mute track 1'. Say what each of its three lines does.",
+    "Write your own macro on paper: go to the tracks, set tempo 90, save to U31. Mark it confirm, because it writes to flash."
+   ],
+   "tips": [
+    "Anything that writes to flash should be a confirm macro.",
+    "Start every macro from a known screen ('Back to the tracks'), or presses land in the wrong place."
+   ],
+   "challenge": {
+    "task": "Write a macro file entry for a job you do often, run the closest built-in macro under a breakpoint, and step it press by press.",
+    "checks": [],
+    "self": "My macro has a header line with name, safe/confirm and about. I stopped a macro with a Bytes breakpoint and stepped it. I saved the debugger log.",
+    "self_check": [
+     "My macro has a header line with name, safe/confirm and about.",
+     "I stopped a macro with a Bytes breakpoint and stepped it.",
+     "I saved the debugger log."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "hardware",
+   "title": "12. Inside the box: the chip, the memory and where code runs",
+   "category": "Foundations",
+   "goal": "Know what the FM-1 is made of, where a firmware's code and data live while it runs, and why every byte counts.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The M-VAVE FM-1 has a JieLi AC791N chip (JieLi's AC79 family), 1 MB of flash memory for its firmware, and no other memory chip. The firmware is a program written in C. Which one runs (SLOOP, Skiff, Erik37, Melodee and so on) is up to you.",
+    "The chip doesn't run C. It runs JieLi's own machine code, pi32v2. JieLi's compiler (clang) turns every C function into those instructions, usually with -Os: as small as it can, because space is short.",
+    "The code runs straight from the flash (XIP, execute in place). The chip sees the firmware's first byte at address 0x02000120; on the flash that byte is at 0x04120, in square 4, the first firmware square. In a Felucca-family firmware the first instructions jump, read icfg and psr, switch interrupts off (cli) and soon call fm1_cstart, the first function written in C.",
+    "The linker script (app.ld) describes the chip's memory. The Felucca family's, which fm1-base shares: XIP (the flash, as the chip reads it) from 0x02000120; RAMTEXT 0x01C00000, 24 KB; RAM 0x01C08000, 96 KB; POOL 0x01C20000, 348 KB (Erik37: 336 KB); NOINIT from 0x01C7C000. Together about 512 KB of the chip's RAM (0x01C00000 to 0x01C80000), and the stacks share it too.",
+    "Everything lands in a section by kind. .text: code and constants, run from the flash. .ram_text: code that must run while the flash is busy (the flash driver; Skiff's busiest audio code), copied into RAM at start. .data: variables with a starting value, copied at start. .bss: variables that start at zero. .pool: big zero-initialised buffers (delay lines, screens, sample memory). .noinit: kept across a reset (crash records, boot guards).",
+    "In fm1-base, a big buffer goes to the pool with one word: #define PLAT_POOL __attribute__((section(\".pool\"))), then static uint8_t W[SW * SH * 3] PLAT_POOL; (Erik37's draw.c). Leave it off and the buffer lands in the 96 KB of ordinary RAM.",
+    "Real numbers from two Big Screen builds: Skiff's .text is 557,904 bytes and Erik37's 573,540 bytes, in an XIP region of 581,564 bytes. Skiff's pool holds 339 of its 348 KB; Erik37's 325 of 336 KB. fm1-base won't build a firmware that leaves less than 8 KB of pool spare.",
+    "In the Felucca family, USB has no interrupt of its own: usb_poll() runs from the TIMER5 interrupt at 2 kHz. The FM-1 is a class-compliant USB-MIDI device; Felucca's code uses the pid.codes test ID (VID 0x1209, PID 0x0001).",
+    "The screen is 240 by 240 pixels in 16-bit colour (RGB565): 115,200 bytes for one full screen. Remember that number: it comes back in every screen protocol."
+   ],
+   "steps": [
+    "Open the FM-1 Disassembler (aikellogg.com/#/disassembler) and pick Skiff + Big Screen.",
+    "Click fm1_cstart. Read 'Runs at' (the address the chip uses) and 'Lives in flash' (the offset and the square). Check that the two differ by 0x02000120 minus 0x04120.",
+    "Open the RAM & POOL tab. Open .pool and note the biggest variable; open .bss and note the biggest one there.",
+    "Switch to Erik37 + Big Screen and compare: Skiff shows 1,229 functions, Erik37 201 (many small functions are folded into bigger ones when it's built)."
+   ],
+   "tips": [
+    "When a number is short, ask first which compartment is short: code (XIP), RAM, or the pool. The fixes are different.",
+    "A function marked 'RAM: copied there at start' is in .ram_text: it costs flash AND RAM.",
+    "Everything here is from Patrick Kellogg's 'Inside the FM-1' guide, Parts 1 to 3, with the numbers from real builds."
+   ],
+   "challenge": {
+    "task": "In the FM-1 Disassembler, for Skiff + Big Screen: write down fm1_cstart's run address, its flash offset and its square. Then find the biggest variable in .pool and the biggest in .bss, and say for each why it is in that section and not the other.",
+    "checks": [],
+    "self": "My run address minus my flash offset equals 0x02000120 - 0x04120 = 0x01FFC000. My square number equals the flash offset divided by 4,096, rounded down. I can say why the big buffer is in the pool (size, and it starts at zero) and what would happen in 96 KB of RAM.",
+    "self_check": [
+     "My run address minus my flash offset equals 0x02000120 - 0x04120 = 0x01FFC000.",
+     "My square number equals the flash offset divided by 4,096, rounded down.",
+     "I can say why the big buffer is in the pool (size, and it starts at zero) and what would happen in 96 KB of RAM."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "flash",
+   "title": "13. The flash, square by square, and the newer flash chip",
+   "category": "Foundations",
+   "goal": "Read the FM-1's flash map, know which squares an install touches, and make your firmware save correctly on both flash chips.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Flash can only turn ones into zeros when it writes. To turn them back it must erase, and the smallest piece it can erase is 4 KB, one sector. 1 MB divided by 4 KB is 256: that's the grid M-Flasher draws, one square per sector.",
+    "The map, from M-VAVE's own table (as the m-bootloader specification gives it): squares 0 to 3, the boot area (the bootloader, the flash's table of contents, the chip key record). Squares 4 to 146, the firmware: 143 squares, 572 KB. Squares 147 to 232, settings (presets, sequences, and for many custom firmwares their projects). Square 233, Bluetooth pairings. Squares 234 to 251, the sounds (USR). Squares 252 to 254, not declared. Square 255, this FM-1's own factory data (its Bluetooth address and key data): never copied from one FM-1 to another.",
+    "Installing a firmware (.fwsc) changes only firmware squares, and only the ones that change. The boot area, your settings, Bluetooth pairings and sounds stay as they are. Official updates never write the sound bank: if it's lost, only a backup brings it back.",
+    "The 'not declared' gap isn't free to wipe: some custom firmwares keep data in places like it. Some firmwares also reclaim save data they can't use (Blueberry says so in its README), so keep a backup when you switch.",
+    "Firmwares are nearly full: Skiff + Big Screen ends at 0x8E76C (square 142), Erik37 + Big Screen at 0x90DBC (square 144). The firmware area ends at square 146.",
+    "Two flash chips: older FM-1s have a Puya P25Q80 (ID 0x856014); FM-1s sold from late 2026 have a UCUN UC25HQ80 (ID 0xB36014). The logo doesn't tell them apart; M-Flasher reads the chip.",
+    "A firmware that accepts only 0x856014 still runs on a newer unit, but its saves stay in RAM and are lost. In Patrick Kellogg's notes (2026-11-08): SLOOP 2.8.5 and Melodee 1.6.1 accept both; ChoralRoot 0.29, Skiff 2.1.1 and JIANT V10.49 accept only the old one. The upstream fixes: ChoralRoot 0.32 (which also waits out the newer chip's slower erase and program, so adding the ID alone isn't enough), Skiff 2.2, and JIANT then only in its V10.6z7 development branches.",
+    "Say what you tested: Blueberry 0.1.6 states it supports both chips, and that UCUN support was tested in emulation only, not on hardware."
+   ],
+   "steps": [
+    "Open M-Flasher and back up the whole flash: it saves the 1 MB image and a .json describing it, with a checksum, in Documents/M-Flasher/backups.",
+    "Read the flash chip ID M-Flasher reports for your unit: 0x856014 (Puya) or 0xB36014 (UCUN).",
+    "Hover the 256 squares: boot area, firmware, settings, Bluetooth, sounds, the undeclared gap, the factory square.",
+    "In the guide's flash map (aikellogg.com/#/guide/2), switch between Skiff and Erik37 and see where each one ends."
+   ],
+   "tips": [
+    "If your firmware has its own flash driver, accept both chip IDs AND wait for the slower erase/program times.",
+    "Never write a factory square from one FM-1 onto another."
+   ],
+   "challenge": {
+    "task": "Back up your FM-1 with M-Flasher and write down its flash chip ID. Then, for your own firmware (or Skiff from the disassembler), list: the square its code ends in, how many bytes are left in the firmware area, and whether its flash code accepts both chip IDs (search its source for 0x856014 and 0xB36014).",
+    "checks": [],
+    "self": "I have a backup .bin and its .json in Documents/M-Flasher/backups. I know which chip my FM-1 has, from M-Flasher, not from the logo. I found the chip-ID check in the source and can say what happens on the other chip.",
+    "self_check": [
+     "I have a backup .bin and its .json in Documents/M-Flasher/backups.",
+     "I know which chip my FM-1 has, from M-Flasher, not from the logo.",
+     "I found the chip-ID check in the source and can say what happens on the other chip."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "parents",
+   "title": "14. The parents: the family tree of FM-1 firmwares",
+   "category": "Foundations",
+   "goal": "Know who made what, which firmware grew from which, and what each parent hands down to its children.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Almost every community firmware grew from one of two parents. They're cousins: the same chip layer underneath, different ideas about how to build a firmware (Inside the FM-1, Part 4).",
+    "Felucca, by Leo Kuroshita (Hügelton Instruments), GPL-3.0-only. Its children are forks: a whole copy of Felucca, changed into a new instrument. SLOOP (isod89), Skiff (a fork of Felucca 1.1.5), JIANT (a fork of Felucca 1.1.5.1), Melodee (Kerem Kılıç, Ellic Studio) and ChoralRoot started this way. One program: the hardware code and the instrument live together, and choices are made in the C code (FELUCCA_CPU2 for the second core, FELUCCA_CDC for a USB console, FELUCCA_UAC for USB audio).",
+    "fm1-base, by Charles Vestal, MPL-2.0, is a platform: a firmware is an app on top of it. Underneath is felucca-bsp, Felucca's chip and board code, used under MPL-2.0 with Leo Kuroshita's permission. The app talks to the hardware through plat.h and switches parts on in fm1.toml (Bluetooth MIDI, USB audio, Wi-Fi, its own screen mirror). The same app runs in a simulator and a browser emulator, and the build checks memory. CTL-1 and Radio were its first proof points; LOOM-8, Polly, Ocarina and h1 (Jake Handy) are built on it, and so are InfeKt-FM1 (J0kerpack) and KickSide SideKick (Kyle Silverstein). Erik37 (genkigenki, MPL-2.0) is built on genkigenki's own fm1-base variant, with SMK-37 support.",
+    "fm1-base also carries others' work, credited in its CREDITS.md: from Melodee (keremimo), the MIDI clock and transport sync in felucca-bsp's usb.c and the LZMA-packed boot images; Henri David's own Bluetooth and Wi-Fi stacks from Optimist; Chris Farrell's installer pieces from fm-static.",
+    "Grandchildren carry the line further. Dinghy (zvenson) wires Felucca's platform as SLOOP carries it; foma (David Konsumer) is 'Dinghy made smaller'; S1Vave (Andrew GG) credits OberVave and the Dinghy platform (zvenson), Felucca (Leo Kuroshita), SLOOP's platform contributions (isod89) and an SMK-37 port (M. Geisler). Blueberry (Jonathon-S) says it derives from SLOOP by isod89, which was built on Felucca, and keeps Melodee's and Elixir's notices plus code from Charles Vestal's screen reader.",
+    "M-VAVE's own firmwares: the original V15, the newer V16 (closed: only M-VAVE could add a screen mirror to it), and 'FM1 Open V14', which M-VAVE publishes with a binary SDK under its own licence. Patrick Kellogg offered the screen mirror to it as a pull request (m-vave/fm1_open#24).",
+    "SHRUB, by Steve Duda (Xfer Records), is free but closed source: nobody can fork it. Steve Duda told Patrick Kellogg it shows full screen in its own shrub.audio editor and supports Charles Vestal's screen reader, and has no RAM left for Big Screen.",
+    "To tell the families apart: a fm1.toml and a plat.h mean fm1-base; a firmware/hal/ folder with fm1_guard.h and felucca.c means the Felucca family. Or ask the running FM-1 in FM-1 Debugger which hello it answers."
+   ],
+   "steps": [
+    "Open the source of SLOOP, Erik37 and h1 on GitHub. For each, look for fm1.toml / plat.h or firmware/hal/fm1_guard.h.",
+    "Open each one's LICENSE and its credits file (README, LICENSING.md, THIRD_PARTY.md or CREDITS.md) and write down the line that names its parent.",
+    "Draw the tree on paper: Felucca at the top left, fm1-base at the top right (with felucca-bsp joining them), and every firmware you know under its parent."
+   ],
+   "tips": [
+    "The credits file is the family tree's paper trail: read it before you fork.",
+    "'Built on' and 'derives from' are different promises: a fork carries the whole parent; an app sits on a platform."
+   ],
+   "challenge": {
+    "task": "Build the family tree from the sources, not from memory: for SLOOP, Skiff, Melodee, Erik37, h1, InfeKt-FM1, Dinghy, foma, S1Vave and Blueberry, record the family (by its files), the licence (from LICENSE) and the credits line that names its parent. Draw it.",
+    "checks": [],
+    "self": "Every firmware on my tree has a file or a credits line I can point to. felucca-bsp appears as the bridge between Felucca and fm1-base. SHRUB and M-VAVE's V16 are on the tree as closed, with no children.",
+    "self_check": [
+     "Every firmware on my tree has a file or a credits line I can point to.",
+     "felucca-bsp appears as the bridge between Felucca and fm1-base.",
+     "SHRUB and M-VAVE's V16 are on the tree as closed, with no children."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "licences",
+   "title": "15. Licences and credit: what the parents ask of their children",
+   "category": "Foundations",
+   "goal": "Know exactly what GPL-3.0, MPL-2.0, MIT and Apache-2.0 ask when you ship a firmware, and how to credit everyone.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "GPL-3.0-only (Felucca, SLOOP, Melodee, Dinghy, foma, S1Vave, Blueberry; also the FM-1 Big Screen app): if you distribute the firmware, or one derived from it, you must give your recipients its complete corresponding source under the same licence. Blueberry puts it plainly: complete corresponding source and build scripts for the exact distributed version, and the per-file notices kept.",
+    "Felucca's assets are not GPL code: the icon atlas (assets/icons.png), the panel image and the Hügelton Sample Pack are copyright Hügelton Instruments, all rights reserved. Felucca adds a GPL section 7 permission to combine them with the GPL code, provided you follow the GPL for everything else and the assets' own terms. SLOOP ships a CC0 drum kit instead; Blueberry's release source leaves the inherited icon atlas out.",
+    "One file can carry another licence: in SLOOP, firmware/src/fm6_core.c comes from msfa under Apache-2.0, and the firmware built with it is GPL-3.0-only as a whole.",
+    "MPL-2.0 (fm1-base, felucca-bsp, Erik37, fm1-base's announce.c): copyleft per file. Changes to the MPL files themselves must be shared; an app built on them may use any licence.",
+    "MIT (Patrick Kellogg's Big Screen v1, screen_mirror; David Konsumer's Big Screen v2, bigscreen.h; the fm1-reader repository; Joakim Eriksson's fm1-emu): anyone may use, copy, change and even sell it, in open or closed firmware, as long as the copyright notice and licence text stay with it.",
+    "Apache-2.0: JieLi's AC79 SDK. Blueberry's package uses three files from it (uboot.boot, cfg_tool.bin, cfg/eq_cfg_hw.bin), checked against the vendor's tag AC79NN_SDK_V1.2.1_2023-12-13, and ships the Apache 2.0 licence with its source.",
+    "Dual offers: Henri David's Bluetooth and Wi-Fi stacks (from Optimist) were offered under GPL-3.0-only or MPL-2.0; fm1-base uses them under MPL-2.0. Optimist's C port of Ableton Link (link/) is GPL-3.0-only.",
+    "Sounds have licences too: CC0 needs no credit; CC BY 4.0 needs credit (Blueberry: Fischer's TR-808 set is CC0; the TR-909 JGB pack by Janne G:son Berg, edited by altemark, is CC BY 4.0). The Firmware Hub's catalog is CC-BY-4.0: credit The Firmware Hub.",
+    "Credit like the sources do: Patrick Kellogg's unofficial Big Screen builds name the author, link the repo and the Hub, publish the patch, and offer removal on request."
+   ],
+   "steps": [
+    "Open Blueberry's THIRD_PARTY.md and list every licence it names, and why each applies.",
+    "Open SLOOP's LICENSING.md and find the section 7 permission and the one Apache-2.0 file.",
+    "Open fm1-base's CREDITS.md and find the dual-licensed Bluetooth stack."
+   ],
+   "tips": [
+    "Keep every SPDX line and copyright header you inherit. Add your own; never remove someone else's.",
+    "Write your THIRD_PARTY.md the day you fork, not the day you release."
+   ],
+   "challenge": {
+    "task": "Write the THIRD_PARTY.md for a hypothetical firmware 'MYFORK': a fork of SLOOP 2.8.5 that adds Patrick Kellogg's screen_mirror (MIT) and two CC BY 4.0 drum samples. Name every licence, every author as the sources name them, and what you must ship with the .fwsc.",
+    "checks": [],
+    "self": "Felucca (Leo Kuroshita, Hügelton Instruments) and SLOOP (isod89) are both credited, GPL-3.0-only. fm6_core.c's Apache-2.0 and the Felucca Assets' rights are mentioned. The MIT notice for screen_mirror and the CC BY credits are there, and the release ships complete source and build scripts for the exact version.",
+    "self_check": [
+     "Felucca (Leo Kuroshita, Hügelton Instruments) and SLOOP (isod89) are both credited, GPL-3.0-only.",
+     "fm6_core.c's Apache-2.0 and the Felucca Assets' rights are mentioned.",
+     "The MIT notice for screen_mirror and the CC BY credits are there, and the release ships complete source and build scripts for the exact version."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "toolchain",
+   "title": "16. From C to .fwsc: the JieLi toolchain, the linker and the build checks",
+   "category": "Build and flash",
+   "goal": "Build a firmware, read what the linker tells you, and know the build checks you must never switch off.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The compiler is JieLi's clang for pi32v2; JieLi's llvm-objdump disassembles (the FM-1 Disassembler's data comes from it). The JieLi compiler is an external build prerequisite: firmwares don't ship it.",
+    "JieLi's official AC79 SDK is no longer on GitHub. Blueberry points to JieLi-Tech's fw-AC79_AIoT_SDK on gitee, tag AC79NN_SDK_V1.2.1_2023-12-13, commit d179b4484759423312073f5fbb232501aa491047; fm1-base's Bluetooth builds need the full AC79 SDK at that pinned commit (export AC79_SDK).",
+    "The toolchain is a Windows build. Authors run it in Docker (foma uses the published konsumer/foma-toolchain image); Patrick Kellogg's factory runs it under Wine on a Mac with a small shim. There is no libc++ in the Windows toolchain, so a C++ firmware (Karma) didn't build there.",
+    "Build commands from the sources: fm1-base apps, `python base/tools/build.py app` for the FM-1, and the same with `--host` for the simulator on your computer (it can write screenshots and a WAV from a script). Felucca-family firmwares use build.sh and tools/build.py.",
+    "The linker follows app.ld. When something doesn't fit it says which region: \"region 'XIP' overflowed by 2132 bytes\" means code and constants; RAM and pool overflows are reported the same way.",
+    "Optimisation levels: -Os is the usual size setting; -Oz is smaller still. FM-1 Squeeze compiles code at -Oz where it was -Os and never touches a sound engine compiled at -O2. InfeKt's Big Screen build compiled its unity.c (UI, USB, device, not the engine) at -Oz to win back 1,832 bytes of flash.",
+    "Build checks guard you. fm1-base refuses a firmware with less than 8 KB of pool spare. InfeKt's build also runs lend_check, rv_slot_check and stack_check. Never lower a safety check to make something fit.",
+    "The package is a .fwsc, the same package and update loader in both families. Some firmwares also install resources (Melodee's -res.bin via fm1_resources.py; fm1-base has a resource region). Each package carries an identity: FM-1_900 is SLOOP, Erik37 is FM-1_4801xx, GOBBLE FM-1_426, HEARTBEAT FM-1_419. The FM-1 and the installers tell firmwares apart by it, so pick your own (foma: ./fm1 new \"MY SYNTH\" --identity FM-1_96).",
+    "The ELFs have no DWARF debug data, so the disassembler maps C to machine code per function, not per line; a debug build with -g would give line mapping. When foma crashes it shows a red screen with the address: look it up in build/fm1/firmware.dis."
+   ],
+   "steps": [
+    "Clone an fm1-base app (or the fm1-base template) and build it for the host with --host. Run the simulator and get a screenshot.",
+    "Build it for the FM-1. Find the line with the image size, RAM (.data + .bss) and pool, and write the three numbers down.",
+    "Open the produced .fwsc's identity in the app's settings (fm1.toml or firmware.json) and change it to one nobody uses."
+   ],
+   "tips": [
+    "Read the build output to the end. A step that says FAILED still may leave an old .fwsc behind.",
+    "Don't 'fix' a pool overflow by lowering the 8 KB headroom: that headroom is what keeps a running firmware alive."
+   ],
+   "challenge": {
+    "task": "Build an fm1-base app twice: once with --host (run it and save a screenshot) and once for the FM-1. Then add a 64 KB static buffer without PLAT_POOL, rebuild, and read what the linker says. Move it to the pool with PLAT_POOL and rebuild again.",
+    "checks": [],
+    "self": "I saw the RAM overflow (or the RAM number jump) with the plain buffer. With PLAT_POOL the RAM number went back and the pool number grew by 64 KB. I checked the pool spare is still at least 8 KB.",
+    "self_check": [
+     "I saw the RAM overflow (or the RAM number jump) with the plain buffer.",
+     "With PLAT_POOL the RAM number went back and the pool number grew by 64 KB.",
+     "I checked the pool spare is still at least 8 KB."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "flashing",
+   "title": "17. M-Flasher, download mode and backups",
+   "category": "Build and flash",
+   "goal": "Put a firmware on an FM-1 and get the old one back, every time, without guessing.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "M-Flasher is Julius Vitkauskas's tool (jvitkauskas/m-flasher; there is a web version too). The command-line steps Patrick Kellogg uses: download-mode, info, backup DIR, firmware FILE --yes --restart, restore FILE --yes --restart, and bootloader (which installs m-bootloader; bootloader --stock goes back).",
+    "Order matters: `firmware` refuses while the FM-1 is running its firmware. Always run download-mode first, then read its output before the next step (a grep that hid the output once cost three flashes).",
+    "Download mode from the firmware: the 'soft key' SysEx F0 22 24 35 7D F7. Felucca (SLOOP's usb.c) and fm1-base (main_fm1.c) watch for it and enter UBOOT, the chip's update mode; fm1-base first checks update_ready() and stops the audio.",
+    "A different message, F0 22 24 35 7F F7, is the M-UPGRADE upgrade command. In Felucca it starts ota_session(): the firmware pulls the package's parts with read requests (cmd 0x30), checks them, stages the update loader at 0xE0000, waits for the host's 'success', writes the update record and resets. Nothing is committed before 'success'; a failure erases the staging area and Felucca carries on.",
+    "m-bootloader (Julius Vitkauskas) adds download mode by holding REC at power-on, and a recovery menu if a firmware won't start. Caveat from the notes: Melodee's 'Return to official V15' and M-UPGRADE may stop with FAILED -5 over m-bootloader; restore with M-Flasher, or bootloader --stock.",
+    "Backups: M-Flasher saves the whole 1 MB and a .json with a checksum, so a damaged backup is refused later. It also makes a backup by itself before the first write of a session. Name yours so you know what they hold (Patrick Kellogg's style: fm1-DATE-TIME-SLOOP-before-test.bin).",
+    "fm1-base has its own installer too: fm1_install.py app/build/x.fwsc --port \"Felucca\" --yes.",
+    "Names lie: Tono's USB name is \"JIANT\", so M-Flasher, waiting for the old name, says the FM-1 has 'not shown up'; macOS keeps stale port names. Read the real state, don't trust a name.",
+    "Never chain a flash after a build without checking the build's status: an old file got flashed once that way."
+   ],
+   "steps": [
+    "Run M-Flasher's download-mode (or hold REC at power-on with m-bootloader). Read the output.",
+    "Back up. Find the .bin and .json and rename the .bin to say what's in it.",
+    "Install a firmware you know well with firmware FILE --yes --restart. Check the FM-1 starts.",
+    "Put your old one back: download-mode, then restore YOURBACKUP --yes --restart."
+   ],
+   "tips": [
+    "Backup, then flash, then restore: practise the restore before you need it.",
+    "Visually impaired builders: keep the steps in one place and do one physical step at a time."
+   ],
+   "challenge": {
+    "task": "Do a full round trip on your own FM-1 and write down every command and its output: download-mode, backup, install a known firmware, test it, download-mode again, restore your backup, test that your old firmware and its settings are back.",
+    "checks": [],
+    "self": "I read each step's output before the next command. My backup is renamed to say what it holds. After the restore my old firmware starts and my presets are there.",
+    "self_check": [
+     "I read each step's output before the next command.",
+     "My backup is renamed to say what it holds.",
+     "After the restore my old firmware starts and my presets are there."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "midi",
+   "title": "18. MIDI, SysEx and USB-MIDI packets",
+   "category": "The wire",
+   "goal": "Read and write MIDI at the byte level, as it really travels over the FM-1's USB cable.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The FM-1 talks over USB as a MIDI device, like a keyboard. Anything that isn't a note or a control travels as SysEx: it starts with F0, ends with F7, and every byte in between is 7-bit (below 0x80).",
+    "7D is the manufacturer ID MIDI keeps for non-commercial use, experiments and education, so it never clashes with a company's messages. FM-1 tools put two letters after it to say whose message it is: 46 53 'FS' (Big Screen v1), 42 53 'BS' (Big Screen v2), 53 52 'SR' (Charles Vestal's screen reader), 4C 47 'LG' (fm1-base's development log readout).",
+    "Numbers bigger than 127 are split: a 14-bit number is two bytes, low 7 bits first (v & 127, then v >> 7). A signed count in one byte uses 7-bit two's complement: 1 to 63 forward, 127 to 65 mean -1 to -63.",
+    "Over USB each MIDI event is a 4-byte packet. The first byte's low nibble is the Code Index Number (CIN); the other three are MIDI bytes. CIN 4: SysEx starts or continues (3 bytes); 5, 6, 7: SysEx ends with 1, 2 or 3 bytes; 8 note-off; 9 note-on; B control change; C program change; D channel pressure; E pitch bend; F a single byte (clock F8, start FA, continue FB, stop FC).",
+    "SLOOP's driver (Felucca's code) drops a malformed packet (status not matching its CIN, or a data byte with bit 7) and counts it. In its SysEx parser, real-time bytes (F8 and up) may appear anywhere inside a SysEx and are skipped; any other status byte aborts the unfinished SysEx.",
+    "Back-pressure, the Felucca 1.0 way: an incoming USB packet (up to 16 events) is taken only if the MIDI ring has room for it plus 8 slots for the TRS input; otherwise it stays and the host is NAKed, so a DAW's burst never drops a note-off. Felucca 0.9 dropped what didn't fit: hanging notes.",
+    "A device takes one incoming SysEx at a time: send the next only after the answer (fm1-reader's rule; fm1-base's remote control works the same way, with a sequence number).",
+    "Program change is plain MIDI, owned by nobody: C0 + program (0 to 127). Bank select is control change 0 before it. In SLOOP, PIANO 1 was chosen with CC 0 = 8 and then program 0."
+   ],
+   "steps": [
+    "Open a MIDI monitor (or FM-1 Debugger's log) with the FM-1 plugged in. Play a note and find its note-on and note-off.",
+    "Write by hand the USB packets for F0 7D 46 53 00 F7 and for a note-on, then compare with what the monitor shows (if it shows raw USB).",
+    "Decode a 14-bit value: 7F 07. Then encode 1000 yourself."
+   ],
+   "tips": [
+    "When a SysEx 'disappears', look for a status byte sneaking into it: that aborts it.",
+    "Velocity 0 note-on is a note-off."
+   ],
+   "challenge": {
+    "task": "Write a small program (any language) that turns a complete SysEx message into USB-MIDI packets and back. Test it on F0 7D 46 53 00 F7, on F0 7D 46 53 07 0C 01 F7, and on a 9-byte message.",
+    "checks": [],
+    "self": "My 6-byte message gives 04 ... / 07 ...; my 8-byte one ends with 06 01 F7 00. A 9-byte message gives three packets, the last with CIN 7. Decoding my packets gives back the exact original bytes.",
+    "self_check": [
+     "My 6-byte message gives 04 ... / 07 ...; my 8-byte one ends with 06 01 F7 00.",
+     "A 9-byte message gives three packets, the last with CIN 7.",
+     "Decoding my packets gives back the exact original bytes."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "bigscreen",
+   "title": "19. Big Screen v1: hello, rows, names, knobs, lights and presses",
+   "category": "The wire",
+   "goal": "Know every message of Patrick Kellogg's FM-1 Big Screen protocol (v1), byte by byte, in both directions.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Big Screen v1 is Patrick Kellogg's protocol, MIT licence (screen_mirror.c / .h). It is firmware-neutral: it needs only the rows you send to the LCD, a millisecond clock and a way to send one SysEx message. Every message: F0 7D 46 53 ('F' 'S') <cmd> ... F7.",
+    "Hello, app to FM-1: F0 7D 46 53 00 F7, about once a second (the debugger's log shows ~930 ms). 01 instead of 00 also asks for the whole screen again; 02 asks only for the sound's name, no screen. The firmware stops sending 3 s after the last hello (SM_TIMEOUT 3000): nothing is wasted when the app is closed.",
+    "A screen row, FM-1 to app: F0 7D 46 53 01 row_lo row_hi col_lo col_hi, then runs of 4 bytes: a count, and the RGB565 colour in 7, 7 and 2 bits (bits 0-6, 7-13, 14-15). A message is at most 70 bytes (SM_MESSAGE) so it shares a small USB queue with notes. Rows go in pieces, only what changed: in Guide Part 1, row 226 from column 128, then the same row from column 142.",
+    "02: the sound playing, in ASCII (up to 47 characters, e.g. \"T1 FM6 ICE BELL\"), after each hello and whenever it changes. 03: BPM, a 14-bit number.",
+    "Big Knobs, app to FM-1: 04 e n turns encoder e (0 SELECT, 1 ALGORITHM, 2 to 5 KNOB 1 to 4, 6 PRESETS) by n clicks (7-bit signed, up to 63). 06 lo hi sets MASTER (0 to 1023) until the real knob moves.",
+    "Presses, app to FM-1: 07 id down. Buttons 0 to 13 in this order: OCT-, OCT+, FX, SEL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC; keys are 14 + k (F3 = 14). Holds and combinations work; everything is let go when the app stops asking.",
+    "Key Lights, FM-1 to app while the app asks: 05 k0 k1 k2 k3 b0 b1: the lit keys (27 bits, F3 to G5, 7 bits per byte) and buttons (14 bits, same ids). Firmware that has glows sends 18 bytes: 4 more key bytes and 2 more button bytes for the ones only glowing (dim, breathing, mid-level). Hardware-tested: HOME lit = button 8.",
+    "The firmware side, screen_mirror.h: sm_sysex() for every incoming SysEx (returns 1 for a hello); sm_on() while an app asks; sm_take_full_request() once when a new viewer wants everything (repaint all); sm_rows() queues rows and returns 0 when there's no room yet (call again after sm_poll has sent some, or repaint those rows later); sm_poll(now_ms, send) sends and times out; sm_name() sends the sound name. The send function returns -2 when the output is busy.",
+    "Firmwares whose authors built Patrick Kellogg's code in themselves include OberVave, Shine On and Dinghy 0.6 (zvenson), Skiff Atlatl (LIkst4) and Arctic Scream (PolarPatch)."
+   ],
+   "steps": [
+    "Open FM-1 Debugger with a Big Screen firmware. Stop at a screen row and decode the row and column by hand.",
+    "Turn a Big Knob in the app with a breakpoint on 'Big Knobs: turn, to the FM-1' and read the encoder number and clicks.",
+    "Press a key on the FM-1 and stop at Key Lights: find which bit lit up."
+   ],
+   "tips": [
+    "Colours in a run: c = b1 | b2 << 7 | b3 << 14.",
+    "If your firmware answers the hello with nothing, check sm_sysex is called before your own SysEx handler eats the message."
+   ],
+   "challenge": {
+    "task": "Capture one screen row with FM-1 Debugger (stopped at a row, or from the log). Decode it by hand: row, column, and every run's count and colour. Then write a 20-line decoder that turns a v1 row message into (x, y, colour) pixels, and check it against your hand decode.",
+    "checks": [],
+    "self": "My row and column match what the debugger shows. The pixels I decoded add up to the right width of the piece. My decoder gives the same colours as my hand decode.",
+    "self_check": [
+     "My row and column match what the debugger shows.",
+     "The pixels I decoded add up to the right width of the piece.",
+     "My decoder gives the same colours as my hand decode."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "dialects",
+   "title": "20. The other dialects: fm1-base's mirror, Big Screen v2 and the screen reader",
+   "category": "The wire",
+   "goal": "Understand the other screen protocols well enough to speak them, and know who made each one.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "fm1-base's mirror, by Charles Vestal (MPL-2.0, device/mirror.c, 'from Polly's'). Switched on per firmware with mirror = true in fm1.toml. Every frame uses the updater's SysEx framing (felucca-bsp ota.c): F0 pack7(00 59 cmd len24 body ~sum8(body)) F7: packed 7-bit, with a length and a checksum.",
+    "Its commands: host to device 0x50 with one byte, 0 off, 1 on (also the keep-alive), 2 refresh (on, and the whole screen again). Device to host: 0x50 hello (version, on, the screen's width - 1 and height - 1: 239, 239); 0x51 rect (x, y, w, h, seq, then run-length coded RGB565 with a 64-colour cache); 0x52 fill (x, y, w, h, seq, colour high byte first); 0x53 input (27 bytes, little-endian: buttons held, keys held, encoder detents, MASTER 0 to 4096, lit buttons with bit 15 = PLAY lit red, lit keys, then dim buttons and keys).",
+    "Its remote, host to device 0x54: seq, op, a, b, c. op 1 a button (B_*), op 2 a key (0 to 26, F3 = 0), op 3 a turn, op 4 MASTER (0 to 4096; 0xFFFF gives it back to the pot), op 0 let go of everything, op 5 a test session. One at a time: the device keeps one frame from the host, so send the next after the answer. The answer echoes seq; the same seq again is answered again, not done twice.",
+    "seq counts rect and fill frames (mod 256): a gap tells the viewer one went missing, and it asks for a refresh. FM-1 Big Screen asks 0x50/2 at 1, 5 and 6 s, then keeps alive with 0x50/1 every 2 s. Charles Vestal's button order (B_*) is FX ... REC, OCT-, OCT+, so a v1 id maps to it as id >= 2 ? id - 2 : 12 + id.",
+    "Big Screen v2, by David Konsumer (MIT, bigscreen.h in his foma repo). He built it on v1 and his code credits it. F0 7D 42 53 ('B' 'S'). HELLO 00 version flags (bit 0: send all again), about once a second; INFO 01 version w h format (format 0 = RGB565), the answer to every hello; RECT 02 x y w h (14-bit each) then pixels; SYNC 03: everything that had changed has been sent.",
+    "v2's pixel code: 00iiiiii = the colour in cache slot i; 010nnnnn = the last colour again n + 1 times (1 to 32); 0110nnnn b = the last colour again (n << 7 | b) + 33 times; 011100hh b1 b2 = a new colour hh << 14 | b1 << 7 | b2, stored in cache[hash(c)]. Each message starts afresh (cache all zero, last colour black). It cuts the screen into 16 x 16 tiles with a checksum each and sends only changed tiles. A viewer that gets no INFO after 3 hellos uses v1. FM-1 Big Screen speaks v2 since Mac 1.3.32 and Android 1.6.19.",
+    "Patrick Kellogg's v2 panel extension (in the app and a SLOOP test branch): the v1 panel messages with 'B' 'S' (04 turn, 05 lights, 06 MASTER, 07 press), plus 08 knob name and value as text, 09 a real knob turned by hand, 0A where the real MASTER is.",
+    "The screen reader, by Charles Vestal (fm1-reader; the firmware side is fm1-base's announce.c, MPL-2.0; the repo is MIT): F0 7D 53 52 ('S' 'R'). Reader to device: 1 HELLO (version 1, every 2 s; the device stops 5 s after the last), 2 BYE, 3 WHERE (say everything now). Device to reader: 1 HELLO answer (version, name, 0, link to its words file), 16 SAY (flags, text up to 240 characters; flag 1 NOW cuts off what's being said, flag 2 KEEP is heard whole). It never waits to send: with no room, a message is dropped.",
+    "More exist: TRAPSTATION OS has its own mirror; FNTSMG-1's lives in its web app Estación; RemoteFM1 by Michael P Jones runs the other way, drawing into the FM-1. FM-1 Big Screen doesn't show those yet."
+   ],
+   "steps": [
+    "Read device/mirror.c's header comment in fm1-base and fm1-reader's PROTOCOL.md.",
+    "Read the protocol section of konsumer/foma's bigscreen/README.md and decode the example RECT at the end of this lesson's challenge.",
+    "With an fm1-base firmware with mirror = true, set a breakpoint on 'fm1-base mirror' messages in FM-1 Debugger and watch the 0x50 hello."
+   ],
+   "tips": [
+    "Three protocols, three hellos: 'F' 'S' 00, 'B' 'S' 00, and fm1-base's 0x50 inside the updater framing.",
+    "The screen reader and the screen mirror make opposite choices about a full queue: text is tiny and re-sent; pixels are not."
+   ],
+   "challenge": {
+    "task": "Decode this Big Screen v2 message by hand: F0 7D 42 53 02 00 00 00 00 04 00 01 00 73 7F 7F 42 F7. Say where the rectangle is, how big, and what colour every pixel is. Then write a decoder for v2's pixel code and run it on the same bytes.",
+    "checks": [],
+    "self": "The rectangle is at x 0, y 0, 4 pixels wide, 1 pixel high. 73 7F 7F is a new colour, 0xFFFF; 42 repeats the last colour 3 more times: 4 white pixels. My decoder gives the same 4 pixels.",
+    "self_check": [
+     "The rectangle is at x 0, y 0, 4 pixels wide, 1 pixel high.",
+     "73 7F 7F is a new colour, 0xFFFF; 42 repeats the last colour 3 more times: 4 white pixels.",
+     "My decoder gives the same 4 pixels."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "whose",
+   "title": "21. Whose protocol is this? The byte quiz",
+   "category": "The wire",
+   "goal": "Look at raw bytes from the FM-1's cable and say whose protocol they belong to and what they do.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Step 1: is the first byte F0? Then it is a SysEx. If not, it is plain MIDI (8n note-off, 9n note-on, Bn control change, Cn program change, En pitch bend, F8 clock...), which belongs to nobody.",
+    "Step 2: the byte after F0. 7D means non-commercial: read the next two letters. 46 53 'FS' = Big Screen v1 (Patrick Kellogg). 42 53 'BS' = Big Screen v2 (David Konsumer; plus Patrick Kellogg's panel extension). 53 52 'SR' = the screen reader (Charles Vestal). 4C 47 'LG', 4C 48 'LH', 4C 53 'LS' = fm1-base's development readouts (log, crash history, debug stats).",
+    "Step 3: F0 22 24 35 is the update family: ... 7D F7 is the soft key into the chip's update mode; ... 7F F7 is the M-UPGRADE upgrade command.",
+    "Step 4: anything else in F0 ... F7 that unpacks to 00 59 cmd ... is the updater's packed framing: cmd 0x11 the identity handshake, 0x30 read requests during an update, and 0x50 to 0x54 fm1-base's mirror and remote.",
+    "Step 5: the command byte and the direction. The same 'FS' 01 is a hello when the app sends it and a screen row when the FM-1 sends it; FM-1 Debugger classifies by direction for exactly this reason.",
+    "Over USB every message is cut into 4-byte packets: the first byte's low nibble (CIN) tells you whether it is a SysEx piece (4 to 7) or a channel message (8 to E)."
+   ],
+   "steps": [
+    "In FM-1 Debugger, add a 'Log only' breakpoint on F0 7D ?? ?? and play with the app for a minute.",
+    "For each kind of message in the log, write: owner, direction, meaning.",
+    "Unplug the app (stop the hellos) and watch which messages stop within 3 s."
+   ],
+   "tips": [
+    "Direction first, then bytes: you cannot read 'FS' 01 without knowing who sent it.",
+    "A message that comes back exactly as you sent it, with no name in it, is a loopback (like macOS's IAC bus), not a device."
+   ],
+   "challenge": {
+    "task": "Capture one minute of traffic with FM-1 Debugger's 'Log only' (with any Big Screen firmware) while you turn a Big Knob, press a key and change the sound. Pick ten different messages and label each: owner, direction, command, and every field.",
+    "checks": [],
+    "self": "I have at least one hello, one screen row, one sound name, one Key Lights and one Big Knobs turn. Each label names the protocol's author as the sources do. I explained why the same command number means different things in each direction.",
+    "self_check": [
+     "I have at least one hello, one screen row, one sound name, one Key Lights and one Big Knobs turn.",
+     "Each label names the protocol's author as the sources do.",
+     "I explained why the same command number means different things in each direction."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 10
+  },
+  {
+   "id": "debugger",
+   "title": "22. FM-1 Debugger: catching the app and the FM-1 in the act",
+   "category": "Debugging",
+   "goal": "Use the debugger built into FM-1 Big Screen to stop on a message, step, read the app's state and find a bug.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The debugger is built into FM-1 Big Screen (desktop 1.4.x): click the bug button at the top right; the debugger takes over the window, and '◀ Back to the Big Screen' or Esc leaves it. A separate FM-1 Debugger build also exists (its own window, Cmd+Shift+D or Ctrl+Shift+D). The Android app has a debugger and the protocol analyzer too, but no breakpoints.",
+    "A breakpoint says: when this message comes, stop right there, before the app does anything with it. 'Stop when the firmware says hello' stops at the FM-1's answer to a hello. Patterns use ?? for any byte: F0 7D 46 53 ?? catches every v1 message. 'Log only' marks matches without stopping, to count them.",
+    "The buttons: Continue (F5) runs to the next match; Next message (F10) handles this one and stops at the very next; Next from the FM-1 (F11) lets the app's own messages go by; Next to the FM-1 (Shift+F11) the other way round; Next <kind> stops at the next of the same kind; Skip this message: the app never sees it.",
+    "The app's state panel shows what the app knows, highlighted when it changed since the last stop: in Guide Part 1 the sound row says 108 INIT only after Next message.",
+    "Threads matter. The debugger checks in the MIDI-in callback and in the hello thread; the UI thread only logs. Stopped on a message from the FM-1, the big screen freezes but the hellos still go out (another part of the app sends them). Stop the hellos instead (breakpoint on Hello (Big Screen 1), to the FM-1) and about 3 s later the FM-1 stops sending: no hello, no screen.",
+    "It classifies every message by direction and bytes: hellos (v1, v2, fm1-base), screen rows, v2 rects and syncs, fm1-base rects, fills, input and remote, sound names, BPM, knob turns, Key Lights, MASTER, presses, identity and build answers, notes (a note-on with velocity 0 counts as a note-off), controls, pitch bend, clock and transport.",
+    "Real bugs it helps explain: ANTHEM (fm1-base, mirror on) showed nothing after connecting until a note changed the screen: it sends only changes and had no APP_REDRAW, so a still screen sent nothing. KickSide: a redraw hook that set ui.redraw = 1 made an endless repaint loop at about 54 KB/s; with a one-time redraw plus pacing, a still screen cost 75 bytes/s.",
+    "Read the timing column: hellos about 930 ms apart, the FM-1's answers within milliseconds."
+   ],
+   "steps": [
+    "Update FM-1 Big Screen to the newest desktop release and plug in an FM-1 running a Big Screen firmware.",
+    "Open the debugger and click 'Stop when the firmware says hello'. Read the bytes and the app's state.",
+    "Press Next message (F10) and see what changed (highlighted).",
+    "Skip a sound name message and check the big screen's name didn't change.",
+    "Set a breakpoint on Hello (Big Screen 1), to the FM-1, wait 3 s, and watch the screen rows stop."
+   ],
+   "tips": [
+    "Stopping on MIDI-in freezes the screen; stopping the hello thread quiets the FM-1. Choose the one that answers your question.",
+    "Count with 'Log only' before you stop: a bug that happens once a minute needs a count first."
+   ],
+   "challenge": {
+    "task": "Debugging challenge: in FM-1 Debugger, set a breakpoint on Press, to the FM-1. Click PLAY on the Lights strip (or with Big Knobs). Read the bytes, then read the label the debugger shows. Check it against the v1 button order (OCT-, OCT+, FX, SEL, ENV, LFO, EDIT, GLO, HOME, SAVE, ARP, SEQ, PLAY, REC) and against the Key Lights message the FM-1 sends back. If they disagree, find the table in fm1-mirror's src/debug.rs that makes the label and write a one-line fix.",
+    "checks": [],
+    "self": "I read id 0x0C in the press message and know it is PLAY in the v1 order. I compared the debugger's label with the id, not with what I expected. I can point to the decoding table and say which order it follows.",
+    "self_check": [
+     "I read id 0x0C in the press message and know it is PLAY in the v1 order.",
+     "I compared the debugger's label with the id, not with what I expected.",
+     "I can point to the decoding table and say which order it follows."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "inside",
+   "title": "23. The disassembler, crash readouts and breakpoints inside the firmware",
+   "category": "Debugging",
+   "goal": "Find a crash's function from its address, and understand how the chip's PC guard can become a breakpoint.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The FM-1 Disassembler (aikellogg.com/#/disassembler) takes two real builds apart: Skiff + Big Screen (Felucca family) and Erik37 + Big Screen (fm1-base family). For each function: its C, its machine code (JieLi's llvm-objdump), 'Runs at' (the address the chip uses), 'Lives in flash' (offset and square), size, callers and calls. The RAM & POOL tab lists every variable by section, largest first.",
+    "'Called by: nobody directly' means an interrupt, a table, or the start. A function marked 'RAM: copied there at start' is in .ram_text.",
+    "fm1-base keeps a crash history in flash that survives a power-off: F0 7D 4C 48 F7 ('LH') asks for it, one frame per record (count, vector, pc, rets, sp, uptime, registers, stack room). F0 7D 4C 48 43 4C 52 F7 ('LHCLR') erases it; a boot never clears it, an install does. F0 7D 4C 47 F7 ('LG') reads the full log; F0 7D 4C 53 F7 ('LS') the debug stats. A pc from a crash, looked up in the disassembler or the build's .dis, names the function.",
+    "Breakpoints inside the firmware are being built, not finished: nothing of this has run on a real FM-1 yet (Guide Part 5 says so plainly). The obvious way (-finstrument-functions, a little code in every function) costs about 50 to 70 KB, and Skiff has under 20 KB left, Erik37 under 10 KB.",
+    "The chip's PC guard: two windows of addresses (PC_LIMIT0 and PC_LIMIT1, registers at FM1_X2(0x380) to FM1_X2(0x38C) in Felucca's fm1_guard.h). If the processor runs an instruction outside both, it raises the CPU exception right after that instruction. Felucca uses it as a crash guard: fetching outside [0x02000120, _etext] sets DBG_MSG bit 12.",
+    "Turn the guard into a breakpoint: window 0 from the start of the code up to X, window 1 from just after X to the end. Running X is outside both: the firmware stops right there, with no extra code and nothing slower. Leave out the next instruction instead: single step. Leave out the return address: step out.",
+    "When the exception comes, Felucca's entry code (fm1_vec.S) saves sp, ssp, usp, icfg, psr, rets, retx, rete, reti and then r15 to r0: the whole frame. Felucca's handler reports a crash and never returns; a debugger's would show the frame, then return.",
+    "A stopped firmware can still talk: in the Felucca family USB is polled (usb_poll from the TIMER5 interrupt), so the handler can keep calling the poll itself and answer over the same cable."
+   ],
+   "steps": [
+    "In the disassembler, pick a function and write down its run address and its square.",
+    "Find a function with 'Called by: nobody directly' and decide whether it is an interrupt, a table entry or the start.",
+    "On an fm1-base firmware, send F0 7D 4C 48 F7 with a MIDI tool and read the crash history (it may say there are none)."
+   ],
+   "tips": [
+    "A crash pc inside a function you didn't write still tells you which caller passed bad data: look at rets.",
+    "Firmware breakpoints are a plan; FM-1 Debugger (lesson 11) is the tool you can use today."
+   ],
+   "challenge": {
+    "task": "Take a function from the disassembler (say, fm1_cstart in Skiff). Write down: its run address, its size, the address of its second instruction, and its return path. Then write the two PC-guard windows for (a) a breakpoint on its first instruction, (b) a single step from there, (c) a step out.",
+    "checks": [],
+    "self": "(a) leaves out exactly the first instruction's address. (b) leaves out the next instruction's address (first + its length). (c) leaves out the return address, which comes from rets.",
+    "self_check": [
+     "(a) leaves out exactly the first instruction's address.",
+     "(b) leaves out the next instruction's address (first + its length).",
+     "(c) leaves out the return address, which comes from rets."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "budget",
+   "title": "24. The 85 KB a second budget: why h1 smeared and how it was fixed",
+   "category": "Building it right",
+   "goal": "Design a screen that always arrives whole, by knowing the cable's budget and never dropping.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "USB-MIDI carries about 85 to 88 KB a second from the FM-1 to a computer, whatever the firmware (measured on the Mac side; polling USB five times faster changed nothing). That's about 3.4 full screens a second; one full screen (115 KB) is more than a second of cable.",
+    "The case: h1, by Jake Handy, on fm1-base. Its first Big Screen build smeared and tore. The mirror's pieces wait in a ring in RAM for the cable. When h1 moved its picture, more pieces came than the cable could carry; the ring filled, and the mirror dropped what didn't fit.",
+    "Why it never healed: seq numbers count only what was sent, so a dropped piece left no gap to notice. The mirror marked the piece wrong and asked h1 to redraw, but only when the ring was three quarters empty, which with h1 moving it almost never was. And h1, like a well-made firmware, draws only what changes: nothing changed there, so nothing was sent. Redrawing everything made it worse: 115 KB at once, dropped again.",
+    "The fix (Patrick Kellogg's issue charlesvestal/fm1-base#93, merged by Charles Vestal on 2026-11-29, commit 38511d0): mr_send waits up to 150 ms for ring room instead of dropping (MR_PUMP_MS in app.h; 0 = never wait), timed with plat_ticks24 so the crash screen, which runs with interrupts off, can't hang; it stops waiting if the bus goes busy, and counts mr.waits and mr.timeouts. Plus APP_MIRROR_ROW: the mirror reads a row straight from the app's own picture (app_mirror_row(y), up to 24 dirty rows a pass). After: 0 drops, 0 timeouts.",
+    "Patrick Kellogg's own InfeKt test build first paced with plat_ms, the clock the crash screen can't advance; it was switched to plat_ticks24 like the merged fix.",
+    "Send only what changed, really: S1Vave redraws about five whole screens a second, but less than 2 % of the pixels change. Row skipping (each row remembers a small checksum of what it last sent) cut it from about 94 KB/s (v1) and 69 (v2) to about 6 KB/s while playing, and about 1 KB/s sitting still: 16 times less than v1, measured on an FM-1.",
+    "The best-practice guide (aikellogg.com/#/fix-your-firmware): 1 know the budget; 2 send only what changed; 3 never drop, wait for the link (only while the big screen is connected); 4 keep your picture and let the mirror ask for it (APP_MIRROR_ROW, or at least APP_REDRAW); 5 draw so it packs small (flat colours and long runs cost almost nothing, noise and dithering the most); 6 light the keys and read the knobs through the platform (plat_leds, plat_enc, plat_buttons); 7 leave room, and don't shrink the mirror's buffers to fit; 8 test with the app and count: dropped should stay at zero."
+   ],
+   "steps": [
+    "Watch 'Why the big screen smeared, frame by frame' (Patrick Kellogg's video) and pause on frames 2, 3 and 16.",
+    "With an fm1-base firmware, send F0 7D 4C 47 F7 and find the mirror's counters in the readout (waits, timeouts, drops if your build has them).",
+    "Play your firmware's busiest screen with FM-1 Big Screen connected, and change pages fast. Note what you see."
+   ],
+   "tips": [
+    "Bigger buffers only delay the overflow: they don't make the cable faster.",
+    "Wait only while a viewer is connected, and never on the crash screen with a clock that needs interrupts."
+   ],
+   "challenge": {
+    "task": "Measure your firmware's screen traffic. With FM-1 Debugger's log (or the fm1-base LG counters), measure bytes per second (a) sitting still, (b) playing the busiest page, (c) turning a knob fast. Compare with 85 KB/s. If (b) is close to the budget, change your drawing (fewer full-screen effects, flatter colours, or row skipping) and measure again.",
+    "checks": [],
+    "self": "I have three measured numbers, not guesses. My busiest page stays well under 85 KB/s, or I know which drawing makes it go over. Dropped stays at zero, or my build waits instead of dropping.",
+    "self_check": [
+     "I have three measured numbers, not guesses.",
+     "My busiest page stays well under 85 KB/s, or I know which drawing makes it go over.",
+     "Dropped stays at zero, or my build waits instead of dropping."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "factory",
+   "title": "25. Adding Big Screen to a firmware: the factory, the memory walls and Squeeze",
+   "category": "Building it right",
+   "goal": "Add a screen protocol to a firmware that is already full, without breaking it, and know when to stop.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Patrick Kellogg's factory builds unofficial Big Screen versions of Firmware Hub firmwares on his Mac: clone the release tag with submodules (the Hub's source tarballs lack submodules such as felucca-bsp), patch, build, and write out/<id>-<ver>-bigscreen.fwsc plus the .patch; on a RAM overflow it retries smaller buffers.",
+    "Felucca family: the patch finds anchors (the unity file that includes lcd.c; sysex_byte and uboot_req; the lcd_* fill and blit functions; ota_service, after which the mirror's service runs; fm1_adc_read, wrapped for MASTER) and adds the MIT glue. Its functions were renamed from mirror_* to fm1bs_* because firmwares built as one compilation unit may already use such names.",
+    "fm1-base family: add mirror = true in fm1.toml (Charles Vestal's own mirror). Sizes tried: the default, then MRQ 2048 / MR_SEGW 60, then 1536 / 240. Never lower fm1-base's 8,192-byte pool headroom or its RAM checks.",
+    "A new viewer must get the whole screen: the firmware needs a redraw switch the mirror can flip. The factory found each firmware's own (ui.force, ui.sig, ui.redraw, draw_all, a redraw_all hook); 77 builds first had none. PERF-1 needed ui.sig[3] zeroed and a longer rectangle window (FM1BS_RECT_MS 1500).",
+    "A real bug: the patch put its #define block before the first #include, which in Dinghy-family platform.c files sits inside #ifdef DINGHY_HOST. FM1_BIG_SCREEN was never on, and 26 'built' firmwares were really stock. Fixed by putting the block before the first preprocessor line, and rebuilding. A build that succeeds is not a feature that works.",
+    "Memory walls. Tonitor (Nuno Zimas): after every squeeze step still about 304 bytes over in RAM and 1,408 over in the pool (loops, overdubs, a granulator): only the author can choose what to give up. InfeKt-FM1 (J0kerpack): at the smallest sizes RAM over by 2,696, XIP by 1,832, pool by 1,560; it fit with unity.c at -Oz, ble_heap_kb 22 and a 4 KB pool reserve. Its Bluetooth stacks had to stay 8 KB because its reverb borrows the radio's memory (lend_check). Its XIP ends at its patch storage: never grow it.",
+    "Squeeze rules: first move before removing (Big Screen's 6 KB screen buffer into the pool made Melodee fit); then switch off optional parts one at a time (USB console, debug counters, a second core's job, a smaller audio buffer); never the safety checks. FM-1 Squeeze (Patrick Kellogg, MIT, fm1squeeze.py: report, squeeze, --deep, --build) does this for Felucca-style and fm1-base firmwares and puts your files back if nothing fits.",
+    "Policy: a firmware that already has Big Screen is never rebuilt; its download is the author's own file. Builds credit the author, link the repo and the Hub, publish the patch, and are removed on request. Every night at midnight the factory scans The Firmware Hub for new and updated firmwares."
+   ],
+   "steps": [
+    "Pick an fm1-base app without the mirror. Add mirror = true after the name = line in fm1.toml and build.",
+    "If it doesn't fit, run python3 fm1squeeze.py report on it and read which compartment is short.",
+    "Run it in the simulator or the emulator, connect FM-1 Big Screen (to a real FM-1 only after a backup) and check a new viewer gets the whole screen."
+   ],
+   "tips": [
+    "Prove the feature is in the binary (the hello gets answered), not just that the build said OK.",
+    "When only the author can choose what to give up, stop and ask them."
+   ],
+   "challenge": {
+    "task": "Add Big Screen to one fm1-base app that doesn't have it: set mirror = true, build, and record the RAM and pool numbers before and after. If it doesn't fit, run FM-1 Squeeze's report and squeeze, and write down every step it took. Then prove it works: the hello is answered and a new viewer gets the whole screen (simulator, emulator, or your own FM-1 after a backup).",
+    "checks": [],
+    "self": "I have before/after numbers for RAM, pool and code. No safety check was lowered; the pool spare is at least 8 KB. I saw the screen on FM-1 Big Screen, including after connecting to a still screen.",
+    "self_check": [
+     "I have before/after numbers for RAM, pool and code.",
+     "No safety check was lowered; the pool spare is at least 8 KB.",
+     "I saw the screen on FM-1 Big Screen, including after connecting to a still screen."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 9
+  },
+  {
+   "id": "sound",
+   "title": "26. Sound engines and memory budgets",
+   "category": "Building it right",
+   "goal": "Plan voices, samples and effects inside the FM-1's memory and time, and keep the engine untouched when you trim.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The sound engine is the time-critical part. FM-1 Squeeze compiles other code at -Oz but never touches an engine compiled at -O2 (PERF-1: its main.c at -Oz, its engine dsp/amb.c stays -O2).",
+    "Two cores: Felucca can give a job to the second core (FELUCCA_CPU2). InfeKt-FM1 runs 16 voices on two cores (its SY_PROF also feeds its two-core balancing); the FM6 module in Joakim Eriksson's fm1-dock has 16 voices, half on the second core (10 on one core).",
+    "Rates: Felucca's and SLOOP's engines run at 44.1 kHz. SLOOP's USB audio sends 16-bit stereo; from SLOOP 2.5 it offers 48 kHz too by resampling (a polyphase FIR, 160/147) while the engines stay at 44.1 kHz.",
+    "Where MIDI meets audio in SLOOP: incoming MIDI goes to a ring the audio interrupt drains, and outgoing MIDI comes from a ring the audio interrupt fills.",
+    "Where the audio runs matters for everything else: InfeKt's audio runs in the ALNK0 interrupt, so a main-loop wait (the mirror's pacing) can't starve it. For KickSide, the note was: check that audio isn't in the main loop before pacing.",
+    "Samples fill the suitcase. CHOPPAH (profikid): its break samples (CH_BANK) take 368 KB, nearly two thirds of the code space; pcm_a takes 213 KB of the pool. Blueberry stores drum hits as 22.05 kHz IMA ADPCM, with 128 stored sounds and up to 20 voices.",
+    "FM: SLOOP's six-operator core fm6_core.c comes from msfa (Apache-2.0). M-VAVE's FM1 Open V14 has a DX7 library of 128 voices.",
+    "Radio and memory: an fm1-base firmware has Bluetooth or Wi-Fi, not both: either fills most of what the chip has. Erik37 builds with ble = false."
+   ],
+   "steps": [
+    "Run fm1squeeze.py report on a firmware with samples and find the biggest things in code and in the pool.",
+    "Work out the memory for a delay line you want, and decide which section it goes in.",
+    "Find where your firmware's audio runs (an interrupt, the main loop, the second core) before you add anything that waits."
+   ],
+   "tips": [
+    "Bytes = seconds x sample rate x bytes per sample x channels.",
+    "Your sounds are usually what fills the suitcase: look there first."
+   ],
+   "challenge": {
+    "task": "Plan a feature on paper before you code it: a stereo delay of 1.5 s at 44.1 kHz, 16-bit. Work out its bytes, choose its section, and check it against your firmware's real pool spare from its build output (keeping 8 KB free in fm1-base). If it doesn't fit, say what you'd shorten or move.",
+    "checks": [],
+    "self": "My number is 1.5 x 44,100 x 2 bytes x 2 channels = 264,600 bytes. I chose the pool and compared with my build's actual pool spare. My plan leaves the safety headroom untouched.",
+    "self_check": [
+     "My number is 1.5 x 44,100 x 2 bytes x 2 channels = 264,600 bytes.",
+     "I chose the pool and compared with my build's actual pool spare.",
+     "My plan leaves the safety headroom untouched."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "samplespace",
+   "title": "27. More room for samples: where the 1 MB goes and how to fit more",
+   "category": "Building it right",
+   "goal": "Answer a real player's question with numbers: 'My favourite sample firmwares have too little room for samples. How do I get more space and more samples?'",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The question, from the FM-1 Facebook group: a player loves Hortator and AmperBeats for live techno jams (simple sequencer, own samples) but runs out of sample space. Someone replied that the FM-1 has 1 MB in total. That's true, and this lesson shows where that megabyte goes.",
+    "What the Firmware Hub says about the two: Hortator, by DEADACTIVE, a drum machine (eight tracks of drums, a step sequencer, Grids, a pumping compressor, LFOs, resonators, live effects), GPL-3.0, version 1.0.1, with a Bluetooth build too; MNM-1 (Veff) was forked from it and FMPC3000 (Jazzy Rhythmer) is built on it. AmperBeats, by Ambrosius Amper, an 8-track sample groovebox inspired by the Elektron Digitakt, own samples via a web tool (Chrome only), MPL-2.0, version 1.0.1. (Patrick Kellogg's factory couldn't make a Big Screen build of Hortator; its notes list it as 'author's UNTESTED'.)",
+    "Where the 1 MB goes, from SLOOP's package tool (tools/fm1pkg_make.py) and M-VAVE's table: the boot area takes the first 16 KB; the app slot (code AND everything built into it) is 0x8DFBC = 581,564 bytes; the firmware area ends at 0x93000; the settings area (VM) is 352,256 bytes from 0x93000; one 4 KB square of Bluetooth pairings at 0xE9000; the sound bank (USR) 0x12000 = 73,728 bytes at 0xEA000; the factory data at 0xFF000. Nothing else: no second memory chip.",
+    "So samples can only live in three places: inside the app slot, sharing the 581,564 bytes with the code (CHOPPAH's break samples, CH_BANK, take 368 KB, nearly two thirds of the code space); in data sectors outside the app (fm1-base's resource region, after Melodee's: read-only data such as LOOM-8's 909 samples, written by the installer after the app); or in the settings area, where the firmware's projects live too. At play time a sample may also be copied into the pool (CHOPPAH's pcm_a takes 213 KB of it), which is RAM: lost at power-off.",
+    "Why samples eat it: bytes = sample rate x bytes per sample x channels x seconds. One second of CD-quality stereo (44.1 kHz, 16-bit, 2 channels) is 176,400 bytes. Mono halves it (88,200). Half the rate (22.05 kHz) halves it again (44,100). The whole sound bank (73,728 bytes) holds only about 1.7 s of 16-bit mono at 22.05 kHz.",
+    "Real ways to fit more, all from the sources: 1) lower the rate (Blueberry keeps its drum hits at 22.05 kHz); 2) mono instead of stereo; 3) shorter samples: trim silence and tails, loop sustained sounds; 4) pack them: Blueberry stores hits as IMA ADPCM, and fm1-base's card samples pack long files to 4 bits, about a quarter of 16-bit; 5) make the code smaller so the slot has room: FM-1 Squeeze compiles code at -Oz (PERF-1 went from 2,132 bytes too big to about 21 KB to spare), turns developer-only parts off (USB console, debug stats, crash history) and, only with --deep, features such as multitrack USB recording or Bluetooth extras; 6) leave out features you don't use (a build without Bluetooth, like Erik37's ble = false, frees memory).",
+    "Only the firmware's author (or someone who forks it, as GPL-3.0 and MPL-2.0 allow) can change where and how a firmware stores samples. A player can only choose shorter, lower-rate, mono samples, or ask the author.",
+    "What about an SD card? The FM-1 has no card slot. fm1-base supports one (sd = true, and card_samples = true to stream WAVs from the card, with each sample's first 30 ms kept in flash so notes start at once) through Julius Vitkauskas's m-card board, which plugs in between the LCD's flat cable and the main board. Its own status note says it has run on an SMK-37 Pro with a hand-wired card, and NOT yet on an FM-1 with the m-card board. So: a real direction, not something a player can rely on today, and only for firmwares built with it (LOOM-8's card build is the first).",
+    "And a trap: Patrick Kellogg's S1Vave 'three ways, sixteen times less' video is about the SCREEN traffic over USB (row skipping), not about samples. It doesn't make room for a single sample.",
+    "The other way out: keep the samples off the FM-1. Middleware is a program between the FM-1 and the sound, here the FM-1 Big Screen app on a computer. Its Sampler (16 pads, WAV files dropped on its window, played on the computer's sound) listens to the FM-1's keys over USB: in its Keys setting, notes 36 to 51 (C2 to D#3) play pads 1 to 16. The FM-1 then sends only the key: a Note On is 3 bytes (9n, note, velocity; 4 bytes as a USB-MIDI packet), whether the sample behind it lasts a tenth of a second or ten minutes. The samples sit on the computer's disk and in its memory, so the 1 MB never fills. The trade: the sound comes from the computer, not the FM-1's own output, and the FM-1 must stay connected. You can watch it happen in the FM-1 Debugger: put a breakpoint on Note On, press a key, and the app stops before the pad plays."
+   ],
+   "steps": [
+    "Take a WAV you want on your FM-1. Read its rate, bit depth, channels and length (any audio editor shows them).",
+    "Work out its size with rate x bytes per sample x channels x seconds, and compare with the file size (a WAV adds a small header).",
+    "Make a 22.05 kHz mono copy, trim the silence at the end, and work out the new size.",
+    "Load both into your firmware's sample tool (for AmperBeats, its web tool in Chrome) and listen: can you hear the difference in your mix?",
+    "Then try the other way: open the Sampler in FM-1 Big Screen, drop the full-size WAV on a pad, set it to play from the FM-1's keys, and play C2. The full file plays, and nothing was written to the FM-1."
+   ],
+   "tips": [
+    "Kicks, hats and snares often survive 22.05 kHz mono well; a long pad is better as a short loop.",
+    "Silence costs exactly as much as sound: trim it.",
+    "Ask the author before asking for 'more memory': the room is shared with the code you love."
+   ],
+   "challenge": {
+    "task": "Fit a sound into a budget. Take one WAV (a loop or a hit). Write down its rate, bits, channels and seconds, and compute its size. Your budget is 50 KB (51,200 bytes). Make it fit using only the sources' methods, in this order: mono, 22.05 kHz, trim, loop; and work out what 4-bit packing would give if your firmware has it. Load the result into your firmware and listen in a mix.",
+    "checks": [],
+    "self": "My computed size matches the WAV's size within its header (about 44 bytes). My final version is under 51,200 bytes, and I wrote down which step saved how much. I listened to it in a real pattern, and I know which firmware feature (if any) packs samples further.",
+    "self_check": [
+     "My computed size matches the WAV's size within its header (about 44 bytes).",
+     "My final version is under 51,200 bytes, and I wrote down which step saved how much.",
+     "I listened to it in a real pattern, and I know which firmware feature (if any) packs samples further."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 12
+  },
+  {
+   "id": "testing",
+   "title": "28. Testing without bricking: emulator, simulator, recovery and the restore habit",
+   "category": "Shipping",
+   "goal": "Test every build safely, always get back to a known state, and check it by reading what's really there.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "fm1-emu, by Joakim Eriksson (MIT, joakimeriksson.github.io/fm1-emu), runs FM-1 firmware in a browser: 'Open .fwsc'. Patrick Kellogg mapped all of stock V16 in it for his V16 guide. Emulation is not hardware: Blueberry says its UCUN support was tested in emulation only, and says so.",
+    "fm1-base's simulator runs the same app code on your computer (build.py app --host): GOBBLE's scripted tour wrote screenshots and a WAV before it was ever flashed. Felucca-family firmwares that have a web emulator file can be compiled natively too; the factory used that for preview screenshots.",
+    "fm1-base's remote has a test session (op 5, with APP_MIRROR_TEST in the app): the app starts as on a blank FM-1, and its flash is never written while the session lasts; mirroring off ends it.",
+    "Recovery: m-bootloader gives download mode by holding REC at power-on and a recovery menu if a firmware won't start. foma has its own USB rescue (hold OCT- at power-on), and crashing twice at boot sends it there by itself.",
+    "Back up before every test flash, and name the backup. Restore: download-mode, then restore FILE --yes --restart.",
+    "The 'cast in stone' habit: after any flash, restore or test, put the known state back and then READ it. On Patrick Kellogg's FM-1 running SLOOP that means the user slots (U01 AIK GRAND, U02 SYNC LEAD, U03 SOUL ORGAN, U30 TAJ MAHAL) and tracks T1 AIK GRAND, T2 SYNC LEAD, T3 TAJ MAHAL, checked by reading the names on the Big Screen.",
+    "Names can lie, data doesn't: SLOOP's project.c saves t->user = 0 (no user preset slot), so after reloading a project the title showed preset 0's name ('GRAND PNO') while the sound was byte-identical (the track dump, ED_TRACK_DUMP, matched). Patrick Kellogg's test build stores the slot as preset | 0x80 and passed a power-cycle test; it's offered upstream as isod89/sloop-fm1#316.",
+    "Hardware-tested means tested on hardware: the Big Knobs encoder order was only 'confirmed' after a Felucca 1.8.3 build ran on a real FM-1."
+   ],
+   "steps": [
+    "Open fm1-emu and load your .fwsc. Click through every page.",
+    "Run your fm1-base app's simulator with a scripted tour and listen to the WAV.",
+    "On hardware: backup, flash, test with FM-1 Big Screen, restore, then read the screen and write down what it says."
+   ],
+   "tips": [
+    "Write 'tested in emulation only' when that's the truth. Users trust that sentence.",
+    "Check by data (a dump, a CRC, the screen itself), not by a label."
+   ],
+   "challenge": {
+    "task": "Run a full safe test of your own build: emulator or simulator first; then backup, flash, test with FM-1 Big Screen (screen, knobs, lights, a power cycle if it saves), restore your backup, and read the restored state off the screen. Keep a log of every step.",
+    "checks": [],
+    "self": "My build ran in the emulator or simulator before it touched hardware. I have a named backup made right before the flash. After the restore I read the screen and it matches what I had before.",
+    "self_check": [
+     "My build ran in the emulator or simulator before it touched hardware.",
+     "I have a named backup made right before the flash.",
+     "After the restore I read the screen and it matches what I had before."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  },
+  {
+   "id": "releasing",
+   "title": "29. Releasing: source, tags, identity, credits and the Hub",
+   "category": "Shipping",
+   "goal": "Publish a firmware people can trust, build, credit and find.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Release on GitHub with the .fwsc as an asset, and make sure the tag holds the exact source of that binary. Spampy's v2.0 tag still held 0.0 code while the real source was a zip on the release; a builder from the tag got the wrong firmware.",
+    "For GPL firmware: complete corresponding source and build scripts for the exact version, every inherited notice kept, and a THIRD_PARTY or LICENSING file. Blueberry is a good model: its parent and grandparent, kept notices (Melodee, Elixir, the reader), sample licences, fonts, the JieLi SDK files and their Apache 2.0 licence, and what it left out (the SLOOP icon atlas).",
+    "Pick your own identity and check it isn't taken: foma lists 900 SLOOP, 91N Felucca, 93N sloopDX, 97N zp12, 98N a Doom port and 99N Dinghy.",
+    "Say which flash chips you support and how you tested them.",
+    "The Firmware Hub collects FM-1 firmwares; its catalog (catalog.json) is CC-BY-4.0, so credit The Firmware Hub when you use it. A repo can describe itself to the Hub in fmhub.json (Blueberry's has what, kinds, image and sounds). Careful: the Hub's 'mirror' field means a copy of the source tarball, not a screen mirror.",
+    "Build a screen protocol in from the start. If you can't, the Fix your firmware page (aikellogg.com/#/fix-your-firmware) takes your repository link, not your .fwsc: the Big Screen part is fixed in the code, and you choose whether to take the fix.",
+    "Offer improvements upstream as pull requests, and let the maintainer decide: Patrick Kellogg offered Big Screen to SLOOP (sloop-fm1#263), M-VAVE's FM1 Open (fm1_open#24), NACHTFAHRT (#9) and Erik37 (#13). Julius Vitkauskas declined it for m-bootloader (#36): little free space, and the bootloader is only briefly in MIDI mode. Accept a no.",
+    "Untested features go out as pre-releases, said plainly ('not thoroughly tested'), while the tested version stays Latest."
+   ],
+   "steps": [
+    "Tag your release from the exact commit you built, and attach the .fwsc.",
+    "Write the README's install steps (M-Flasher, backup first), the chip statement and the credits.",
+    "Add an fmhub.json if you want the Hub to describe your firmware your way."
+   ],
+   "tips": [
+    "Build your release from a clean clone of the tag. If that build differs, your tag is wrong.",
+    "Credit people by the names they use themselves."
+   ],
+   "challenge": {
+    "task": "Prepare a complete release of your firmware (you may stop before publishing): a tag on the exact commit, the .fwsc built from a clean clone of that tag, a README with install steps and the flash-chip statement, a THIRD_PARTY file naming every parent and licence, your own identity, and (optionally) an fmhub.json.",
+    "checks": [],
+    "self": "A clean clone of my tag builds the same .fwsc I'm releasing. Every parent and licence from my family tree (lesson 3) is credited. My README says which flash chips I support and how I tested them.",
+    "self_check": [
+     "A clean clone of my tag builds the same .fwsc I'm releasing.",
+     "Every parent and licence from my family tree (lesson 3) is credited.",
+     "My README says which flash chips I support and how I tested them."
+    ]
+   },
+   "demo": [],
+   "simple": [],
+   "exercises": [],
+   "questions": 8
+  }
+ ]
+}

@@ -42,8 +42,8 @@
       "price_usd": 15
     },
     {
-      "id": "write-firmware", "group": "build", "status": "soon",
-      "title": "Writing custom FM-1 firmware", "one_line": "From toolchain to flashing: build, debug and share your own FM-1 firmware.",
+      "id": "firmware", "group": "build", "status": "live", "course": "firmware", "path": "/firmware-course",
+      "title": "The Firmware Files", "one_line": "FM-1 Academy Investigates: is FM-1 firmware code a mess? Measure seven claims yourself, work the bench (flash, files, slots, hellos, analyzer, macros, breakpoints), then the full firmware-developer track.",
       "price_usd": null
     },
     {

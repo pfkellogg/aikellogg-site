@@ -2,5 +2,6 @@
 // A new live track: generate its <id>.json, add it here, and set its catalog.json entry to "live".
 import shrub from "./shrub.json";
 import serum from "./serum.json";
+import firmware from "./firmware.json";
 
-export default { shrub, serum };
+export default { shrub, serum, firmware };
