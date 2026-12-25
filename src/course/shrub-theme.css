@@ -1,0 +1,95 @@
+/* SHRUB course theme: "synth in the garden". Only active while a SHRUB course page is open
+   (ShrubCourse.jsx adds body.shrub-theme). Deep forest night, leaf-lime accent, teal wavetable lines,
+   synth-screen labels. Still big and high contrast: lime on near-black is above 12:1. */
+body.shrub-theme {
+  --bg: #07100a; --panel: #0e1a12; --line: #23402c; --text: #eef7ea; --dim: #b6cbb3;
+  --gold: #b8f25c; --on: #b8f25c; --teal: #4fe3c6; --bloom: #ffb86b;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --round: "Avenir Next", "Nunito", "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(79, 227, 198, .10), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(184, 242, 92, .08), transparent 60%),
+    var(--bg);
+  background-attachment: fixed; min-height: 100vh;
+}
+body.shrub-theme .top { background: rgba(4, 10, 6, .94); border-bottom-color: var(--line); backdrop-filter: blur(6px); }
+
+/* type: rounded heavy headings, screen-style labels */
+.shrub-theme .sc h1 { font-family: var(--round); font-weight: 800; letter-spacing: -.01em; line-height: 1.12; font-size: 2.4rem; }
+.shrub-theme .sc h2 { font-family: var(--round); font-weight: 800; color: var(--gold); letter-spacing: -.005em; }
+.shrub-theme .sc .kicker { font-family: var(--mono); color: var(--teal); letter-spacing: .08em; font-size: 14px; }
+.shrub-theme .sc-headline { color: var(--text); font-family: var(--round); font-weight: 700; }
+.shrub-theme .sc-headline::first-line { color: var(--gold); }
+
+/* panels: soft leaf border, a faint glow at the top edge */
+.shrub-theme .sc section, .shrub-theme .sc fieldset, .shrub-theme .cmap {
+  background: linear-gradient(180deg, #112018, var(--panel) 120px); border: 2px solid var(--line); border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(184, 242, 92, .10), 0 10px 30px rgba(0, 0, 0, .35); }
+.shrub-theme .sc .contest, .shrub-theme .sc-rules { border-color: #4b7a32; }
+
+/* buttons: leaf pills */
+.shrub-theme .sc .btn, .shrub-theme .sc button { border-radius: 999px; font-weight: 800; }
+.shrub-theme .sc .btn:not(.ghost) { background: var(--gold); color: #06140a; }
+.shrub-theme .sc .btn:not(.ghost):hover { background: #cdff7a; }
+.shrub-theme .sc .btn.ghost { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+.shrub-theme .sc .btn.ghost:hover { background: rgba(184, 242, 92, .12); }
+.shrub-theme .sc a:not(.btn) { color: var(--gold); text-underline-offset: 3px; }
+.shrub-theme .sc select, .shrub-theme .sc input[type=text], .shrub-theme .sc input[type=email], .shrub-theme .sc input:not([type]) {
+  background: #08130c; border-color: #2f5238; color: var(--text); border-radius: 12px; }
+
+/* notes in the theme's colours */
+.shrub-theme .sc-note, .shrub-theme .sc-simple { background: rgba(184, 242, 92, .07); border-left: 5px solid var(--gold); }
+.shrub-theme .sc-version { background: rgba(79, 227, 198, .07); border-left-color: var(--teal); }
+.shrub-theme .sc-privacy, .shrub-theme .sc-why { background: #08130c; border-color: var(--line); }
+.shrub-theme .sc-lb th { font-family: var(--mono); font-size: .9rem; letter-spacing: .05em; }
+.shrub-theme .sc-lb tr.me td { background: rgba(184, 242, 92, .14); }
+.shrub-theme .sc-bar { background: #050b07; }
+.shrub-theme .sc-bar span { background: linear-gradient(90deg, var(--teal), var(--gold)); }
+.shrub-theme .sc-timer { background: #050b07; font-family: var(--mono); }
+.shrub-theme .sc-a:hover { background: rgba(184, 242, 92, .07); }
+.shrub-theme .sc-video-soon { background: #050b07 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 40'%3E%3Cpath d='M0 20 C20 0 20 0 40 20 S60 40 80 20 100 0 120 20 140 40 160 20' fill='none' stroke='%2323402c' stroke-width='2'/%3E%3C/svg%3E") repeat-x center / 160px 40px; border-color: var(--line); font-family: var(--mono); }
+.shrub-theme .sc-lang select { background: #08130c; border-color: #2f5238; }
+
+/* the path: a garden trail */
+.shrub-theme .cmap-road { stroke: #14261a; }
+.shrub-theme .cmap-road-dash { stroke: #3f6b47; }
+.shrub-theme .cmap-dot { fill: #0b160f; }
+.shrub-theme .cmap-stop.done .cmap-dot { fill: #1f4220; }
+.shrub-theme .cmap-n { font-family: var(--mono); fill: var(--text); }
+.shrub-theme .cmap-stop.here .cmap-n { fill: #06140a; }
+.shrub-theme .cmap-stop.here .cmap-dot { stroke: #eaffd0 !important; }
+.shrub-theme .cmap-t { fill: #cfe0cb; }
+.shrub-theme .cmap-pin text { fill: #06140a; }
+.shrub-theme .cmap-next { background: #050b07; border-radius: 16px; }
+.shrub-theme .cmap-next-k { font-family: var(--mono); color: var(--teal); }
+
+/* the steps bar in a lesson */
+.shrub-theme .lsteps { background: rgba(7, 16, 10, .95); }
+.shrub-theme .lsteps li button { background: #0e1a12; border-color: #2f5238; }
+.shrub-theme .lsteps-n { background: #1c3322; font-family: var(--mono); }
+.shrub-theme .lsteps li.done button { border-color: #2f5a37; }
+.shrub-theme .lsteps li.now button { color: #06140a; background: var(--gold); border-color: var(--gold); }
+.shrub-theme .lsteps li.now .lsteps-n { background: #06140a; }
+
+/* FM-1 panel and exercises */
+.shrub-theme .fm1p { background: #0a160e; border-color: #4b7a32; border-radius: 20px; }
+.shrub-theme .fm1p-status { background: #050b07; font-family: var(--mono); font-size: 1.15rem; }
+.shrub-theme .fm1p-ex { background: #0e1a12; border-color: #23402c; border-radius: 16px; }
+.shrub-theme .fm1p-ex.now { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(184, 242, 92, .22); }
+.shrub-theme .fm1p-pinned { border-color: var(--gold); }
+.shrub-theme .sc-gate.wait { background: #1a2a0c; border-color: var(--gold); }
+.shrub-theme .sc-gate.wait h2 { color: var(--gold); }
+.shrub-theme .sc-gate-dot { background: var(--gold); }
+
+/* the banner on the course page: a wavetable growing like a shrub */
+.sc-hero { position: relative; margin: 4px 0 8px; border-radius: 22px; overflow: hidden; border: 2px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 110%, #16301d 0%, #08120b 70%); }
+.sc-hero svg { display: block; width: 100%; height: auto; }
+.sc-hero-tag { position: absolute; left: 22px; bottom: 16px; margin: 0; font-family: var(--mono); font-size: 15px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--teal); background: rgba(5, 11, 7, .75); padding: 4px 12px; border-radius: 999px; }
+.sc-hero-wave { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sc-hero-scan { animation: sc-hero-scan 6s ease-in-out infinite alternate; }
+@keyframes sc-hero-scan { from { transform: translateY(0); } to { transform: translateY(-150px); } }
+@media (prefers-reduced-motion: reduce) { .sc-hero-scan { animation: none; } }
+
+@media print { body.shrub-theme { background: #fff !important; } }

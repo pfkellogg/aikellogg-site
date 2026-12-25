@@ -24,6 +24,8 @@ import { markComplete, clearLocal, useLocalProgress } from "../course/localProgr
 import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
 import TEASER from "../course/teaser.json";
 import { CourseMap, LessonSteps } from "../course/CourseMap.jsx";
+import ShrubHero from "../course/ShrubHero.jsx";
+import "../course/shrub-theme.css";
 
 const TOKEN_KEY = "aik-course-shrub-token";
 const short = (t) => t.replace(/^\d+\.\s*/, "");
@@ -500,6 +502,7 @@ function Overview({ learner }) {
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
       <LangPicker />
+      <ShrubHero />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{LANG === "en" ? HEADLINE : headlineT()}</p>
       <CourseMap course={COURSE} me={me} token={token} local={local} />
@@ -875,6 +878,10 @@ function Certificate({ learner }) {
 export default function ShrubCourse() {
   const { lesson: id } = useParams();
   const learner = useLearner();
+  useEffect(() => {
+    document.body.classList.add("shrub-theme");
+    return () => document.body.classList.remove("shrub-theme");
+  }, []);
   useEffect(() => {
     document.title = `${COURSE.title} · AIKellogg`;
     const m = document.querySelector('meta[name="description"]');
