@@ -6,21 +6,23 @@
 //                   Next lesson; the step to do now is lit, with a "Go there" button that scrolls to it.
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { t } from "./i18n.js";
+import { t as tI18n } from "./i18n.js";
+// Every course page passes its own `base` path (default the SHRUB course) and, for an English-only course, `tr` (a plain
+// "{n}" formatter instead of the SHRUB course's translator).
 
 const short = (s) => s.replace(/^\d+\.\s*/, "").replace(/:.*$/, "");
 
 /** Every stop on the road, in order, each { key, n, title, to, color, done }. */
-export function courseStops(course, me, token, local) {
+export function courseStops(course, me, token, local, base = "/shrub-course", t = tI18n) {
   const color = (l) => (course.categories.find((c) => c.name === l.category) || {}).color || "#8a93a0";
-  const stops = [{ key: "join", n: "★", title: t("Join"), to: "/shrub-course#join", color: "#f5d76e", done: !!(token && me) }];
+  const stops = [{ key: "join", n: "★", title: t("Join"), to: `${base}#join`, color: "#f5d76e", done: !!(token && me) }];
   course.lessons.forEach((l, i) => {
     const s = me && me.scores[l.id];
-    stops.push({ key: l.id, n: String(i + 1), title: short(l.title), to: `/shrub-course/${l.id}`, color: color(l),
+    stops.push({ key: l.id, n: String(i + 1), title: short(l.title), to: `${base}/${l.id}`, color: color(l),
       done: !!(local.done[l.id] || (s && s.passed)) });
   });
-  stops.push({ key: "final", n: "✎", title: t("Final exam"), to: "/shrub-course/final", color: "#e0e6ee", done: !!(me && me.final.passed) });
-  stops.push({ key: "certificate", n: "🏅", title: t("Certificate"), to: "/shrub-course/certificate", color: "#f5d76e", done: !!(me && me.certificate) });
+  stops.push({ key: "final", n: "✎", title: t("Final exam"), to: `${base}/final`, color: "#e0e6ee", done: !!(me && me.final.passed) });
+  stops.push({ key: "certificate", n: "🏅", title: t("Certificate"), to: `${base}/certificate`, color: "#f5d76e", done: !!(me && me.certificate) });
   return stops;
 }
 
@@ -38,9 +40,9 @@ function lines(title, max = 15) {
   return out.map((l) => (l.length > max + 1 ? l.slice(0, max) + "…" : l));
 }
 
-export function CourseMap({ course, me, token, local }) {
+export function CourseMap({ course, me, token, local, base = "/shrub-course", tr: t = tI18n }) {
   const nav = useNavigate();
-  const stops = courseStops(course, me, token, local);
+  const stops = courseStops(course, me, token, local, base, t);
   const here = stops.findIndex((s) => !s.done);
   const rows = Math.ceil(stops.length / PER_ROW);
   const step = (W - 2 * PAD_X) / (PER_ROW - 1);
@@ -60,7 +62,7 @@ export function CourseMap({ course, me, token, local }) {
   });
   const doneTo = here < 0 ? stops.length - 1 : Math.max(0, here);
   const next = here < 0 ? null : stops[here];
-  const go = (s) => { if (s.key === "join") { nav("/shrub-course"); setTimeout(() => document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); } else nav(s.to); };
+  const go = (s) => { if (s.key === "join") { nav(base); setTimeout(() => document.getElementById("join")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); } else nav(s.to); };
   return (
     <section className="cmap" aria-labelledby="cmap-h">
       <h2 id="cmap-h">{t("Your path")}</h2>
@@ -96,10 +98,12 @@ export function CourseMap({ course, me, token, local }) {
 }
 
 /** The steps inside one lesson, kept at the top of the window; each scrolls to its section id on the page. */
-export function LessonSteps({ lesson, next, me, token, fm1, local, hasExercises, passMark = 80 }) {
+// `gate` (optional) replaces the "Connect FM-1" step and the FM-1 words of the Read and Exercises hints:
+// {label, hint, read, ex} (the Serum 2 course: Connect FL Studio).
+export function LessonSteps({ lesson, next, me, token, fm1, local, hasExercises, passMark = 80, base = "/shrub-course", tr: t = tI18n, gate = null }) {
   const nav = useNavigate();
   const s = me && me.scores[lesson.id];
-  const readKey = `aik-read-${lesson.id}`;
+  const readKey = `aik-read-${base === "/shrub-course" ? "" : base.slice(1) + "-"}${lesson.id}`;
   const [read, setRead] = useState(() => sessionStorage.getItem(readKey) === "1");
   useEffect(() => {
     setRead(sessionStorage.getItem(readKey) === "1");
@@ -125,9 +129,9 @@ export function LessonSteps({ lesson, next, me, token, fm1, local, hasExercises,
   const exDone = !!(s && (s.exercises_needed || 0) <= (s.exercises_done || 0));
   const steps = [
     !token && { key: "join", label: t("Join"), hint: t("Join with your name and email (free)."), id: "join", done: false },
-    { key: "fm1", label: t("Connect FM-1"), hint: t("Plug in your FM-1 and press Connect my FM-1."), id: "sc-connect", done: !!fm1 },
-    { key: "read", label: t("Read"), hint: t("Read the lesson and try each step on your FM-1."), id: "sc-read", done: read },
-    hasExercises && { key: "ex", label: t("Exercises"), hint: t("Press Start on each exercise and do it on your FM-1: the page checks it."), id: "sc-ex", done: exDone },
+    { key: "fm1", label: gate ? gate.label : t("Connect FM-1"), hint: gate ? gate.hint : t("Plug in your FM-1 and press Connect my FM-1."), id: "sc-connect", done: !!fm1 },
+    { key: "read", label: t("Read"), hint: gate ? gate.read : t("Read the lesson and try each step on your FM-1."), id: "sc-read", done: read },
+    hasExercises && { key: "ex", label: t("Exercises"), hint: gate ? gate.ex : t("Press Start on each exercise and do it on your FM-1: the page checks it."), id: "sc-ex", done: exDone },
     { key: "quiz", label: t("Quiz"), hint: t("Answer the quiz ({n}% or more passes).", { n: passMark }), id: "sc-quiz", done: !!(s && s.quiz_passed) },
     { key: "mc", label: t("Mark complete"), hint: t("Press Mark Complete."), id: "sc-mc", done: !!local.done[lesson.id] },
   ].filter(Boolean);
@@ -145,14 +149,14 @@ export function LessonSteps({ lesson, next, me, token, fm1, local, hasExercises,
           </li>
         ))}
         <li className={now ? "" : "now"}>
-          <button type="button" disabled={!!now} onClick={() => nav(next ? `/shrub-course/${next.id}` : "/shrub-course")}>
+          <button type="button" disabled={!!now} onClick={() => nav(next ? `${base}/${next.id}` : base)}>
             <span className="lsteps-n">→</span>{next ? t("Next lesson") : t("The course")}
           </button>
         </li>
       </ol>
       <p className="lsteps-hint" role="status" aria-live="polite">
         {now ? <><b>{t("Now:")}</b> {now.hint} <button type="button" className="lsteps-go" onClick={() => goTo(now.id)}>{t("Go there")} ↓</button></>
-          : <><b>✓ {t("Lesson done.")}</b> <Link className="lsteps-go" to={next ? `/shrub-course/${next.id}` : "/shrub-course"}>{next ? `${t("Next")}: ${short(next.title)}` : t("Back to your path")} →</Link></>}
+          : <><b>✓ {t("Lesson done.")}</b> <Link className="lsteps-go" to={next ? `${base}/${next.id}` : base}>{next ? `${t("Next")}: ${short(next.title)}` : t("Back to your path")} →</Link></>}
       </p>
     </nav>
   );

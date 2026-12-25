@@ -2,6 +2,8 @@
 // grades again before an exercise counts). No imports: the Worker keeps a copy (bigscreen-dl-counter/src/checks.js,
 // made by its tools/sync_checks.sh). Everything here works from what SHRUB sends with GLOBAL > MIDI OUT set to CC ON
 // and PROGRAM ON: program changes, knob CCs, notes, pitch bend, mod wheel and the sustain pedal.
+// The Serum 2 course adds "param" messages: a Serum 2 knob, read by name in FL Studio by the Serum Course Link script
+// ({name, v: 0..16383, text: what Serum shows}), and the check types param, param_text, swept and changed.
 
 export const SHRUB_CC = {
   1: "MOD WHEEL", 5: "PORTA TIME", 16: "MACRO 1", 17: "MACRO 2", 18: "MACRO 3", 19: "MACRO 4", 20: "A WT POS", 21: "B WT POS",
@@ -16,7 +18,7 @@ const pc = (name) => { const n = String(name).toUpperCase().replace("♯", "#").
 
 /** A fresh "your turn" record. Plain JSON, so it can be sent to the Worker as it is. */
 export function newTurnState() {
-  return { program: null, programs: 0, seen: [], cc: {}, notes: [], held: [], chord: 0, bend: 0 };
+  return { program: null, programs: 0, seen: [], cc: {}, notes: [], held: [], chord: 0, bend: 0, params: {} };
 }
 
 /** Note one parsed message ({kind: "program" | "cc" | "note" | "off" | "bend", ...}) in the record. */
@@ -35,6 +37,14 @@ export function noteTurn(state, msg) {
   }
   if (msg.kind === "off") state.held = state.held.filter((n) => n !== msg.note);
   if (msg.kind === "bend" && Math.abs(msg.value - 8192) > 1200) state.bend++;
+  if (msg.kind === "param") {
+    state.params = state.params || {};
+    const p = state.params[msg.name];
+    if (!p && Object.keys(state.params).length >= 64) return;
+    const q = p || { n: 0, first: msg.v, last: msg.v, min: msg.v, max: msg.v, text: "" };
+    q.n++; q.last = msg.v; q.min = Math.min(q.min, msg.v); q.max = Math.max(q.max, msg.v); q.text = String(msg.text || "").trim().slice(0, 60);
+    state.params[msg.name] = q;
+  }
 }
 
 /** Whether a record sent by a browser is well formed; returns a clean copy, or null. (The Worker grades only this.) */
@@ -55,6 +65,14 @@ export function cleanState(s) {
     if (!int(Number(k), 0, 127) || !c || !int(c.n, 1, 1e6) || !int(c.last, 0, 127) || !int(c.min, 0, 127) || !int(c.max, 0, 127)) return null;
     if (c.min > c.last || c.max < c.last) return null;
     out.cc[Number(k)] = { n: c.n, first: int(c.first, 0, 127) ? c.first : c.last, last: c.last, min: c.min, max: c.max };
+  }
+  if (s.params !== undefined) {
+    if (!s.params || typeof s.params !== "object" || Object.keys(s.params).length > 64) return null;
+    for (const [k, p] of Object.entries(s.params)) {
+      if (!/^[ -~]{1,40}$/.test(k) || !p || !int(p.n, 1, 1e6) || !int(p.last, 0, 16383) || !int(p.min, 0, 16383) || !int(p.max, 0, 16383)) return null;
+      if (p.min > p.last || p.max < p.last || typeof p.text !== "string" || p.text.length > 60) return null;
+      out.params[k] = { n: p.n, first: int(p.first, 0, 16383) ? p.first : p.last, last: p.last, min: p.min, max: p.max, text: p.text };
+    }
   }
   return out;
 }
@@ -99,8 +117,29 @@ export function runCheck(check, state) {
       const miss = check.names.filter((x) => !have.has(pc(x)));
       return miss.length ? no(`Still to play: ${miss.join(", ")}.`) : yes;
     }
-    case "chord":
-      return (state.chord || 0) >= check.count ? yes : no(`The most notes you held at once was ${state.chord || 0}. Hold ${check.count} keys down together.`);
+    case "chord": {
+      const k = check.size || check.count;
+      return (state.chord || 0) >= k ? yes : no(`The most notes you held at once was ${state.chord || 0}. Hold ${k} keys down together.`);
+    }
+    case "param": case "param_text": case "swept": case "changed": {
+      const p = (state.params || {})[check.name];
+      const unseen = no(`We can't see ${check.name} yet. Is FL Studio open with Serum 2 and the Serum Course Link?`);
+      if (!p) return unseen;
+      const v = p.last / 16383, lo = p.min / 16383, hi = p.max / 16383, now = p.text ? ` (it shows ${p.text})` : "";
+      if (check.type === "param") {
+        if (check.below !== undefined && v >= check.below) return no(`${check.name} is too high${now}. Turn it down.`);
+        if (check.above !== undefined && v <= check.above) return no(`${check.name} is too low${now}. Turn it up.`);
+        if (check.between && (v < check.between[0] || v > check.between[1])) return no(`${check.name} is ${v < check.between[0] ? "too low" : "too high"}${now}. Aim for the middle of its range.`);
+        return yes;
+      }
+      if (check.type === "param_text") {
+        const t = p.text.toLowerCase(), want = String(check.is ?? check.contains).toLowerCase();
+        return (check.is !== undefined ? t === want : t.includes(want)) ? yes : no(`${check.name} shows ${p.text || "something else"}. Set it to ${check.is ?? check.contains}.`);
+      }
+      if (check.type === "swept")
+        return lo <= check.from_below && hi >= check.to_above ? yes : no(lo > check.from_below ? `Take ${check.name} lower first, then all the way up.` : `Now take ${check.name} higher.`);
+      return p.max > p.min ? yes : no(`We haven't seen ${check.name} move yet${now}.`);
+    }
     case "octaves": {
       const n = new Set(notes.map((x) => Math.floor(x / 12))).size;
       return n >= check.count ? yes : no(`We heard notes in ${n} octave${n === 1 ? "" : "s"}. Use OCT- or OCT+ and play again.`);

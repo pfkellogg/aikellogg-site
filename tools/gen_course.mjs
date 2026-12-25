@@ -6,6 +6,7 @@
 //     other lessons keep their title and goal, and the Worker serves their text to buyers.
 //
 //   node tools/gen_course.mjs [course.json]      (default: ../shrub-course/course.json)
+//   node tools/gen_course.mjs ../serum-course/course.json      (the Serum 2 track: src/course/serum.json)
 //
 // Run both scripts whenever course.json or catalog.json changes. YouTube ids: a "video" field per lesson in
 // course.json, or src/course/shrubVideos.js (that file wins).
@@ -29,6 +30,8 @@ const pub = {
   id: c.id, title: c.title, subtitle: c.subtitle, version: c.version, author: c.author, credit: c.credit, pass_mark: c.pass_mark,
   // SHRUB is in beta: which version every lesson was checked on, and what changed in each (course.json)
   shrub_version: c.shrub_version || "", shrub_checked: c.shrub_checked || "", shrub_changes: c.shrub_changes || [],
+  // the Serum 2 course: the Serum 2 version and host (FL Studio) every lesson was checked on
+  ...(c.serum_version ? { serum_version: c.serum_version, host: c.host || "", serum_checked: c.serum_checked || "", serum_changes: c.serum_changes || [] } : {}),
   academy: catalog.academy, track: track.title || "", price_usd: price, gift: !!track.gift,
   exercises_total: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).length, 0),
   exercises_checked: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).filter((e) => e.checks && e.checks.length).length, 0), try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,
@@ -124,9 +127,12 @@ const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : 0;
 const from = Date.now() < opens ? ` from ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}` : "";
 const gifting = price && track.gift && Date.now() < opens;
-const priceText = gifting ? `a Christmas gift: free for everyone who joins before ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}, and it stays theirs (then US $${price})` : price ? `US $${price}${from}, with ${nFree === 1 ? "one lesson (Filter, with a live filter you play on your FM-1)" : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
-const headline = `The ${pub.track}: the first SHRUB course that checks your playing live on your FM-1, and the most complete. ${N} lessons, ${pub.exercises_total} FM-1 exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`;
-const cImage = `https://aikellogg.com/${slug}/certificate-background.jpg`;
+const SERUM = c.id === "serum";
+const priceText = gifting ? `a Christmas gift: free for everyone who joins before ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}, and it stays theirs (then US $${price})` : price ? `US $${price}${from}, with ${nFree === 1 ? (SERUM ? "one lesson (Filters)" : "one lesson (Filter, with a live filter you play on your FM-1)") : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
+const headline = SERUM
+  ? `The ${pub.track}: a Serum 2 course that checks your knobs live in FL Studio while you work. ${N} lessons, ${pub.exercises_total} exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`
+  : `The ${pub.track}: the first SHRUB course that checks your playing live on your FM-1, and the most complete. ${N} lessons, ${pub.exercises_total} FM-1 exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`;
+const cImage = "https://aikellogg.com/shrub-course/certificate-background.jpg";   // (every track shares the certificate background)
 const courseLd = (t, u, d) => ({
   "@type": "Course", name: t, description: d, url: u,
   provider: { "@type": "EducationalOrganization", name: ACAD, url: "https://aikellogg.com/academy/", founder: { "@type": "Person", name: pub.author } },
@@ -134,11 +140,13 @@ const courseLd = (t, u, d) => ({
   offers: { "@type": "Offer", price: gifting ? 0 : price, priceCurrency: "USD", category: price && !gifting ? "Paid" : "Free", url: u },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${Math.max(2, Math.round(N * 0.5))}H` },
 });
-const cDesc = `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis, Steve Duda's Serum and SHRUB on the M-VAVE FM-1, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`;
+const cDesc = SERUM
+  ? `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis and Xfer Records' Serum 2 in FL Studio, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`
+  : `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis, Steve Duda's Serum and SHRUB on the M-VAVE FM-1, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`;
 page({
   dir: slug, title: `${pub.title} · ${label}`, desc: cDesc, url: `https://aikellogg.com/${slug}/`, appUrl: `/#/${slug}`, image: cImage,
   ld: { "@context": "https://schema.org", ...courseLd(pub.title, `https://aikellogg.com/${slug}/`, cDesc),
-        teaches: ["Wavetable synthesis", "SHRUB synthesizer", "Sound design on the M-VAVE FM-1"] },
+        teaches: SERUM ? ["Wavetable synthesis", "Serum 2 synthesizer", "Sound design in FL Studio"] : ["Wavetable synthesis", "SHRUB synthesizer", "Sound design on the M-VAVE FM-1"] },
   body: `<p>${esc(label)}</p><h1>${esc(pub.title)}</h1><p>${esc(headline)} ${esc(priceText)}.</p><p>${esc(pub.subtitle)}</p><p>${esc(pub.certificate_note)}</p>`,
 });
 

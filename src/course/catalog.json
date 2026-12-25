@@ -6,7 +6,8 @@
   "groups": [
     { "id": "basics", "title": "Start here" },
     { "id": "firmware", "title": "Firmware tracks: the 5 most popular custom firmwares" },
-    { "id": "build", "title": "Build your own" }
+    { "id": "build", "title": "Build your own" },
+    { "id": "daw", "title": "Synths in your DAW" }
   ],
   "tracks": [
     {
@@ -44,6 +45,12 @@
       "id": "write-firmware", "group": "build", "status": "soon",
       "title": "Writing custom FM-1 firmware", "one_line": "From toolchain to flashing: build, debug and share your own FM-1 firmware.",
       "price_usd": null
+    },
+    {
+      "id": "serum", "group": "daw", "status": "live", "course": "serum", "path": "/serum-course",
+      "title": "Serum 2 track", "one_line": "Xfer Records' Serum 2 in FL Studio: wavetable history, then every page of Serum 2, checked live while you turn its knobs.",
+      "price_usd": 25, "gift": true, "free_lessons": ["filters"], "try_lesson": "filters",
+      "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
     }
   ]
 }

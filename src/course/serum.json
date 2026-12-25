@@ -1,0 +1,555 @@
+{
+ "id": "serum",
+ "title": "Serum 2 Certified: The Complete Serum 2 Course in FL Studio",
+ "subtitle": "A certification course: the story of wavetable synthesis and Steve Duda's Serum, then every page of Serum 2 version 2.1.5 played in FL Studio, with live checks while you work, a graded quiz after each lesson, a timed final exam and a verifiable certificate.",
+ "version": "Serum 2 2.1.5 in FL Studio 2026 (December 2026)",
+ "author": "Patrick Kellogg",
+ "credit": "Serum 2 is made by Xfer Records (Steve Duda and team). FL Studio is made by Image-Line. This course is an independent guide by Patrick Kellogg, not affiliated with Xfer Records, Steve Duda or Image-Line. It does not include or share any Xfer presets, wavetables or samples. Get Serum 2 at xferrecords.com.",
+ "pass_mark": 80,
+ "shrub_version": "",
+ "shrub_checked": "",
+ "shrub_changes": [],
+ "serum_version": "2.1.5",
+ "host": "FL Studio 2026 (26.2.1)",
+ "serum_checked": "2026-12-25",
+ "serum_changes": [
+  {
+   "version": "2.1.5",
+   "date": "2026-12-25",
+   "note": "First edition."
+  }
+ ],
+ "academy": "FM-1 Academy",
+ "track": "Serum 2 track",
+ "price_usd": 25,
+ "gift": true,
+ "exercises_total": 142,
+ "exercises_checked": 133,
+ "try_lesson": "filters",
+ "kofi_url": "https://ko-fi.com/aikellogg/shop",
+ "certificate_title": "Serum 2 Certified Sound Designer",
+ "certificate_note": "FM-1 Academy is not affiliated with Xfer Records, Steve Duda or Image-Line. This certificate is proof of completing the course, an independent course by Patrick Kellogg.",
+ "final_exam": {
+  "questions": 40,
+  "minutes": 40,
+  "pass_mark": 80,
+  "attempts_per_day": 3
+ },
+ "categories": [
+  {
+   "name": "Foundations",
+   "color": "#c6f432",
+   "lessons": [
+    "setup",
+    "history"
+   ]
+  },
+  {
+   "name": "Finding your way",
+   "color": "#8fe04a",
+   "lessons": [
+    "tour",
+    "presets"
+   ]
+  },
+  {
+   "name": "Sound sources",
+   "color": "#3fd88a",
+   "lessons": [
+    "wavetable",
+    "subnoise",
+    "modes"
+   ]
+  },
+  {
+   "name": "Shaping",
+   "color": "#22c3a6",
+   "lessons": [
+    "filters",
+    "env",
+    "lfo",
+    "matrix"
+   ]
+  },
+  {
+   "name": "Mix and FX",
+   "color": "#17a2a0",
+   "lessons": [
+    "mixer",
+    "fx"
+   ]
+  },
+  {
+   "name": "Playing",
+   "color": "#5fe0c8",
+   "lessons": [
+    "voicing",
+    "arp",
+    "clip"
+   ]
+  },
+  {
+   "name": "In FL Studio",
+   "color": "#a6e22e",
+   "lessons": [
+    "fl",
+    "recipes"
+   ]
+  }
+ ],
+ "questions": 144,
+ "lessons": [
+  {
+   "id": "setup",
+   "title": "1. Set up Serum 2 in FL Studio",
+   "category": "Foundations",
+   "goal": "Install Serum 2.1.5, load it in FL Studio as a VST3, hear it, and connect the course checker.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "history",
+   "title": "2. Wavetables, Steve Duda and Serum",
+   "category": "Foundations",
+   "goal": "Know where wavetable synthesis came from, who Steve Duda is, and how Serum grew into Serum 2.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "tour",
+   "title": "3. Find your way around",
+   "category": "Finding your way",
+   "goal": "Know Serum 2's five pages, the top bar, the bottom panel and undo, so you can find any control fast.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "presets",
+   "title": "4. Presets, the browser, macros and saving",
+   "category": "Finding your way",
+   "goal": "Find sounds fast in the preset browser, tweak them with macros, rate and tag them, and save your own.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "wavetable",
+   "title": "5. Wavetable oscillators",
+   "category": "Sound sources",
+   "goal": "Use WT POS, unison, detune, blend, pitch, phase and warp to shape a wavetable oscillator.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "subnoise",
+   "title": "6. Sub and noise",
+   "category": "Sound sources",
+   "goal": "Add low weight with the SUB oscillator and texture with the NOISE oscillator.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "modes",
+   "title": "7. The other oscillator modes",
+   "category": "Sound sources",
+   "goal": "Know what Multisample, Sample, Granular and Spectral modes do and try each one on an oscillator.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "filters",
+   "title": "8. The filters",
+   "category": "Shaping",
+   "goal": "Use Filter 1 and Filter 2: power, type, cutoff, resonance, drive, mix, and series or parallel routing.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "A filter takes away part of the sound. A low-pass filter keeps the lows and removes the highs above the cutoff, so turning cutoff down makes it darker. Resonance boosts the tone right at the cutoff for a squelchy, whistling edge.",
+    "Starting bright and carving with a filter is called subtractive synthesis. Most classic synth sounds are made this way.",
+    "Serum 2 has two filters. You can use one or both, in series (one after the other) or in parallel (side by side). In the default patch both filters start switched off, and the type is MG Low 12.",
+    "There are many filter types: plain Low, High, Band, Peak and Notch filters in 6, 12, 18 or 24 dB slopes, combs, flangers, phasers, formants, and new virtual analog types such as MG Ladder, Acid Ladder, EMS Ladder, PZ SVF and K35. The number after a type is its slope: 24 cuts more steeply than 12.",
+    "DRIVE pushes the sound into the filter for grit. Serum 2 adds a clean mode for the drive. MIX blends the filtered and dry sound. You can also drag the dot in the filter's graph to move cutoff and resonance together."
+   ],
+   "steps": [
+    "Start from a fresh Serum 2. Switch on Filter 1.",
+    "Hold a chord and sweep the cutoff from low to high.",
+    "Raise resonance and sweep again. Hear the wah.",
+    "Open the filter type menu and try High 12, then Band 12.",
+    "Turn DRIVE up on a low-pass type.",
+    "Turn MIX to the middle and hear the dry sound come back.",
+    "Switch on Filter 2 and pick a different type. Try series and parallel routing.",
+    "Drag the dot in the filter graph to move cutoff and resonance at once."
+   ],
+   "tips": [
+    "Very high resonance can whistle on its own. Back it off if it hurts.",
+    "On a bass, a 24 dB low-pass sounds tight. A 12 dB low-pass keeps more buzz.",
+    "Use a high-pass to clear mud from pads so they sit above the bass.",
+    "Each oscillator, SUB and NOISE can be sent to the filters or past them. Set this on the MIX page."
+   ],
+   "challenge": {
+    "task": "Switch on Filter 1. Turn cutoff down low and resonance past the middle. Play a chord.",
+    "checks": [
+     {
+      "type": "param_text",
+      "name": "Filter 1 On",
+      "is": "On",
+      "say": "Filter 1 is on"
+     },
+     {
+      "type": "param",
+      "name": "Filter 1 Freq",
+      "below": 0.45,
+      "say": "cutoff is low"
+     },
+     {
+      "type": "param",
+      "name": "Filter 1 Res",
+      "above": 0.5,
+      "say": "resonance is past the middle"
+     },
+     {
+      "type": "chord",
+      "size": 3,
+      "say": "you played a 3-note chord"
+     }
+    ],
+    "self": null
+   },
+   "demo": [],
+   "simple": [
+    "A filter takes away part of the sound.",
+    "Cutoff decides where, resonance adds a sharp edge there.",
+    "Serum 2 has two filters with lots of types."
+   ],
+   "exercises": [
+    {
+     "id": "filters-1",
+     "level": "easy",
+     "title": "Darker and sharper",
+     "task": "On a fresh Serum 2, switch on Filter 1. Turn the cutoff low. Turn resonance past the middle. Play a chord.",
+     "listen": "Low cutoff makes it dark. High resonance adds a singing edge at the cutoff.",
+     "hint": "The filter's power button is in its corner.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.45,
+       "say": "cutoff is low"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Res",
+       "above": 0.5,
+       "say": "resonance is past the middle"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "filters-2",
+     "level": "easy",
+     "title": "Open and close",
+     "task": "With Filter 1 on, hold a note. Sweep the cutoff from near the bottom to near the top.",
+     "listen": "Muffled to fully bright. That is subtractive synthesis.",
+     "hint": "Keep holding the note while you sweep.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 On",
+       "is": "On",
+       "say": "Filter 1 is on"
+      },
+      {
+       "type": "swept",
+       "name": "Filter 1 Freq",
+       "from_below": 0.3,
+       "to_above": 0.85,
+       "say": "cutoff swept from low to high"
+      }
+     ]
+    },
+    {
+     "id": "filters-3",
+     "level": "medium",
+     "title": "The wah sweep",
+     "task": "Set resonance to about three quarters. Hold a note and sweep the cutoff up and down.",
+     "listen": "The boosted peak slides through the harmonics, so you hear a vowel-like wah.",
+     "hint": "Turn resonance down a bit if it whistles too much.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Filter 1 Res",
+       "above": 0.7,
+       "say": "resonance is about three quarters or more"
+      },
+      {
+       "type": "swept",
+       "name": "Filter 1 Freq",
+       "from_below": 0.35,
+       "to_above": 0.75,
+       "say": "cutoff swept across a wide range"
+      }
+     ]
+    },
+    {
+     "id": "filters-4",
+     "level": "easy",
+     "title": "High-pass",
+     "task": "Change Filter 1's type to High 12. Sweep the cutoff up while holding a low note.",
+     "listen": "A high-pass removes the lows, so the sound gets thinner as you raise the cutoff.",
+     "hint": "Find it in the filter type menu.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "is": "High 12",
+       "say": "Filter 1 type is High 12"
+      },
+      {
+       "type": "changed",
+       "name": "Filter 1 Freq",
+       "say": "cutoff moved"
+      }
+     ]
+    },
+    {
+     "id": "filters-5",
+     "level": "medium",
+     "title": "Drive it",
+     "task": "Set Filter 1 back to a low-pass type with Low in its name, such as MG Low 12. Put the cutoff near the middle. Turn DRIVE past 60%. Play a chord.",
+     "listen": "DRIVE pushes the sound harder into the filter, so it gets louder and grittier.",
+     "hint": "DRIVE is one of the filter's knobs.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "contains": "Low",
+       "say": "Filter 1 is a low-pass type"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Drive",
+       "above": 0.6,
+       "say": "DRIVE is past 60%"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ]
+    },
+    {
+     "id": "filters-6",
+     "level": "medium",
+     "title": "Half wet",
+     "task": "Set Filter 1's MIX to about half. Play a note.",
+     "listen": "Half filtered, half dry. Useful when the filter takes away too much.",
+     "hint": "MIX blends the filtered sound with the dry sound.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "Filter 1 Wet",
+       "between": [
+        0.4,
+        0.6
+       ],
+       "say": "Filter 1 mix is near half"
+      }
+     ]
+    },
+    {
+     "id": "filters-7",
+     "level": "medium",
+     "title": "Acid squelch",
+     "task": "Choose Acid Ladder as Filter 1's type. Set resonance past 60% and the cutoff low. Play short notes.",
+     "listen": "A ladder filter with high resonance gives that rubbery acid sound.",
+     "hint": "Acid Ladder is with the new virtual analog types.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "is": "Acid Ladder",
+       "say": "Filter 1 type is Acid Ladder"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Res",
+       "above": 0.6,
+       "say": "resonance is past 60%"
+      },
+      {
+       "type": "param",
+       "name": "Filter 1 Freq",
+       "below": 0.5,
+       "say": "cutoff is low"
+      },
+      {
+       "type": "notes",
+       "count": 4,
+       "say": "you played at least 4 notes into Serum 2"
+      }
+     ]
+    },
+    {
+     "id": "filters-8",
+     "level": "hard",
+     "title": "Two filters",
+     "task": "Switch on Filter 2 and set its type to Band 12. Try series and parallel routing and keep the one you like. Play a chord.",
+     "listen": "Two filters give shapes one filter can't, like a band-pass after a low-pass.",
+     "hint": "Routing is set where the two filters meet.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 2 On",
+       "is": "On",
+       "say": "Filter 2 is on"
+      },
+      {
+       "type": "param_text",
+       "name": "Filter 2 Type",
+       "is": "Band 12",
+       "say": "Filter 2 type is Band 12"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you played a 3-note chord"
+      }
+     ],
+     "self": "You tried both series and parallel."
+    },
+    {
+     "id": "filters-9",
+     "level": "medium",
+     "title": "Talking filter",
+     "task": "Set Filter 1's type to Formant-I. Hold a note and sweep the filter's extra control (Var) from low to high.",
+     "listen": "Formant filters imitate vowel sounds, so the synth starts to talk.",
+     "hint": "The extra control changes meaning with each filter type.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Filter 1 Type",
+       "is": "Formant-I",
+       "say": "Filter 1 type is Formant-I"
+      },
+      {
+       "type": "swept",
+       "name": "Filter 1 Var",
+       "from_below": 0.15,
+       "to_above": 0.85,
+       "say": "the extra filter control swept across"
+      }
+     ]
+    }
+   ],
+   "questions": 8
+  },
+  {
+   "id": "env",
+   "title": "9. Envelopes",
+   "category": "Shaping",
+   "goal": "Shape volume over time with Env 1 and use Env 2 to 4 to move other knobs.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "lfo",
+   "title": "10. LFOs",
+   "category": "Shaping",
+   "goal": "Use LFOs to add movement: rate, tempo sync, rise, delay, smooth, phase, drawing and chaos modes.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "matrix",
+   "title": "11. The mod matrix and macros",
+   "category": "Shaping",
+   "goal": "Connect any source to any knob, read and edit it on the MATRIX page, and build macros that do many things.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "mixer",
+   "title": "12. The mixer and buses",
+   "category": "Mix and FX",
+   "goal": "Use the MIX page to balance oscillators and filters, pan them, route them, and send them to the FX buses.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "fx",
+   "title": "13. The FX rack",
+   "category": "Mix and FX",
+   "goal": "Build effect chains on MAIN, BUS 1 and BUS 2, reorder and bypass modules, and know what each effect does.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "voicing",
+   "title": "14. Voicing, glide, keyboard, key and scale",
+   "category": "Playing",
+   "goal": "Set mono, legato and portamento, pitch bend range, transpose, key, scale and swing.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "arp",
+   "title": "15. ARP",
+   "category": "Playing",
+   "goal": "Switch on the arpeggiator, pick and edit patterns, use slots and banks, and shape it with gate, chance and swing.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "clip",
+   "title": "16. CLIP sequencer",
+   "category": "Playing",
+   "goal": "Use the CLIP module: slots and banks, recording, the piano roll, markers, automation lanes and the grid.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "fl",
+   "title": "17. Serum in FL Studio: automation, piano roll, mixer, export",
+   "category": "In FL Studio",
+   "goal": "Write parts in FL's piano roll, automate Serum's knobs, route Serum to a Mixer insert, and export your sound.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "recipes",
+   "title": "18. Sound design recipes",
+   "category": "In FL Studio",
+   "goal": "Build five classic sounds from scratch: supersaw, reese bass, pluck, pad and growl, plus a wobble and an acid line.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  }
+ ]
+}
