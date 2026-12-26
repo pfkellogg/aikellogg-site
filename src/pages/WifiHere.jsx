@@ -1,12 +1,12 @@
-// WifiHere.jsx: FM-1 Big Screen over Wi-Fi is released (#/wifi): Mac, Windows, Linux 1.4.15 and Android 1.7.13.
+// WifiHere.jsx: FM-1 Big Screen over Wi-Fi is released (#/wifi): Mac, Windows, Linux 1.4.19 and Android 1.7.13.
 const DESK = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
 const ANDROID = "https://github.com/pfkellogg/fm1-big-screen-android/releases/latest";
-const FW = "https://github.com/pfkellogg/fm1-base-wifi/releases/tag/classical-wifi-1.1";
+const FW = "https://github.com/pfkellogg/fm1-base-wifi/releases/tag/classical-wifi-1.2";
 
 export default function WifiHere() {
   return (
     <div className="detail sa">
-      <p className="kicker">FM-1 Big Screen 1.4.15 · Android 1.7.13</p>
+      <p className="kicker">FM-1 Big Screen 1.4.19 · Android 1.7.13</p>
       <h1>
         Wi-Fi is <span className="sa-green">here</span>
       </h1>
@@ -15,14 +15,14 @@ export default function WifiHere() {
         FM-1 makes its own little network, so there's no router to set up. Walk around, sit on the couch, and make beats.
       </p>
       <p>
-        <a className="btn" href={DESK}>Get FM-1 Big Screen 1.4.15 (Mac, Windows, Linux)</a>{" "}
+        <a className="btn" href={DESK}>Get FM-1 Big Screen 1.4.19 (Mac, Windows, Linux)</a>{" "}
         <a className="btn" href={ANDROID}>Android 1.7.13</a>
       </p>
 
       <h2>How to connect</h2>
       <ol>
         <li>
-          Put a firmware with Wi-Fi on the FM-1. For now that's <a href={FW}>Big Screen Classical Wi-Fi 1.1</a> (free).
+          Put a firmware with Wi-Fi on the FM-1. For now that's <a href={FW}>Big Screen Classical Wi-Fi 1.2</a> (free).
           Wi-Fi comes to the other Big Screen firmwares next.
         </li>
         <li>
