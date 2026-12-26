@@ -21,6 +21,7 @@ import EnhancedDashboard from "./pages/EnhancedDashboard.jsx";
 import LmsPlugins from "./pages/LmsPlugins.jsx";
 import Fm1BigScreen from "./pages/Fm1BigScreen.jsx";
 import NewLook from "./pages/NewLook.jsx";
+import WifiHere from "./pages/WifiHere.jsx";
 import Elearning from "./pages/Elearning.jsx";
 import Hire from "./pages/Hire.jsx";
 import MakeBigScreen from "./pages/MakeBigScreen.jsx";
@@ -111,6 +112,7 @@ export default function App() {
           <Route path="/lms-plugins" element={<LmsPlugins />} />
           <Route path="/fm1-big-screen" element={<Fm1BigScreen />} />
           <Route path="/new-look" element={<NewLook />} />
+          <Route path="/wifi" element={<WifiHere />} />
           <Route path="/beta" element={<Navigate to="/new-look" replace />} />
           <Route path="/fm1" element={<Navigate to="/fm1-big-screen" replace />} />
           <Route path="/elearning" element={<Elearning />} />
