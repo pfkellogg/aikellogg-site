@@ -6,7 +6,21 @@ import { useEffect, useRef, useState } from "react";
 
 const R = 22050, MAX = 7.4;
 const SOUNDS = { Piano: 3.2, Birds: 2.4, Drums: 4.8, Bells: 3.6, "The whole band": 4.8 };
-const FX = { Echo: "repeats, softer each time", Cathedral: "a big stone room", "Taj Mahal": "a very long marble echo", Tube: "a warm, dirty amp", "Old radio": "thin, no lows", "Under water": "dark, no highs", "Giant": "an octave lower, and slower", Backwards: "from its end to its start" };
+const FX = { Echo: "repeats, softer each time", Cathedral: "a big stone room", "Taj Mahal": "a very long marble echo", Tube: "a warm, dirty amp", "Old radio": "thin, no lows", "Under water": "dark, no highs", Arena: "huge, with a slap from the back wall", Backwards: "from its end to its start" };
+// Music: one key plays the sound in the style's rhythm. Each: seconds a step, steps in all, [step, pitch, steps long, loudness].
+const C = 1, F = 4 / 3, G = 1.5, LO = .5, m3 = 1.2;
+const MUSIC = {
+  Reggae: ["on the off-beats", .2, 16, [[2, C, 1, 1], [6, C, 1, 1], [10, F, 1, 1], [14, F, 1, 1], [0, LO, 2, .6], [8, LO * F, 2, .6]]],
+  Waltz: ["counts in three", .28, 12, [[0, LO, 1, 1], [1, C, 1, .6], [2, C, 1, .6], [3, LO * F, 1, 1], [4, F, 1, .6], [5, F, 1, .6], [6, LO * G, 1, 1], [7, G, 1, .6], [8, G, 1, .6], [9, C, 3, .9]]],
+  Salsa: ["a two-three clave", .15, 32, [2, 4, 8, 11, 14, 18, 20, 24, 27, 30].map((s, i) => [s, [C, m3, G, C, F][i % 5], 2, .9])],
+  Disco: ["low, high, low, high", .125, 32, [...Array(16)].map((_, i) => [i * 2, (i % 2 ? C : LO) * (i > 7 ? F : 1), 2, i % 2 ? .7 : 1])],
+  "Heavy metal": ["low and driving", .1, 32, [0, 1, 2, 4, 5, 6, 8, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 28].map((s) => [s, s < 24 ? LO : LO * (s < 28 ? m3 : F), s > 22 ? 4 : 1, 1])],
+};
+function rhythm(d, [, step, steps, hits]) {
+  const o = new Float32Array(Math.floor(step * steps * R));
+  hits.forEach(([s, p, n, g]) => { const a = Math.floor(s * step * R), l = Math.floor(n * step * R * .95); for (let i = 0; i < l && a + i < o.length; i++) { const q = i * p, k = Math.floor(q); if (k + 1 >= d.length) break; o[a + i] += g * (d[k] * (1 - q + k) + d[k + 1] * (q - k)) * Math.min(1, i / 60, (l - i) / 400); } });
+  return o;
+}
 let ctx = null;
 const audio = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; };
 let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 1073741823.5 - 1; };
@@ -31,8 +45,9 @@ function make(kind) {
 async function render(src, fx) {
   let d = src;
   if (fx.has("Backwards")) d = Float32Array.from(d).reverse();
-  if (fx.has("Giant")) { const o = new Float32Array(d.length * 2); for (let i = 0; i < o.length; i++) { const p = i / 2, k = Math.floor(p); o[i] = d[k] * (1 - p + k) + (d[k + 1] || 0) * (p - k); } d = o; }
-  const tail = fx.has("Taj Mahal") ? 3.5 : fx.has("Cathedral") ? 2 : fx.has("Echo") ? 1.2 : 0;
+  const mus = Object.keys(MUSIC).filter((n) => fx.has(n)).map((n) => rhythm(d, MUSIC[n])); // several styles play at once
+  if (mus.length) { d = new Float32Array(Math.max(...mus.map((m) => m.length))); mus.forEach((m) => m.forEach((x, i) => { d[i] += x; })); }
+  const tail = fx.has("Taj Mahal") ? 3.5 : fx.has("Arena") ? 2.6 : fx.has("Cathedral") ? 2 : fx.has("Echo") ? 1.2 : 0;
   const len = Math.min(MAX * R, d.length + tail * R), oc = new OfflineAudioContext(1, Math.floor(len), R);
   const b = oc.createBuffer(1, d.length, R); b.copyToChannel(d, 0);
   const s = oc.createBufferSource(); s.buffer = b; let node = s;
@@ -41,7 +56,7 @@ async function render(src, fx) {
   if (fx.has("Old radio")) { const f = oc.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 1500; f.Q.value = 1.1; then(f); }
   if (fx.has("Under water")) { const f = oc.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 480; f.Q.value = 2; then(f); }
   if (fx.has("Echo")) { const g = oc.createGain(), dl = oc.createDelay(1), fb = oc.createGain(); dl.delayTime.value = .3; fb.gain.value = .45; node.connect(g); node.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(g); node = g; }
-  for (const [n, sec, wet] of [["Cathedral", 2.2, .5], ["Taj Mahal", 4.5, .6]]) if (fx.has(n)) { const ir = oc.createBuffer(1, sec * R, R), q = ir.getChannelData(0); seed = 99; for (let i = 0; i < q.length; i++) q[i] = rnd() * Math.exp(-3.4 * i / q.length); const c = oc.createConvolver(), g = oc.createGain(), w = oc.createGain(); w.gain.value = wet; c.buffer = ir; node.connect(g); node.connect(c); c.connect(w); w.connect(g); node = g; }
+  for (const [n, sec, wet] of [["Cathedral", 2.2, .5], ["Arena", 3, .45], ["Taj Mahal", 4.5, .6]]) if (fx.has(n)) { const ir = oc.createBuffer(1, sec * R, R), q = ir.getChannelData(0); seed = 99; for (let i = 0; i < q.length; i++) q[i] = rnd() * Math.exp(-3.4 * i / q.length); const c = oc.createConvolver(), g = oc.createGain(), w = oc.createGain(); w.gain.value = wet; c.buffer = ir; node.connect(g); node.connect(c); c.connect(w); w.connect(g); node = g; }
   node.connect(oc.destination); s.start();
   const o = Float32Array.from((await oc.startRendering()).getChannelData(0));
   let pk = 1e-6; for (const x of o) pk = Math.max(pk, Math.abs(x)); for (let i = 0; i < o.length; i++) o[i] *= .8 / pk;
@@ -74,11 +89,11 @@ export default function SlotLab() {
   async function change(r, f, then = true) { const o = await render(r, f); setOut(o); setAfter(true); if (then) play(o); }
   function open(i) { stop(); setK(i); setFx(new Set()); const s = slots[i]; setPick(s ? s.name : null); setRaw(s ? s.data : null); setOut(s ? s.data : null); setSay(s ? `Slot ${i + 1} has ${s.name}. Change it, or pick another sound.` : `Slot ${i + 1} is empty. Step 2: pick a sound.`); done("open"); }
   function choose(n) { const r = make(n); setPick(n); setRaw(r); setFx(new Set()); change(r, new Set()); setSay("Step 3: change it. Try one effect, then add another."); done("pick"); }
-  function toggle(n) { const f = new Set(fx); if (f.has(n)) f.delete(n); else f.add(n); setFx(f); change(raw, f); setSay(f.size ? `Now: ${[...f].join(" + ")}. Compare Before and After. Nothing is saved yet.` : "No effect: the plain sound again."); done("fx"); if (f.size > 1) done("two"); }
+  function toggle(n) { const f = new Set(fx); if (f.has(n)) f.delete(n); else f.add(n); setFx(f); change(raw, f); setSay(f.size ? `Now: ${[...f].join(" + ")}. Compare Before and After. Nothing is saved yet.` : "No effect: the plain sound again."); done("fx"); if (f.size > 1) done("two"); if (MUSIC[n] && f.has(n)) done("music"); }
   function save() { setUndo((u) => u.map((x, i) => (i === k ? slots[k] : x))); setSlots((s) => s.map((x, i) => (i === k ? { name: pick, data: out, fx: [...fx] } : x))); setRaw(out); setFx(new Set()); setSay(`Step 4 done: saved in practice slot ${k + 1}. A slot is silent until a key plays it, so press a key below.`); done("save"); }
   function back() { const o = undo[k]; setSlots((s) => s.map((x, i) => (i === k ? o : x))); setUndo((u) => u.map((x, i) => (i === k ? undefined : x))); setPick(o ? o.name : null); setRaw(o ? o.data : null); setOut(o ? o.data : null); setFx(new Set()); stop(); setSay(o ? "The sound from before is back." : "The slot is empty again."); done("undo"); }
   const secs = out ? out.length / R : 0, saved = slots.filter(Boolean).length;
-  const GOALS = [["open", "Open a slot"], ["pick", "Pick a sound"], ["two", "Combine two effects"], ["ba", "Compare Before and After"], ["save", "Save it"], ["key", "Play the slot with a key"], ["undo", "Undo a save"], ["four", "Fill all four slots"]];
+  const GOALS = [["open", "Open a slot"], ["pick", "Pick a sound"], ["two", "Combine two effects"], ["music", "Give it a music style"], ["ba", "Compare Before and After"], ["save", "Save it"], ["key", "Play the slot with a key"], ["undo", "Undo a save"], ["four", "Fill all four slots"]];
   if (saved === 4 && !did.has("four")) done("four");
   return (
     <section className="lab" aria-labelledby="lab-h">
@@ -99,6 +114,8 @@ export default function SlotLab() {
           </div>
           <p className="lab-l">Try any, together too</p>
           <div className="lab-row">{Object.entries(FX).map(([n, w]) => <button key={n} type="button" className="btn ghost lab-fx" aria-pressed={fx.has(n)} onClick={() => toggle(n)}>{n}<small>{w}</small></button>)}</div>
+          <p className="lab-l">Music: one key plays the style</p>
+          <div className="lab-row">{Object.entries(MUSIC).map(([n, [w]]) => <button key={n} type="button" className="btn ghost lab-fx" aria-pressed={fx.has(n)} onClick={() => toggle(n)}>{n}<small>{w}</small></button>)}</div>
           <div className="lab-row"><button type="button" className="btn" onClick={save}>Save in USR{k + 1}</button><button type="button" className="btn ghost" disabled={undo[k] === undefined} onClick={back}>{undo[k] === null ? "Undo: empty again" : "Undo: the sound from before"}</button></div>
         </>}
         <p className="lab-l">{slots[k] ? `Keys: play slot ${k + 1}` : "Keys: save a sound first, then play it here"}</p>
