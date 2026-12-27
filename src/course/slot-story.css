@@ -1,0 +1,19 @@
+/* slot-story.css: SlotStory.jsx (SLOOP) and ShrubStory.jsx. Pink (#ff2e93) means the learner's own slots, nowhere else. */
+.ss h3 { margin: 30px 0 6px; font-size: 26px; } .ss-mine { color: #58d98a; font-size: 21px; } .ss-ab, .ss-go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 12px 0; } .ss-ab span { font-size: 20px; font-weight: 700; }
+.sc .ss-boxes, .sc .ss-way { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 12px; } .ss-boxes { grid-template-columns: repeat(4, 1fr); }
+.ss-boxes li { border: 4px dashed #ff2e93; border-radius: 16px; padding: 18px 12px; text-align: center; background: #2a0a1a; margin: 0; transition: background .6s; } .ss-boxes li.full { border-style: solid; background: #b0125e; }
+.ss-boxes b, .ss-boxes span { display: block; } .ss-boxes b { font-size: 26px; } .ss-boxes span { font-size: 19px; }
+.ss-map { position: relative; height: 92px; background: #30343e; border-radius: 12px; margin: 14px 0; overflow: hidden; } .ss-fw { position: absolute; left: 14%; top: 32px; color: #d4d9e4; font-size: 18px; }
+.ss-map i { position: absolute; top: 0; bottom: 0; border: 4px solid #ff2e93; background: #2a0a1a; border-radius: 8px; box-sizing: border-box; overflow: hidden; } .ss-map i::before { content: ""; position: absolute; inset: 100% 0 0; background: #b0125e; transition: inset 1.6s; } .ss-map i.full::before { inset: 0; }
+.ss-map em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 17px; color: #fff; }
+.ss-way { grid-template-columns: repeat(5, 1fr); } .ss-way li { position: relative; border: 3px solid #566078; border-radius: 14px; padding: 14px 12px; margin: 0; background: #1b1f2a; } .ss-way li.box { background: #b0125e; border-color: #ff2e93; } .ss-way li.on { outline: 5px solid #fff; outline-offset: 2px; }
+.ss-way b, .ss-way span { display: block; } .ss-way b { font-size: 21px; } .ss-way span { font-size: 17px; }
+.ss-talk { display: grid; grid-template-columns: 90px 1fr; gap: 10px 14px; font-size: 19px; } .ss-talk dt { font-weight: 800; color: #6ea8ff; } .ss-talk dt.fm { color: #58d98a; } .ss-talk dd { margin: 0; } .ss-talk code { display: block; color: #c0c7d6; font-size: 15px; background: none; padding: 0; }
+@media (max-width: 760px) { .ss-boxes { grid-template-columns: 1fr 1fr; } .ss-way { grid-template-columns: 1fr; } .ss-map em { font-size: 11px; } .ss-fw { left: 6px; font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ss-boxes li, .ss-map i::before { transition: none; } }
+.sc .ss, .sc .ss h2, .sc .ss h3, .sc .ss p, .sc .ss li, .sc .ss dd { color: #f4f6fb; } .sc .ss p { font-size: 20px; } .sc .ss .ss-mine { color: #58d98a; }
+.ss-grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; margin: 14px 0; } .ss-grid i { font-style: normal; font-weight: 700; font-size: 13px; color: #e6ebe4; aspect-ratio: 1.5; border-radius: 6px; background: #3d4540; display: grid; place-items: center; }
+.ss-grid i.mine { background: #2a0a1a; border: 2px solid #ff2e93; color: #fff; } .ss-grid i.full { background: #ff2e93; color: #14060c; outline: 4px solid #fff; }
+.ss-size { display: grid; gap: 8px; max-width: 760px; margin: 14px 0; } .ss-size span { box-sizing: border-box; background: #b0125e; color: #fff; border-radius: 8px; padding: 14px; font-size: 18px; font-weight: 700; } .ss-size .cake { background: #5a4a2c; }
+@media (max-width: 760px) { .ss-grid { grid-template-columns: repeat(10, 1fr); } }
+.sc .ss-ab .btn.ghost[aria-pressed=true] { background: #ff2e93; border-color: #ff2e93; color: #14060c; }

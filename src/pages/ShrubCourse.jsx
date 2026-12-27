@@ -25,6 +25,7 @@ import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
 import TEASER from "../course/teaser.json";
 import { CourseMap, LessonSteps } from "../course/CourseMap.jsx";
 import ShrubHero from "../course/ShrubHero.jsx";
+import ShrubStory from "../course/ShrubStory.jsx";
 import "../course/shrub-theme.css";
 
 const TOKEN_KEY = "aik-course-shrub-token";
@@ -759,6 +760,7 @@ function Lesson({ lesson, learner }) {
             <ul className="sc-tips">{body.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
         )}
+        {lesson.id === "presets" && <ShrubStory />}
         {(SHOW_ME || EXERCISES) && <div id="sc-ex" className="sc-anchor" />}
         {(SHOW_ME || EXERCISES) && <Fm1Panel lessonId={lesson.id} title={lesson.title} demo={SHOW_ME ? body.demo || [] : []}
           challenge={body.challenge || null} exercises={EXERCISES ? body.exercises : null} learner={learner} />}

@@ -2,6 +2,7 @@
 // where they are in the FM-1's 1 MB (to scale, the four in pink); the way from a key to the speaker, a step at a time;
 // and what the app and the FM-1 say to each other. With an FM-1 connected it shows that FM-1's own slots.
 import { useEffect, useState } from "react";
+import "./slot-story.css";
 
 // SLOOP 2.8.5's flash: [from, to] in bytes; USR1..3 in a row, USR4 further on (eng_sample.c, editor.c)
 const MB = 0x100000, SIZE = 0x14000, AT = [0xa0000, 0xb4000, 0xc8000, 0xe7000];
