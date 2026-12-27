@@ -328,10 +328,12 @@ const listeners = new Set();     // (kept when the FM-1 is connected again)
 
 export const midiSupported = () => typeof navigator !== "undefined" && typeof navigator.requestMIDIAccess === "function";
 export const connected = () => (conn && conn.output && conn.output.state !== "disconnected" ? conn : null);
-const looksLikeFm1 = (p) => /fm-?1/i.test(p.name || "");
+let alsoNames = null;   // the SLOOP course: SLOOP's USB name is "Felucca" (the firmware it grew from)
+const looksLikeFm1 = (p) => /fm-?1/i.test(p.name || "") || !!(alsoNames && alsoNames.test(p.name || ""));
 
 /** Ask the browser for MIDI (only ever from a button press) and find the FM-1. Returns {ok, error?, choices?}. */
-export async function connectFm1(chosenName) {
+export async function connectFm1(chosenName, also) {
+  if (also) alsoNames = also;
   if (!midiSupported()) return { ok: false, error: "This browser can't talk to an FM-1. Please open this page in Chrome or Edge on a computer." };
   let access;
   try { access = await navigator.requestMIDIAccess({ sysex: true }); }

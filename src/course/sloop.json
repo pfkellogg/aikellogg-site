@@ -1,0 +1,349 @@
+{
+ "id": "sloop",
+ "title": "SLOOP Certified: The Hands-On SLOOP Course for the M-VAVE FM-1",
+ "subtitle": "Beats, chords, effects, songs, and the four sample slots: open them, combine sounds, process them live and save them where they live. Your own FM-1 is on the page, checked while you work, with a quiz after each lesson, a timed final exam and a verifiable certificate.",
+ "version": "SLOOP 2.8.5 (December 2026)",
+ "author": "Patrick Kellogg",
+ "credit": "SLOOP is made by isod89, and is free and open source (GPL-3.0). It is based on Felucca by Leo Kuroshita (Hügelton Instruments). This course is an independent guide by Patrick Kellogg, not affiliated with isod89, Hügelton Instruments or M-VAVE. Get SLOOP at github.com/isod89/sloop-fm1.",
+ "pass_mark": 80,
+ "shrub_version": "",
+ "shrub_checked": "",
+ "shrub_changes": [],
+ "sloop_version": "2.8.5",
+ "sloop_checked": "2026-12-27",
+ "academy": "FM-1 Academy",
+ "track": "SLOOP track",
+ "price_usd": 15,
+ "gift": true,
+ "exercises_total": 101,
+ "exercises_checked": 84,
+ "try_lesson": "slots",
+ "kofi_url": "https://ko-fi.com/aikellogg/shop",
+ "certificate_title": "SLOOP Certified Producer",
+ "certificate_note": "FM-1 Academy is not affiliated with SLOOP, isod89, Hügelton Instruments or M-VAVE. This certificate is proof of completing the course, an independent course by Patrick Kellogg.",
+ "final_exam": {
+  "questions": 36,
+  "minutes": 36,
+  "pass_mark": 80,
+  "attempts_per_day": 3
+ },
+ "categories": [
+  {
+   "name": "First steps",
+   "color": "#6ea8ff",
+   "lessons": [
+    "start",
+    "ideas"
+   ]
+  },
+  {
+   "name": "Beats",
+   "color": "#ff8a5c",
+   "lessons": [
+    "beat",
+    "drums"
+   ]
+  },
+  {
+   "name": "Notes",
+   "color": "#58d98a",
+   "lessons": [
+    "keys",
+    "record",
+    "steps"
+   ]
+  },
+  {
+   "name": "Sound",
+   "color": "#c792ff",
+   "lessons": [
+    "shape",
+    "fx",
+    "mix"
+   ]
+  },
+  {
+   "name": "Slots",
+   "color": "#f2c04c",
+   "lessons": [
+    "slots",
+    "edit",
+    "combine",
+    "band",
+    "own",
+    "plan"
+   ]
+  },
+  {
+   "name": "Songs",
+   "color": "#4fd6e8",
+   "lessons": [
+    "song",
+    "live",
+    "finish"
+   ]
+  }
+ ],
+ "questions": 134,
+ "lessons": [
+  {
+   "id": "start",
+   "title": "1. Get SLOOP, make a backup, connect",
+   "category": "First steps",
+   "goal": "Get SLOOP on your FM-1, keep a copy of your music, and see your own FM-1 live on this page.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "ideas",
+   "title": "2. The big ideas: four tracks, tap and hold",
+   "category": "First steps",
+   "goal": "Know the four tracks and their colours, and the one rule behind every button: tap for pages, hold for a layer.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "beat",
+   "title": "3. Your first beat",
+   "category": "Beats",
+   "goal": "Record a beat with your fingers, let SLOOP find the tempo, and lay a bass on top.",
+   "video": "",
+   "free": false,
+   "questions": 8
+  },
+  {
+   "id": "drums",
+   "title": "4. The drum machine",
+   "category": "Beats",
+   "goal": "Build a beat step by step on the grid, with quiet hits, loud hits, rolls and your choice of 46 kits.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "keys",
+   "title": "5. Sounds, keys, scales and chords",
+   "category": "Notes",
+   "goal": "Pick a sound, set the key of your song, and play whole chords with one finger.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "record",
+   "title": "6. Record like a pro: layers, timing, undo",
+   "category": "Notes",
+   "goal": "Overdub without fear: choose the length, keep your own timing or fix it, erase one sound, and undo.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "steps",
+   "title": "7. Steps, nudges, locks and fills",
+   "category": "Notes",
+   "goal": "Program notes without playing them, push a step off the grid, give one step its own sound, and build a fill.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "shape",
+   "title": "8. Shape a sound: engines, envelopes, LFO",
+   "category": "Sound",
+   "goal": "Know the twelve engines, make a sound start and end the way you want, and add movement.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "fx",
+   "title": "9. Effects and punch-ins",
+   "category": "Sound",
+   "goal": "Add echo, reverb and drive to a track, pump the mix with the kick, and throw effects live.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "mix",
+   "title": "10. Mix your four tracks",
+   "category": "Sound",
+   "goal": "Balance levels, place sounds left and right, mute and solo in time, and lay a texture underneath.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "slots",
+   "title": "11. The four slots: where your own sounds live",
+   "category": "Slots",
+   "goal": "Know what a slot is, why it is silent by itself, and how a MIDI note picks the right one.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "SLOOP keeps four sample slots in the FM-1's memory: USR1, USR2, USR3 and USR4. Each has 80 KB, about 7.4 seconds at the best quality. They stay when you switch off.",
+    "A slot holds stored sound: one recording, or up to sixteen, each on its own keys. The keys in between play the nearest recording, faster for a higher key, slower for a lower one.",
+    "Nothing in a slot makes a noise by itself. A MIDI note does. A note is a tiny message with three facts: which track, which key, how hard. Your fingers send it, the sequencer sends it, and this page or FM-1 Big Screen sends it over the USB cable.",
+    "The FM-1 gets the note, looks at that track, sees SET: USR2, finds the recording for that key, and plays it. So the right note on the right track is what plays the right slot.",
+    "Two tracks can play the same slot with different settings. A slot can also be a drum kit, a grain cloud's source, or a texture."
+   ],
+   "steps": [
+    "Look at the four slots on this page's desk. Those are yours, right now.",
+    "Pick track 1 and turn PRESETS to a SAMPLE sound such as GRAND PNO.",
+    "Tap EDIT. KNOB 1 is SET: turn it right past PERC to USR1. If slot 1 is empty, choose one that has a sound.",
+    "Play a key. That is your slot.",
+    "On the desk, open Play it from this page, choose track 1, and press a key. Read the MIDI note that went out.",
+    "Now press the same key on track 2: same note, other track, other sound."
+   ],
+   "tips": [
+    "All four slots empty? That's how SLOOP comes. The next lesson fills one.",
+    "A slot with no key recorded low down still plays there: the nearest recording is slowed.",
+    "The GRAIN engine can play a slot too. Its first knob, SRC, picks it."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "A slot is a shelf in the FM-1 for a recording. There are four.",
+    "A sound on a shelf is silent. A note makes it play.",
+    "The track you play decides which shelf is used."
+   ],
+   "exercises": [
+    {
+     "title": "Read your shelf",
+     "task": "Have a sound in at least one slot. (All empty? Do the next lesson first and come back.)",
+     "listen": "The desk shows the names.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Slots with a sound",
+       "say": "at least one slot has a sound",
+       "min": 1
+      }
+     ],
+     "id": "slots-1",
+     "level": "easy"
+    },
+    {
+     "title": "Point a track at a slot",
+     "task": "Make track 1 play a slot: a SAMPLE sound, then EDIT, KNOB 1 to a USR slot.",
+     "listen": "The desk says which track plays which slot.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Tracks playing a slot",
+       "say": "a track plays a slot",
+       "min": 1
+      }
+     ],
+     "id": "slots-2",
+     "level": "easy"
+    },
+    {
+     "title": "Wake it",
+     "task": "Play three different keys on that track.",
+     "listen": "Three notes, one shelf, three pitches.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Tracks playing a slot",
+       "say": "a track plays a slot",
+       "min": 1
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played 3 different notes"
+      }
+     ],
+     "id": "slots-3",
+     "level": "medium"
+    },
+    {
+     "title": "Send it from here",
+     "task": "On the desk, open Play it from this page and press keys on two different tracks.",
+     "self": "you can say why the same key makes two different sounds.",
+     "checks": [],
+     "level": "you judge",
+     "id": "slots-4",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "edit",
+   "title": "12. The Slot Editor: open, pick, change, save",
+   "category": "Slots",
+   "goal": "Put a sound in a slot with FM-1 Big Screen, hear it before you save, save it where it lives, and undo.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "combine",
+   "title": "13. Combine effects: rooms, echoes, amps",
+   "category": "Slots",
+   "goal": "Process a slot in real time: stack effects, judge them with Before and After, and print the result into the slot.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "band",
+   "title": "14. Four tracks into one slot",
+   "category": "Slots",
+   "goal": "Record the whole FM-1, all four tracks and their effects, into one slot, and play your band with one finger.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "own",
+   "title": "15. Your own sounds, made to fit",
+   "category": "Slots",
+   "goal": "Bring any file into a slot, choose between quality, length and keys, and build a drum kit of your own.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "plan",
+   "title": "16. Plan your slots like a producer",
+   "category": "Slots",
+   "goal": "Combine all four slots into one instrument set, keep copies, and swap sets between songs.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "song",
+   "title": "17. From loop to song: sections and chains",
+   "category": "Songs",
+   "goal": "Save up to four sections, play them live in any order, and record that order as a song.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "live",
+   "title": "18. Play it live",
+   "category": "Songs",
+   "goal": "Turn the FM-1 into an instrument on stage: mutes, fills, throws, filters, and no panic.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  },
+  {
+   "id": "finish",
+   "title": "19. Finish a track",
+   "category": "Songs",
+   "goal": "Put it all together: one song with your beat, your slots, your mix and your arrangement, saved and shared.",
+   "video": "",
+   "free": false,
+   "questions": 7
+  }
+ ]
+}

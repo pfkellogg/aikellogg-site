@@ -22,9 +22,21 @@
       "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
     },
     {
-      "id": "sloop", "group": "firmware", "status": "soon",
-      "title": "SLOOP track", "one_line": "The looping, sampling firmware: tracks, slots, loops and performance.",
-      "price_usd": 15
+      "id": "sloop",
+      "group": "firmware",
+      "status": "live",
+      "title": "SLOOP track",
+      "one_line": "isod89's looping, sampling firmware, hands on: beats, chords, effects, songs, and the four slots, combined, processed and saved live. Your own FM-1 is on the page.",
+      "price_usd": 15,
+      "course": "sloop",
+      "path": "/sloop-course",
+      "gift": true,
+      "free_lessons": [
+        "slots"
+      ],
+      "try_lesson": "slots",
+      "kofi_url": "https://ko-fi.com/aikellogg/shop",
+      "kofi_codes": []
     },
     {
       "id": "s1vave", "group": "firmware", "status": "soon",

@@ -127,7 +127,7 @@ export function runCheck(check, state, opts = {}) {
     }
     case "param": case "param_text": case "swept": case "changed": {
       const p = (state.params || {})[check.name];
-      const unseen = no(`We can't see ${check.name} yet. Is FL Studio open with Serum 2 and the Serum Course Link?`);
+      const unseen = no(`We can't see ${check.name} yet. Is the lesson connected? Look at the box at its top.`);
       if (!p) return unseen;
       const v = p.last / 16383, lo = p.min / 16383, hi = p.max / 16383, now = p.text ? ` (it shows ${p.text})` : "";
       if (check.type === "param") {
@@ -143,6 +143,28 @@ export function runCheck(check, state, opts = {}) {
       if (check.type === "swept")
         return lo <= check.from_below && hi >= check.to_above ? yes : no(lo > check.from_below ? `Take ${check.name} lower first, then all the way up.` : `Now take ${check.name} higher.`);
       return p.max > p.min ? yes : no(`We haven't seen ${check.name} move yet${now}.`);
+    }
+    // the SLOOP course (sloopLink.js): what the FM-1 itself reports, by name
+    case "num": case "steps": case "back": case "not": {
+      const p = (state.params || {})[check.name];
+      if (!p) return no(`We can't read ${check.name} yet. Is the FM-1 connected, with SLOOP on it?`);
+      if (check.type === "num") {
+        const n = Number.parseFloat(p.text);
+        if (Number.isNaN(n)) return no(`${check.name} shows ${p.text}.`);
+        if (check.min !== undefined && n < check.min) return no(`${check.name}: ${p.text}. You need ${check.min} or more.`);
+        if (check.max !== undefined && n > check.max) return no(`${check.name}: ${p.text}. Bring it to ${check.max} or less.`);
+        return yes;
+      }
+      if (check.type === "steps") {
+        const have = new Set(p.text.split(" ")), miss = check.has.filter((x) => !have.has(String(x)));
+        return miss.length ? no(`${check.name} now: ${p.text}. Still to add: ${miss.join(", ")}.`) : yes;
+      }
+      if (check.type === "not") return p.text.toLowerCase() !== String(check.is).toLowerCase() ? yes : no(`${check.name} is still ${p.text}.`);
+      if (p.max === p.min) return no(`${check.name} hasn't changed yet. Change it first.`);
+      return p.last === p.first ? yes : no(`${check.name} changed. Now put it back as it was.`);
+    }
+    case "anychange": {   // any one of these named values changed (a sound went into any of the four slots)
+      return check.names.some((n) => { const p = (state.params || {})[n]; return p && p.max > p.min; }) ? yes : no("No slot has changed yet. Press Start first, then save a sound into a slot.");
     }
     case "octaves": {
       const n = new Set(notes.map((x) => Math.floor(x / 12))).size;

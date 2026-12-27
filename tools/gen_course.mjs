@@ -32,6 +32,7 @@ const pub = {
   shrub_version: c.shrub_version || "", shrub_checked: c.shrub_checked || "", shrub_changes: c.shrub_changes || [],
   // the Serum 2 course: the Serum 2 version and host (FL Studio) every lesson was checked on
   ...(c.serum_version ? { serum_version: c.serum_version, host: c.host || "", serum_checked: c.serum_checked || "", serum_changes: c.serum_changes || [] } : {}),
+  ...(c.sloop_version ? { sloop_version: c.sloop_version, sloop_checked: c.sloop_checked || "" } : {}),
   academy: catalog.academy, track: track.title || "", price_usd: price, gift: !!track.gift,
   exercises_total: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).length, 0),
   exercises_checked: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).filter((e) => e.checks && e.checks.length).length, 0), try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,

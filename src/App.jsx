@@ -38,6 +38,7 @@ import Guide from "./pages/Guide.jsx";
 import Ratings from "./pages/Ratings.jsx";
 import ScreenProtocols from "./pages/ScreenProtocols.jsx";
 import ShrubCourse from "./pages/ShrubCourse.jsx";
+import SloopCourse from "./pages/SloopCourse.jsx";
 import SerumCourse from "./pages/SerumCourse.jsx";
 import FirmwareCourse from "./pages/FirmwareCourse.jsx";
 import Academy from "./pages/Academy.jsx";
@@ -151,6 +152,8 @@ export default function App() {
           <Route path="/shrub-course" element={<ShrubCourse />} />
           <Route path="/shrub-course/:lesson" element={<ShrubCourse />} />
           <Route path="/shrub" element={<Navigate to="/shrub-course" replace />} />
+          <Route path="/sloop-course" element={<SloopCourse />} />
+          <Route path="/sloop-course/:lesson" element={<SloopCourse />} />
           <Route path="/serum-course" element={<SerumCourse />} />
           <Route path="/serum-course/:lesson" element={<SerumCourse />} />
           <Route path="/firmware-course" element={<FirmwareCourse />} />

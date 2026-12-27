@@ -1,0 +1,43 @@
+/* sloop-theme.css: the SLOOP course's own pieces (the live desk, the practice desk, the button game) and its colours:
+   SLOOP's four track colours on near-black. Added on top of shrub-theme.css's layout. Big and high contrast. */
+body.sloop-theme { --bg: #0b0d12; --panel: #14171f; --line: #2d3342; --text: #f4f6fb; --dim: #c0c7d6; --gold: #f2c04c; --on: #f2c04c; --teal: #58d98a; --bloom: #ff8a5c; }
+.sloop-theme .sc section, .sloop-theme .sc fieldset, .sloop-theme .cmap { background: var(--panel); box-shadow: none; }
+.sloop-theme .sc .contest, .sloop-theme .sc-rules { border-color: #5b5130; }
+.sloop-theme .sc .btn:not(.ghost) { background: var(--gold); color: #14100a; }
+.sloop-theme .sc .btn:not(.ghost):hover { background: #ffd876; }
+.sloop-theme .sc .btn.ghost:hover { background: rgba(242, 192, 76, .14); }
+.sloop-theme .sc .btn.ghost[aria-pressed=true], .sloop-theme .sc .lab-slot.now { background: var(--gold); color: #14100a; border-color: var(--gold); }
+.sloop-theme .sc select, .sloop-theme .sc input[type=text], .sloop-theme .sc input[type=email], .sloop-theme .sc input:not([type]) { background: #0b0d12; border-color: #434c60; }
+.sloop-theme .sc-note, .sloop-theme .sc-simple { background: rgba(242, 192, 76, .08); }
+.sloop-theme .sc-version { background: rgba(88, 217, 138, .08); }
+.sloop-theme .sc-privacy, .sloop-theme .sc-why, .sloop-theme .cmap-next, .sloop-theme .sc-bar, .sloop-theme .sc-timer { background: #0b0d12; }
+.sloop-theme .cmap-road { stroke: #1d222d; } .sloop-theme .cmap-road-dash { stroke: #566078; } .sloop-theme .cmap-dot { fill: #14171f; } .sloop-theme .cmap-stop.done .cmap-dot { fill: #1d3a27; } .sloop-theme .cmap-t { fill: #dbe1ee; }
+.sloop-theme .lsteps { background: rgba(11, 13, 18, .96); }
+.sloop-hero { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; padding: 26px; border: 2px solid var(--line); border-radius: 20px; background: #0f1218; margin: 14px 0; }
+.sloop-hero i { aspect-ratio: 1.5; border-radius: 6px; background: #232938; } .sloop-hero i.on { background: var(--c); }
+.sc .ld { padding: 18px 20px; margin: 18px 0; border: 3px solid #58d98a !important; }
+.ld-top { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; } .ld-top h2 { margin: 0; flex: 1 1 auto; }
+.ld-live { color: #58d98a; font-weight: 700; } .ld-live i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #58d98a; }
+.ld-body { display: flex; gap: 18px; margin-top: 12px; align-items: flex-start; } .ld-main { flex: 1; min-width: 0; } .ld figure { margin: 0; flex: 0 0 300px; } .ld-screen { width: 300px; height: 300px; image-rendering: pixelated; border-radius: 10px; background: #000; } .ld figcaption { font-size: 15px; color: var(--dim); }
+.ld ol { list-style: none; margin: 0; padding: 0; } .ld-tracks li { display: grid; grid-template-columns: 44px minmax(150px, 250px) 1fr; gap: 12px; align-items: center; padding: 7px; border-radius: 12px; border: 3px solid transparent; } .ld-tracks li.sel { border-color: var(--c); background: #1b202b; } .ld-tracks li.mute { opacity: .55; }
+.ld-n { background: var(--c); color: #0b0d12; border-radius: 10px; font-size: 24px; text-align: center; line-height: 40px; } .ld-name { font-weight: 700; font-size: 19px; overflow-wrap: anywhere; } .ld-name em { font-style: normal; color: var(--c); display: block; font-size: 16px; } .ld-rec { color: #ff6b6b; }
+.ld-steps { display: grid; gap: 3px; } .ld-steps i { height: 26px; border-radius: 4px; background: #2a3040; } .ld-steps i.beat { background: #3a4256; } .ld-steps i.on { background: var(--c); } .ld-steps i.tie { background: var(--c); opacity: .5; } .ld-steps i.off { opacity: .25; }
+.ld .ld-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; } .ld-slots li { border: 2px dashed #566078; border-radius: 12px; padding: 10px; } .ld-slots li.full { border: 2px solid #f2c04c; background: rgba(242, 192, 76, .1); } .ld-slots b { display: block; color: #f2c04c; } .ld-slots span { font-size: 19px; font-weight: 700; } .ld-slots small { display: block; font-size: 15px; color: var(--dim); }
+.ld-slots-first .ld-main { display: flex; flex-direction: column; } .ld-slots-first .ld-slots { order: -1; margin: 0 0 12px; }
+.ld-sec span { display: inline-block; padding: 3px 12px; margin: 0 4px; border-radius: 999px; border: 2px solid #434c60; } .ld-sec span.on { background: #58d98a; color: #0b0d12; border-color: #58d98a; font-weight: 700; }
+.ld-play summary { font-size: 19px; font-weight: 700; cursor: pointer; padding: 8px 0; } .ld-keys { position: relative; display: flex; height: 130px; touch-action: none; user-select: none; }
+.sloop-theme .sc .ld-white, .sloop-theme .sc .ld-black { border-radius: 0 0 8px 8px; margin: 0; padding: 0; } .sloop-theme .sc .ld-white { flex: 1; min-width: 0; background: #f4f6fb; color: #333; border: 1px solid #555; display: flex; align-items: flex-end; justify-content: center; font-size: 14px; } .sloop-theme .sc .ld-white:active, .sloop-theme .sc .ld-black:active { background: #f2c04c; } .sloop-theme .sc .ld-black { position: absolute; top: 0; width: 3.8%; height: 62%; min-height: 0; background: #11141b; border: 1px solid #555; }
+.ld-note { font-size: 19px; border-left: 5px solid #f2c04c; padding-left: 12px; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; } .lab-l { margin: 14px 0 2px; font-weight: 700; color: var(--dim); } .lab-say, .lab-job { font-size: 21px; font-weight: 700; } .lab-say { color: #58d98a; min-height: 1.5em; } .lab-job small { color: var(--dim); display: block; }
+.sloop-theme .sc .lab-slot { flex: 1 1 180px; border-radius: 12px; border: 2px dashed #566078; background: #0b0d12; color: var(--text); padding: 12px; } .sloop-theme .sc .lab-slot.full { border-style: solid; border-color: #f2c04c; } .lab-slot b { display: block; }
+.lab-fx small { display: block; font-size: 14px; font-weight: 400; } .sloop-theme .sc .lab-key { border-radius: 12px; min-width: 92px; min-height: 58px; background: #f4f6fb; color: #14171f; border: 2px solid #8891a5; } .sloop-theme .sc .lab-key.round { border-radius: 999px; padding: 0 20px; } .sloop-theme .sc .lab-key:disabled { opacity: .4; }
+.lab-wave { width: 100%; height: 110px; background: #0b0d12; border-radius: 12px; } .lab-meter { margin: 4px 0; color: var(--dim); }
+.lab-goals { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; } .lab-goals .ok { color: #58d98a; font-weight: 700; }
+@media (max-width: 760px) { .ld-body { flex-direction: column; } .ld-tracks li { grid-template-columns: 44px 1fr; } .ld-steps { grid-column: 1 / -1; } .ld .ld-slots { grid-template-columns: 1fr 1fr; } }
+@media print { .ld, .lab { display: none; } }
+/* the step bar: slimmer than in the other courses, so it doesn't cover the lesson; headings stop below it */
+.sloop-theme .lsteps { padding: 6px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.sloop-theme .lsteps ol, .sloop-theme .lsteps ul { margin: 0; padding: 0; gap: 6px; }
+.sloop-theme .lsteps li > * { min-height: 0; padding: 4px 11px 4px 5px; font-size: 16px; }
+.sloop-theme .lsteps p { margin: 0; font-size: 17px; }
+.sloop-theme .sc :is(h2, h3, .sc-anchor, section) { scroll-margin-top: 230px; }
