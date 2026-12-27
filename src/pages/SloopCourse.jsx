@@ -8,6 +8,7 @@ import COURSE from "../course/sloop.json";
 import { SloopGate, useSloop } from "../course/SloopGate.jsx";
 import LiveDesk from "../course/LiveDesk.jsx";
 import SlotLab from "../course/SlotLab.jsx";
+import SlotStory from "../course/SlotStory.jsx";
 import ButtonGame from "../course/ButtonGame.jsx";
 import { courseGet, coursePost } from "../course/api.js";
 import Video from "../components/Video.jsx";
@@ -714,6 +715,7 @@ function Lesson({ lesson, learner }) {
             <ul className="sc-tips">{body.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>
           </section>
         )}
+        {(lesson.id === "slots" || lesson.id === "edit") && <SlotStory desk={fl && fl.desk ? { ...fl.desk, version: fl.version } : null} />}
         {lesson.category === "Slots" && <SlotLab />}
         {(lesson.id === "ideas" || lesson.id === "live") && <ButtonGame />}
         <div id="sc-ex" className="sc-anchor" />
