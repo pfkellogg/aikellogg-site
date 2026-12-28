@@ -131,7 +131,7 @@ export function runCheck(check, state, opts = {}) {
       return (state.chord || 0) >= k ? yes : no(tx("The most notes you held at once was {0}. Hold {1} keys down together.", [state.chord || 0, k]));
     }
     case "param": case "param_text": case "swept": case "changed": {
-      const p = (state.params || {})[lb(check.name)];
+      const p = (state.params || {})[check.name];
       const unseen = no(tx("We can't see {0} yet. Is the lesson connected? Look at the box at its top.", [lb(check.name)]));
       if (!p) return unseen;
       const v = p.last / 16383, lo = p.min / 16383, hi = p.max / 16383, now = p.text ? tx(" (it shows {0})", [p.text]) : "";
@@ -151,7 +151,7 @@ export function runCheck(check, state, opts = {}) {
     }
     // the SLOOP course (sloopLink.js): what the FM-1 itself reports, by name
     case "num": case "steps": case "back": case "not": {
-      const p = (state.params || {})[lb(check.name)];
+      const p = (state.params || {})[check.name];
       if (!p) return no(tx("We can't read {0} yet. Is the FM-1 connected, with SLOOP on it?", [lb(check.name)]));
       if (check.type === "num") {
         const n = Number.parseFloat(p.text);
