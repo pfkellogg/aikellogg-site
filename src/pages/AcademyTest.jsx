@@ -9,7 +9,6 @@ import { Link } from "react-router-dom";
 import TEASER from "../course/teaser.json";
 import CATALOG from "../course/catalog.json";
 import { coursePost, courseGet } from "../course/api.js";
-import { salesOpen, OPENS_DATE } from "../course/sales.js";
 import OpensBanner from "../course/OpensBanner.jsx";
 import { JoinBox, useLearner } from "./ShrubCourse.jsx";
 
@@ -260,9 +259,7 @@ function TestPage() {
 
       <section className="fm1-offer" aria-labelledby="tt-more">
         <h2 id="tt-more">{CATALOG.academy}</h2>
-        <p>{salesOpen()
-          ? "This test is a taste of the Writing custom FM-1 firmware track. The whole course costs US $15."
-          : `This test is a teaser, meant to gauge what you really know. ${CATALOG.academy} opens ${OPENS_DATE}, and the whole course will cost US $15.`}</p>
+        <p>This test is a teaser, meant to gauge what you really know. {CATALOG.academy} is open, and all its courses are free until further notice. To learn how firmwares are made, take <Link to="/firmware-course">The Firmware Files</Link>.</p>
         <p><Link className="btn ghost" to="/academy">See {CATALOG.academy}</Link></p>
         <Share />
       </section>

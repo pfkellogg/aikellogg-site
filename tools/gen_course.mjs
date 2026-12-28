@@ -122,14 +122,15 @@ const slug = `${c.id}-course`;
 const label = `${ACAD} · ${pub.track}`;
 const nFree = pub.lessons.filter((l) => l.free).length;
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
-// Course sales open on catalog.sales_open (January 1, 2027): until then the static pages say "US $15 from January 1"
-// (run this again after that date to drop "from January 1").
-const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : 0;
-const from = Date.now() < opens ? ` from ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}` : "";
+// Nothing is sold while catalog.sales_open is null: the pages say "free until further notice". With a date there they say
+// the price (run this again on that date).
+const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : Infinity;
 const gifting = price && track.gift && Date.now() < opens;
 const SERUM = c.id === "serum";
-const priceText = gifting ? `a Christmas gift: free for everyone who joins before ${new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", month: "long", day: "numeric" }).format(opens)}, and it stays theirs (then US $${price})` : price ? `US $${price}${from}, with ${nFree === 1 ? (SERUM ? "one lesson (Filters)" : "one lesson (Filter, with a live filter you play on your FM-1)") : `${WORD[nFree] || nFree} lessons`} free to try` : "free";
-const headline = SERUM
+const priceText = gifting ? "free until further notice" : price ? `US $${price}, with ${nFree === 1 ? (SERUM ? "one lesson (Filters)" : "one lesson (Filter, with a live filter you play on your FM-1)") : `${WORD[nFree] || nFree} lessons`} free to try`   : "free until further notice";
+const headline = c.id === "sloop" || c.id === "firmware"
+  ? `${c.id === "sloop" ? "The SLOOP track, hands on with your own FM-1 on the page" : "The Firmware Files: how FM-1 custom firmwares are really made"}. ${N} lessons, ${pub.exercises_total ? `${pub.exercises_total} exercises, ` : ""}${Q} quiz questions, a final exam and a verifiable certificate.`
+  : SERUM
   ? `The ${pub.track}: a Serum 2 course that checks your knobs live in FL Studio while you work. ${N} lessons, ${pub.exercises_total} exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`
   : `The ${pub.track}: the first SHRUB course that checks your playing live on your FM-1, and the most complete. ${N} lessons, ${pub.exercises_total} FM-1 exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`;
 const cImage = "https://aikellogg.com/shrub-course/certificate-background.jpg";   // (every track shares the certificate background)
@@ -140,13 +141,15 @@ const courseLd = (t, u, d) => ({
   offers: { "@type": "Offer", price: gifting ? 0 : price, priceCurrency: "USD", category: price && !gifting ? "Paid" : "Free", url: u },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${Math.max(2, Math.round(N * 0.5))}H` },
 });
-const cDesc = SERUM
+const cDesc = c.id === "sloop" || c.id === "firmware"
+  ? `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Become a${/^F/.test(pub.certificate_title) ? "n" : ""} ${pub.certificate_title}. By ${pub.author}.`
+  : SERUM
   ? `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis and Xfer Records' Serum 2 in FL Studio, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`
   : `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis, Steve Duda's Serum and SHRUB on the M-VAVE FM-1, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`;
 page({
   dir: slug, title: `${pub.title} · ${label}`, desc: cDesc, url: `https://aikellogg.com/${slug}/`, appUrl: `/#/${slug}`, image: cImage,
   ld: { "@context": "https://schema.org", ...courseLd(pub.title, `https://aikellogg.com/${slug}/`, cDesc),
-        teaches: SERUM ? ["Wavetable synthesis", "Serum 2 synthesizer", "Sound design in FL Studio"] : ["Wavetable synthesis", "SHRUB synthesizer", "Sound design on the M-VAVE FM-1"] },
+        teaches: SERUM ? ["Wavetable synthesis", "Serum 2 synthesizer", "Sound design in FL Studio"] : c.id === "sloop" ? ["SLOOP firmware", "Beat making and sampling on the M-VAVE FM-1"] : c.id === "firmware" ? ["M-VAVE FM-1 custom firmware", "Firmware development"] : ["Wavetable synthesis", "SHRUB synthesizer", "Sound design on the M-VAVE FM-1"] },
   body: `<p>${esc(label)}</p><h1>${esc(pub.title)}</h1><p>${esc(headline)} ${esc(priceText)}.</p><p>${esc(pub.subtitle)}</p><p>${esc(pub.certificate_note)}</p>`,
 });
 
@@ -171,5 +174,5 @@ page({
       })) },
     ],
   },
-  body: `<h1>${esc(ACAD)}</h1><p>${esc(catalog.tagline)}</p><ul>${items.map((x) => `<li><b>${esc(x.t.title)}</b>: ${esc(x.t.one_line)} ${x.cj ? `(${x.cj.lessons.length} lessons, ${x.cj.questions} questions${x.t.price_usd ? `, US $${x.t.price_usd}${from}` : ""})` : "(coming soon)"}</li>`).join("")}</ul>`,
+  body: `<h1>${esc(ACAD)}</h1><p>${esc(catalog.tagline)}</p><ul>${items.map((x) => `<li><b>${esc(x.t.title)}</b>: ${esc(x.t.one_line)} ${x.cj ? `(${x.cj.lessons.length} lessons, ${x.cj.questions} questions, free until further notice)` : "(coming soon)"}</li>`).join("")}</ul>`,
 });

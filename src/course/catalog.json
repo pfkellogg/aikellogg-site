@@ -2,7 +2,7 @@
   "academy": "FM-1 Academy",
   "tagline": "Learn the M-VAVE FM-1, its custom firmwares, and how to write your own, one graded track at a time.",
   "kofi_default": "https://ko-fi.com/aikellogg/shop",
-  "sales_open": "2027-01-01T00:00:00-05:00",
+  "sales_open": null,
   "groups": [
     { "id": "basics", "title": "Start here" },
     { "id": "firmware", "title": "Firmware tracks: the 5 most popular custom firmwares" },

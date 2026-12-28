@@ -38,16 +38,15 @@ const PAGE_URL = "https://aikellogg.com/shrub-course/";       // the static land
 const LABEL = `${COURSE.academy} · ${COURSE.track}`;
 const PRICE = COURSE.price_usd;
 const FREE = COURSE.lessons.filter((l) => l.free);
-// The Christmas gift (catalog "gift": true): until sales open (January 1), everyone who joins gets the whole track, free,
-// for good (the Worker keeps it for them); from then on it is US $25 with the Filter lesson free.
+// Free until further notice (catalog "gift": true, "sales_open": null): everyone who joins gets the whole track, for good
+// (the Worker keeps it for them). To sell a track again one day, set sales_open there and SALES_OPEN in the Worker.
 export const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
 export const PROMO = tx("The first SHRUB course that checks your playing live on your FM-1, and the most complete.");
 export const HEADLINE = tx("{0} {1} lessons, {2} FM-1 exercises ({3} checked live), {4} quiz questions, a final exam and a verifiable certificate.", [PROMO, N, COURSE.exercises_total, COURSE.exercises_checked, Q]);
-export const GIFT_LINE = tx("🎁 A Christmas gift, free until New Year's Day: join before {0} and the whole course is yours, free, for good. From {1} it's US ${2}.", [OPENS_DATE, OPENS_DATE, PRICE]);
+export const GIFT_LINE = tx("🎁 Free until further notice: join with your name and email and the whole course is yours.");
 // the same lines in the learner's language (src/course/i18n.js), made at render time (the language loads first)
 const headlineT = () => t("The first SHRUB course that checks your playing live on your FM-1, and the most complete.") + " " +
   t("{n} lessons, {e} FM-1 exercises ({c} checked live), {q} quiz questions, a final exam and a verifiable certificate.", { n: N, e: COURSE.exercises_total, c: COURSE.exercises_checked, q: Q });
-const giftT = () => "🎁 " + t("A Christmas gift, free until New Year's Day: join before {d} and the whole course is yours, free, for good. From {d} it's US ${p}.", { d: new Date("2027-01-01T12:00:00").toLocaleDateString(LANG, { year: "numeric", month: "long", day: "numeric" }), p: PRICE });
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const andList = (xs) => (xs.length < 2 ? xs.join("") : tx("{0} and {1}", [xs.slice(0, -1).join(", "), xs[xs.length - 1]]));
 export const FREE_N = tx("{0} lesson{1}", [(LANG === "en" && WORD[FREE.length]) || FREE.length, FREE.length === 1 ? "" : "s"]);   // "two lessons"
@@ -148,7 +147,7 @@ export function JoinBox({ learner, compact, heading, lead, button }) {
   return (
     <div className="sc-join">
       <h2 id="join">{heading || (GIFT ? tx("🎁 Join free: the whole course is yours") : compact ? tx("Join to take the quiz") : tx("Enroll: free to join, {0} free", [FREE_N]))}</h2>
-      {lead ? <p>{lead}</p> : GIFT ? <p>{rich("A Christmas gift, free until New Year's Day: join before {0} and all {1} lessons, the FM-1 exercises, the quizzes, the final exam, your certificate and the PDF book in 10 languages are yours, free, for good. Just your name and email.", [OPENS_DATE, N])}</p> : <p>{rich("{0} {1} free for everyone. Enroll to take the graded quizzes and the final exam, keep your transcript, appear on the leaderboard and earn your certificate.", [FREE_N[0].toUpperCase() + FREE_N.slice(1), FREE_IS])}</p>}
+      {lead ? <p>{lead}</p> : GIFT ? <p>{tx("The course is free until further notice: all {0} lessons, the exercises, the quizzes, the final exam, your certificate and the PDF book. Just your name and email.", [N])}</p> : <p>{rich("{0} {1} free for everyone. Enroll to take the graded quizzes and the final exam, keep your transcript, appear on the leaderboard and earn your certificate.", [FREE_N[0].toUpperCase() + FREE_N.slice(1), FREE_IS])}</p>}
       <form className="fyf-form" onSubmit={join}>
         <label>{rich("Your name or a nickname (shown on the leaderboard)<0/>", [], [<input value={f.name} onChange={set("name")} maxLength={30} minLength={2} required autoComplete="nickname" />])}</label>
         <label>{rich("Your email (private: never shown to anyone)<0/>", [], [<input type="email" value={f.email} onChange={set("email")} maxLength={200} required autoComplete="email" />])}</label>
@@ -212,7 +211,7 @@ function MarkComplete({ lesson, body, learner }) {
 }
 
 // Reset my course progress: for good, after typing RESET (no browser pop-up). The course server erases every score,
-// quiz attempt and FM-1 exercise (it keeps the account, a purchase or the Christmas gift, and any certificate); this
+// quiz attempt and FM-1 exercise (it keeps the account, a purchase or the free track, and any certificate); this
 // device forgets its Mark Complete and "I did it" ticks.
 function ResetProgress({ learner }) {
   const [open, setOpen] = useState(false);
@@ -296,8 +295,8 @@ export function BuyTrack({ learner, compact }) {
   if (!PRICE || (me && me.paid)) return null;
   if (GIFT) return token ? null : (
     <section className="contest sc-buy" aria-labelledby="sc-buy-h">
-      <h2 id="sc-buy-h">{rich("🎁 Free until {0}", [OPENS_DATE])}</h2>
-      <p>{LANG === "en" ? GIFT_LINE : giftT()} {t("Join above with your name and email.")}</p>
+      <h2 id="sc-buy-h">{tx("🎁 Free until further notice")}</h2>
+      <p>{GIFT_LINE}</p>
     </section>
   );
   async function claim(e) {
@@ -427,7 +426,7 @@ function Overview({ learner }) {
       <p className="sc-headline">{LANG === "en" ? HEADLINE : headlineT()}</p>
       <CourseMap course={COURSE} me={me} token={token} local={local} />
       <VersionNote full />
-      {PRICE ? <p className="sc-price-line">{GIFT && LANG !== "en" ? giftT() : PRICE_LINE}</p> : null}
+      {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
       {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">{tx("🎹 Try a free lesson with your FM-1")}</Link></p>}
       <BookDownload course={COURSE} learner={learner} gift={GIFT} />
       <p><Link className="btn sc-test-link" to="/academy/test">{rich("⏱ {0}: {1} questions, {2} minutes, free", [tx(TEASER.title), TEASER.questions, Math.round(TEASER.time_limit_s / 60)])}</Link></p>

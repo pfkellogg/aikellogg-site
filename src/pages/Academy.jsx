@@ -8,14 +8,8 @@ import COURSES from "../course/courses.js";
 import { courseGet } from "../course/api.js";
 import OpensBanner from "../course/OpensBanner.jsx";
 import TEASER from "../course/teaser.json";
-import { priceText } from "../course/sales.js";
+import { priceText, salesOpen } from "../course/sales.js";
 
-const WORD = ["no", "one", "two", "three", "four", "five", "six"];
-const freeText = (c) => {
-  const n = c.lessons.filter((l) => l.free).length;
-  if (c.gift && c.price_usd && Date.now() < Date.parse("2027-01-01T00:00:00-05:00")) return " · 🎁 free until January 1 (a Christmas gift)";
-  return n === 0 ? "" : n === 1 ? " · one lesson free" : ` · ${WORD[n] || n} lessons free`;
-};
 
 export default function Academy() {
   const [stats, setStats] = useState(null);
@@ -56,9 +50,8 @@ export default function Academy() {
                     <h3>{t.title}</h3>
                     <p>{t.one_line}</p>
                     {c && <p className="acad-meta">{c.lessons.length} lessons · {c.questions} quiz questions · final exam · certificate</p>}
-                    <p className="acad-price">{t.price_usd ? priceText(t.price_usd) : t.price_usd === 0 ? "Free" : "Price to come"}
-                      {c && t.price_usd ? freeText(c) : ""}
-                      {c && grads !== null ? ` · ${grads} certified` : ""}</p>
+                    {c && <p className="acad-price">{t.price_usd && salesOpen() ? priceText(t.price_usd) : "🎁 Free until further notice"}
+                      {grads !== null ? ` · ${grads} certified` : ""}</p>}
                   </>
                 );
                 return c

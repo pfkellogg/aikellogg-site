@@ -32,12 +32,12 @@ const PAGE_URL = "https://aikellogg.com/firmware-course/";       // the static l
 const LABEL = `${COURSE.academy} · ${COURSE.track}`;
 const PRICE = COURSE.price_usd;
 const FREE = COURSE.lessons.filter((l) => l.free);
-// The Christmas gift (catalog "gift": true): until sales open (January 1), everyone who joins gets the whole track, free,
-// for good (the Worker keeps it for them); from then on it is US $25 with the Filter lesson free.
+// Free until further notice (catalog "gift": true, "sales_open": null): everyone who joins gets the whole track, for good
+// (the Worker keeps it for them). To sell a track again one day, set sales_open there and SALES_OPEN in the Worker.
 const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
 const PROMO = tx("Is FM-1 firmware code really a mess? Measure it yourself.");
 const HEADLINE = tx("{0} {1} lessons, {2} exercises ({3} checked live), {4} quiz questions, a final exam and a verifiable certificate.", [PROMO, N, COURSE.exercises_total, COURSE.exercises_checked, Q]);
-const GIFT_LINE = tx("🎁 A Christmas gift, free until New Year's Day: join before {0} and the whole course is yours, free, for good. From {1} it's US ${2}.", [OPENS_DATE, OPENS_DATE, PRICE]);
+const GIFT_LINE = tx("🎁 Free until further notice: join with your name and email and the whole course is yours.");
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
 const andList = (xs) => (xs.length < 2 ? xs.join("") : tx("{0} and {1}", [xs.slice(0, -1).join(", "), xs[xs.length - 1]]));
 const FREE_N = tx("{0} lesson{1}", [(LANG === "en" && WORD[FREE.length]) || FREE.length, FREE.length === 1 ? "" : "s"]);   // "two lessons"
@@ -152,7 +152,7 @@ function JoinBox({ learner, compact, heading, lead, button }) {
   return (
     <div className="sc-join">
       <h2 id="join">{heading || (GIFT ? tx("🎁 Join free: the whole course is yours") : compact ? tx("Join to take the quiz") : tx("Enroll: free to join, {0} free", [FREE_N]))}</h2>
-      {lead ? <p>{lead}</p> : GIFT ? <p>{rich("A Christmas gift, free until New Year's Day: join before {0} and all {1} lessons, the exercises, the quizzes, the final exam and your certificate are yours, free, for good. Just your name and email.", [OPENS_DATE, N])}</p> : <p>{rich("{0} {1} free for everyone. Enroll to take the graded quizzes and the final exam, keep your transcript, appear on the leaderboard and earn your certificate.", [FREE_N[0].toUpperCase() + FREE_N.slice(1), FREE_IS])}</p>}
+      {lead ? <p>{lead}</p> : GIFT ? <p>{tx("The course is free until further notice: all {0} lessons, the exercises, the quizzes, the final exam, your certificate and the PDF book. Just your name and email.", [N])}</p> : <p>{rich("{0} {1} free for everyone. Enroll to take the graded quizzes and the final exam, keep your transcript, appear on the leaderboard and earn your certificate.", [FREE_N[0].toUpperCase() + FREE_N.slice(1), FREE_IS])}</p>}
       <form className="fyf-form" onSubmit={join}>
         <label>{rich("Your name or a nickname (shown on the leaderboard)<0/>", [], [<input value={f.name} onChange={set("name")} maxLength={30} minLength={2} required autoComplete="nickname" />])}</label>
         <label>{rich("Your email (private: never shown to anyone)<0/>", [], [<input type="email" value={f.email} onChange={set("email")} maxLength={200} required autoComplete="email" />])}</label>
@@ -216,7 +216,7 @@ function MarkComplete({ lesson, body, learner }) {
 }
 
 // Reset my course progress: for good, after typing RESET (no browser pop-up). The course server erases every score,
-// quiz attempt and exercise (it keeps the account, a purchase or the Christmas gift, and any certificate); this
+// quiz attempt and exercise (it keeps the account, a purchase or the free track, and any certificate); this
 // device forgets its Mark Complete and "I did it" ticks.
 function ResetProgress({ learner }) {
   const [open, setOpen] = useState(false);
@@ -300,8 +300,8 @@ function BuyTrack({ learner, compact }) {
   if (!PRICE || (me && me.paid)) return null;
   if (GIFT) return token ? null : (
     <section className="contest sc-buy" aria-labelledby="sc-buy-h">
-      <h2 id="sc-buy-h">{rich("🎁 Free until {0}", [OPENS_DATE])}</h2>
-      <p>{rich("{0} Join above with your name and email.", [GIFT_LINE])}</p>
+      <h2 id="sc-buy-h">{tx("🎁 Free until further notice")}</h2>
+      <p>{GIFT_LINE}</p>
     </section>
   );
   async function claim(e) {
