@@ -971,3 +971,13 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .sc-bigscreen a:not(.btn) { display: inline-block; padding: 8px 4px; }
 .sc-first { border: 3px solid var(--gold); border-radius: 14px; padding: 10px 22px; margin: 18px 0; background: #1b1a12; font-size: 1.12em; }
 .sc-first b { color: var(--gold); font-size: 1.15em; }
+.ba { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin: 16px 0; }
+.ba figure { margin: 0; }
+.ba figcaption { margin-bottom: 8px; }
+.ba figcaption b { display: block; font-size: 1.35em; color: var(--gold); }
+.ba canvas { display: block; background: #000; border: 3px solid #555c6e; border-radius: 10px; }
+.ba-small { width: 110px; height: 110px; }
+.ba-big { width: min(480px, 78vw); height: auto; aspect-ratio: 1; }
+.ba-arrow { font-size: 3em; line-height: 1; color: var(--gold); }
+.ba-note { flex-basis: 100%; margin: 0; }
+@media (max-width: 760px) { .ba { flex-direction: column; align-items: flex-start; } .ba-arrow { transform: rotate(90deg); } }

@@ -1,6 +1,7 @@
 // CourseExtras.jsx: what every FM-1 Academy course page shares: the language picker, and the course as a PDF book.
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import BeforeAfter from "./BeforeAfter.jsx";
 import { COURSE_API } from "./api.js";
 import { LANG, LANGS, rich, setLang, t, tx } from "./i18n.js";
 
@@ -61,6 +62,7 @@ export function BigScreenLink({ course }) {
   return (
     <section className="sc-bigscreen no-print" aria-labelledby="sc-big">
       <h2 id="sc-big">{tx("See your FM-1 big on your computer")}</h2>
+      <BeforeAfter course={course} />
       <p>{course.id === "shrub"
         ? rich("SHRUB has no Big Screen firmware: it has its own full screen, in its editor at <0>shrub.audio</0>. Many other FM-1 firmwares do have one, free to download.", [], [<a href="https://shrub.audio" target="_blank" rel="noopener noreferrer" />])
         : tx("A Big Screen firmware shows the FM-1's small screen large on your computer, in the free FM-1 Big Screen app.")}</p>
