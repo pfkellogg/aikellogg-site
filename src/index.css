@@ -968,3 +968,4 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .lsteps-go { margin-left: 8px; padding: 4px 12px; border-radius: 8px; border: 2px solid var(--gold); background: transparent; color: var(--gold); font-weight: 800; cursor: pointer; text-decoration: none; }
 .sc-anchor { scroll-margin-top: 190px; }
 #join, #sc-mc { scroll-margin-top: 190px; }
+.sc-bigscreen a:not(.btn) { display: inline-block; padding: 8px 4px; }

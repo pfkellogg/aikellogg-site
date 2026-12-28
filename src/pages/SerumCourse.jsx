@@ -13,7 +13,7 @@ import COURSE from "../course/serum.json";
 import { SerumGate, SerumSetup, useSerum } from "../course/SerumGate.jsx";
 import { courseGet, coursePost } from "../course/api.js";
 import { LANG, rich, t, tx } from "../course/i18n.js";
-import { BookDownload, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -444,6 +444,7 @@ function Overview({ learner }) {
       {learner.problem && <p className="sc-error" role="alert">{tx(learner.problem)}</p>}
 
       <BookDownload course={COURSE} learner={learner} gift={GIFT} />
+      <BigScreenLink course={COURSE} />
 
       <Needs />
 

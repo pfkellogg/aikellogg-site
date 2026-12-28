@@ -15,7 +15,7 @@ import { LANG, rich, t, tx } from "../course/i18n.js";
 import { Fm1Gate, useFm1 } from "../course/Fm1Gate.jsx";
 import VIDEOS from "../course/shrubVideos.js";
 import { courseGet, coursePost } from "../course/api.js";
-import { BookDownload, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -429,6 +429,7 @@ function Overview({ learner }) {
       {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
       {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">{tx("🎹 Try a free lesson with your FM-1")}</Link></p>}
       <BookDownload course={COURSE} learner={learner} gift={GIFT} />
+      <BigScreenLink course={COURSE} />
       <p><Link className="btn sc-test-link" to="/academy/test">{rich("⏱ {0}: {1} questions, {2} minutes, free", [tx(TEASER.title), TEASER.questions, Math.round(TEASER.time_limit_s / 60)])}</Link></p>
       <p className="lead">{COURSE.subtitle}</p>
       <p className="sc-note">{COURSE.certificate_note}</p>

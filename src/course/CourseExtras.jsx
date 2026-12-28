@@ -1,5 +1,6 @@
 // CourseExtras.jsx: what every FM-1 Academy course page shares: the language picker, and the course as a PDF book.
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { COURSE_API } from "./api.js";
 import { LANG, LANGS, rich, setLang, t, tx } from "./i18n.js";
 
@@ -49,5 +50,23 @@ export function BookDownload({ course, learner, gift }) {
       <button type="button" className="btn" onClick={get}>{tx("Download the book")}</button>
       <p className="status" role="status" aria-live="polite">{say}</p>
     </div>
+  );
+}
+
+// Where the course's firmware is on the Big Screen Firmwares page (its id in public/bigscreen/builds.json). SHRUB has no
+// Big Screen build (it fills the FM-1's memory); the other courses open the whole list.
+const BIG = { sloop: ["sloop", "SLOOP"], s1vave: ["s1vave", "S1Vave"] };
+export function BigScreenLink({ course }) {
+  const [id, name] = BIG[course.id] || [];
+  return (
+    <section className="sc-bigscreen no-print" aria-labelledby="sc-big">
+      <h2 id="sc-big">{tx("See your FM-1 big on your computer")}</h2>
+      <p>{course.id === "shrub"
+        ? rich("SHRUB has no Big Screen firmware: it has its own full screen, in its editor at <0>shrub.audio</0>. Many other FM-1 firmwares do have one, free to download.", [], [<a href="https://shrub.audio" target="_blank" rel="noopener noreferrer" />])
+        : tx("A Big Screen firmware shows the FM-1's small screen large on your computer, in the free FM-1 Big Screen app.")}</p>
+      <p><Link className="btn" to={id ? `/make-big-screen?fw=${id}` : "/make-big-screen"}>{name ? tx("Download {0} with Big Screen", [name]) : tx("Download Big Screen firmwares")}</Link>{" "}
+        <Link to="/fm1-big-screen">{tx("Get the free FM-1 Big Screen app")}</Link></p>
+      <p className="sc-note">{tx("These are unofficial builds. Back up your FM-1 before you install one.")}</p>
+    </section>
   );
 }
