@@ -3,7 +3,7 @@ import Video from "../components/Video.jsx";
 
 const REPO = "https://github.com/pfkellogg/fm1-rescue";
 const GET = REPO + "/releases/download/v0.1.0/";
-const BIG = { fontSize: "1.25rem", padding: "16px 26px", display: "inline-block", margin: "0 14px 12px 0" };
+const BIG = { fontSize: "1.4rem", fontWeight: 700, padding: "18px 28px", display: "inline-block", margin: "0 16px 12px 0", background: "#ffd21f", color: "#000", borderRadius: 14, textDecoration: "none" };
 const VIDEO = "";
 
 export default function Fm1Rescue() {
@@ -20,8 +20,8 @@ export default function Fm1Rescue() {
         thick as a brick, what do you have to lose? If your FM-1 works, leave it alone and press Practice instead.
       </p>
       <p>
-        <a className="btn" style={BIG} href={GET + "FM-1-Rescue-mac.zip"}>Download for Mac</a>
-        <a className="btn" style={BIG} href={GET + "FM-1-Rescue-windows.exe"}>Download for Windows</a>
+        <a style={BIG} href={GET + "FM-1-Rescue-mac.zip"}>Download for Mac</a>
+        <a style={BIG} href={GET + "FM-1-Rescue-windows.exe"}>Download for Windows</a>
       </p>
       <p>Beta 0.1.0, free. <a href={REPO}>See the code on GitHub</a> · <a href={REPO + "/releases"}>All versions</a></p>
       {VIDEO && <Video id={VIDEO} title="FM-1 Rescue" caption="A whole rescue, step by step." />}
