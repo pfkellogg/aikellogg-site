@@ -4,7 +4,7 @@ import Video from "../components/Video.jsx";
 const REPO = "https://github.com/pfkellogg/fm1-rescue";
 const GET = REPO + "/releases/download/v0.1.0/";
 const BIG = { fontSize: "1.4rem", fontWeight: 700, padding: "18px 28px", display: "inline-block", margin: "0 16px 12px 0", background: "#ffd21f", color: "#000", borderRadius: 14, textDecoration: "none" };
-const VIDEO = "";
+const VIDEO = "LJB4d6FQ4LI";
 
 export default function Fm1Rescue() {
   return (
