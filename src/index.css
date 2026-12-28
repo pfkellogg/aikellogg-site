@@ -770,6 +770,13 @@ button.ghost { background: var(--line); color: var(--text); }
 .fm1p-results .no { color: #ffb4a8; }
 .fm1p-try { font-size: 1.15rem; }
 .fm1-need { background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 4px 18px 10px; margin: 18px 0; }
+.home-courses { grid-template-columns: 1fr 1fr; }
+.home-courses h3 { margin: 0 0 6px; font-size: 1.5rem; }
+.home-courses h3 a { color: var(--gold); }
+.home-courses ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; }
+.home-courses li a { display: block; padding: 8px 14px; border: 2px solid var(--line); border-radius: 10px; color: var(--text); font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.home-courses li a:hover, .home-courses li a:focus-visible { border-color: var(--gold); color: var(--gold); }
+@media (max-width: 760px) { .home-courses { grid-template-columns: 1fr; } }
 .sc-home-try { text-align: center; margin: -6px 0 22px; }
 .fm1p-hand { border: 3px solid var(--gold); border-radius: 12px; padding: 10px 16px; margin: 12px 0; background: #2a2a10; font-size: 1.2rem; font-weight: 700; }
 .cal-live { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 16px 0; }

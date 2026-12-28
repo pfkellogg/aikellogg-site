@@ -5,6 +5,15 @@ import HireMe from "../components/HireMe.jsx";
 import { HEADLINE as SHRUB_HEADLINE } from "./ShrubCourse.jsx";
 import CATALOG from "../course/catalog.json";
 import OpensBanner from "../course/OpensBanner.jsx";
+import { LANGS } from "../course/i18n.js";
+
+// The open courses, each with its direct link per language (public/<course>-course/<lang>/, tools/gen_lang_links.mjs)
+const OPEN_COURSES = [
+  ["shrub", "SHRUB", "Steve Duda's free wavetable synth for the FM-1, every page of it."],
+  ["sloop", "SLOOP", "Beats, chords, effects, songs and the four sample slots, on your own FM-1."],
+  ["serum", "Serum 2", "Every page of Xfer Records' Serum 2, played in FL Studio."],
+  ["firmware", "The Firmware Files", "How FM-1 firmwares are made: measure them, open them, then write your own."],
+];
 
 export default function Home() {
   return (
@@ -27,8 +36,22 @@ export default function Home() {
       <Link to="/academy" className="sc-home">
         <span className="sc-home-kicker">New · {CATALOG.academy}</span>
         <span className="sc-home-title">{CATALOG.academy}: courses for the FM-1 and its custom firmwares</span>
-        <span className="sc-home-sub">Open now: {SHRUB_HEADLINE} Coming: FM-1 Basics, writing your own firmware, and tracks for SLOOP, S1Vave, Erik37 and h1.</span>
+        <span className="sc-home-sub">Open now: {SHRUB_HEADLINE} Coming: FM-1 Basics, and tracks for S1Vave, Erik37 and h1.</span>
       </Link>
+      <section aria-labelledby="home-courses">
+        <h2 id="home-courses">Our courses, in {LANGS.length} languages</h2>
+        <div className="cards home-courses">
+          {OPEN_COURSES.map(([id, name, line]) => (
+            <div className="card" key={id}>
+              <h3><Link to={`/${id}-course`}>{name} course →</Link></h3>
+              <p>{line}</p>
+              <ul aria-label={`${name} course by language`}>
+                {LANGS.map(([l, n]) => <li key={l}><a href={`/${id}-course/${l}/`} hrefLang={l} lang={l}>{n}</a></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
       <p className="sc-home-try"><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free FM-1 Academy lesson with your FM-1</Link></p>
       <HireMe />
       <div className="cards">
