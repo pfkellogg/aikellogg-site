@@ -75,12 +75,12 @@ export function BigScreenLink({ course }) {
 
 // The message at the top of every course. Checked against other FM-1 courses on 2026-12-28: THEORY-1 and FM-1 Keyboard Academy
 // (firmwares) and LearnFM1 (a web page that sees the keys) follow a real FM-1 too, so never "the only" or "the first" without
-// the whole sentence. It names SHRUB and SLOOP because Serum 2 is checked in FL Studio and The Firmware Files has no live checks.
+// the whole sentence. It names SHRUB, SLOOP and S1Vave because Serum 2 is checked in FL Studio and The Firmware Files has no live checks.
 export function FirstNote() {
   return (
     <aside className="sc-first no-print" aria-labelledby="sc-first-h">
       <p id="sc-first-h"><b>{tx("🏆 As far as we know, a first for the FM-1")}</b></p>
-      <p>{tx("Our SHRUB and SLOOP courses are, as far as we know, the first M-VAVE FM-1 courses that check your work live on your own FM-1, right from a web page, and end with a graded final exam and a certificate anyone can verify.")}</p>
+      <p>{tx("Our SHRUB, SLOOP and S1Vave courses are, as far as we know, the first M-VAVE FM-1 courses that check your work live on your own FM-1, right from a web page, and end with a graded final exam and a certificate anyone can verify.")}</p>
     </aside>
   );
 }
