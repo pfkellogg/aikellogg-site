@@ -969,3 +969,5 @@ body.starry .detail.tt .sc-a input[type="radio"] { flex: none; margin-top: 0.25e
 .sc-anchor { scroll-margin-top: 190px; }
 #join, #sc-mc { scroll-margin-top: 190px; }
 .sc-bigscreen a:not(.btn) { display: inline-block; padding: 8px 4px; }
+.sc-first { border: 3px solid var(--gold); border-radius: 14px; padding: 10px 22px; margin: 18px 0; background: #1b1a12; font-size: 1.12em; }
+.sc-first b { color: var(--gold); font-size: 1.15em; }

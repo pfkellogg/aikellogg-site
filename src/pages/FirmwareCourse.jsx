@@ -8,7 +8,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import COURSE from "../course/firmware.json";
 import { courseGet, coursePost } from "../course/api.js";
 import { LANG, rich, t, tx } from "../course/i18n.js";
-import { BigScreenLink, BookDownload, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, FirstNote, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -425,6 +425,7 @@ function Overview({ learner }) {
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
       <LangPicker />
+      <FirstNote />
       <div className="sc-hero"><img src="/firmware-course/hero.jpg" alt="" style={{ width: "100%", display: "block" }} /></div>
       <Video id="Pu6lakSt2MU" title={tx("FM-1 Academy Investigates: The Firmware Files")} />
       <h1>{COURSE.title}</h1>

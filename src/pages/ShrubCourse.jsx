@@ -15,7 +15,7 @@ import { LANG, rich, t, tx } from "../course/i18n.js";
 import { Fm1Gate, useFm1 } from "../course/Fm1Gate.jsx";
 import VIDEOS from "../course/shrubVideos.js";
 import { courseGet, coursePost } from "../course/api.js";
-import { BigScreenLink, BookDownload, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, FirstNote, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -421,6 +421,7 @@ function Overview({ learner }) {
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
       <LangPicker />
+      <FirstNote />
       <ShrubHero />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{LANG === "en" ? HEADLINE : headlineT()}</p>

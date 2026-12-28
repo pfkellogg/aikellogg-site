@@ -13,7 +13,7 @@ import COURSE from "../course/serum.json";
 import { SerumGate, SerumSetup, useSerum } from "../course/SerumGate.jsx";
 import { courseGet, coursePost } from "../course/api.js";
 import { LANG, rich, t, tx } from "../course/i18n.js";
-import { BigScreenLink, BookDownload, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, FirstNote, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -432,6 +432,7 @@ function Overview({ learner }) {
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
       <LangPicker />
+      <FirstNote />
       <SerumHero />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{HEADLINE}</p>
