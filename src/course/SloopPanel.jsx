@@ -6,15 +6,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { coursePost } from "./api.js";
 import { gradeExercise as grade, newTurnState, noteTurn } from "./checks.js";
 const gradeExercise = (ex, st) => grade(ex, st, {});
-import { listen, listenNotes, sayAll, valueOf } from "./sloopLink.js";
+import * as SLOOP_LINK from "./sloopLink.js";
 import { setSelfCheck, useLocalProgress } from "./localProgress.js";
 import { rich, tx } from "./i18n.js";
 
-const COURSE = "sloop";
 const RECENT_MS = 90000;      // what came in this long ago still counts when Start is pressed
 const CHECK_MS = 180000;      // a check watches for at most 3 minutes
 
-export default function SloopPanel({ lessonId, exercises = [], learner = null, linkOk = false }) {
+// The S1Vave course uses it too, with its own link (s1vaveLink.js: the same four functions).
+export default function SloopPanel({ lessonId, exercises = [], learner = null, linkOk = false, course: COURSE = "sloop", link = SLOOP_LINK }) {
+  const { listen, listenNotes, sayAll, valueOf } = link;
   const local = useLocalProgress(COURSE);
   const list = exercises || [];
   // every value this lesson's checks read
@@ -42,7 +43,7 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
     };
     const a = listen(hear), b = listenNotes(hear);
     return () => { a(); b(); };
-  }, [names]);
+  }, [names, link]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const id = setInterval(() => setTick((n) => n + 1), 400); return () => clearInterval(id); }, []);
   useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => { turnOn.current = false; setCur(null); setResults(null); setSay(""); setChecking(false); }, [lessonId]);
@@ -166,7 +167,7 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
                   {ex.self && <p className="fm1p-note">{rich("You check: {0}", [ex.self])}</p>}
                   {!linkOk ? <p className="fm1p-note">{tx("Connect your FM-1 above to do this one.")}</p>
                     : <p className="fm1p-note">{tx("Did it already? Press Start: the last 90 seconds count.")}</p>}
-                  {live && !results.heard && <p className="fm1p-note">{tx("Nothing came from your FM-1 yet. Is the cable in, and SLOOP on it?")}</p>}
+                  {live && !results.heard && <p className="fm1p-note">{COURSE === "sloop" ? tx("Nothing came from your FM-1 yet. Is the cable in, and SLOOP on it?") : tx("Nothing came from your FM-1 yet. Is the cable in, and S1Vave on it?")}</p>}
                 </>
               ) : (
                 <>

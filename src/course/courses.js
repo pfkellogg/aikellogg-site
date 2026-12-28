@@ -3,6 +3,7 @@
 import shrub from "./shrub.json";
 import serum from "./serum.json";
 import sloop from "./sloop.json";
+import s1vave from "./s1vave.json";
 import firmware from "./firmware.json";
 
-export default { shrub, sloop, serum, firmware };
+export default { shrub, sloop, s1vave, serum, firmware };

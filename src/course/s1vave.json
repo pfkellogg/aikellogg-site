@@ -1,0 +1,2526 @@
+{
+ "id": "s1vave",
+ "title": "S1Vave Certified: The Hands-On S1Vave Course for the M-VAVE FM-1",
+ "subtitle": "Make your own synth sounds from nothing: waves, filter, envelopes, two LFOs, effects, the arpeggiator and a two-track sequencer. Your own FM-1 is on the page, checked while you work, with a quiz after each lesson, a timed final exam and a verifiable certificate.",
+ "version": "S1Vave V3.0 (December 2026)",
+ "author": "Patrick Kellogg",
+ "credit": "S1Vave is made by AndrewGG88, and is free and open source (GPL-3.0). This course is an independent guide by Patrick Kellogg, not affiliated with AndrewGG88, Roland or M-VAVE. Get S1Vave at andrewgg.one/s1vave.",
+ "pass_mark": 80,
+ "shrub_version": "",
+ "shrub_checked": "",
+ "shrub_changes": [],
+ "s1vave_version": "3.0",
+ "s1vave_checked": "2026-12-28",
+ "academy": "FM-1 Academy",
+ "track": "S1Vave track",
+ "price_usd": 0,
+ "gift": false,
+ "exercises_total": 94,
+ "exercises_checked": 88,
+ "try_lesson": "",
+ "kofi_url": "https://ko-fi.com/aikellogg/shop",
+ "certificate_title": "S1Vave Certified Sound Designer",
+ "certificate_note": "FM-1 Academy is not affiliated with S1Vave, AndrewGG88, Roland or M-VAVE. This certificate is proof of completing the course, an independent course by Patrick Kellogg.",
+ "final_exam": {
+  "questions": 36,
+  "minutes": 36,
+  "pass_mark": 80,
+  "attempts_per_day": 3
+ },
+ "categories": [
+  {
+   "name": "First steps",
+   "color": "#6ea8ff",
+   "lessons": [
+    "start",
+    "panel",
+    "presets"
+   ]
+  },
+  {
+   "name": "Sound",
+   "color": "#ff8a5c",
+   "lessons": [
+    "osc",
+    "filter",
+    "env",
+    "lfo",
+    "osc2",
+    "lfo2",
+    "draw"
+   ]
+  },
+  {
+   "name": "Effects",
+   "color": "#58d98a",
+   "lessons": [
+    "fx",
+    "colour"
+   ]
+  },
+  {
+   "name": "Playing",
+   "color": "#c792ff",
+   "lessons": [
+    "voice",
+    "arp"
+   ]
+  },
+  {
+   "name": "Sequencer",
+   "color": "#f2c04c",
+   "lessons": [
+    "seq",
+    "tracks"
+   ]
+  },
+  {
+   "name": "Your own music",
+   "color": "#4fd6e8",
+   "lessons": [
+    "save",
+    "make"
+   ]
+  }
+ ],
+ "questions": 126,
+ "lessons": [
+  {
+   "id": "start",
+   "title": "1. Get S1Vave, make a backup, connect",
+   "category": "First steps",
+   "goal": "Get S1Vave on your FM-1 safely, and see your own FM-1 live on this page.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Firmware is the program inside the FM-1. S1Vave is a firmware by AndrewGG88. It is free and open source (GPL-3.0). It is inspired by small analog synths such as the Roland S-1 and the SH-101.",
+    "S1Vave makes its sound from scratch, with waves. It doesn't play recordings. You get 8 voices, 87 settings on 25 pages, 128 places for sounds, and a step sequencer with two tracks.",
+    "Installing another firmware can replace the sounds and songs you have now. So make a backup of your FM-1 first, and keep the file where you can find it.",
+    "The desk on this page shows what your FM-1 reports: the preset, the settings you turn, and the steps of both tracks."
+   ],
+   "steps": [
+    "Make a full backup of your FM-1 with the firmware you have now, and keep the file safe.",
+    "Plug the FM-1 straight into your computer with a USB data cable. Don't use a hub.",
+    "Open andrewgg.one/s1vave in Chrome or Edge, and choose the FM-1 page of S1Vave V3.0.",
+    "Click Connect Hardware Device and allow MIDI.",
+    "Click the flash button and wait until it says it's finished. Don't unplug the cable while it works.",
+    "Close that page, come back here, and click Connect my FM-1.",
+    "Turn KNOB 1 on the FM-1 and watch CUTOFF move on this page."
+   ],
+   "tips": [
+    "The FM-1 doesn't start? Switch it off, hold OCT- while you switch it on, and install again.",
+    "To see the FM-1's screen large on your computer, install the Big Screen version from aikellogg.com, Big Screen FWs, instead.",
+    "S1Vave has one shortcut to avoid in V3.0: don't hold GLO and press the D5 key, and don't use GRAB in the web editor. Both ask the FM-1 to send a sound in a way that can upset it."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "S1Vave turns the FM-1 into a classic analog-style synthesizer.",
+    "This page listens to your FM-1 over its USB cable and ticks each exercise when you get it right.",
+    "It only asks questions. It never saves or changes your sounds."
+   ],
+   "exercises": [
+    {
+     "title": "Say hello",
+     "task": "Turn KNOB 1 (CUTOFF) a little to the left and to the right.",
+     "listen": "The sound of a note gets darker and brighter.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "CUTOFF",
+       "say": "CUTOFF moved"
+      }
+     ],
+     "hint": "CUTOFF is on the page you see after switching on. If you're somewhere else, press HOME.",
+     "id": "start-1",
+     "level": "easy"
+    },
+    {
+     "title": "Play the keys",
+     "task": "Play five different white keys.",
+     "listen": "Each key is another note of the scale of C.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 5,
+       "say": "you played 5 different notes"
+      }
+     ],
+     "id": "start-2",
+     "level": "easy"
+    },
+    {
+     "title": "A second knob",
+     "task": "Turn KNOB 2 (RESO).",
+     "listen": "The sound gets a sharper, whistling edge.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "RESO",
+       "say": "RESO moved"
+      }
+     ],
+     "id": "start-3",
+     "level": "medium"
+    },
+    {
+     "title": "Another sound",
+     "task": "Turn PRESETS a few clicks to the right, and play a note after each click.",
+     "listen": "The red number at the top left of the screen goes up.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Sound",
+       "say": "the sound changed"
+      }
+     ],
+     "id": "start-4",
+     "level": "medium"
+    },
+    {
+     "title": "Your safety net",
+     "task": "Find your backup file on the computer.",
+     "self": "you know where it is, and its date is right.",
+     "checks": [],
+     "level": "you judge",
+     "id": "start-5",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "panel",
+   "title": "2. Find your way: 25 pages",
+   "category": "First steps",
+   "goal": "Reach any page in two ways: with its button, or by turning SELECT.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Every page shows up to four round dials. KNOB 1 changes the first dial, KNOB 2 the second, KNOB 3 the third and KNOB 4 the fourth.",
+    "Press a button again to see its next page. The page number is at the right of the coloured title bar: 2/6 means page 2 of 6.",
+    "Or turn SELECT. It walks through all the pages in the order FX, SEL, ENV, LFO, EDIT, GLO, HOME, ARP.",
+    "Turn a knob slowly for small steps. Turn it fast and it takes bigger steps.",
+    "The colours help you: green pages make the sound, orange is the filter, light blue is movement, dark blue is effects, violet is the arpeggiator and gold is the system."
+   ],
+   "steps": [
+    "Press HOME. The title says PERFORM.",
+    "Press HOME again: FILTER, page 2/2.",
+    "Press EDIT: OSC CORE, page 1/6. Press it five more times and read each title.",
+    "Press ENV, then LFO, then FX. Each one opens its own pages.",
+    "Turn SELECT slowly to the right and watch the titles go by.",
+    "Press HOME to come back."
+   ],
+   "tips": [
+    "The bar at the bottom of the screen shows a small light for each voice that sounds.",
+    "Hold FX and the four knobs mix the effects, whatever page you're on. Let go and they return to the page.",
+    "Two buttons do more than open pages: the third press of ARP switches the arpeggiator on or off, and SEQ opens the sequencer."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Each button opens a page with four settings.",
+    "KNOB 1 to 4 change the four settings, from left to right.",
+    "Lost? Press HOME."
+   ],
+   "exercises": [
+    {
+     "title": "The four knobs",
+     "task": "On the PERFORM page, turn all of KNOB 1, KNOB 2 and KNOB 3.",
+     "listen": "Each dial on the screen follows its own knob.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "CUTOFF",
+       "say": "KNOB 1 moved CUTOFF"
+      },
+      {
+       "type": "changed",
+       "name": "RESO",
+       "say": "KNOB 2 moved RESO"
+      },
+      {
+       "type": "changed",
+       "name": "ENV AMT",
+       "say": "KNOB 3 moved ENV AMT"
+      }
+     ],
+     "id": "panel-1",
+     "level": "easy"
+    },
+    {
+     "title": "Second page",
+     "task": "Press HOME until the title says FILTER, and turn KNOB 3 (KEY TRK).",
+     "listen": "High keys get brighter or darker than low ones.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "KEY TRK",
+       "say": "KEY TRK moved"
+      }
+     ],
+     "id": "panel-2",
+     "level": "easy"
+    },
+    {
+     "title": "Deep in EDIT",
+     "task": "Press EDIT until the title says SUB/NOISE (4/6), and turn KNOB 2 (NOISE).",
+     "listen": "A hiss joins the note, like wind.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "NOISE",
+       "say": "NOISE moved"
+      }
+     ],
+     "id": "panel-3",
+     "level": "medium"
+    },
+    {
+     "title": "Take the SELECT road",
+     "task": "Turn SELECT until you see ENVELOPE, and turn KNOB 4 (RELEASE).",
+     "listen": "The note fades out faster or slower after you let go.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "RELEASE",
+       "say": "RELEASE moved"
+      }
+     ],
+     "id": "panel-4",
+     "level": "medium"
+    },
+    {
+     "title": "Hold for a layer",
+     "task": "Hold FX and turn KNOB 3. Then let go of FX.",
+     "listen": "You changed the reverb without opening its page.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "REV LVL",
+       "say": "the reverb level moved"
+      }
+     ],
+     "id": "panel-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "presets",
+   "title": "3. Presets: 128 places for sounds",
+   "category": "First steps",
+   "goal": "Choose sounds quickly, know which places are free, and get back a sound you changed.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "S1Vave has 128 places. 001 to 095 hold ready-made sounds. 096 to 128 hold INIT, a plain starting sound, and they are free for your own work.",
+    "The places come in 8 banks of 16. Hold OCT- or OCT+ and turn PRESETS to jump a whole bank.",
+    "When you turn a knob, you change a copy. The preset itself stays as it was until you save. A star beside the name means there are changes you haven't saved.",
+    "This also means that turning PRESETS throws your unsaved changes away. Save first if you like what you hear.",
+    "INIT is the blank page of S1Vave: a saw and a square wave through a half-closed filter. Most lessons begin there, so everybody hears the same thing."
+   ],
+   "steps": [
+    "Turn PRESETS to 001 and play a few notes.",
+    "Go up one click at a time to 010. Play low and high keys on each.",
+    "Hold OCT+ and turn PRESETS one click: you jump 16 places.",
+    "Go to 097. The name says INIT.",
+    "Turn KNOB 1 (CUTOFF) up. Look for the star beside the name.",
+    "Turn PRESETS one click away and back. Your change is gone and INIT is fresh again."
+   ],
+   "tips": [
+    "Holding OCT+ and turning six clicks takes you from 001 to 097.",
+    "Play a preset in its home: basses low, bells high.",
+    "Write down the numbers you like."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "A preset is a sound that's already made.",
+    "Turn PRESETS to choose one.",
+    "Changed it and don't like it? Go one click away and come back."
+   ],
+   "exercises": [
+    {
+     "title": "Number ten",
+     "task": "Turn PRESETS to 010 and play three notes.",
+     "listen": "Compare low notes with high notes.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "is": "010",
+       "say": "preset 010 is loaded"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played 3 different notes"
+      }
+     ],
+     "id": "presets-1",
+     "level": "easy"
+    },
+    {
+     "title": "Big jumps",
+     "task": "Go to 097, INIT. Use OCT+ with PRESETS to get there quickly.",
+     "listen": "A plain, quiet sound. That's right.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "is": "INIT",
+       "say": "INIT is loaded"
+      }
+     ],
+     "hint": "Any INIT from 096 to 128 will do.",
+     "id": "presets-2",
+     "level": "easy"
+    },
+    {
+     "title": "Leave a mark",
+     "task": "On INIT, turn CUTOFF up until the sound is bright.",
+     "listen": "The star appears beside the name.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "is": "edited",
+       "say": "the sound has unsaved changes"
+      },
+      {
+       "type": "param",
+       "name": "CUTOFF",
+       "say": "CUTOFF is high",
+       "above": 0.75
+      }
+     ],
+     "id": "presets-3",
+     "level": "medium"
+    },
+    {
+     "title": "Undo it all",
+     "task": "On INIT, turn CUTOFF. Then go one preset away and back to get the original sound.",
+     "listen": "The star is gone.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "CUTOFF",
+       "say": "CUTOFF moved"
+      },
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "is": "INIT",
+       "say": "INIT is as it was"
+      }
+     ],
+     "hint": "Turn CUTOFF on INIT, then turn PRESETS one click away and back.",
+     "id": "presets-4",
+     "level": "medium"
+    },
+    {
+     "title": "Your top three",
+     "task": "Listen to at least twenty presets.",
+     "self": "you wrote down the numbers of three you like.",
+     "checks": [],
+     "level": "you judge",
+     "id": "presets-5",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "osc",
+   "title": "4. Waves: where the sound begins",
+   "category": "Sound",
+   "goal": "Mix the saw, square, sub and noise into the raw sound you want.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Inside S1Vave an oscillator draws a wave again and again, hundreds of times a second. The shape of the wave decides the raw tone.",
+    "The saw is bright and full, good for strings, brass and big basses. The square is hollow, like a clarinet or an old video game. The sub is a square wave one or two octaves lower, for weight.",
+    "On the OSC CORE page, KNOB 2, 3 and 4 set how much of the square, the saw and the sub you hear. KNOB 1, RANGE, moves the whole sound up or down by octaves.",
+    "The range numbers come from organ pipes. 8' is normal. 16' is one octave lower, because the pipe is twice as long. 4' is one octave higher.",
+    "The square wave can also get thinner. That is the pulse width, on the ENV / PWM page. A thin pulse sounds sharp and nasal."
+   ],
+   "steps": [
+    "Go to INIT (097) and turn CUTOFF up so you can hear the waves well.",
+    "Press EDIT: OSC CORE.",
+    "Turn KNOB 2 and KNOB 4 down to 0. Now you hear only the saw.",
+    "Turn the saw (KNOB 3) down and the square (KNOB 2) up. Compare.",
+    "Add the sub with KNOB 4 and play low keys.",
+    "Turn KNOB 1 to 16', then back to 8'."
+   ],
+   "tips": [
+    "No sound? Check that at least one wave is up and that CUTOFF isn't low.",
+    "For a deep bass, use one wave and the sub. More isn't always bigger.",
+    "A little noise makes a flute breathe and gives a drum its snap."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "A wave is the raw material of the sound.",
+    "Saw is bright, square is hollow, sub is deep, noise is wind.",
+    "Mix them with three knobs."
+   ],
+   "exercises": [
+    {
+     "title": "Only the saw",
+     "task": "On INIT, open EDIT, OSC CORE. Bring SQR LVL and SUB LVL to 0 and keep the saw up.",
+     "listen": "Bright and buzzing.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SQR LVL",
+       "say": "the square is off",
+       "max": 0
+      },
+      {
+       "type": "num",
+       "name": "SUB LVL",
+       "say": "the sub is off",
+       "max": 0
+      },
+      {
+       "type": "num",
+       "name": "SAW LVL",
+       "say": "the saw is up",
+       "min": 60
+      }
+     ],
+     "id": "osc-1",
+     "level": "easy"
+    },
+    {
+     "title": "Only the square",
+     "task": "Now bring the saw to 0 and the square up to 80 or more.",
+     "listen": "Hollow, like a clarinet.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SAW LVL",
+       "say": "the saw is off",
+       "max": 0
+      },
+      {
+       "type": "num",
+       "name": "SQR LVL",
+       "say": "the square is up",
+       "min": 80
+      }
+     ],
+     "id": "osc-2",
+     "level": "easy"
+    },
+    {
+     "title": "Go down an octave",
+     "task": "Set RANGE to 16' and play three low keys.",
+     "listen": "Every key sounds one octave lower.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "RANGE",
+       "is": "16'",
+       "say": "RANGE is 16'"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played 3 different notes"
+      }
+     ],
+     "id": "osc-3",
+     "level": "medium"
+    },
+    {
+     "title": "Weight",
+     "task": "Set the sub to 90 or more. Then open SUB/NOISE (EDIT 4/6) and set SUB TYP to -1oc.",
+     "listen": "The floor moves.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SUB LVL",
+       "say": "the sub is up",
+       "min": 90
+      },
+      {
+       "type": "param_text",
+       "name": "SUB TYP",
+       "is": "-1oc",
+       "say": "the sub is one octave down"
+      }
+     ],
+     "id": "osc-4",
+     "level": "medium"
+    },
+    {
+     "title": "A thin pulse",
+     "task": "Press ENV until you see ENV / PWM. Set PWM SRC to MAN and turn PW/DUTY up past the middle.",
+     "listen": "The square gets thin and nasal.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "PWM SRC",
+       "is": "MAN",
+       "say": "the pulse width is set by hand"
+      },
+      {
+       "type": "param",
+       "name": "PW/DUTY",
+       "say": "the pulse is thin",
+       "above": 0.55
+      }
+     ],
+     "hint": "You need the square wave up to hear this.",
+     "id": "osc-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "filter",
+   "title": "5. The filter: dark to bright",
+   "category": "Sound",
+   "goal": "Shape the tone with CUTOFF, RESO and the seven filter types.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Imagine someone singing behind a door. Close the door and only the low sounds come through. That is a low-pass filter, and CUTOFF is how far the door is open.",
+    "RESO, resonance, makes the sound louder right at the edge of the door. A little adds character. A lot whistles, so keep your volume moderate when you try it.",
+    "KEY TRK, key tracking, opens the door a bit more for high keys, so high notes don't sound dull next to low ones.",
+    "FLT COL chooses one of seven filters. S-1 is clean. WARM is soft and keeps the bass. V-DRV and V-SAT are rougher. BP 12 lets only the middle through. HP 12 takes the lows away. SH101 is in the style of a famous 1980s synth."
+   ],
+   "steps": [
+    "Go to INIT and press HOME: PERFORM.",
+    "Hold a low key and turn CUTOFF slowly all the way up, then down.",
+    "Set CUTOFF in the middle and turn RESO up a little.",
+    "Turn CUTOFF again. Hear the whistle travel.",
+    "Press HOME again: FILTER. Turn KNOB 1 through all seven filters.",
+    "Set FLT COL back to S-1."
+   ],
+   "tips": [
+    "Moving CUTOFF while you play is the most famous sound in electronic music.",
+    "Turn RESO down before you change the filter type.",
+    "HP 12 is good for a high part that has to leave room for a bass."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "The filter takes brightness away.",
+    "CUTOFF says how much.",
+    "RESO makes the edge whistle."
+   ],
+   "exercises": [
+    {
+     "title": "Close the door",
+     "task": "On INIT, turn CUTOFF down until the sound is dark.",
+     "listen": "Only the low part of the sound is left.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "CUTOFF",
+       "say": "CUTOFF is low",
+       "below": 0.55
+      }
+     ],
+     "id": "filter-1",
+     "level": "easy"
+    },
+    {
+     "title": "Open it wide",
+     "task": "Now turn CUTOFF up near the top, and play a few notes.",
+     "listen": "All the brightness of the waves comes out.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "CUTOFF",
+       "say": "CUTOFF is near the top",
+       "above": 0.88
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played 3 different notes"
+      }
+     ],
+     "id": "filter-2",
+     "level": "easy"
+    },
+    {
+     "title": "The full sweep",
+     "task": "In one go, take CUTOFF from low to high while you hold a key.",
+     "listen": "The classic synth sweep.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "CUTOFF",
+       "from_below": 0.5,
+       "to_above": 0.85,
+       "say": "CUTOFF went from low to high"
+      }
+     ],
+     "id": "filter-3",
+     "level": "medium"
+    },
+    {
+     "title": "Sharp edge",
+     "task": "Set RESO between 60 and 90, and move CUTOFF through the middle.",
+     "listen": "A vowel sound, almost like wah.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "RESO",
+       "say": "RESO is between 60 and 90",
+       "min": 60,
+       "max": 90
+      },
+      {
+       "type": "changed",
+       "name": "CUTOFF",
+       "say": "CUTOFF moved"
+      }
+     ],
+     "id": "filter-4",
+     "level": "medium"
+    },
+    {
+     "title": "Another filter",
+     "task": "On FILTER (HOME 2/2), set FLT COL to SH101 and play.",
+     "listen": "Round and liquid.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FLT COL",
+       "is": "SH101",
+       "say": "the SH101 filter is on"
+      }
+     ],
+     "id": "filter-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "env",
+   "title": "6. Envelopes: the shape of a note",
+   "category": "Sound",
+   "goal": "Make notes that pluck, swell, hold or fade, with four knobs.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Hit a piano key: loud at once, then it fades. Bow a violin: it grows, stays, and stops. That shape in time is called an envelope.",
+    "ATTACK is the time to get to full level. DECAY is the time to fall to the holding level. SUSTAIN is that holding level. RELEASE is the time to fade after you let go.",
+    "The same envelope can also open the filter. ENV AMT on the PERFORM page says how much. Then each note starts bright and gets darker, like a plucked string.",
+    "On ENV / PWM, AMP MOD chooses who controls the loudness. ENV follows the four knobs. GATE is simply on while you hold and off when you let go, like an organ."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up a little, and press ENV: ENVELOPE.",
+    "Turn KNOB 1 (ATTACK) up and hold a key. The note swells in.",
+    "Turn ATTACK back down.",
+    "Turn KNOB 3 (SUSTAIN) to 0 and hold a key. The note fades while you hold it.",
+    "Turn KNOB 2 (DECAY) down. Now it's a short pluck.",
+    "Turn KNOB 4 (RELEASE) up and let go of a key. It rings on."
+   ],
+   "tips": [
+    "Pluck: low ATTACK, short DECAY, SUSTAIN at 0.",
+    "Pad: slow ATTACK, high SUSTAIN, long RELEASE.",
+    "A little ENV AMT with a low CUTOFF makes almost any bass speak."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "ATTACK is how slowly a note starts.",
+    "DECAY and SUSTAIN say what happens while you hold it.",
+    "RELEASE is how slowly it goes away."
+   ],
+   "exercises": [
+    {
+     "title": "Swell",
+     "task": "On INIT, turn ATTACK up past the middle and hold a key.",
+     "listen": "The note rises like a wave.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "ATTACK",
+       "say": "ATTACK is slow",
+       "above": 0.5
+      }
+     ],
+     "id": "env-1",
+     "level": "easy"
+    },
+    {
+     "title": "Pluck",
+     "task": "Bring ATTACK near the bottom, SUSTAIN to 0, and DECAY below the middle.",
+     "listen": "Short, like a plucked string.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "ATTACK",
+       "say": "ATTACK is fast",
+       "below": 0.1
+      },
+      {
+       "type": "num",
+       "name": "SUSTAIN",
+       "say": "SUSTAIN is 0",
+       "max": 0
+      },
+      {
+       "type": "param",
+       "name": "DECAY",
+       "say": "DECAY is short",
+       "below": 0.45
+      }
+     ],
+     "id": "env-2",
+     "level": "easy"
+    },
+    {
+     "title": "Let it ring",
+     "task": "Turn RELEASE up past the middle, press a key quickly and let go.",
+     "listen": "The sound goes on after your finger has left.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "RELEASE",
+       "say": "RELEASE is long",
+       "above": 0.5
+      },
+      {
+       "type": "notes",
+       "count": 1,
+       "say": "you played a note"
+      }
+     ],
+     "id": "env-3",
+     "level": "medium"
+    },
+    {
+     "title": "Speak",
+     "task": "Go to PERFORM. Set CUTOFF below the middle and ENV AMT to 70 or more. Play low notes.",
+     "listen": "Each note says wow.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "CUTOFF",
+       "say": "CUTOFF is low",
+       "below": 0.5
+      },
+      {
+       "type": "num",
+       "name": "ENV AMT",
+       "say": "ENV AMT is up",
+       "min": 70
+      }
+     ],
+     "id": "env-4",
+     "level": "medium"
+    },
+    {
+     "title": "Organ mode",
+     "task": "On ENV / PWM, set AMP MOD to GATE and play a chord of three notes.",
+     "listen": "On and off, with no fade.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "AMP MOD",
+       "is": "GATE",
+       "say": "AMP MOD is GATE"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you held 3 notes together"
+      }
+     ],
+     "id": "env-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "lfo",
+   "title": "7. LFO: the sound moves by itself",
+   "category": "Sound",
+   "goal": "Add vibrato, a wah that moves by itself, and movement in time with the song.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "LFO means low-frequency oscillator. It's a wave like the others, but so slow that you hear it as movement, not as a note.",
+    "RATE is how fast it moves. WAVE is the shape: TRI goes smoothly up and down, SQR jumps between two places, RND jumps to a surprise place each time.",
+    "The next page, LFO MOD, says where it goes. PITCH makes vibrato, like a singer. FLT LFO moves the filter.",
+    "Turn SYNC on and the LFO follows the tempo. RATE then shows parts of a bar in place of a speed.",
+    "KEY TRG on starts the LFO again with each new note, so every note moves in the same way."
+   ],
+   "steps": [
+    "Go to INIT and turn CUTOFF up a little.",
+    "Press LFO twice: LFO MOD. Turn KNOB 1 (PITCH) up a little and hold a key.",
+    "Press LFO until you see the page called LFO (1/3). Turn KNOB 1 (RATE) and hear the vibrato get faster.",
+    "On LFO MOD, turn PITCH back to 0 and FLT LFO up.",
+    "On LFO 1/3, turn KNOB 2 through the wave shapes.",
+    "Turn SYNC on with KNOB 3 and turn RATE again."
+   ],
+   "tips": [
+    "For a natural vibrato, keep PITCH very low.",
+    "RND with SYNC on makes the bubbling sound of old science fiction films.",
+    "FAST makes the LFO so quick that it becomes a buzz of its own."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "An LFO is a slow wave you don't hear.",
+    "It turns a knob for you, again and again.",
+    "On the pitch it's vibrato. On the filter it's a wah."
+   ],
+   "exercises": [
+    {
+     "title": "Vibrato",
+     "task": "On INIT, open LFO MOD and set PITCH between 3 and 25. Hold a key.",
+     "listen": "The note sings.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "LFO PITCH",
+       "say": "a little PITCH",
+       "min": 3,
+       "max": 25
+      }
+     ],
+     "id": "lfo-1",
+     "level": "easy"
+    },
+    {
+     "title": "Moving filter",
+     "task": "Set PITCH to 0 and FLT LFO to 50 or more.",
+     "listen": "Wah, wah, wah, all by itself.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "LFO PITCH",
+       "say": "PITCH is 0",
+       "max": 0
+      },
+      {
+       "type": "num",
+       "name": "FLT LFO",
+       "say": "FLT LFO is up",
+       "min": 50
+      }
+     ],
+     "id": "lfo-2",
+     "level": "easy"
+    },
+    {
+     "title": "Surprise",
+     "task": "On the LFO page, set WAVE to RND and play.",
+     "listen": "It jumps to a new place each time.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO WAVE",
+       "is": "RND",
+       "say": "the wave is RND"
+      }
+     ],
+     "id": "lfo-3",
+     "level": "medium"
+    },
+    {
+     "title": "In time",
+     "task": "Turn SYNC on.",
+     "listen": "The movement now follows the tempo.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO SYNC",
+       "is": "ON",
+       "say": "SYNC is on"
+      }
+     ],
+     "id": "lfo-4",
+     "level": "medium"
+    },
+    {
+     "title": "Same start",
+     "task": "On LFO MOD, turn KEY TRG on and play several notes.",
+     "listen": "Each note begins its movement at the same place.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO KEY TRG",
+       "is": "ON",
+       "say": "KEY TRG is on"
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played 3 different notes"
+      }
+     ],
+     "id": "lfo-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "osc2",
+   "title": "8. The second oscillator",
+   "category": "Sound",
+   "goal": "Add a second wave for thick sounds, intervals, and metallic tones.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "S1Vave has a second oscillator, OSC 2. It's silent in INIT, because O2 LVL is 0. Turn that up first, or nothing you do to it can be heard.",
+    "O2 DETN moves its tuning by cents. There are 100 cents between two neighbour keys. A few cents make the sound wide and warm, like two violins instead of one.",
+    "O2 SEMI moves it by whole keys. +12st is an octave up, +7st is a fifth.",
+    "O2 WAVE has five shapes. The last one, MORPH, is special: O2 SHP on the next page slides it from a sine through triangle, saw and square to a thin pulse.",
+    "OSC MOD lets the two waves act on each other. SYNC makes a tearing lead. FM DPTH and RINGMOD make bells and metal."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up, and press EDIT twice: OSC 2.",
+    "Turn KNOB 4 (O2 LVL) up to about 100.",
+    "Turn KNOB 3 (O2 DETN) slowly to the right and hold a key. Hear the beating.",
+    "Put O2 DETN near 0c again and turn KNOB 2 (O2 SEMI) to +7st.",
+    "Press EDIT: OSC MOD. Turn KNOB 3 (RINGMOD) up and play high notes.",
+    "Turn RINGMOD back to 0."
+   ],
+   "tips": [
+    "Detune of 5 to 12 cents is warm. Above 25 it sounds out of tune, sometimes on purpose.",
+    "For SYNC, turn it on and then move O2 SEMI. That's where the famous sound is.",
+    "FM gets rough above about 32. Start small."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Two waves together sound bigger than one.",
+    "A tiny difference in tuning makes them shimmer.",
+    "A big difference makes a harmony."
+   ],
+   "exercises": [
+    {
+     "title": "Wake it up",
+     "task": "On INIT, open OSC 2 and set O2 LVL to 80 or more.",
+     "listen": "The sound gets stronger.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "O2 LVL",
+       "say": "OSC 2 is up",
+       "min": 80
+      }
+     ],
+     "id": "osc2-1",
+     "level": "easy"
+    },
+    {
+     "title": "Shimmer",
+     "task": "Set O2 DETN between +5c and +20c and hold a key.",
+     "listen": "A slow beating, like a choir.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "O2 LVL",
+       "say": "OSC 2 can be heard",
+       "min": 40
+      },
+      {
+       "type": "num",
+       "name": "O2 DETN",
+       "say": "a small detune",
+       "min": 5,
+       "max": 20
+      }
+     ],
+     "id": "osc2-2",
+     "level": "easy"
+    },
+    {
+     "title": "A fifth",
+     "task": "Set O2 SEMI to +7st and play single keys.",
+     "listen": "One finger, two notes.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "O2 SEMI",
+       "is": "+7st",
+       "say": "OSC 2 is a fifth up"
+      }
+     ],
+     "id": "osc2-3",
+     "level": "medium"
+    },
+    {
+     "title": "Morph",
+     "task": "Set O2 WAVE to MORPH. On OSC MOD, turn O2 SHP from low to high.",
+     "listen": "The wave changes shape while you listen.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "O2 WAVE",
+       "is": "MORPH",
+       "say": "the wave is MORPH"
+      },
+      {
+       "type": "swept",
+       "name": "O2 SHP",
+       "from_below": 0.2,
+       "to_above": 0.8,
+       "say": "O2 SHP went from low to high"
+      }
+     ],
+     "id": "osc2-4",
+     "level": "medium"
+    },
+    {
+     "title": "Bells",
+     "task": "Turn RINGMOD up to 60 or more and play high keys.",
+     "listen": "Metal and glass.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "RINGMOD",
+       "say": "RINGMOD is up",
+       "min": 60
+      },
+      {
+       "type": "notes",
+       "count": 3,
+       "say": "you played 3 different notes"
+      }
+     ],
+     "id": "osc2-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "lfo2",
+   "title": "9. LFO 2: sixteen places to move",
+   "category": "Sound",
+   "goal": "Send a second LFO to the effects, the second oscillator, or almost anywhere.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The first LFO can move the pitch and the filter. LFO 2 can move one of sixteen things. You choose it with L2 TGT, the target.",
+    "Four knobs on the LFO 2 page do it all: L2 RTE is the speed, L2 WAV the shape, L2 TGT the target and L2 AMT the amount. If L2 TGT is OFF or L2 AMT is 0, nothing moves.",
+    "Good targets to start with: AMP makes a tremolo, a wave in the loudness. PWM makes a square wave shimmer. O2 SHP moves the MORPH wave.",
+    "L2 POL is on the LFO MOD page. BIP moves the setting up and down around where you put it. UNI only pushes it one way, up."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up, and press LFO until you see LFO 2 (3/3).",
+    "Turn KNOB 3 (L2 TGT) to AMP.",
+    "Turn KNOB 4 (L2 AMT) up and hold a key: tremolo.",
+    "Turn KNOB 1 (L2 RTE) and find a speed you like.",
+    "Change L2 TGT to CUTOFF and lower L2 AMT.",
+    "Try KNOB 2 (L2 WAV) on SQR."
+   ],
+   "tips": [
+    "Set the target first, then bring up the amount slowly.",
+    "Give LFO 1 and LFO 2 different speeds, and the sound never quite repeats.",
+    "A target needs something to move: O2 LVL does nothing useful if you never hear OSC 2."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "LFO 2 is a second invisible hand.",
+    "Choose what it moves, how fast and how much.",
+    "Two slow movements make a sound feel alive."
+   ],
+   "exercises": [
+    {
+     "title": "Tremolo",
+     "task": "On INIT, set L2 TGT to AMP and L2 AMT to 40 or more. Hold a key.",
+     "listen": "The loudness waves, like an old guitar amplifier.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "L2 TGT",
+       "is": "AMP",
+       "say": "LFO 2 moves the loudness"
+      },
+      {
+       "type": "num",
+       "name": "L2 AMT",
+       "say": "the amount is up",
+       "min": 40
+      }
+     ],
+     "id": "lfo2-1",
+     "level": "easy"
+    },
+    {
+     "title": "Slow filter",
+     "task": "Set L2 TGT to CUTOFF and turn L2 RTE down below the middle.",
+     "listen": "A slow opening and closing.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "L2 TGT",
+       "is": "CUTOFF",
+       "say": "LFO 2 moves the filter"
+      },
+      {
+       "type": "param",
+       "name": "L2 RTE",
+       "say": "it moves slowly",
+       "below": 0.5
+      }
+     ],
+     "id": "lfo2-2",
+     "level": "easy"
+    },
+    {
+     "title": "One way only",
+     "task": "On LFO MOD, set L2 POL to UNI.",
+     "listen": "The filter now opens from where you put it.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "L2 POL",
+       "is": "UNI",
+       "say": "L2 POL is UNI"
+      }
+     ],
+     "id": "lfo2-3",
+     "level": "medium"
+    },
+    {
+     "title": "Steps",
+     "task": "Set L2 WAV to SQR.",
+     "listen": "It jumps between two places.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "L2 WAV",
+       "is": "SQR",
+       "say": "the shape is SQR"
+      }
+     ],
+     "id": "lfo2-4",
+     "level": "medium"
+    },
+    {
+     "title": "Living wave",
+     "task": "Make OSC 2 a MORPH wave you can hear, and let LFO 2 move O2 SHP.",
+     "listen": "The tone itself is breathing.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "O2 WAVE",
+       "is": "MORPH",
+       "say": "OSC 2 is MORPH"
+      },
+      {
+       "type": "num",
+       "name": "O2 LVL",
+       "say": "OSC 2 can be heard",
+       "min": 50
+      },
+      {
+       "type": "param_text",
+       "name": "L2 TGT",
+       "is": "O2 SHP",
+       "say": "LFO 2 moves O2 SHP"
+      },
+      {
+       "type": "num",
+       "name": "L2 AMT",
+       "say": "the amount is up",
+       "min": 30
+      }
+     ],
+     "hint": "Four settings on two pages: OSC 2 and LFO 2.",
+     "id": "lfo2-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "draw",
+   "title": "10. Draw your own wave",
+   "category": "Sound",
+   "goal": "Make a wave with 16 steps, and cut pieces out of the others.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "OSC DRAW replaces the square wave with your own drawing. So SQR LVL is also the level of your drawn wave: if it's at 0, you hear nothing of it.",
+    "DRAW SW has three positions. OFF gives you the normal square back. STEP plays your drawing with hard corners, bright and digital. SLOPE joins the steps with straight lines, which sounds softer.",
+    "On that page the white keys pick the step, and KNOB 4 (AMPL) moves it up or down. DRW MLT repeats your drawing faster inside each note, so it sounds higher and thinner.",
+    "OSC CHOP works on the waves you already have. OVRTONE takes some of their overtones away, and COMB says how closely spaced the cuts are. TARGET and MASK choose which wave is cut, and in which of 16 places.",
+    "Your drawing and your cuts are saved with the preset."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up, and on OSC CORE bring the saw and the sub to 0.",
+    "Press EDIT until you see OSC DRAW (5/6).",
+    "Turn KNOB 1 (DRAW SW) to STEP and play a note.",
+    "Press white key 1 and turn KNOB 4 (AMPL). One bar on the screen moves.",
+    "Do the same with a few more white keys.",
+    "Turn DRAW SW to SLOPE and compare."
+   ],
+   "tips": [
+    "Big jumps between neighbour steps sound bright. Small ones sound soft.",
+    "On this page the keys choose steps, so go to another page to play a melody.",
+    "This page can see DRAW SW and DRW MLT, but not the drawing itself. Your FM-1's screen shows it."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "You can draw the shape of a wave yourself.",
+    "It has 16 steps, up or down.",
+    "OSC CHOP cuts holes in the waves for thinner, stranger sounds."
+   ],
+   "exercises": [
+    {
+     "title": "Switch it on",
+     "task": "On INIT, set DRAW SW to STEP.",
+     "listen": "The square turns into the drawn wave.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DRAW SW",
+       "is": "STEP",
+       "say": "DRAW SW is STEP"
+      },
+      {
+       "type": "num",
+       "name": "SQR LVL",
+       "say": "the square's level is up",
+       "min": 50
+      }
+     ],
+     "id": "draw-1",
+     "level": "easy"
+    },
+    {
+     "title": "Softer",
+     "task": "Set DRAW SW to SLOPE.",
+     "listen": "The corners are gone.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DRAW SW",
+       "is": "SLOPE",
+       "say": "DRAW SW is SLOPE"
+      }
+     ],
+     "id": "draw-2",
+     "level": "easy"
+    },
+    {
+     "title": "Faster inside",
+     "task": "Set DRW MLT to 4x or more.",
+     "listen": "Thin and high, over the same note.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "DRW MLT",
+       "say": "DRW MLT is 4x or more",
+       "min": 4
+      }
+     ],
+     "id": "draw-3",
+     "level": "medium"
+    },
+    {
+     "title": "Take some away",
+     "task": "On OSC CHOP (6/6), set OVRTONE between 60 and 120.",
+     "listen": "Hollow, as if the middle is missing.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "OVRTONE",
+       "say": "OVRTONE is between 60 and 120",
+       "min": 60,
+       "max": 120
+      }
+     ],
+     "id": "draw-4",
+     "level": "medium"
+    },
+    {
+     "title": "The comb",
+     "task": "Set COMB to 3x or more and play low notes.",
+     "listen": "The holes move to other overtones.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "COMB",
+       "say": "COMB is 3x or more",
+       "min": 3
+      }
+     ],
+     "id": "draw-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Your own wave",
+     "task": "Draw a wave with at least eight steps changed.",
+     "self": "it's a sound you couldn't get from the saw or the square.",
+     "checks": [],
+     "level": "you judge",
+     "id": "draw-6",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "fx",
+   "title": "11. Chorus, delay and reverb",
+   "category": "Effects",
+   "goal": "Give the sound width, echoes and a room.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The FX MIX page has the three effects on one page: CHORUS, DLY LVL, REV LVL and the delay time. At 0 or OFF an effect does nothing.",
+    "DLY FB, feedback, sends the echo back into the delay. Low gives one or two echoes. High gives many. Near the top they hardly stop.",
+    "DLY MOD chooses the kind of delay. FREE has its own time. SYNC follows the tempo, so DLY TIM shows note lengths such as 1/8. PP means ping-pong: the echoes jump from left to right.",
+    "REV TYP is the kind of room: AMB is tiny, ROOM is a room, the two HALLs are large, PLATE and SPRING are like old studio machines, and MOD moves a little.",
+    "PRE-DLY is a short wait before the reverb. It keeps the start of each note clear."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up, and press FX: FX MIX.",
+    "Turn KNOB 1 (CHORUS) through its four types.",
+    "Set CHORUS to OFF. Turn KNOB 2 (DLY LVL) up and play one short note.",
+    "Press FX: DELAY. Turn KNOB 3 (DLY FB) up a little, then down.",
+    "Turn KNOB 4 (DLY MOD) to PP SYN and listen with headphones.",
+    "Press FX: REVERB. Turn KNOB 1 (REV LVL) up and try each type with KNOB 3."
+   ],
+   "tips": [
+    "Turn an effect up until you notice it, then back a little.",
+    "Bass sounds usually want little or no reverb.",
+    "Hold FX on any page and the four knobs are the FX MIX."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Chorus makes one voice sound like several.",
+    "Delay is an echo.",
+    "Reverb is the room."
+   ],
+   "exercises": [
+    {
+     "title": "Wide",
+     "task": "On INIT, set CHORUS to TYPE 2.",
+     "listen": "One synth becomes a small group.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "CHORUS",
+       "is": "TYPE 2",
+       "say": "CHORUS is TYPE 2"
+      }
+     ],
+     "id": "fx-1",
+     "level": "easy"
+    },
+    {
+     "title": "Echo",
+     "task": "Set DLY LVL to 50 or more and DLY FB between 30 and 80. Play one short note.",
+     "listen": "Hear it repeat and fade.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "DLY LVL",
+       "say": "the delay is up",
+       "min": 50
+      },
+      {
+       "type": "num",
+       "name": "DLY FB",
+       "say": "a few echoes",
+       "min": 30,
+       "max": 80
+      }
+     ],
+     "id": "fx-2",
+     "level": "easy"
+    },
+    {
+     "title": "Left, right",
+     "task": "Set DLY MOD to PP SYN.",
+     "listen": "Use headphones: the echoes walk across your head.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DLY MOD",
+       "is": "PP SYN",
+       "say": "ping-pong, in time"
+      }
+     ],
+     "id": "fx-3",
+     "level": "medium"
+    },
+    {
+     "title": "A big hall",
+     "task": "On REVERB, set REV TYP to HALL 2 and REV LVL to 50 or more.",
+     "listen": "Now you're in a cathedral.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "REV TYP",
+       "is": "HALL 2",
+       "say": "the room is HALL 2"
+      },
+      {
+       "type": "num",
+       "name": "REV LVL",
+       "say": "the reverb is up",
+       "min": 50
+      }
+     ],
+     "id": "fx-4",
+     "level": "medium"
+    },
+    {
+     "title": "Dry again",
+     "task": "Take all three away: CHORUS OFF, DLY LVL 0, REV LVL 0. Use the FX layer or the FX MIX page.",
+     "listen": "Small and close. Now you know what they did.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "CHORUS",
+       "is": "OFF",
+       "say": "CHORUS is OFF"
+      },
+      {
+       "type": "num",
+       "name": "DLY LVL",
+       "say": "the delay is 0",
+       "max": 0
+      },
+      {
+       "type": "num",
+       "name": "REV LVL",
+       "say": "the reverb is 0",
+       "max": 0
+      }
+     ],
+     "id": "fx-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "colour",
+   "title": "12. Stereo, dirt and the phaser",
+   "category": "Effects",
+   "goal": "Spread the voices, make them rough, and add a slow swirl.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEL for three more pages. STEREO has SPREAD, which places the voices across left and right, and DETUNE, which moves their tuning apart a little.",
+    "ADV SLOT is one effect with two characters. DIST distorts, like a guitar amplifier turned up. REDUCE makes the sound crude and digital, like an old game. FX AMT is how strong it is, FX MIX is how much of it you hear.",
+    "PHASER has eight types. P-45 is gentle, P-90 is the classic swoosh, DEEP is like a jet plane. PHR MIX brings it in, PHR SPD is its speed and PHR MOD how far it swings."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up, and press SEL: STEREO.",
+    "Turn KNOB 1 (SPREAD) to 100 and play chords with headphones on.",
+    "Press SEL: ADV SLOT. Set KNOB 1 to DIST, KNOB 2 to 50 and KNOB 3 to 100.",
+    "Lower FX MIX until it's just right.",
+    "Press SEL: PHASER. Turn KNOB 2 (PHR MIX) to 60.",
+    "Try the types with KNOB 1, slowly."
+   ],
+   "tips": [
+    "If FX AMT or FX MIX is 0, you won't hear the dirt.",
+    "Keep the bass in the middle: SPREAD low for bass, high for pads.",
+    "Distortion makes a sound louder. Turn VOLUME down a little to compare fairly."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "SPREAD puts the voices left and right.",
+    "DIST and REDUCE make the sound dirty.",
+    "The phaser swirls."
+   ],
+   "exercises": [
+    {
+     "title": "Open wide",
+     "task": "On INIT, set SPREAD to 80 or more and play a chord.",
+     "listen": "The notes stand in different places.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SPREAD",
+       "say": "SPREAD is up",
+       "min": 80
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you held 3 notes together"
+      }
+     ],
+     "id": "colour-1",
+     "level": "easy"
+    },
+    {
+     "title": "Some dirt",
+     "task": "On ADV SLOT, choose DIST, with FX AMT and FX MIX at 40 or more.",
+     "listen": "Warm at first, then angry.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FX MODE",
+       "is": "DIST",
+       "say": "the mode is DIST"
+      },
+      {
+       "type": "num",
+       "name": "FX AMT",
+       "say": "FX AMT is up",
+       "min": 40
+      },
+      {
+       "type": "num",
+       "name": "FX MIX",
+       "say": "FX MIX is up",
+       "min": 40
+      }
+     ],
+     "id": "colour-2",
+     "level": "easy"
+    },
+    {
+     "title": "Old game",
+     "task": "Change FX MODE to REDUCE.",
+     "listen": "Crunchy little steps.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FX MODE",
+       "is": "REDUCE",
+       "say": "the mode is REDUCE"
+      }
+     ],
+     "id": "colour-3",
+     "level": "medium"
+    },
+    {
+     "title": "Swoosh",
+     "task": "On PHASER, choose P-90 and set PHR MIX to 50 or more.",
+     "listen": "The sound of 1970s keyboards.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "PHR TYP",
+       "is": "P-90",
+       "say": "the type is P-90"
+      },
+      {
+       "type": "num",
+       "name": "PHR MIX",
+       "say": "the phaser is up",
+       "min": 50
+      }
+     ],
+     "id": "colour-4",
+     "level": "medium"
+    },
+    {
+     "title": "Slow and deep",
+     "task": "Set PHR TYP to DEEP and turn PHR SPD below the middle.",
+     "listen": "A jet plane, far away.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "PHR TYP",
+       "is": "DEEP",
+       "say": "the type is DEEP"
+      },
+      {
+       "type": "param",
+       "name": "PHR SPD",
+       "say": "it is slow",
+       "below": 0.5
+      }
+     ],
+     "id": "colour-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "voice",
+   "title": "13. One voice, many voices, chords",
+   "category": "Playing",
+   "goal": "Choose between lead, thick unison, full chords, and one-finger chords. Add glide.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "VOICING is on the GLO button's first page. MONO is for basses and leads. UNISON also plays one note, but puts several voices on it, so it's huge. POLY gives you up to 8 notes together. CHORD plays a chord you've chosen from every key.",
+    "On the CHORD page you build that chord. VOICE 2, 3 and 4 are each OFF or a distance from the key you press, counted in keys. +4 and +7 make a major chord, +3 and +7 a minor one.",
+    "Glide makes one note slide into the next. PORTA M switches it: ON always slides, AUTO slides only when you play the next key before letting go of the first. PORTA T on the PERFORM page is how long the slide takes.",
+    "OCT- and OCT+ move the keyboard by octaves. Press both together to come back to the middle."
+   ],
+   "steps": [
+    "Go to INIT, turn CUTOFF up, and press GLO: VOICE.",
+    "Turn KNOB 1 (VOICING) to MONO and play two keys together. You hear one.",
+    "Turn it to UNISON. Same note, much bigger.",
+    "Turn KNOB 2 (PORTA M) to ON, press HOME, and turn KNOB 4 (PORTA T) up a little. Play far-apart keys.",
+    "Press GLO twice: CHORD. Turn KNOB 1 to CHORD, KNOB 2 to +4 and KNOB 3 to +7.",
+    "Play one key at a time: C, F, G."
+   ],
+   "tips": [
+    "AUTO glide is great for bass lines: you decide which notes slide.",
+    "In UNISON, DETUNE on the STEREO page sets how wide it gets.",
+    "Can't play low enough? Press OCT-."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "MONO plays one note at a time.",
+    "POLY plays chords.",
+    "CHORD plays a whole chord with one finger."
+   ],
+   "exercises": [
+    {
+     "title": "One at a time",
+     "task": "On INIT, set VOICING to MONO.",
+     "listen": "Only one note sounds, however many you hold.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "MONO",
+       "say": "VOICING is MONO"
+      }
+     ],
+     "id": "voice-1",
+     "level": "easy"
+    },
+    {
+     "title": "Slide",
+     "task": "Set PORTA M to ON. On PERFORM, turn PORTA T up past the middle. Play far-apart notes.",
+     "listen": "The note slides like a trombone.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "PORTA M",
+       "is": "ON",
+       "say": "glide is on"
+      },
+      {
+       "type": "param",
+       "name": "PORTA T",
+       "say": "the slide is long enough to hear",
+       "above": 0.45
+      },
+      {
+       "type": "notes",
+       "count": 2,
+       "say": "you played 2 different notes"
+      }
+     ],
+     "id": "voice-2",
+     "level": "easy"
+    },
+    {
+     "title": "Giant",
+     "task": "Set VOICING to UNISON and play low.",
+     "listen": "All the voices on one key.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "UNISON",
+       "say": "VOICING is UNISON"
+      }
+     ],
+     "id": "voice-3",
+     "level": "medium"
+    },
+    {
+     "title": "One-finger major",
+     "task": "On CHORD, set VOICING to CHORD, VOICE 2 to +4 and VOICE 3 to +7. Play one key.",
+     "listen": "A whole major chord.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "CHORD",
+       "say": "VOICING is CHORD"
+      },
+      {
+       "type": "param_text",
+       "name": "V2 SW",
+       "is": "ON",
+       "say": "VOICE 2 is on"
+      },
+      {
+       "type": "param_text",
+       "name": "V2 ST",
+       "is": "+4",
+       "say": "VOICE 2 is +4"
+      },
+      {
+       "type": "param_text",
+       "name": "V3 SW",
+       "is": "ON",
+       "say": "VOICE 3 is on"
+      },
+      {
+       "type": "param_text",
+       "name": "V3 ST",
+       "is": "+7",
+       "say": "VOICE 3 is +7"
+      }
+     ],
+     "id": "voice-4",
+     "level": "medium"
+    },
+    {
+     "title": "Up and down",
+     "task": "Go back to POLY. Play a note, press OCT+ and play again.",
+     "listen": "The same keys, higher.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "POLY",
+       "say": "VOICING is POLY"
+      },
+      {
+       "type": "octaves",
+       "count": 2,
+       "say": "you played in 2 octaves"
+      }
+     ],
+     "id": "voice-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "arp",
+   "title": "14. The arpeggiator",
+   "category": "Playing",
+   "goal": "Hold a chord and let S1Vave play its notes one after another.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "An arpeggio is a chord played one note at a time. The arpeggiator, ARP for short, does it for you, in time with the tempo.",
+    "TYPE chooses the order: UP, DOWN, UP.DW for up and down, and RAND for a random order. The ones with a 2 in the name go on through a second octave.",
+    "RATE is the length of each note: 1/8 is relaxed, 1/16 is busy. The ones with a T are triplets, three in the space of two.",
+    "HOLD keeps the notes going after you take your hands away. To switch it quickly, hold the ARP button for half a second.",
+    "The tempo is on the GLOBAL page. You can also hold GLO and turn SELECT on any page."
+   ],
+   "steps": [
+    "Choose a sound with a short note. The pluck from the envelope lesson works well.",
+    "Press ARP: ARPEGGIO. Turn KNOB 1 (ARP SW) to ON.",
+    "Hold three keys.",
+    "Turn KNOB 3 (TYPE) through its choices while you hold.",
+    "Turn KNOB 4 (RATE) to 1/16, then 8T.",
+    "Turn KNOB 2 (HOLD) on, let go, and play with CUTOFF."
+   ],
+   "tips": [
+    "Stop it with ARP SW OFF, and HOLD OFF.",
+    "Turn CUTOFF slowly while the arpeggio runs. That's half of dance music.",
+    "Three presses on ARP switch it: the first opens the page, the second shows ARP CONFIG, the third turns it on or off."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Hold some keys and the arpeggiator plays them one by one.",
+    "TYPE is the direction.",
+    "RATE is the speed."
+   ],
+   "exercises": [
+    {
+     "title": "Start it",
+     "task": "Switch ARP SW on and hold a chord of three keys.",
+     "listen": "It plays them one by one.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP",
+       "is": "ON",
+       "say": "the arpeggiator is on"
+      }
+     ],
+     "id": "arp-1",
+     "level": "easy"
+    },
+    {
+     "title": "Up and down",
+     "task": "Set TYPE to UP.DW.",
+     "listen": "It climbs, then comes back.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP TYPE",
+       "is": "UP.DW",
+       "say": "the type is UP.DW"
+      }
+     ],
+     "id": "arp-2",
+     "level": "easy"
+    },
+    {
+     "title": "Busy",
+     "task": "Set RATE to 1/32.",
+     "listen": "Very quick now.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP RATE",
+       "is": "1/32",
+       "say": "the rate is 1/32"
+      }
+     ],
+     "id": "arp-3",
+     "level": "medium"
+    },
+    {
+     "title": "Hands free",
+     "task": "Turn HOLD on, play a chord and let go. Then move CUTOFF.",
+     "listen": "It keeps playing while you turn.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "HOLD",
+       "is": "ON",
+       "say": "HOLD is on"
+      },
+      {
+       "type": "changed",
+       "name": "CUTOFF",
+       "say": "CUTOFF moved"
+      }
+     ],
+     "id": "arp-4",
+     "level": "medium"
+    },
+    {
+     "title": "Tempo",
+     "task": "Set the tempo to 120 or a little more, up to 125.",
+     "listen": "Everything follows it.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Tempo",
+       "say": "the tempo is between 120 and 125",
+       "min": 120,
+       "max": 125
+      }
+     ],
+     "hint": "Hold GLO and turn SELECT, or press GLO until you see GLOBAL and turn KNOB 1.",
+     "id": "arp-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Quiet please",
+     "task": "Switch ARP SW and HOLD off.",
+     "listen": "Silence, and a normal keyboard again.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP",
+       "is": "OFF",
+       "say": "the arpeggiator is off"
+      },
+      {
+       "type": "param_text",
+       "name": "HOLD",
+       "is": "OFF",
+       "say": "HOLD is off"
+      }
+     ],
+     "id": "arp-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "seq",
+   "title": "15. The sequencer: 16 steps",
+   "category": "Sequencer",
+   "goal": "Put notes on steps, play them in a loop, and change them.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEQ and the sequencer fills the screen. Press it again for the next view. There are five: TRACKS, STEPS, STEP+, TRACK and PATTERNS. SELECT walks through them too.",
+    "The quick way to write a rhythm: play the note you want, then hold SEQ and tap white keys. White key 1 is step 1 and white key 16 is step 16. Each tapped step gets that note. Tap a full step and it's empty again.",
+    "In the STEPS view you see one bar. KNOB 1 moves to a step, KNOB 2 changes its note, KNOB 3 its length (GATE) and KNOB 4 how hard it's played (VELO).",
+    "The STEP+ view has more for each step. RATCHET repeats the note inside its step. CHANCE says how often it plays: at 50% it plays about half the time.",
+    "PLAY starts and stops. Hold EDIT and press OCT- to undo, or OCT+ to do it again."
+   ],
+   "steps": [
+    "Press SEQ until you see PATTERNS. Turn PRESETS to a pattern that says EMPTY, so your own patterns stay safe.",
+    "Play the note C on the keyboard.",
+    "Hold SEQ and tap white keys 1, 5, 9 and 13. Let go of SEQ.",
+    "Press PLAY.",
+    "Press SEQ until you see STEPS. Go to step 5 with KNOB 1 and change its note with KNOB 2.",
+    "Press PLAY to stop."
+   ],
+   "tips": [
+    "The four beats of a bar are steps 1, 5, 9 and 13.",
+    "Leave some steps empty. Silence is part of the rhythm.",
+    "To tie two steps into one long note, hold SEQ, hold the first step and tap a later one."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "The sequencer plays notes for you, again and again.",
+    "A bar has 16 steps, one for each white key.",
+    "Hold SEQ and tap the white keys."
+   ],
+   "exercises": [
+    {
+     "title": "Four beats",
+     "task": "In an empty pattern, put a note on steps 1, 5, 9 and 13 of Track A.",
+     "listen": "A steady pulse.",
+     "checks": [
+      {
+       "type": "steps",
+       "name": "Track A steps",
+       "has": [
+        1,
+        5,
+        9,
+        13
+       ],
+       "say": "notes on 1, 5, 9 and 13"
+      }
+     ],
+     "hint": "Play one note first. Then hold SEQ and tap the white keys.",
+     "id": "seq-1",
+     "level": "easy"
+    },
+    {
+     "title": "Run it",
+     "task": "Press PLAY and let it go round.",
+     "listen": "Your first loop.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "PLAY",
+       "is": "ON",
+       "say": "it is playing"
+      }
+     ],
+     "id": "seq-2",
+     "level": "easy"
+    },
+    {
+     "title": "In between",
+     "task": "Add notes on steps 4, 7 and 15.",
+     "listen": "Now it has a swing in its step.",
+     "checks": [
+      {
+       "type": "steps",
+       "name": "Track A steps",
+       "has": [
+        4,
+        7,
+        15
+       ],
+       "say": "notes on 4, 7 and 15"
+      }
+     ],
+     "id": "seq-3",
+     "level": "medium"
+    },
+    {
+     "title": "Machine gun",
+     "task": "In the STEP+ view, give one step a RATCHET of 2x or more.",
+     "listen": "A little drum roll.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Track A ratchets",
+       "say": "a step repeats",
+       "min": 1
+      }
+     ],
+     "hint": "KNOB 1 goes to a step that has a note, KNOB 2 is RATCHET.",
+     "id": "seq-4",
+     "level": "medium"
+    },
+    {
+     "title": "Maybe",
+     "task": "Set the CHANCE of one step below 100%.",
+     "listen": "Listen to a few rounds. It isn't always there.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Track A chance steps",
+       "say": "a step plays only sometimes",
+       "min": 1
+      }
+     ],
+     "id": "seq-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Take one out",
+     "task": "Make step 4 empty again. Then press PLAY to stop.",
+     "listen": "Less is more.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Track A notes",
+       "say": "the number of notes changed"
+      },
+      {
+       "type": "param_text",
+       "name": "PLAY",
+       "is": "OFF",
+       "say": "it has stopped"
+      }
+     ],
+     "id": "seq-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "tracks",
+   "title": "16. Two tracks, recording and patterns",
+   "category": "Sequencer",
+   "goal": "Play a bass and a melody together, record with your hands, and keep eight patterns.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "S1Vave has two tracks. Track B is off at first. In the TRACKS view, turn ALGORITHM to B, then KNOB 1 (LENGTH) to switch it on.",
+    "Track B plays the same sound as Track A until you give it its own. Pick B in the TRACKS view and turn PRESETS.",
+    "To record, press REC, then PLAY, and play the keys. The notes land on the steps. Press REC again to stop recording while the music goes on. Hold REC for two seconds to clear the track you're on.",
+    "The TRACK view has the length, the speed (DIV), SWING and TRANSP for each track. SWING makes every second step a little late. Two tracks with different lengths make patterns that take a long time to repeat.",
+    "There are 8 patterns. Hold SAVE and tap white keys 1 to 8 to change pattern. Your changes to the old pattern are saved when you leave it."
+   ],
+   "steps": [
+    "Press SEQ until you see TRACKS, in the pattern from the last lesson.",
+    "Turn ALGORITHM one click: Track B, orange.",
+    "Turn KNOB 1 (LENGTH) until it says 16.",
+    "Turn PRESETS to find a sound for Track B.",
+    "Play a high note, hold SEQ and tap a few white keys.",
+    "Press PLAY and listen to both tracks.",
+    "Turn ALGORITHM back to Track A."
+   ],
+   "tips": [
+    "For a count before you record, set CLICK to COUNT on the GLOBAL page.",
+    "Hold GLO and tap white key 1 or 2 to mute Track A or B.",
+    "Lengths of 16 and 12 together make a pattern that moves around itself."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Track A is green, Track B is orange.",
+    "ALGORITHM changes track.",
+    "Press REC, press PLAY, and play."
+   ],
+   "exercises": [
+    {
+     "title": "Wake Track B",
+     "task": "Switch Track B on, with a length of 16.",
+     "listen": "The orange track gets its steps.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Track B length",
+       "say": "Track B has 16 steps or more",
+       "min": 16
+      }
+     ],
+     "id": "tracks-1",
+     "level": "easy"
+    },
+    {
+     "title": "Two together",
+     "task": "Put at least three notes on Track B.",
+     "listen": "Now there are two players.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Track B notes",
+       "say": "3 or more notes on Track B",
+       "min": 3
+      }
+     ],
+     "id": "tracks-2",
+     "level": "easy"
+    },
+    {
+     "title": "Its own voice",
+     "task": "Give Track B its own sound with PRESETS.",
+     "listen": "A different instrument.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Track B own sound",
+       "is": "ON",
+       "say": "Track B has its own sound"
+      }
+     ],
+     "id": "tracks-3",
+     "level": "medium"
+    },
+    {
+     "title": "Swing",
+     "task": "In the TRACK view, set the SWING of Track A to 56% or more.",
+     "listen": "It starts to dance.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Track A swing",
+       "say": "Track A swings",
+       "min": 56
+      }
+     ],
+     "hint": "Go back to Track A with ALGORITHM first.",
+     "id": "tracks-4",
+     "level": "medium"
+    },
+    {
+     "title": "With your hands",
+     "task": "Record on Track A: press REC, press PLAY, and play some notes. Then press PLAY to stop.",
+     "listen": "Your own playing comes back to you.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Track A steps",
+       "say": "Track A's steps changed"
+      },
+      {
+       "type": "param_text",
+       "name": "PLAY",
+       "is": "OFF",
+       "say": "it has stopped"
+      }
+     ],
+     "id": "tracks-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Mute",
+     "task": "Mute Track B: hold GLO and tap white key 2.",
+     "listen": "The first player is alone again.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Track B mute",
+       "is": "ON",
+       "say": "Track B is muted"
+      }
+     ],
+     "id": "tracks-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "save",
+   "title": "17. Save, surprise and protect",
+   "category": "Your own music",
+   "goal": "Keep your sounds, let S1Vave invent new ones, and back everything up.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SAVE once and S1Vave asks where. Turn PRESETS to choose the place, for example 097. Press SAVE again within three seconds and it's written. If you wait longer, nothing happens.",
+    "Saving replaces what was in that place. The places from 096 up are INIT when S1Vave is new, so your first sounds are safe there. A saved INIT gets a name by itself, such as PTN 7-01.",
+    "In the sequencer views, SAVE keeps the pattern. One press is enough there.",
+    "Out of ideas? Hold SAVE and press SEL: every setting gets a surprise value. Hold SAVE and press REC for a small change to the sound you have. Neither is saved until you save it.",
+    "S1Vave also works with your music software. Every knob you turn sends a MIDI message over USB, and the software can record it."
+   ],
+   "steps": [
+    "Turn your volume down a little. Surprise sounds can be loud.",
+    "Hold SAVE and press SEL. Play a note.",
+    "Do it again until you find something you like.",
+    "Hold SAVE and press REC for small changes.",
+    "Press SAVE once, turn PRESETS to an INIT place, and press SAVE again within three seconds.",
+    "Turn PRESETS away and back. Your sound is still there."
+   ],
+   "tips": [
+    "Don't save over a ready-made sound that you like. Use 096 to 128.",
+    "Make a full backup before you install a new version.",
+    "Remember: never hold GLO and press D5, and don't use GRAB in the editor, with V3.0."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Press SAVE twice and your sound is kept.",
+    "Hold SAVE and press SEL for a surprise sound.",
+    "A backup on your computer keeps everything safe."
+   ],
+   "exercises": [
+    {
+     "title": "Surprise",
+     "task": "Hold SAVE and press SEL. Play a note.",
+     "listen": "Nobody has heard this sound before.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Sound",
+       "say": "there's a new sound"
+      },
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "is": "edited",
+       "say": "it isn't saved yet"
+      }
+     ],
+     "id": "save-1",
+     "level": "easy"
+    },
+    {
+     "title": "A small change",
+     "task": "Hold SAVE and press REC.",
+     "listen": "A cousin of the sound you had.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Sound",
+       "say": "the sound changed"
+      }
+     ],
+     "id": "save-2",
+     "level": "easy"
+    },
+    {
+     "title": "Back to calm",
+     "task": "Load INIT, change nothing.",
+     "listen": "The plain sound again. The surprise wasn't saved.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "is": "INIT",
+       "say": "INIT is loaded"
+      }
+     ],
+     "hint": "Choose any INIT place you haven't saved in.",
+     "id": "save-3",
+     "level": "medium"
+    },
+    {
+     "title": "Keep one",
+     "task": "Make a sound you like and save it in an INIT place: SAVE, choose with PRESETS, SAVE.",
+     "self": "it's still there after you switch the FM-1 off and on.",
+     "checks": [],
+     "level": "you judge",
+     "id": "save-4",
+     "listen": ""
+    },
+    {
+     "title": "A safe copy",
+     "task": "Make a new backup of your FM-1 on your computer.",
+     "self": "the file has today's date.",
+     "checks": [],
+     "level": "you judge",
+     "id": "save-5",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "make",
+   "title": "18. Make it yours: a bass, a pad, a lead",
+   "category": "Your own music",
+   "goal": "Build three useful sounds from INIT, with everything you have learned.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Good sounds are made in a fixed order. Choose the waves. Set the filter. Shape the envelope. Add movement. Add effects last.",
+    "A bass is low, short and simple: one wave and the sub, a low CUTOFF, some ENV AMT, MONO, and almost no effects.",
+    "A pad is slow and wide: saw waves with a small detune, slow ATTACK, long RELEASE, chorus and a big reverb.",
+    "A lead has to be heard over everything: MONO, a brighter CUTOFF, a little glide, a little vibrato and an echo.",
+    "Then give them jobs. The bass goes on Track A and the lead on Track B. Two sounds that stay out of each other's way are already a song."
+   ],
+   "steps": [
+    "Go to INIT. Make the bass first: RANGE 16', saw and sub up, CUTOFF low, ENV AMT up, MONO.",
+    "Save it in an INIT place.",
+    "Go to a fresh INIT and make the pad.",
+    "Save it in the next place.",
+    "Go to a fresh INIT and make the lead. Save it too.",
+    "Put the bass on Track A and the lead on Track B, and press PLAY."
+   ],
+   "tips": [
+    "Compare with a ready-made preset of the same kind. What's different?",
+    "If a sound gets muddy, take something away before you add anything.",
+    "When you're ready, take the final exam and get your certificate."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Start from INIT, always.",
+    "Waves first, then the filter, then the envelope, then the effects.",
+    "Change one thing at a time and listen."
+   ],
+   "exercises": [
+    {
+     "title": "The bass",
+     "task": "From INIT: RANGE 16', SUB LVL 80 or more, CUTOFF below the middle, ENV AMT 50 or more, VOICING MONO.",
+     "listen": "Play it low. Feel it more than hear it.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "RANGE",
+       "is": "16'",
+       "say": "RANGE is 16'"
+      },
+      {
+       "type": "num",
+       "name": "SUB LVL",
+       "say": "the sub is up",
+       "min": 80
+      },
+      {
+       "type": "param",
+       "name": "CUTOFF",
+       "say": "CUTOFF is low",
+       "below": 0.55
+      },
+      {
+       "type": "num",
+       "name": "ENV AMT",
+       "say": "ENV AMT is up",
+       "min": 50
+      },
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "MONO",
+       "say": "VOICING is MONO"
+      }
+     ],
+     "level": "medium",
+     "id": "make-1"
+    },
+    {
+     "title": "The pad",
+     "task": "From INIT: ATTACK and RELEASE past the middle, a CHORUS, REV LVL 40 or more, VOICING POLY.",
+     "listen": "Hold a chord and wait.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "ATTACK",
+       "say": "ATTACK is slow",
+       "above": 0.4
+      },
+      {
+       "type": "param",
+       "name": "RELEASE",
+       "say": "RELEASE is long",
+       "above": 0.5
+      },
+      {
+       "type": "not",
+       "name": "CHORUS",
+       "is": "OFF",
+       "say": "a chorus is on"
+      },
+      {
+       "type": "num",
+       "name": "REV LVL",
+       "say": "the reverb is up",
+       "min": 40
+      },
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "POLY",
+       "say": "VOICING is POLY"
+      }
+     ],
+     "level": "medium",
+     "id": "make-2"
+    },
+    {
+     "title": "The lead",
+     "task": "From INIT: CUTOFF high, VOICING MONO, PORTA M not OFF, a little vibrato (PITCH 3 to 30), DLY LVL 30 or more.",
+     "listen": "It cuts through and sings.",
+     "checks": [
+      {
+       "type": "param",
+       "name": "CUTOFF",
+       "say": "CUTOFF is high",
+       "above": 0.7
+      },
+      {
+       "type": "param_text",
+       "name": "VOICING",
+       "is": "MONO",
+       "say": "VOICING is MONO"
+      },
+      {
+       "type": "not",
+       "name": "PORTA M",
+       "is": "OFF",
+       "say": "glide is on"
+      },
+      {
+       "type": "num",
+       "name": "LFO PITCH",
+       "say": "a little vibrato",
+       "min": 3,
+       "max": 30
+      },
+      {
+       "type": "num",
+       "name": "DLY LVL",
+       "say": "an echo",
+       "min": 30
+      }
+     ],
+     "level": "medium",
+     "id": "make-3"
+    },
+    {
+     "title": "Your band",
+     "task": "Make a pattern with at least 4 notes on Track A and 4 on Track B, each with its own sound.",
+     "listen": "A small band in a small box.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Track A notes",
+       "say": "4 or more notes on Track A",
+       "min": 4
+      },
+      {
+       "type": "num",
+       "name": "Track B notes",
+       "say": "4 or more notes on Track B",
+       "min": 4
+      },
+      {
+       "type": "param_text",
+       "name": "Track B own sound",
+       "is": "ON",
+       "say": "Track B has its own sound"
+      }
+     ],
+     "level": "challenge",
+     "id": "make-4"
+    },
+    {
+     "title": "Play it for someone",
+     "task": "Let another person hear your loop.",
+     "self": "somebody other than you has heard it.",
+     "checks": [],
+     "level": "you judge",
+     "id": "make-5",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  }
+ ]
+}

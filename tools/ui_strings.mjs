@@ -14,5 +14,7 @@ for (const f of files) parseAst(readFileSync(f, "utf8"), { lang: "jsx" }).body.f
 const W = process.argv[2] || "../bigscreen-dl-counter/src/course.js", X = process.argv[3] || "../sloop-course/exercises.json";
 if (existsSync(W)) for (const m of readFileSync(W, "utf8").matchAll(/error: "((?:[^"\\]|\\.)+)"/g)) out.add(JSON.parse(`"${m[1]}"`));
 if (existsSync(X)) for (const l of Object.values(JSON.parse(readFileSync(X, "utf8")).lessons)) for (const e of l.exercises) for (const c of e.checks || []) for (const n of [c.name, ...(c.names || [])]) if (n) out.add(n);
+const S1 = "../s1vave-course/exercises.json";   // the S1Vave course's own names (its settings are screen words: they stay)
+if (existsSync(S1)) for (const l of Object.values(JSON.parse(readFileSync(S1, "utf8")).lessons)) for (const e of l.exercises) for (const c of e.checks || []) if (c.name && /[a-z]{3}/.test(c.name)) out.add(c.name);
 for (const s of ["Piano", "Birds", "Drums", "Bells", "The whole band", "Echo", "Cathedral", "Taj Mahal", "Tube", "Old radio", "Under water", "Arena", "Backwards", "Reggae", "Waltz", "Salsa", "Disco", "Heavy metal", "7 effect boxes", "Test your knowledge: FM-1 custom firmware", "easy", "medium", "hard", "you judge", "challenge"]) out.add(s);
 console.log(JSON.stringify([...out].filter((s) => /[A-Za-z]{2}/.test(s)), null, 0));

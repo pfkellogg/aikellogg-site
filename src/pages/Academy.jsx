@@ -1,15 +1,13 @@
-// Academy.jsx: FM-1 Academy (#/academy), the eLearning hub: every track in src/course/catalog.json, grouped, with
-// live tracks' counts computed from their course files, prices, and the certified graduates (GET /course/stats).
+// Academy.jsx: FM-1 Academy (#/academy), the eLearning hub: the open courses first, with their language links, then the
+// tracks that are coming (src/course/catalog.json). Certified graduates (GET /course/stats) show once there is one.
 import { SHOW_ME } from "../course/showme.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import CATALOG from "../course/catalog.json";
-import COURSES from "../course/courses.js";
 import { courseGet } from "../course/api.js";
 import OpensBanner from "../course/OpensBanner.jsx";
 import TEASER from "../course/teaser.json";
-import { priceText, salesOpen } from "../course/sales.js";
-
+import OpenCourses, { OPEN } from "../course/OpenCourses.jsx";
 
 export default function Academy() {
   const [stats, setStats] = useState(null);
@@ -18,50 +16,29 @@ export default function Academy() {
     document.title = `${CATALOG.academy} · AIKellogg`;
     return () => { document.title = "AIKellogg"; };
   }, []);
-  const live = CATALOG.tracks.filter((t) => t.status === "live" && COURSES[t.course]);
+  const coming = CATALOG.tracks.filter((t) => !OPEN.includes(t));
   return (
     <div className="detail acad">
       <p className="kicker">aikellogg.com · eLearning</p>
       <h1>{CATALOG.academy}</h1>
-      <OpensBanner />
+      <OpensBanner noLink />
       <p className="lead">{CATALOG.tagline}</p>
-      <p><Link className="btn acad-test-btn" to="/academy/test">⏱ {TEASER.title}</Link> <span className="status">{TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free. No sign-up to play.</span></p>
-      {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link> <span className="status">No account needed.</span></p>}
-      <div className="acad-stats" role="status">
-        <div><b>{live.length}</b><span>track{live.length === 1 ? "" : "s"} open now</span></div>
-        <div><b>{CATALOG.tracks.length - live.length}</b><span>coming soon</span></div>
-        <div><b>{stats ? stats.total : "…"}</b><span>certified graduate{stats && stats.total === 1 ? "" : "s"}</span></div>
-      </div>
-      <p className="status">Every track: lessons with a "why it works" part, step-by-step how-to, a graded quiz after each
-        lesson (questions shuffled every time), a timed final exam and a certificate anyone can verify by its QR code.</p>
-      {CATALOG.groups.map((g) => {
-        const tracks = CATALOG.tracks.filter((t) => t.group === g.id);
-        if (!tracks.length) return null;
-        return (
-          <section key={g.id} aria-labelledby={`acad-${g.id}`}>
-            <h2 id={`acad-${g.id}`}>{g.title}</h2>
-            <div className="acad-grid">
-              {tracks.map((t) => {
-                const c = t.status === "live" ? COURSES[t.course] : null;
-                const grads = stats && t.course ? stats.graduates[t.course] || 0 : null;
-                const inner = (
-                  <>
-                    <p className={`acad-badge ${c ? "live" : ""}`}>{c ? "Open now" : "Coming soon"}</p>
-                    <h3>{t.title}</h3>
-                    <p>{t.one_line}</p>
-                    {c && <p className="acad-meta">{c.lessons.length} lessons · {c.questions} quiz questions · final exam · certificate</p>}
-                    {c && <p className="acad-price">{t.price_usd && salesOpen() ? priceText(t.price_usd) : "🎁 Free until further notice"}
-                      {grads !== null ? ` · ${grads} certified` : ""}</p>}
-                  </>
-                );
-                return c
-                  ? <Link key={t.id} to={t.path} className="acad-card live">{inner}<span className="acad-go">Start the {t.title} →</span></Link>
-                  : <div key={t.id} className="acad-card">{inner}</div>;
-              })}
-            </div>
-          </section>
-        );
-      })}
+      <OpenCourses id="acad-open" title={`Open now: ${OPEN.length} free courses, in 8 languages`} details />
+      <p className="status">Every course: lessons with a "why it works" part, step-by-step how-to, a graded quiz after each
+        lesson (questions shuffled every time), a timed final exam and a certificate anyone can verify by its QR code.
+        {stats && stats.total > 0 ? ` ${stats.total} certified graduate${stats.total === 1 ? "" : "s"} so far.` : ""}</p>
+      <section aria-labelledby="acad-test">
+        <h2 id="acad-test">Test yourself</h2>
+        <p><Link className="btn acad-test-btn" to="/academy/test">⏱ {TEASER.title}</Link></p>
+        <p>{TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free. No sign-up to play.</p>
+        {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link> <span className="status">No account needed.</span></p>}
+      </section>
+      <section aria-labelledby="acad-coming">
+        <h2 id="acad-coming">Coming later</h2>
+        <div className="acad-grid">
+          {coming.map((t) => <div key={t.id} className="acad-card"><h3>{t.title}</h3><p>{t.one_line}</p></div>)}
+        </div>
+      </section>
       <p className="sc-verifier-credit">Certificates use the Certificate ID &amp; QR Verifier. <b>The original.</b> Patrick
         Kellogg created the first certificate tracker and verifier for LearnDash. <Link to="/verify-certificate">Verify a certificate</Link></p>
     </div>

@@ -33,6 +33,7 @@ const pub = {
   // the Serum 2 course: the Serum 2 version and host (FL Studio) every lesson was checked on
   ...(c.serum_version ? { serum_version: c.serum_version, host: c.host || "", serum_checked: c.serum_checked || "", serum_changes: c.serum_changes || [] } : {}),
   ...(c.sloop_version ? { sloop_version: c.sloop_version, sloop_checked: c.sloop_checked || "" } : {}),
+  ...(c.s1vave_version ? { s1vave_version: c.s1vave_version, s1vave_checked: c.s1vave_checked || "" } : {}),
   academy: catalog.academy, track: track.title || "", price_usd: price, gift: !!track.gift,
   exercises_total: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).length, 0),
   exercises_checked: Object.values(exs).reduce((a, x) => a + ((x && x.exercises) || []).filter((e) => e.checks && e.checks.length).length, 0), try_lesson: track.try_lesson || "", kofi_url: track.kofi_url || catalog.kofi_default,
@@ -128,8 +129,9 @@ const opens = catalog.sales_open ? Date.parse(catalog.sales_open) : Infinity;
 const gifting = price && track.gift && Date.now() < opens;
 const SERUM = c.id === "serum";
 const priceText = gifting ? "free until further notice" : price ? `US $${price}, with ${nFree === 1 ? (SERUM ? "one lesson (Filters)" : "one lesson (Filter, with a live filter you play on your FM-1)") : `${WORD[nFree] || nFree} lessons`} free to try`   : "free until further notice";
-const headline = c.id === "sloop" || c.id === "firmware"
-  ? `${c.id === "sloop" ? "The SLOOP track, hands on with your own FM-1 on the page" : "The Firmware Files: how FM-1 custom firmwares are really made"}. ${N} lessons, ${pub.exercises_total ? `${pub.exercises_total} exercises, ` : ""}${Q} quiz questions, a final exam and a verifiable certificate.`
+const OWN = ["sloop", "s1vave", "firmware"].includes(c.id);
+const headline = OWN
+  ? `${c.id === "s1vave" ? "The S1Vave track, hands on with your own FM-1 on the page" : c.id === "sloop" ? "The SLOOP track, hands on with your own FM-1 on the page" : "The Firmware Files: how FM-1 custom firmwares are really made"}. ${N} lessons, ${pub.exercises_total ? `${pub.exercises_total} exercises, ` : ""}${Q} quiz questions, a final exam and a verifiable certificate.`
   : SERUM
   ? `The ${pub.track}: a Serum 2 course that checks your knobs live in FL Studio while you work. ${N} lessons, ${pub.exercises_total} exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`
   : `The ${pub.track}: the first SHRUB course that checks your playing live on your FM-1, and the most complete. ${N} lessons, ${pub.exercises_total} FM-1 exercises, ${Q} quiz questions, a final exam and a verifiable certificate.`;
@@ -141,7 +143,7 @@ const courseLd = (t, u, d) => ({
   offers: { "@type": "Offer", price: gifting ? 0 : price, priceCurrency: "USD", category: price && !gifting ? "Paid" : "Free", url: u },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${Math.max(2, Math.round(N * 0.5))}H` },
 });
-const cDesc = c.id === "sloop" || c.id === "firmware"
+const cDesc = OWN
   ? `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Become a${/^F/.test(pub.certificate_title) ? "n" : ""} ${pub.certificate_title}. By ${pub.author}.`
   : SERUM
   ? `${headline} ${priceText[0].toUpperCase() + priceText.slice(1)}. Learn wavetable synthesis and Xfer Records' Serum 2 in FL Studio, page by page, and become a ${pub.certificate_title}. By ${pub.author}.`
@@ -149,7 +151,7 @@ const cDesc = c.id === "sloop" || c.id === "firmware"
 page({
   dir: slug, title: `${pub.title} · ${label}`, desc: cDesc, url: `https://aikellogg.com/${slug}/`, appUrl: `/#/${slug}`, image: cImage,
   ld: { "@context": "https://schema.org", ...courseLd(pub.title, `https://aikellogg.com/${slug}/`, cDesc),
-        teaches: SERUM ? ["Wavetable synthesis", "Serum 2 synthesizer", "Sound design in FL Studio"] : c.id === "sloop" ? ["SLOOP firmware", "Beat making and sampling on the M-VAVE FM-1"] : c.id === "firmware" ? ["M-VAVE FM-1 custom firmware", "Firmware development"] : ["Wavetable synthesis", "SHRUB synthesizer", "Sound design on the M-VAVE FM-1"] },
+        teaches: SERUM ? ["Wavetable synthesis", "Serum 2 synthesizer", "Sound design in FL Studio"] : c.id === "s1vave" ? ["S1Vave firmware", "Subtractive synthesis on the M-VAVE FM-1"] : c.id === "sloop" ? ["SLOOP firmware", "Beat making and sampling on the M-VAVE FM-1"] : c.id === "firmware" ? ["M-VAVE FM-1 custom firmware", "Firmware development"] : ["Wavetable synthesis", "SHRUB synthesizer", "Sound design on the M-VAVE FM-1"] },
   body: `<p>${esc(label)}</p><h1>${esc(pub.title)}</h1><p>${esc(headline)} ${esc(priceText)}.</p><p>${esc(pub.subtitle)}</p><p>${esc(pub.certificate_note)}</p>`,
 });
 

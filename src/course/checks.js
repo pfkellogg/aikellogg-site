@@ -152,7 +152,7 @@ export function runCheck(check, state, opts = {}) {
     // the SLOOP course (sloopLink.js): what the FM-1 itself reports, by name
     case "num": case "steps": case "back": case "not": {
       const p = (state.params || {})[check.name];
-      if (!p) return no(tx("We can't read {0} yet. Is the FM-1 connected, with SLOOP on it?", [lb(check.name)]));
+      if (!p) return no(tx("We can't read {0} yet. Is the FM-1 connected, with this course's firmware on it?", [lb(check.name)]));
       if (check.type === "num") {
         const n = Number.parseFloat(p.text);
         if (Number.isNaN(n)) return no(tx("{0} shows {1}.", [lb(check.name), p.text]));

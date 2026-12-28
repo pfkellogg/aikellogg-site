@@ -4,25 +4,54 @@
   "kofi_default": "https://ko-fi.com/aikellogg/shop",
   "sales_open": null,
   "groups": [
-    { "id": "basics", "title": "Start here" },
-    { "id": "firmware", "title": "Firmware tracks: the 5 most popular custom firmwares" },
-    { "id": "build", "title": "Build your own" },
-    { "id": "daw", "title": "Synths in your DAW" }
+    {
+      "id": "basics",
+      "title": "Start here"
+    },
+    {
+      "id": "firmware",
+      "short": "How FM-1 firmwares are made: measure them, open them, then write your own.",
+      "title": "Firmware tracks: the 5 most popular custom firmwares"
+    },
+    {
+      "id": "build",
+      "title": "Build your own"
+    },
+    {
+      "id": "daw",
+      "title": "Synths in your DAW"
+    }
   ],
   "tracks": [
     {
-      "id": "fm1-basics", "group": "basics", "status": "soon",
-      "title": "FM-1 Basics", "one_line": "The stock M-VAVE FM-1: every button, the tracks, the sounds and the settings.",
+      "id": "fm1-basics",
+      "group": "basics",
+      "status": "soon",
+      "title": "FM-1 Basics",
+      "one_line": "The stock M-VAVE FM-1: every button, the tracks, the sounds and the settings.",
       "price_usd": null
     },
     {
-      "id": "shrub", "group": "firmware", "status": "live", "course": "shrub", "path": "/shrub-course",
-      "title": "SHRUB track", "one_line": "Steve Duda's free wavetable synth for the FM-1: wavetable history, Serum, and every page of SHRUB V2.70.",
-      "price_usd": 25, "gift": true, "free_lessons": ["filter"], "try_lesson": "filter",
-      "kofi_url": "https://ko-fi.com/aikellogg/shop", "kofi_codes": []
+      "id": "shrub",
+      "short": "Steve Duda's free wavetable synth for the FM-1, every page of it.",
+      "group": "firmware",
+      "status": "live",
+      "course": "shrub",
+      "path": "/shrub-course",
+      "title": "SHRUB track",
+      "one_line": "Steve Duda's free wavetable synth for the FM-1: wavetable history, Serum, and every page of SHRUB V2.75.",
+      "price_usd": 25,
+      "gift": true,
+      "free_lessons": [
+        "filter"
+      ],
+      "try_lesson": "filter",
+      "kofi_url": "https://ko-fi.com/aikellogg/shop",
+      "kofi_codes": []
     },
     {
       "id": "sloop",
+      "short": "Beats, chords, effects, songs and the four sample slots, on your own FM-1.",
       "group": "firmware",
       "status": "live",
       "title": "SLOOP track",
@@ -39,28 +68,51 @@
       "kofi_codes": []
     },
     {
-      "id": "s1vave", "group": "firmware", "status": "soon",
-      "title": "S1Vave track", "one_line": "The sampler firmware: recording, pads, patterns and kits.",
+      "id": "s1vave",
+      "group": "firmware",
+      "status": "live",
+      "title": "S1Vave track",
+      "one_line": "AndrewGG88's free analog-style synth for the FM-1, hands on: waves, filter, envelopes, LFOs, effects, the arpeggiator and the two-track sequencer. Your own FM-1 is on the page.",
+      "price_usd": null,
+      "course": "s1vave",
+      "path": "/s1vave-course",
+      "short": "Make your own synth sounds from nothing, on your own FM-1."
+    },
+    {
+      "id": "erik37",
+      "group": "firmware",
+      "status": "soon",
+      "title": "Erik37 track",
+      "one_line": "Erik37's sample-based pianos and keys firmware.",
       "price_usd": 15
     },
     {
-      "id": "erik37", "group": "firmware", "status": "soon",
-      "title": "Erik37 track", "one_line": "Erik37's sample-based pianos and keys firmware.",
+      "id": "h1",
+      "group": "firmware",
+      "status": "soon",
+      "title": "h1 track",
+      "one_line": "The h1 firmware, page by page.",
       "price_usd": 15
     },
     {
-      "id": "h1", "group": "firmware", "status": "soon",
-      "title": "h1 track", "one_line": "The h1 firmware, page by page.",
-      "price_usd": 15
-    },
-    {
-      "id": "firmware", "group": "build", "status": "live", "course": "firmware", "path": "/firmware-course",
-      "title": "The Firmware Files", "one_line": "FM-1 Academy Investigates: is FM-1 firmware code a mess? Measure seven claims yourself, work the bench (flash, files, slots, hellos, analyzer, macros, breakpoints), then the full firmware-developer track.",
+      "id": "firmware",
+      "group": "build",
+      "status": "live",
+      "course": "firmware",
+      "path": "/firmware-course",
+      "title": "The Firmware Files",
+      "one_line": "FM-1 Academy Investigates: is FM-1 firmware code a mess? Measure seven claims yourself, work the bench (flash, files, slots, hellos, analyzer, macros, breakpoints), then the full firmware-developer track.",
       "price_usd": null
     },
     {
-      "id": "serum", "group": "daw", "status": "live", "course": "serum", "path": "/serum-course",
-      "title": "Serum 2 track", "one_line": "Xfer Records' Serum 2 in FL Studio: wavetable history, then every page of Serum 2, checked live while you turn its knobs.",
+      "id": "serum",
+      "short": "Every page of Xfer Records' Serum 2, played in FL Studio.",
+      "group": "daw",
+      "status": "live",
+      "course": "serum",
+      "path": "/serum-course",
+      "title": "Serum 2 track",
+      "one_line": "Xfer Records' Serum 2 in FL Studio: wavetable history, then every page of Serum 2, checked live while you turn its knobs.",
       "price_usd": null
     }
   ]

@@ -13,7 +13,7 @@ export let LANG = "en";
 let MAP = {};
 const loaders = import.meta.glob("./i18n/*.json");
 const SKIP = new Set(["id", "video", "act", "course", "lesson", "free_lessons", "try_lesson", "type", "names", "color", "date", "is",
-  "host", "author", "academy", "kofi_url", "kofi_codes", "shrub_checked", "sloop_checked", "serum_checked"]);
+  "host", "author", "academy", "kofi_url", "kofi_codes", "shrub_checked", "sloop_checked", "s1vave_checked", "serum_checked"]);
 
 export function pickLang() {
   let s = "";

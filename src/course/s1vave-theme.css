@@ -1,0 +1,10 @@
+/* s1vave-theme.css: the S1Vave course's colours (S1Vave's own green and orange on black) and its page finder, on top of sloop-theme.css */
+body.s1vave-theme { --bg: #070b0b; --panel: #101716; --line: #2a3b38; --gold: #19e0a0; --on: #19e0a0; --teal: #19e0a0; --bloom: #ff9b45; }
+.s1vave-theme .sc .btn:not(.ghost):hover { background: #6ff0c6; }
+.s1vave-theme .sc .btn.ghost:hover { background: rgba(25, 224, 160, .14); }
+.s1vave-theme .sc-note, .s1vave-theme .sc-simple { background: rgba(25, 224, 160, .08); }
+.s1vave-theme .sc .ld { border-color: #19e0a0 !important; }
+.s1-hero { width: 100%; background: #0a1110; border: 2px solid var(--line); border-radius: 20px; margin: 14px 0; } .s1-hero path { fill: none; stroke: #19e0a0; stroke-width: 8; stroke-linejoin: round; } .s1-hero path.b { stroke: #ff9b45; opacity: .75; }
+.s1-now { font-size: 1.2em; } .s1-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; } .sc .s1-btns button { min-width: 92px; min-height: 52px; font-size: 1.05em; }
+.s1-page { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; } .s1-page img { width: 360px; max-width: 100%; height: auto; image-rendering: pixelated; border: 3px solid #55706a; border-radius: 12px; background: #000; } .s1-page > div { flex: 1 1 280px; } .s1-page h3 { margin: 0 0 8px; font-size: 1.5em; } .s1-page h3 small { color: var(--dim); font-size: .7em; }
+.ld ol.s1-knobs li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 1.15em; } .s1-knobs span { color: var(--dim); display: inline-block; min-width: 96px; } .s1-knobs em { font-style: normal; color: var(--bloom); font-weight: 700; margin-left: 14px; }
