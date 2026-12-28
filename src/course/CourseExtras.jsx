@@ -54,6 +54,32 @@ export function BookDownload({ course, learner, gift }) {
   );
 }
 
+// The way onto the FM-1: the author's own browser installer (each checked on 2026-12-28), never one of ours. `press` = the
+// installer's own button names, in order, so they stay in English.
+const INSTALL = {
+  shrub: { name: "SHRUB", url: "https://shrub.audio/editor/install", press: "Use the SHRUB on this site → Install" },
+  sloop: { name: "SLOOP", url: "https://isod89.github.io/sloop-fm1/", press: "INSTALL" },
+  s1vave: { name: "S1Vave", url: "https://andrewgg.one/s1vave/", press: "CONNECT HARDWARE DEVICE → FLASH S1VAVE TO DEVICE" },
+};
+export function InstallFirmware({ course }) {
+  const f = INSTALL[course.id];
+  if (!f) return null;
+  return (
+    <section className="sc-install no-print" aria-labelledby="sc-inst">
+      <h2 id="sc-inst">{tx("Install {0} on your FM-1", [f.name])}</h2>
+      <ol>
+        <li>{rich("Back up your FM-1 first with <0>M-Flasher</0> (free). A new firmware can replace the sounds and songs you have now.", [], [<a href="https://github.com/jvitkauskas/m-flasher/releases/latest" target="_blank" rel="noopener noreferrer" />])}</li>
+        <li>{tx("Close M-Flasher, your music software and every other page that uses the FM-1.")}</li>
+        <li>{tx("Plug the FM-1 straight into your computer with a USB data cable and turn it on.")}</li>
+        <li>{tx("In Chrome or Edge, press this button. The installer opens in a new tab. It is made by the firmware's author, not by us.")}
+          <p><a className="btn" href={f.url} target="_blank" rel="noopener noreferrer">{tx("Open the {0} installer", [f.name])}</a></p></li>
+        <li>{rich("On the installer page, press: <0>{0}</0>. If the browser asks about MIDI, press Allow.", [f.press], [<b lang="en" />])}</li>
+        <li>{tx("Don't unplug the FM-1 until the installer says it is done. Then come back here.")}</li>
+      </ol>
+    </section>
+  );
+}
+
 // Where the course's firmware is on the Big Screen Firmwares page (its id in public/bigscreen/builds.json). SHRUB has no
 // Big Screen build (it fills the FM-1's memory); the other courses open the whole list.
 const BIG = { sloop: ["sloop", "SLOOP"], s1vave: ["s1vave", "S1Vave"] };

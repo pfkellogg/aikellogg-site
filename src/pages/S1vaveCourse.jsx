@@ -10,7 +10,7 @@ import S1vaveDesk from "../course/S1vaveDesk.jsx";
 import * as LINK from "../course/s1vaveLink.js";
 import { courseGet, coursePost } from "../course/api.js";
 import { LANG, rich, t, tx } from "../course/i18n.js";
-import { BigScreenLink, BookDownload, FirstNote, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, FirstNote, InstallFirmware, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -438,6 +438,7 @@ function Overview({ learner }) {
       <S1Hero />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{HEADLINE}</p>
+      <InstallFirmware course={COURSE} />
       <CourseMap course={COURSE} me={me} token={token} local={local} base={BASE} tr={t} />
       <VersionNote full />
       <p className="sc-price-line">{PRICE_LINE}</p>

@@ -12,7 +12,7 @@ import SlotStory from "../course/SlotStory.jsx";
 import ButtonGame from "../course/ButtonGame.jsx";
 import { courseGet, coursePost } from "../course/api.js";
 import { LANG, rich, t, tx } from "../course/i18n.js";
-import { BigScreenLink, BookDownload, FirstNote, LangPicker } from "../course/CourseExtras.jsx";
+import { BigScreenLink, BookDownload, FirstNote, InstallFirmware, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -439,6 +439,7 @@ function Overview({ learner }) {
       <SloopHero />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{HEADLINE}</p>
+      <InstallFirmware course={COURSE} />
       <CourseMap course={COURSE} me={me} token={token} local={local} base={BASE} tr={t} />
       <VersionNote full />
       {PRICE ? <p className="sc-price-line">{PRICE_LINE}</p> : null}
