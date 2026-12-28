@@ -28,7 +28,7 @@ export default function Home() {
       <Link to="/academy" className="sc-home">
         <span className="sc-home-kicker">New · {CATALOG.academy}</span>
         <span className="sc-home-title">{CATALOG.academy}: courses for the FM-1 and its custom firmwares</span>
-        <span className="sc-home-sub">Open now: {SHRUB_HEADLINE} Coming: FM-1 Basics, and tracks for S1Vave, Erik37 and h1.</span>
+        <span className="sc-home-sub">Open now: {SHRUB_HEADLINE} Coming: FM-1 Basics, and tracks for Erik37 and h1.</span>
       </Link>
       <OpenCourses id="home-courses" title="Our courses, in 8 languages" />
       <p className="sc-home-try"><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free FM-1 Academy lesson with your FM-1</Link></p>
