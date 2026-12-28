@@ -14,6 +14,10 @@ export default function Fm1Cards() {
   }, []);
   return (
     <>
+        <Link to="/fm1-rescue" className="card card-new">
+          <h2>🧱 NEW: FM-1 Rescue</h2>
+          <p>Is your FM-1 bricked: black screen, no sound? Somebody who knows how can help you bring it back from far away. Free, for Mac and Windows. Beta: only for a bricked FM-1.</p>
+        </Link>
         <Link to="/academy" className="card card-new">
           <h2>🎓 NEW: FM-1 Academy</h2>
           <p>Graded courses for the FM-1 and its custom firmwares. Open now: the SHRUB track (every page of SHRUB, wavetable history, Serum), with quizzes, a timed final exam, a leaderboard and a certificate anyone can verify. More tracks coming.</p>

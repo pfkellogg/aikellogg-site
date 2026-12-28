@@ -1,7 +1,9 @@
 // Fm1Rescue.jsx: FM-1 Rescue (#/fm1-rescue): help someone far away bring back an FM-1 that does not start.
 import Video from "../components/Video.jsx";
 
-const GET = "https://github.com/pfkellogg/fm1-rescue/releases";
+const REPO = "https://github.com/pfkellogg/fm1-rescue";
+const GET = REPO + "/releases/download/v0.1.0/";
+const BIG = { fontSize: "1.25rem", padding: "16px 26px", display: "inline-block", margin: "0 14px 12px 0" };
 const VIDEO = "";
 
 export default function Fm1Rescue() {
@@ -17,8 +19,19 @@ export default function Fm1Rescue() {
         tried on a real bricked one</b>. You use it at your own risk, with no warranty and no liability. But if your unit is
         thick as a brick, what do you have to lose? If your FM-1 works, leave it alone and press Practice instead.
       </p>
-      <p><a className="sweet" href={GET}>Get FM-1 Rescue (beta)</a></p>
+      <p>
+        <a className="btn" style={BIG} href={GET + "FM-1-Rescue-mac.zip"}>Download for Mac</a>
+        <a className="btn" style={BIG} href={GET + "FM-1-Rescue-windows.exe"}>Download for Windows</a>
+      </p>
+      <p>Beta 0.1.0, free. <a href={REPO}>See the code on GitHub</a> · <a href={REPO + "/releases"}>All versions</a></p>
       {VIDEO && <Video id={VIDEO} title="FM-1 Rescue" caption="A whole rescue, step by step." />}
+
+      <h2>Open it the first time</h2>
+      <ul>
+        <li><b>Mac:</b> open the zip file, then open FM-1 Rescue. The Mac stops it the first time, because it is not signed by Apple.
+          Open <b>System Settings</b>, then <b>Privacy &amp; Security</b>. Scroll down, press <b>Open Anyway</b>, and open the app again.</li>
+        <li><b>Windows:</b> open the file. If Windows stops it, press <b>More info</b>, then <b>Run anyway</b>.</li>
+      </ul>
 
       <h2>If your FM-1 is broken</h2>
       <ol>
