@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import COURSE from "../course/firmware.json";
 import { courseGet, coursePost } from "../course/api.js";
+import { LANG, rich, t, tx } from "../course/i18n.js";
+import { BookDownload, LangPicker } from "../course/CourseExtras.jsx";
 import Video from "../components/Video.jsx";
 import Transcript from "../course/Transcript.jsx";
 import CertificateCard from "../course/CertificateCard.jsx";
@@ -16,13 +18,10 @@ import { salesOpen, priceText, OPENS_DATE } from "../course/sales.js";
 import { CourseMap, LessonSteps } from "../course/CourseMap.jsx";
 import "../course/shrub-theme.css";
 
-const LANG = "en";
 const BASE = "/firmware-course";
-/** English only: fill in "{n}" style blanks (the SHRUB course's t() translates too). */
-const t = (s, vars) => (vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m)) : s);
 // the first step in the lesson's step bar (CourseMap.jsx LessonSteps): always done, there is no gate
-const GATE_STEP = { label: "Open the case", hint: "Watch the episode or read the audit at aikellogg.com/firmware-files/.",
-  read: "Read the lesson and try each step: in the source, or on your FM-1 (back it up first).", ex: "Do Your turn." };
+const GATE_STEP = { label: tx("Open the case"), hint: tx("Watch the episode or read the audit at aikellogg.com/firmware-files/."),
+  read: tx("Read the lesson and try each step: in the source, or on your FM-1 (back it up first)."), ex: tx("Do Your turn.") };
 const useSerum = () => true;   // no gate: the quiz is always open
 const TOKEN_KEY = "aik-course-firmware-token";
 const short = (t) => t.replace(/^\d+\.\s*/, "");
@@ -36,16 +35,16 @@ const FREE = COURSE.lessons.filter((l) => l.free);
 // The Christmas gift (catalog "gift": true): until sales open (January 1), everyone who joins gets the whole track, free,
 // for good (the Worker keeps it for them); from then on it is US $25 with the Filter lesson free.
 const GIFT = !!(PRICE && COURSE.gift && !salesOpen());
-const PROMO = "Is FM-1 firmware code really a mess? Measure it yourself.";
-const HEADLINE = `${PROMO} ${N} lessons, ${COURSE.exercises_total} exercises (${COURSE.exercises_checked} checked live), ${Q} quiz questions, a final exam and a verifiable certificate.`;
-const GIFT_LINE = `🎁 A Christmas gift, free until New Year's Day: join before ${OPENS_DATE} and the whole course is yours, free, for good. From ${OPENS_DATE} it's US $${PRICE}.`;
+const PROMO = tx("Is FM-1 firmware code really a mess? Measure it yourself.");
+const HEADLINE = tx("{0} {1} lessons, {2} exercises ({3} checked live), {4} quiz questions, a final exam and a verifiable certificate.", [PROMO, N, COURSE.exercises_total, COURSE.exercises_checked, Q]);
+const GIFT_LINE = tx("🎁 A Christmas gift, free until New Year's Day: join before {0} and the whole course is yours, free, for good. From {1} it's US ${2}.", [OPENS_DATE, OPENS_DATE, PRICE]);
 const WORD = ["no", "one", "two", "three", "four", "five", "six"];
-const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
-const FREE_N = `${WORD[FREE.length] || FREE.length} lesson${FREE.length === 1 ? "" : "s"}`;   // "two lessons"
-const FREE_IS = FREE.length === 1 ? "is" : "are";
-const PRICE_LINE = GIFT ? GIFT_LINE : PRICE ? `${priceText(PRICE)} for the whole track. ${andList(FREE.map((l) => `"${short(l.title)}"`))} ${FREE_IS} free to try.` : "Free.";
+const andList = (xs) => (xs.length < 2 ? xs.join("") : tx("{0} and {1}", [xs.slice(0, -1).join(", "), xs[xs.length - 1]]));
+const FREE_N = tx("{0} lesson{1}", [(LANG === "en" && WORD[FREE.length]) || FREE.length, FREE.length === 1 ? "" : "s"]);   // "two lessons"
+const FREE_IS = tx(FREE.length === 1 ? "is" : "are");
+const PRICE_LINE = GIFT ? GIFT_LINE : PRICE ? tx("{0} for the whole track. {1} {2} free to try.", [priceText(PRICE), andList(FREE.map((l) => `"${short(l.title)}"`)), FREE_IS]) : tx("Free.");
 const videoOf = (l) => l.video || "";
-const NET = "We couldn't reach the course server. Your progress is safe; please try again in a minute.";
+const NET = tx("We couldn't reach the course server. Your progress is safe; please try again in a minute.");
 
 function useNow(on = true) {
   const [now, setNow] = useState(() => Math.floor(Date.now() / 1000));
@@ -72,9 +71,9 @@ function useLearner() {
     if (!t) { setMe(null); return null; }
     try {
       const r = await coursePost("/course/me", { token: t });
-      if (r.status === 401) { setToken(""); setProblem(r.error || ""); return null; }
+      if (r.status === 401) { setToken(""); setProblem(tx(r.error) || ""); return null; }
       if (r.ok) { setMe(r); setProblem(""); return r; }
-      setProblem(r.error || NET);
+      setProblem(tx(r.error) || NET);
     } catch {
       setProblem(NET);
     }
@@ -86,10 +85,9 @@ function useLearner() {
 const bestScores = (me) => Object.fromEntries(Object.entries(me ? me.scores : {}).map(([k, v]) => [k, v.best]));
 
 function CreditLine() {
+  if (LANG !== "en") return <p className="sc-credit">{COURSE.credit}</p>;
   return (
-    <p className="sc-credit">
-      {COURSE.credit} The audit, file by file: <a href="/firmware-files/">aikellogg.com/firmware-files</a>.
-    </p>
+    <p className="sc-credit">{rich("{0} The audit, file by file: <0>aikellogg.com/firmware-files</0>.", [COURSE.credit], [<a href="/firmware-files/" />])}</p>
   );
 }
 
@@ -97,11 +95,11 @@ function CreditLine() {
 function Needs() {
   return (
     <section aria-labelledby="sc-need">
-      <h2 id="sc-need">What you need</h2>
+      <h2 id="sc-need">{tx("What you need")}</h2>
       <ul>
-        <li>For the investigation: a computer with <b>git</b> and <b>Python 3</b> (and Node for jscpd). Nothing to buy: every codebase is open source.</li>
-        <li>For the bench: an <b>M-VAVE FM-1</b>, a USB cable, <b>M-Flasher</b> (to back up and flash) and <b>FM-1 Big Screen</b> (its debugger, protocol analyzer and macros). Always back up before you flash.</li>
-        <li>The audit, with every file, line and script: <a href="/firmware-files/">aikellogg.com/firmware-files</a>.</li>
+        <li>{rich("For the investigation: a computer with <0>git</0> and <1>Python 3</1> (and Node for jscpd). Nothing to buy: every codebase is open source.", [], [<b />, <b />])}</li>
+        <li>{rich("For the bench: an <0>M-VAVE FM-1</0>, a USB cable, <1>M-Flasher</1> (to back up and flash) and <2>FM-1 Big Screen</2> (its debugger, protocol analyzer and macros). Always back up before you flash.", [], [<b />, <b />, <b />])}</li>
+        <li>{rich("The audit, with every file, line and script: <0>aikellogg.com/firmware-files</0>.", [], [<a href="/firmware-files/" />])}</li>
       </ul>
     </section>
   );
@@ -117,7 +115,7 @@ function Rules({ cooldownMin = 10 }) {
         <li>{t("Fail a quiz and you wait {m} minutes before trying that lesson again. We tell you which questions were wrong, not the right answers. The explanations open once you pass.", { m: cooldownMin })}</li>
         <li>{t("Pass all {n} lessons to unlock the final exam: {x} questions drawn at random from all {q}, {m} minutes, pass with {p}%, at most {a} tries in 24 hours.", { n: N, x: FX.questions, q: Q, m: FX.minutes, p: FX.pass_mark, a: FX.attempts_per_day })}</li>
         <li>{t("Pass the final exam to earn your certificate of completion, with a QR code anyone can scan to verify it.")} <b>{COURSE.certificate_title}</b></li>
-        {PRICE && !GIFT ? <li>The track costs <b>{priceText(PRICE)}</b>, once. {andList(FREE.map((l) => short(l.title)))} {FREE_IS} free: try {FREE.length === 1 ? "it" : "them"} in FL Studio, and enrol (free) for the quiz.</li> : null}
+        {PRICE && !GIFT ? <li>{rich("The track costs <0>{0}</0>, once. {1} {2} free: try {3} in FL Studio, and enrol (free) for the quiz.", [priceText(PRICE), andList(FREE.map((l) => short(l.title))), FREE_IS, tx(FREE.length === 1 ? "it" : "them")], [<b />])}</li> : null}
       </ul>
     </section>
   );
@@ -133,11 +131,11 @@ function JoinBox({ learner, compact, heading, lead, button }) {
 
   async function join(e) {
     e.preventDefault();
-    if (!f.consent) { setState("Please tick the box to say you've read how we keep your details."); return; }
+    if (!f.consent) { setState(tx("Please tick the box to say you've read how we keep your details.")); return; }
     setState("sending");
     try {
       const r = await coursePost("/course/join", { course: COURSE.id, ...f });
-      if (r.ok && r.token) { learner.setToken(r.token); setState(null); } else setState(r.error || "That didn't go through. Please try again.");
+      if (r.ok && r.token) { learner.setToken(r.token); setState(null); } else setState(tx(r.error) || tx("That didn't go through. Please try again."));
     } catch {
       setState(NET);
     }
@@ -145,54 +143,36 @@ function JoinBox({ learner, compact, heading, lead, button }) {
   async function useKey(e) {
     e.preventDefault();
     const t = key.trim().toLowerCase();
-    if (!/^[a-f0-9]{64}$/.test(t)) { setKeyState("A course key is 64 letters and numbers (0-9 and a-f)."); return; }
+    if (!/^[a-f0-9]{64}$/.test(t)) { setKeyState(tx("A course key is 64 letters and numbers (0-9 and a-f).")); return; }
     setKeyState("sending");
     const r = await coursePost("/course/me", { token: t }).catch(() => ({ ok: false }));
-    if (r.ok) { learner.setToken(t); setKeyState(null); } else setKeyState(r.error || "We don't know that course key.");
+    if (r.ok) { learner.setToken(t); setKeyState(null); } else setKeyState(tx(r.error) || tx("We don't know that course key."));
   }
 
   return (
     <div className="sc-join">
-      <h2 id="join">{heading || (GIFT ? "🎁 Join free: the whole course is yours" : compact ? "Join to take the quiz" : `Enroll: free to join, ${FREE_N} free`)}</h2>
-      {lead ? <p>{lead}</p> : GIFT ? <p>A Christmas gift, free until New Year's Day: join before {OPENS_DATE} and all {N} lessons, the exercises, the quizzes, the final exam
-        and your certificate are yours, free, for good. Just your name and email.</p> : <p>
-        {FREE_N[0].toUpperCase() + FREE_N.slice(1)} {FREE_IS} free for everyone. Enroll to take the graded quizzes and the final exam, keep your
-        transcript, appear on the leaderboard and earn your certificate.
-      </p>}
+      <h2 id="join">{heading || (GIFT ? tx("🎁 Join free: the whole course is yours") : compact ? tx("Join to take the quiz") : tx("Enroll: free to join, {0} free", [FREE_N]))}</h2>
+      {lead ? <p>{lead}</p> : GIFT ? <p>{rich("A Christmas gift, free until New Year's Day: join before {0} and all {1} lessons, the exercises, the quizzes, the final exam and your certificate are yours, free, for good. Just your name and email.", [OPENS_DATE, N])}</p> : <p>{rich("{0} {1} free for everyone. Enroll to take the graded quizzes and the final exam, keep your transcript, appear on the leaderboard and earn your certificate.", [FREE_N[0].toUpperCase() + FREE_N.slice(1), FREE_IS])}</p>}
       <form className="fyf-form" onSubmit={join}>
-        <label>Your name or a nickname (shown on the leaderboard)
-          <input value={f.name} onChange={set("name")} maxLength={30} minLength={2} required autoComplete="nickname" />
-        </label>
-        <label>Your email (private: never shown to anyone)
-          <input type="email" value={f.email} onChange={set("email")} maxLength={200} required autoComplete="email" />
-        </label>
+        <label>{rich("Your name or a nickname (shown on the leaderboard)<0/>", [], [<input value={f.name} onChange={set("name")} maxLength={30} minLength={2} required autoComplete="nickname" />])}</label>
+        <label>{rich("Your email (private: never shown to anyone)<0/>", [], [<input type="email" value={f.email} onChange={set("email")} maxLength={200} required autoComplete="email" />])}</label>
         <input className="fyf-hp" name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={set("website")} aria-hidden="true" />
-        <div className="sc-privacy" id={compact ? "sc-privacy-c" : "sc-privacy"}>
-          <b>How we keep your details.</b> We store your name, your email, your quiz scores and, when you earn one, your
-          certificate. Your name and scores appear on the leaderboard (and your scores on your certificate's verify
-          page); your email is never shown, never shared and never sold, and we don't add you to any mailing list. If
-          you buy the track on Ko-fi, we keep its amount, Ko-fi's order number and a scrambled (hashed) form of the
-          email you paid with, never the email itself, so we can unlock it for you. You can delete everything at any
-          time with the "Delete my data" button on the course page (a purchase stays on record, so it comes back if you
-          enrol again with the email you paid with).
-        </div>
+        <div className="sc-privacy" id={compact ? "sc-privacy-c" : "sc-privacy"}>{rich("<0>How we keep your details.</0> We store your name, your email, your quiz scores and, when you earn one, your certificate. Your name and scores appear on the leaderboard (and your scores on your certificate's verify page); your email is never shown, never shared and never sold, and we don't add you to any mailing list. If you buy the track on Ko-fi, we keep its amount, Ko-fi's order number and a scrambled (hashed) form of the email you paid with, never the email itself, so we can unlock it for you. You can delete everything at any time with the \"Delete my data\" button on the course page (a purchase stays on record, so it comes back if you enrol again with the email you paid with).", [], [<b />])}</div>
         <label className="lend-check">
           <input type="checkbox" checked={f.consent} onChange={set("consent")} required aria-describedby={compact ? "sc-privacy-c" : "sc-privacy"} />
-          <span>I have read how my details are kept, and I agree.</span>
+          <span>{tx("I have read how my details are kept, and I agree.")}</span>
         </label>
         <div className="row">
-          <button type="submit" disabled={state === "sending"}>{state === "sending" ? (button ? "Saving…" : "Enrolling…") : (button || "Enroll in the course")}</button>
+          <button type="submit" disabled={state === "sending"}>{state === "sending" ? (button ? tx("Saving…") : tx("Enrolling…")) : (button || tx("Enroll in the course"))}</button>
         </div>
         {state && state !== "sending" && <p className="sc-error" role="alert">{state}</p>}
       </form>
       {!compact && (
         <details className="sc-key-in">
-          <summary>Already enrolled on another device? Use your course key</summary>
+          <summary>{tx("Already enrolled on another device? Use your course key")}</summary>
           <form className="fyf-form" onSubmit={useKey}>
-            <label>Your course key
-              <input value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" spellCheck={false} />
-            </label>
-            <div className="row"><button type="submit" disabled={keyState === "sending"}>Continue my course</button></div>
+            <label>{rich("Your course key<0/>", [], [<input value={key} onChange={(e) => setKey(e.target.value)} autoComplete="off" spellCheck={false} />])}</label>
+            <div className="row"><button type="submit" disabled={keyState === "sending"}>{tx("Continue my course")}</button></div>
             {keyState && keyState !== "sending" && <p className="sc-error" role="alert">{keyState}</p>}
           </form>
         </details>
@@ -244,29 +224,26 @@ function ResetProgress({ learner }) {
   const [say, setSay] = useState("");
   async function reset(e) {
     e.preventDefault();
-    if (typed.trim() !== "RESET") { setSay("Type RESET in capitals to confirm."); return; }
-    setSay("Erasing your progress…");
+    if (typed.trim() !== "RESET") { setSay(tx("Type RESET in capitals to confirm.")); return; }
+    setSay(tx("Erasing your progress…"));
     if (learner.token) {
       const r = await coursePost("/course/reset", { token: learner.token, confirm: "RESET" }).catch(() => ({ ok: false }));
-      if (!r.ok) { setSay(r.error || NET); return; }
+      if (!r.ok) { setSay(tx(r.error) || NET); return; }
     }
     clearLocal(COURSE.id);
     if (learner.token) await learner.refresh();
     setOpen(false); setTyped("");
-    setSay("Done. Your course progress is erased, and you start again from lesson 1.");
+    setSay(tx("Done. Your course progress is erased, and you start again from lesson 1."));
   }
   return (
     <div className="sc-reset">
-      {!open ? <button type="button" className="sc-danger" onClick={() => { setOpen(true); setSay(""); }}>Reset my course progress</button> : (
+      {!open ? <button type="button" className="sc-danger" onClick={() => { setOpen(true); setSay(""); }}>{tx("Reset my course progress")}</button> : (
         <form onSubmit={reset} className="fyf-form" role="group" aria-labelledby="sc-reset-h">
-          <p id="sc-reset-h"><b>This erases all your course progress for good. It can't be undone.</b> Every quiz score, exercise,
-            "I did it" tick and Mark Complete goes. Your account{PRICE ? ", your access to the track" : ""} and any certificate you've earned stay.</p>
-          <label>Type RESET to confirm
-            <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />
-          </label>
+          <p id="sc-reset-h">{rich("<0>This erases all your course progress for good. It can't be undone.</0> Every quiz score, exercise, \"I did it\" tick and Mark Complete goes. Your account{0} and any certificate you've earned stay.", [PRICE ? tx(", your access to the track") : ""], [<b />])}</p>
+          <label>{rich("Type RESET to confirm<0/>", [], [<input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="characters" spellCheck={false} />])}</label>
           <div className="row">
-            <button type="submit" className="sc-danger" disabled={typed.trim() !== "RESET"}>Yes, erase my progress</button>
-            <button type="button" className="ghost" onClick={() => { setOpen(false); setTyped(""); }}>Keep my progress</button>
+            <button type="submit" className="sc-danger" disabled={typed.trim() !== "RESET"}>{tx("Yes, erase my progress")}</button>
+            <button type="button" className="ghost" onClick={() => { setOpen(false); setTyped(""); }}>{tx("Keep my progress")}</button>
           </div>
         </form>
       )}
@@ -280,34 +257,34 @@ function YouBox({ learner }) {
   const [copied, setCopied] = useState(false);
   const [state, setState] = useState(null);
   async function forget() {
-    if (!window.confirm("Delete your name, email, scores and certificate from the course? This can't be undone. (A purchase stays on record: enrol again with the email you paid with and it unlocks again.)")) return;
+    if (!window.confirm(tx("Delete your name, email, scores and certificate from the course? This can't be undone. (A purchase stays on record: enrol again with the email you paid with and it unlocks again.)"))) return;
     setState("sending");
     try {
       const r = await coursePost("/course/forget", { token });
-      if (r.ok || r.status === 401) { learner.setToken(""); setState("Done: everything about you in this course is deleted."); }
-      else setState(r.error || "That didn't go through. Please try again.");
+      if (r.ok || r.status === 401) { learner.setToken(""); setState(tx("Done: everything about you in this course is deleted.")); }
+      else setState(tx(r.error) || tx("That didn't go through. Please try again."));
     } catch {
       setState(NET);
     }
   }
   if (!me) return state ? <p className="fyf-sent" role="status">{state}</p> : null;
-  const status = me.certificate ? `${COURSE.certificate_title}` : me.final.passed ? "final exam passed" : me.final.open ? "final exam open" : "in progress";
+  const status = me.certificate ? `${COURSE.certificate_title}` : me.final.passed ? tx("final exam passed") : me.final.open ? tx("final exam open") : tx("in progress");
   return (
     <div className="sc-you">
-      <p className="sc-you-line">Enrolled as <b>{me.name}</b>: {me.lessons_passed} of {N} lessons passed · {status}{PRICE ? (me.paid ? " · track unlocked" : " · free preview") : ""}.</p>
-      <div className="sc-bar" role="progressbar" aria-label="Lessons passed" aria-valuemin={0} aria-valuemax={N} aria-valuenow={me.lessons_passed}>
+      <p className="sc-you-line">{rich("Enrolled as <0>{0}</0>: {1} of {2} lessons passed · {3}{4}.", [me.name, me.lessons_passed, N, status, PRICE ? (me.paid ? tx(" · track unlocked") : tx(" · free preview")) : ""], [<b />])}</p>
+      <div className="sc-bar" role="progressbar" aria-label={tx("Lessons passed")} aria-valuemin={0} aria-valuemax={N} aria-valuenow={me.lessons_passed}>
         <span style={{ width: `${(100 * me.lessons_passed) / N}%` }} />
       </div>
       <details className="sc-key">
-        <summary>Your course key (to continue on another device)</summary>
-        <p>Keep this key private: it is your sign-in. Paste it on another device under "Use your course key".</p>
+        <summary>{tx("Your course key (to continue on another device)")}</summary>
+        <p>{tx("Keep this key private: it is your sign-in. Paste it on another device under \"Use your course key\".")}</p>
         <code className="mycode">{token}</code>
         <div className="row">
-          <button type="button" onClick={() => navigator.clipboard?.writeText(token).then(() => setCopied(true))}>{copied ? "Copied" : "Copy my key"}</button>
+          <button type="button" onClick={() => navigator.clipboard?.writeText(token).then(() => setCopied(true))}>{copied ? tx("Copied") : tx("Copy my key")}</button>
         </div>
       </details>
       <div className="row">
-        <button type="button" className="sc-danger" onClick={forget} disabled={state === "sending"}>Delete my data</button>
+        <button type="button" className="sc-danger" onClick={forget} disabled={state === "sending"}>{tx("Delete my data")}</button>
       </div>
       <ResetProgress learner={learner} />
       {state && state !== "sending" && <p className="status" role="status">{state}</p>}
@@ -323,8 +300,8 @@ function BuyTrack({ learner, compact }) {
   if (!PRICE || (me && me.paid)) return null;
   if (GIFT) return token ? null : (
     <section className="contest sc-buy" aria-labelledby="sc-buy-h">
-      <h2 id="sc-buy-h">🎁 Free until {OPENS_DATE}</h2>
-      <p>{GIFT_LINE} Join above with your name and email.</p>
+      <h2 id="sc-buy-h">{rich("🎁 Free until {0}", [OPENS_DATE])}</h2>
+      <p>{rich("{0} Join above with your name and email.", [GIFT_LINE])}</p>
     </section>
   );
   async function claim(e) {
@@ -332,32 +309,29 @@ function BuyTrack({ learner, compact }) {
     setState("sending");
     try {
       const r = await coursePost("/course/claim", { token, email });
-      if (r.ok) { setState(null); await learner.refresh(); } else setState(r.error || "That didn't go through. Please try again.");
+      if (r.ok) { setState(null); await learner.refresh(); } else setState(tx(r.error) || tx("That didn't go through. Please try again."));
     } catch { setState(NET); }
   }
   return (
     <section className="contest sc-buy" aria-labelledby="sc-buy-h">
-      <h2 id="sc-buy-h">{compact ? `This lesson is in the ${COURSE.track}` : `Get the ${COURSE.track}`}</h2>
-      <p className="sc-price"><b>{priceText(PRICE)}</b>, once: all {N} lessons, {Q} quiz questions, the final exam and your certificate.</p>
+      <h2 id="sc-buy-h">{compact ? tx("This lesson is in the {0}", [COURSE.track]) : tx("Get the {0}", [COURSE.track])}</h2>
+      <p className="sc-price">{rich("<0>{0}</0>, once: all {1} lessons, {2} quiz questions, the final exam and your certificate.", [priceText(PRICE), N, Q], [<b />])}</p>
       {salesOpen() ? <>
-        <p>{FREE.map((l, i) => <span key={l.id}>{i ? (i === FREE.length - 1 ? " and " : ", ") : ""}<Link to={`${BASE}/${l.id}`}>{l.title}</Link></span>)} {FREE_IS} free to try. Pay on Ko-fi with
-          {token ? " the email you enrolled with" : " the email you will enrol with"} and the track unlocks by itself (it can take a minute).</p>
-        <p><a className="btn" href={COURSE.kofi_url} target="_blank" rel="noopener noreferrer">Buy the {COURSE.track} on Ko-fi (US ${PRICE})</a></p>
+        <p>{rich("{0} {1} free to try. Pay on Ko-fi with{2} and the track unlocks by itself (it can take a minute).", [FREE.map((l, i) => <span key={l.id}>{i ? (i === FREE.length - 1 ? tx(" and ") : ", ") : ""}<Link to={`${BASE}/${l.id}`}>{l.title}</Link></span>), FREE_IS, token ? tx(" the email you enrolled with") : tx(" the email you will enrol with")])}</p>
+        <p><a className="btn" href={COURSE.kofi_url} target="_blank" rel="noopener noreferrer">{rich("Buy the {0} on Ko-fi (US ${1})", [COURSE.track, PRICE])}</a></p>
       </> : <>
-        <p>{COURSE.academy} opens {OPENS_DATE}: the track can't be bought before then. Until then, {FREE.map((l, i) => <span key={l.id}>{i ? (i === FREE.length - 1 ? " and " : ", ") : ""}<Link to={`${BASE}/${l.id}`}>{l.title}</Link></span>)} {FREE_IS} free.</p>
-        <p><button type="button" className="btn" disabled>Opens {OPENS_DATE}</button></p>
+        <p>{rich("{0} opens {1}: the track can't be bought before then. Until then, {2} {3} free.", [COURSE.academy, OPENS_DATE, FREE.map((l, i) => <span key={l.id}>{i ? (i === FREE.length - 1 ? tx(" and ") : ", ") : ""}<Link to={`${BASE}/${l.id}`}>{l.title}</Link></span>), FREE_IS])}</p>
+        <p><button type="button" className="btn" disabled>{rich("Opens {0}", [OPENS_DATE])}</button></p>
       </>}
       {token && salesOpen() && (
         <form className="fyf-form" onSubmit={claim}>
-          <label>Bought it? Enter the email you paid with
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" />
-          </label>
+          <label>{rich("Bought it? Enter the email you paid with<0/>", [], [<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={200} autoComplete="email" />])}</label>
           <div className="row">
-            <button type="submit" disabled={state === "sending"}>{state === "sending" ? "Checking…" : "Unlock my track"}</button>
-            <button type="button" className="ghost" onClick={() => learner.refresh()}>I just paid: check again</button>
+            <button type="submit" disabled={state === "sending"}>{state === "sending" ? tx("Checking…") : tx("Unlock my track")}</button>
+            <button type="button" className="ghost" onClick={() => learner.refresh()}>{tx("I just paid: check again")}</button>
           </div>
           {state && state !== "sending" && <p className="sc-error" role="alert">{state}</p>}
-          <p className="status">We only use it to find your purchase; it is never shown or kept as typed.</p>
+          <p className="status">{tx("We only use it to find your purchase; it is never shown or kept as typed.")}</p>
         </form>
       )}
     </section>
@@ -365,8 +339,8 @@ function BuyTrack({ learner, compact }) {
 }
 
 async function share(text, url) {
-  if (navigator.share) { try { await navigator.share({ text, url }); return "Shared."; } catch { /* closed */ } }
-  try { await navigator.clipboard.writeText(`${text} ${url}`); return "Copied: paste it anywhere."; } catch { return ""; }
+  if (navigator.share) { try { await navigator.share({ text, url }); return tx("Shared."); } catch { /* closed */ } }
+  try { await navigator.clipboard.writeText(`${text} ${url}`); return tx("Copied: paste it anywhere."); } catch { return ""; }
 }
 
 function Leaderboard({ refreshKey, me }) {
@@ -380,21 +354,18 @@ function Leaderboard({ refreshKey, me }) {
   const mine = d && me ? d.leaders.findIndex((x) => x.name === me.name) : -1;
   return (
     <section aria-labelledby="sc-lb">
-      <h2 id="sc-lb">{COURSE.track} leaderboard</h2>
-      <p className="status">
-        Points: your best score in each lesson (up to 100), plus {bonus} for every lesson passed on the first try, plus
-        {" "}{weight} × your best final exam score. Ties go to whoever was certified first.
-      </p>
-      {err ? <p className="status">The leaderboard isn't available right now.</p> : !d ? <p className="status">Loading…</p> :
-        d.leaders.length === 0 ? <p className="status">No one yet: pass a quiz and you'll be the first.</p> : (
+      <h2 id="sc-lb">{rich("{0} leaderboard", [COURSE.track])}</h2>
+      <p className="status">{rich("Points: your best score in each lesson (up to 100), plus {0} for every lesson passed on the first try, plus {1} × your best final exam score. Ties go to whoever was certified first.", [bonus, weight])}</p>
+      {err ? <p className="status">{tx("The leaderboard isn't available right now.")}</p> : !d ? <p className="status">{tx("Loading…")}</p> :
+        d.leaders.length === 0 ? <p className="status">{tx("No one yet: pass a quiz and you'll be the first.")}</p> : (
           <table className="sc-lb">
-            <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Lessons passed</th><th scope="col">Final exam</th><th scope="col">Points</th></tr></thead>
+            <thead><tr><th scope="col">{tx("Rank")}</th><th scope="col">{tx("Name")}</th><th scope="col">{tx("Lessons passed")}</th><th scope="col">{tx("Final exam")}</th><th scope="col">{tx("Points")}</th></tr></thead>
             <tbody>
               {d.leaders.map((x, i) => (
                 <tr key={i} className={i === mine ? "me" : ""}>
                   <td>{i + 1}</td>
-                  <td>{x.name} {x.certified && <span className="sc-certified">Certified</span>}</td>
-                  <td>{x.lessons_passed} of {N}</td>
+                  <td>{x.name} {x.certified && <span className="sc-certified">{tx("Certified")}</span>}</td>
+                  <td>{rich("{0} of {1}", [x.lessons_passed, N])}</td>
                   <td>{x.final === null || x.final === undefined ? "-" : `${x.final}%`}</td>
                   <td>{x.points}</td>
                 </tr>
@@ -404,7 +375,7 @@ function Leaderboard({ refreshKey, me }) {
         )}
       {mine >= 0 && (
         <div className="row">
-          <button type="button" onClick={async () => setSaid(await share(`I'm #${mine + 1} on the ${COURSE.certificate_title} leaderboard: ${d.leaders[mine].points} points in the ${LABEL}.`, PAGE_URL))}>Share my rank</button>
+          <button type="button" onClick={async () => setSaid(await share(tx("I'm #{0} on the {1} leaderboard: {2} points in the {3}.", [mine + 1, COURSE.certificate_title, d.leaders[mine].points, LABEL]), PAGE_URL))}>{tx("Share my rank")}</button>
           {said && <span className="status" role="status">{said}</span>}
         </div>
       )}
@@ -418,8 +389,8 @@ function Syllabus({ me }) {
   const open = !PRICE || (me && me.paid);
   return (
     <section aria-labelledby="sc-syl">
-      <h2 id="sc-syl">Syllabus</h2>
-      <p className="status">{N} lessons in {COURSE.categories.length} parts, {Q} quiz questions, then the final exam.</p>
+      <h2 id="sc-syl">{tx("Syllabus")}</h2>
+      <p className="status">{rich("{0} lessons in {1} parts, {2} quiz questions, then the final exam.", [N, COURSE.categories.length, Q])}</p>
       {COURSE.categories.map((cat) => (
         <div key={cat.name} className="sc-cat">
           <h3><span className="sc-swatch" style={{ background: cat.color }} aria-hidden="true" />{cat.name}</h3>
@@ -430,15 +401,12 @@ function Syllabus({ me }) {
               const s = scores[id];
               const mc = local.done[id];
               return (
-                <li key={id} className={mc ? "passed complete" : s && s.passed ? "passed" : ""}>
+                <li key={id} className={mc ? "passed complete" : s && s.passed ? tx("passed") : ""}>
                   <span className="sc-tick" aria-hidden="true">{mc || (s && s.passed) ? "✓" : ""}</span>
                   <Link to={`${BASE}/${l.id}`}>{l.title}</Link>
-                  {mc ? <span className="sc-free">complete</span> : null}
-                  <span className="sc-score">
-                    {l.questions} questions
-                    {s ? <> · {s.passed ? "passed" : s.quiz_passed ? `quiz passed, ${s.exercises_done} of ${s.exercises_needed} exercises` : "not passed yet"}, best {s.best}%{s.first_try ? " · first try" : ""}</> : ""}
-                  </span>
-                  {!open && (l.free ? <span className="sc-free">free</span> : <span className="sc-lock"><span aria-hidden="true">🔒 </span>in the track</span>)}
+                  {mc ? <span className="sc-free">{tx("complete")}</span> : null}
+                  <span className="sc-score">{rich("{0} questions{1}", [l.questions, s ? <>{rich(" · {0}, best {1}%{2}", [s.passed ? tx("passed") : s.quiz_passed ? tx("quiz passed, {0} of {1} exercises", [s.exercises_done, s.exercises_needed]) : tx("not passed yet"), s.best, s.first_try ? tx(" · first try") : ""])}</> : ""])}</span>
+                  {!open && (l.free ? <span className="sc-free">{tx("free")}</span> : <span className="sc-lock">{rich("<0>🔒 </0>in the track", [], [<span aria-hidden="true" />])}</span>)}
                 </li>
               );
             })}
@@ -456,8 +424,9 @@ function Overview({ learner }) {
   return (
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · {COURSE.track} · {COURSE.version}</p>
+      <LangPicker />
       <div className="sc-hero"><img src="/firmware-course/hero.jpg" alt="" style={{ width: "100%", display: "block" }} /></div>
-      <Video id="Pu6lakSt2MU" title="FM-1 Academy Investigates: The Firmware Files" />
+      <Video id="Pu6lakSt2MU" title={tx("FM-1 Academy Investigates: The Firmware Files")} />
       <h1>{COURSE.title}</h1>
       <p className="sc-headline">{HEADLINE}</p>
       <CourseMap course={COURSE} me={me} token={token} local={local} base={BASE} tr={t} />
@@ -466,45 +435,46 @@ function Overview({ learner }) {
       <p className="lead">{COURSE.subtitle}</p>
       <p className="sc-note">{COURSE.certificate_note}</p>
       <CreditLine />
-      {learner.problem && <p className="sc-error" role="alert">{learner.problem}</p>}
+      {learner.problem && <p className="sc-error" role="alert">{tx(learner.problem)}</p>}
+
+      <BookDownload course={COURSE} learner={learner} gift={GIFT} />
 
       <Needs />
 
       <Rules cooldownMin={me ? Math.max(1, Math.round(me.cooldown / 60)) : 10} />
 
       <section className="contest">
-        {token && me ? <YouBox learner={learner} /> : token ? <p className="status">Loading your progress…</p> : <JoinBox learner={learner} />}
+        {token && me ? <YouBox learner={learner} /> : token ? <p className="status">{tx("Loading your progress…")}</p> : <JoinBox learner={learner} />}
         {me && next && <p><Link className="btn" to={`${BASE}/${next.id}`}>{me.lessons_passed ? t("Continue") : t("Start")}: {next.title}</Link></p>}
-        {!me && !token && <p><Link className="btn ghost" to={`${BASE}/${(FREE[0] || COURSE.lessons[0]).id}`}>Read the free lesson first: {short((FREE[0] || COURSE.lessons[0]).title)}</Link></p>}
+        {!me && !token && <p><Link className="btn ghost" to={`${BASE}/${(FREE[0] || COURSE.lessons[0]).id}`}>{rich("Read the free lesson first: {0}", [short((FREE[0] || COURSE.lessons[0]).title)])}</Link></p>}
       </section>
 
       <BuyTrack learner={learner} />
 
       <section aria-labelledby="sc-req">
-        <h2 id="sc-req">Requirements for the certificate</h2>
+        <h2 id="sc-req">{tx("Requirements for the certificate")}</h2>
         <ol className="sc-req">
-          {PRICE ? <li className={me && me.paid ? "done" : ""}>Get the {COURSE.track} ({priceText(PRICE)}){me && me.paid ? ": unlocked" : ""}.</li> : null}
-          <li className={me && me.lessons_passed === N ? "done" : ""}>Pass all {N} lessons: each quiz ({COURSE.pass_mark}% or more) and its exercises{me ? `: ${me.lessons_passed} of ${N} done` : ""}.</li>
-          <li className={me && me.final.passed ? "done" : ""}>Pass the final exam ({FX.pass_mark}% or more, {FX.minutes} minutes){me && me.final.best !== null ? `: your best is ${me.final.best}%` : ""}.</li>
-          <li className={me && me.certificate ? "done" : ""}>Claim your certificate: it gets an ID and a QR code that open its verify page.</li>
+          {PRICE ? <li className={me && me.paid ? "done" : ""}>{rich("Get the {0} ({1}){2}.", [COURSE.track, priceText(PRICE), me && me.paid ? tx(": unlocked") : ""])}</li> : null}
+          <li className={me && me.lessons_passed === N ? "done" : ""}>{rich("Pass all {0} lessons: each quiz ({1}% or more) and its exercises{2}.", [N, COURSE.pass_mark, me ? tx(": {0} of {1} done", [me.lessons_passed, N]) : ""])}</li>
+          <li className={me && me.final.passed ? "done" : ""}>{rich("Pass the final exam ({0}% or more, {1} minutes){2}.", [FX.pass_mark, FX.minutes, me && me.final.best !== null ? tx(": your best is {0}%", [me.final.best]) : ""])}</li>
+          <li className={me && me.certificate ? "done" : ""}>{tx("Claim your certificate: it gets an ID and a QR code that open its verify page.")}</li>
         </ol>
-        {me && me.final.open && !me.final.passed && <p><Link className="btn" to={`${BASE}/final`}>Go to the final exam</Link></p>}
-        {me && me.final.passed && <p><Link className="btn" to={`${BASE}/certificate`}>{me.certificate ? "See your certificate" : "Claim your certificate"}</Link></p>}
+        {me && me.final.open && !me.final.passed && <p><Link className="btn" to={`${BASE}/final`}>{tx("Go to the final exam")}</Link></p>}
+        {me && me.final.passed && <p><Link className="btn" to={`${BASE}/certificate`}>{me.certificate ? tx("See your certificate") : tx("Claim your certificate")}</Link></p>}
       </section>
 
       {me && (
         <section aria-labelledby="sc-tr">
-          <h2 id="sc-tr">Your transcript</h2>
-          <Transcript course={COURSE} scores={bestScores(me)} final={me.final.best} caption="Your scores" />
+          <h2 id="sc-tr">{tx("Your transcript")}</h2>
+          <Transcript course={COURSE} scores={bestScores(me)} final={me.final.best} caption={tx("Your scores")} />
         </section>
       )}
 
       <Syllabus me={me} />
       <Leaderboard refreshKey={me ? `${me.lessons_passed}-${me.final.best}` : 0} me={me} />
       <section className="sc-rules" aria-labelledby="fw-chal">
-        <h2 id="fw-chal">Put up or pipe down</h2>
-        <p>Think FM-1 firmware code is slop? Take this course, measure it yourself, and post your numbers with the file and the line.
-          If the audit got something wrong, the correction gets aired. <b>🪑 Reserved seat on the leaderboard: Anonymous Tipster</b> (still empty).</p>
+        <h2 id="fw-chal">{tx("Put up or pipe down")}</h2>
+        <p>{rich("Think FM-1 firmware code is slop? Take this course, measure it yourself, and post your numbers with the file and the line. If the audit got something wrong, the correction gets aired. <0>🪑 Reserved seat on the leaderboard: Anonymous Tipster</0> (still empty).", [], [<b />])}</p>
       </section>
     </div>
   );
@@ -541,7 +511,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
       } else {
         if (r.retry_at) setRetryAt(r.retry_at);
         if (r.status === 401) learner.setToken("");
-        setState(r.error || t("That didn't go through. Please try again."));
+        setState(tx(r.error) || t("That didn't go through. Please try again."));
       }
     } catch { setState(t(NET)); }
   }
@@ -561,7 +531,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
         if (r.retry_at) setRetryAt(r.retry_at);
         await learner.refresh();
         if (onDone) onDone(r);
-      } else { sent.current = false; setState(r.error || "That didn't go through. Please try again."); }
+      } else { sent.current = false; setState(tx(r.error) || tx("That didn't go through. Please try again.")); }
     } catch { sent.current = false; setState(NET); }
   }
   // the final exam hands itself in when the time is up
@@ -618,7 +588,7 @@ function QuizRunner({ learner, kind, lesson, onDone }) {
           {left !== null && !res && (
             <p className={`sc-timer${left < 120 ? " low" : ""}`} role="timer" aria-live="off">{t("Time left:")} <b>{mmss(left)}</b></p>
           )}
-          {left !== null && !res && (left === 300 || left === 60) && <p className="sr-only" role="status">{left / 60} minute{left === 60 ? "" : "s"} left.</p>}
+          {left !== null && !res && (left === 300 || left === 60) && <p className="sr-only" role="status">{rich("{0} minute{1} left.", [left / 60, left === 60 ? "" : "s"])}</p>}
           {att.questions.map((q, i) => {
             const r = res && res.results[i];
             return (
@@ -653,10 +623,8 @@ function VersionNote({ full = false }) {
   const when = COURSE.serum_checked ? new Date(COURSE.serum_checked + "T12:00:00").toLocaleDateString(LANG, { year: "numeric", month: "long", day: "numeric" }) : "";
   return (
     <div className="sc-version" role="note">
-      <p><b>Checked on Serum 2 {COURSE.serum_version} in {COURSE.host}{when ? `, ${when}` : ""}.</b> Serum 2 updates are free for Serum 2 owners
-        at <a href="https://xferrecords.com" target="_blank" rel="noopener noreferrer">xferrecords.com</a>: get the newest one. If yours is newer, a few steps may look
-        a little different: these pages are updated when a new Serum 2 comes out.</p>
-      {full && (COURSE.serum_changes || []).length > 0 && <ul>{COURSE.serum_changes.map((c) => <li key={c.version}>Serum 2 {c.version} ({c.date}): {c.note}</li>)}</ul>}
+      <p>{rich("<0>Checked on Serum 2 {0} in {1}{2}.</0> Serum 2 updates are free for Serum 2 owners at <1>xferrecords.com</1>: get the newest one. If yours is newer, a few steps may look a little different: these pages are updated when a new Serum 2 comes out.", [COURSE.serum_version, COURSE.host, when ? `, ${when}` : ""], [<b />, <a href="https://xferrecords.com" target="_blank" rel="noopener noreferrer" />])}</p>
+      {full && (COURSE.serum_changes || []).length > 0 && <ul>{COURSE.serum_changes.map((c) => <li key={c.version}>{rich("Serum 2 {0} ({1}): {2}", [c.version, c.date, c.note])}</li>)}</ul>}
     </div>
   );
 }
@@ -672,7 +640,7 @@ function Lesson({ lesson, learner }) {
     setBody(null); setErr("");
     if (!token || !open) return;
     coursePost("/course/lesson", { token, course: COURSE.id, lesson: lesson.id, lang: LANG })
-      .then((r) => (r.ok ? setBody(r) : setErr(r.error || NET))).catch(() => setErr(NET));
+      .then((r) => (r.ok ? setBody(r) : setErr(tx(r.error) || NET))).catch(() => setErr(NET));
   }, [lesson, token, open]);
   const idx = COURSE.lessons.indexOf(lesson);
   const prev = COURSE.lessons[idx - 1], next = COURSE.lessons[idx + 1];
@@ -685,6 +653,7 @@ function Lesson({ lesson, learner }) {
   return (
     <div className="detail sc">
       <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · <Link to={BASE}>{COURSE.track}</Link>{cat ? <> · <span className="sc-swatch" style={{ background: cat.color }} aria-hidden="true" />{cat.name}</> : ""}</p>
+      <LangPicker />
       <h1>{lesson.title}</h1>
       {(open || !token) && <LessonSteps lesson={lesson} next={next} me={me} token={token} fm1={fl} local={local} hasExercises={hasEx} passMark={COURSE.pass_mark} base={BASE} tr={t} gate={GATE_STEP} />}
       {s && <p className={`sc-badge ${s.passed ? "pass" : ""}`}>{s.passed ? "✓ " + t("Passed (best {n}%)", { n: s.best })
@@ -726,11 +695,11 @@ function Lesson({ lesson, learner }) {
           {!open && <BuyTrack learner={learner} compact />}
         </>
         : open ? (fl ? <><div id="sc-quiz" className="sc-anchor" /><QuizRunner learner={learner} kind="lesson" lesson={lesson} />{body && <MarkComplete lesson={lesson} body={body} learner={learner} />}</>
-          : <p className="sc-closed">🔒 The quiz and Mark Complete open when FL Studio is connected with Serum 2 (see the top of the page).</p>)
-          : me ? <BuyTrack learner={learner} compact /> : <p className="status">Loading…</p>}
-      <nav className="sc-pager" aria-label="Lessons">
-        {prev ? <Link to={`${BASE}/${prev.id}`}>← {prev.title}</Link> : <Link to={BASE}>← The course</Link>}
-        {next ? <Link to={`${BASE}/${next.id}`}>{next.title} →</Link> : <Link to={BASE}>The course →</Link>}
+          : <p className="sc-closed">{tx("🔒 The quiz and Mark Complete open when FL Studio is connected with Serum 2 (see the top of the page).")}</p>)
+          : me ? <BuyTrack learner={learner} compact /> : <p className="status">{tx("Loading…")}</p>}
+      <nav className="sc-pager" aria-label={tx("Lessons")}>
+        {prev ? <Link to={`${BASE}/${prev.id}`}>← {prev.title}</Link> : <Link to={BASE}>{tx("← The course")}</Link>}
+        {next ? <Link to={`${BASE}/${next.id}`}>{next.title} →</Link> : <Link to={BASE}>{tx("The course →")}</Link>}
       </nav>
       <CreditLine />
     </div>
@@ -743,17 +712,16 @@ function Final({ learner }) {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
     <div className="detail sc">
-      <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · <Link to={BASE}>{COURSE.track}</Link> · final exam</p>
-      <h1>The final exam</h1>
-      <p className="lead">{FX.questions} questions drawn at random from all {Q} in the course, {FX.minutes} minutes, pass with {FX.pass_mark}%.
-        At most {FX.attempts_per_day} tries in 24 hours. When the time runs out, your answers are handed in for you.</p>
-      {!token ? <p>Please <Link to={BASE}>enroll</Link> first.</p>
-        : !me ? <p className="status">Loading…</p>
+      <p className="kicker">{rich("<0>{0}</0> · <1>{1}</1> · final exam", [COURSE.academy, COURSE.track], [<Link to="/academy" />, <Link to={BASE} />])}</p>
+      <h1>{tx("The final exam")}</h1>
+      <p className="lead">{rich("{0} questions drawn at random from all {1} in the course, {2} minutes, pass with {3}%. At most {4} tries in 24 hours. When the time runs out, your answers are handed in for you.", [FX.questions, Q, FX.minutes, FX.pass_mark, FX.attempts_per_day])}</p>
+      {!token ? <p>{rich("Please <0>enroll</0> first.", [], [<Link to={BASE} />])}</p>
+        : !me ? <p className="status">{tx("Loading…")}</p>
           : PRICE && !me.paid ? <BuyTrack learner={learner} />
-          : !me.final.open ? <p>The final exam opens when you have passed all {N} lessons. You have passed {me.lessons_passed}. <Link to={BASE}>Back to the syllabus</Link>.</p>
+          : !me.final.open ? <p>{rich("The final exam opens when you have passed all {0} lessons. You have passed {1}. <0>Back to the syllabus</0>.", [N, me.lessons_passed], [<Link to={BASE} />])}</p>
             : <>
-                {me.final.passed && <p className="fyf-sent">You passed already (best {me.final.best}%). You can take it again to raise your points. <Link to={`${BASE}/certificate`}>Your certificate</Link></p>}
-                {fl ? <QuizRunner learner={learner} kind="final" /> : <p className="sc-closed">🔒 The final exam opens when FL Studio is connected with Serum 2.</p>}
+                {me.final.passed && <p className="fyf-sent">{rich("You passed already (best {0}%). You can take it again to raise your points. <0>Your certificate</0>", [me.final.best], [<Link to={`${BASE}/certificate`} />])}</p>}
+                {fl ? <QuizRunner learner={learner} kind="final" /> : <p className="sc-closed">{tx("🔒 The final exam opens when FL Studio is connected with Serum 2.")}</p>}
               </>}
     </div>
   );
@@ -765,14 +733,13 @@ function Certificate({ learner }) {
   const [certName, setCertName] = useState("");
   const [state, setState] = useState(null);
   const [said, setSaid] = useState("");
-  if (!token) return <div className="detail sc"><h1>Your certificate</h1><p>Please <Link to={BASE}>enroll in the course</Link> first.</p></div>;
-  if (!me) return <div className="detail sc"><p className="status">Loading…</p></div>;
+  if (!token) return <div className="detail sc"><h1>{tx("Your certificate")}</h1><p>{rich("Please <0>enroll in the course</0> first.", [], [<Link to={BASE} />])}</p></div>;
+  if (!me) return <div className="detail sc"><p className="status">{tx("Loading…")}</p></div>;
   if (!me.certificate && !me.final.passed)
     return (
       <div className="detail sc">
-        <h1>Your certificate</h1>
-        <p>You have passed {me.lessons_passed} of {N} lessons{me.final.best !== null ? ` and scored ${me.final.best}% at best in the final exam (${FX.pass_mark}% to pass)` : ""}.
-          {" "}The certificate opens when you pass the final exam. <Link to={BASE}>Back to the course</Link>.</p>
+        <h1>{tx("Your certificate")}</h1>
+        <p>{rich("You have passed {0} of {1} lessons{2}. The certificate opens when you pass the final exam. <0>Back to the course</0>.", [me.lessons_passed, N, me.final.best !== null ? tx(" and scored {0}% at best in the final exam ({1}% to pass)", [me.final.best, FX.pass_mark]) : ""], [<Link to={BASE} />])}</p>
       </div>
     );
   if (!me.certificate) {
@@ -781,19 +748,17 @@ function Certificate({ learner }) {
       setState("sending");
       try {
         const r = await coursePost("/course/certificate", { token, name: certName.trim() });
-        if (r.ok) { await learner.refresh(); setState(null); nav(`${BASE}/certificate`); } else setState(r.error || "That didn't go through. Please try again.");
+        if (r.ok) { await learner.refresh(); setState(null); nav(`${BASE}/certificate`); } else setState(tx(r.error) || tx("That didn't go through. Please try again."));
       } catch { setState(NET); }
     };
     return (
       <div className="detail sc">
-        <h1>Claim your certificate</h1>
-        <p className="fyf-sent"><b>You passed the final exam with {me.final.best}%!</b> You are a {COURSE.certificate_title}.</p>
+        <h1>{tx("Claim your certificate")}</h1>
+        <p className="fyf-sent">{rich("<0>You passed the final exam with {0}%!</0> You are a {1}.", [me.final.best, COURSE.certificate_title], [<b />])}</p>
         <form className="fyf-form" onSubmit={claim}>
-          <label>Name on your certificate (leave empty to use "{me.name}")
-            <input value={certName} onChange={(e) => setCertName(e.target.value)} maxLength={30} autoComplete="name" />
-          </label>
-          <p className="status">You get one certificate, and its name can't be changed afterwards.</p>
-          <div className="row"><button type="submit" disabled={state === "sending"}>Get my certificate</button></div>
+          <label>{rich("Name on your certificate (leave empty to use \"{0}\")<0/>", [me.name], [<input value={certName} onChange={(e) => setCertName(e.target.value)} maxLength={30} autoComplete="name" />])}</label>
+          <p className="status">{tx("You get one certificate, and its name can't be changed afterwards.")}</p>
+          <div className="row"><button type="submit" disabled={state === "sending"}>{tx("Get my certificate")}</button></div>
           {state && state !== "sending" && <p className="sc-error" role="alert">{state}</p>}
         </form>
       </div>
@@ -805,29 +770,29 @@ function Certificate({ learner }) {
     startTask: "CERTIFICATION_NAME", name: COURSE.certificate_title, organizationName: COURSE.academy,
     issueYear: String(d.getFullYear()), issueMonth: String(d.getMonth() + 1), certUrl: c.verify, certId: c.id,
   }).toString();
-  const text = `I'm now a ${COURSE.certificate_title}: I passed all ${N} lessons and the timed final exam of the ${LABEL} by ${COURSE.author}. Check my certificate:`;
+  const text = tx("I'm now a {0}: I passed all {1} lessons and the timed final exam of the {2} by {3}. Check my certificate:", [COURSE.certificate_title, N, LABEL, COURSE.author]);
   return (
     <div className="detail sc sc-certpage">
       <div className="no-print">
-        <p className="kicker"><Link to="/academy">{COURSE.academy}</Link> · <Link to={BASE}>{COURSE.track}</Link> · Certificate ID &amp; QR Verifier</p>
-        <h1>Your certificate</h1>
-        <p>Congratulations, {c.name}! Print it, or choose "Save as PDF" in the print window. Its QR code opens its verify page.</p>
+        <p className="kicker">{rich("<0>{0}</0> · <1>{1}</1> · Certificate ID & QR Verifier", [COURSE.academy, COURSE.track], [<Link to="/academy" />, <Link to={BASE} />])}</p>
+        <h1>{tx("Your certificate")}</h1>
+        <p>{rich("Congratulations, {0}! Print it, or choose \"Save as PDF\" in the print window. Its QR code opens its verify page.", [c.name])}</p>
         <div className="row">
-          <button type="button" onClick={() => window.print()}>Print or save as PDF</button>
-          <a className="btn" href={li} target="_blank" rel="noopener noreferrer">Add to LinkedIn</a>
-          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(c.verify); setSaid("Link copied."); } catch { setSaid(c.verify); } }}>Copy link</button>
-          <button type="button" onClick={async () => setSaid(await share(text, c.verify))}>Share</button>
-          <Link className="btn ghost" to={`/verify-certificate?id=${c.id}`}>See its verify page</Link>
+          <button type="button" onClick={() => window.print()}>{tx("Print or save as PDF")}</button>
+          <a className="btn" href={li} target="_blank" rel="noopener noreferrer">{tx("Add to LinkedIn")}</a>
+          <button type="button" onClick={async () => { try { await navigator.clipboard.writeText(c.verify); setSaid(tx("Link copied.")); } catch { setSaid(c.verify); } }}>{tx("Copy link")}</button>
+          <button type="button" onClick={async () => setSaid(await share(text, c.verify))}>{tx("Share")}</button>
+          <Link className="btn ghost" to={`/verify-certificate?id=${c.id}`}>{tx("See its verify page")}</Link>
         </div>
         {said && <p className="status" role="status">{said}</p>}
-        <details className="sc-key"><summary>Share text</summary><p className="mycode sc-sharetext">{text} {c.verify}</p></details>
+        <details className="sc-key"><summary>{tx("Share text")}</summary><p className="mycode sc-sharetext">{text} {c.verify}</p></details>
       </div>
       <CertificateCard c={c} title={COURSE.certificate_title} lessons={N} note={COURSE.certificate_note} kicker={LABEL} />
       <section className="no-print" aria-labelledby="sc-tr2">
-        <h2 id="sc-tr2">Transcript</h2>
-        <Transcript course={COURSE} scores={bestScores(me)} final={me.final.best} caption="Your scores" />
+        <h2 id="sc-tr2">{tx("Transcript")}</h2>
+        <Transcript course={COURSE} scores={bestScores(me)} final={me.final.best} caption={tx("Your scores")} />
       </section>
-      <p className="sc-verifier-credit no-print">Certificate ID &amp; QR Verifier. <b>The original.</b> Patrick Kellogg created the first certificate tracker and verifier for LearnDash.</p>
+      <p className="sc-verifier-credit no-print">{rich("Certificate ID & QR Verifier. <0>The original.</0> Patrick Kellogg created the first certificate tracker and verifier for LearnDash.", [], [<b />])}</p>
     </div>
   );
 }

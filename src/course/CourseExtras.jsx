@@ -1,0 +1,53 @@
+// CourseExtras.jsx: what every FM-1 Academy course page shares: the language picker, and the course as a PDF book.
+import { useState } from "react";
+import { COURSE_API } from "./api.js";
+import { LANG, LANGS, rich, setLang, t, tx } from "./i18n.js";
+
+// The page in another of the app's 8 languages (i18n.js: reloads the page in it)
+export function LangPicker() {
+  return (
+    <p className="sc-lang no-print">
+      <label>🌐 <span className="sr-only">Language</span>
+        <select value={LANG} onChange={(e) => setLang(e.target.value)} aria-label="Language">
+          {LANGS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+        </select>
+      </label>
+    </p>
+  );
+}
+
+// The course book (PDF), for joined learners (and buyers, on a paid track). The Worker checks (/course/pdf) and sends the
+// file; it is never a public link. SHRUB's book also comes in Korean and Chinese.
+const MORE = { shrub: [["ko", "한국어"], ["zh", "中文"]] };
+export function BookDownload({ course, learner, gift }) {
+  const { me, token } = learner;
+  const langs = [...LANGS, ...(MORE[course.id] || [])];
+  const price = course.price_usd;
+  const [lang, setBookLang] = useState(LANG);
+  const [say, setSay] = useState("");
+  const NET = tx("We couldn't reach the course server. Your progress is safe; please try again in a minute.");
+  if (!(me && (me.paid || !price))) {
+    return <p className="sc-note">📄 {tx("The whole course as a PDF book, in {0} languages:", [langs.length])} {price && !gift ? t("it comes with the track.") : t("join the course (free, just your email) and it's yours to download.")}</p>;
+  }
+  async function get() {
+    setSay(tx("Getting your book…"));
+    try {
+      const r = await fetch(`${COURSE_API}/course/pdf`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token, course: course.id, lang }) });
+      if (!r.ok) { const j = await r.json().catch(() => ({})); setSay(tx(j.error) || NET); return; }
+      const blob = await r.blob();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/)?.[1] || `${course.id}-course.pdf`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      setSay(tx("Your book is downloading."));
+    } catch { setSay(NET); }
+  }
+  return (
+    <div className="sc-book">
+      <label>{rich("📄 The whole course as a PDF book, in <0/>", [], [<select value={lang} onChange={(e) => setBookLang(e.target.value)}>{langs.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>])}</label>{" "}
+      <button type="button" className="btn" onClick={get}>{tx("Download the book")}</button>
+      <p className="status" role="status" aria-live="polite">{say}</p>
+    </div>
+  );
+}

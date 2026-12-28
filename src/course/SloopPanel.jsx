@@ -8,6 +8,7 @@ import { gradeExercise as grade, newTurnState, noteTurn } from "./checks.js";
 const gradeExercise = (ex, st) => grade(ex, st, {});
 import { listen, listenNotes, sayAll, valueOf } from "./sloopLink.js";
 import { setSelfCheck, useLocalProgress } from "./localProgress.js";
+import { rich, tx } from "./i18n.js";
 
 const COURSE = "sloop";
 const RECENT_MS = 90000;      // what came in this long ago still counts when Start is pressed
@@ -61,30 +62,30 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
     timer.current = setTimeout(() => {
       if (!turnOn.current) return;
       turnOn.current = false; setChecking(false);
-      setSay("Time's up for this check. Press Start again when you're ready.");
+      setSay(tx("Time's up for this check. Press Start again when you're ready."));
     }, CHECK_MS);
-    setSay(`Exercise ${i + 1}: go! We're watching your FM-1. What you did in the last 90 seconds counts too.`);
+    setSay(tx("Exercise {0}: go! We're watching your FM-1. What you did in the last 90 seconds counts too.", [i + 1]));
   }
 
-  function stopCheck() { turnOn.current = false; clearTimeout(timer.current); setChecking(false); setSay("Stopped checking."); }
+  function stopCheck() { turnOn.current = false; clearTimeout(timer.current); setChecking(false); setSay(tx("Stopped checking.")); }
 
   async function passed(ex, already = false) {
     if (sending.current) return;
     sending.current = true;
     turnOn.current = false; clearTimeout(timer.current); setChecking(false);
     recentFrom.current = Date.now();                // one move counts for one exercise
-    const pre = already ? "Already done: we checked what you just did. " : "";
+    const pre = already ? tx("Already done: we checked what you just did. ") : "";
     if (!learner || !learner.token) {
       setSaved((o) => ({ ...o, [ex.id]: "local" }));
-      setSay(pre + "All checks passed. Well done! Join the course (top of the page) and your exercises count toward the lesson.");
+      setSay(pre + tx("All checks passed. Well done! Join the course (top of the page) and your exercises count toward the lesson."));
     } else {
       const r = await coursePost("/course/exercise", { token: learner.token, lang: "en", exercise: ex.id, state: turnState.current }).catch(() => ({ ok: false }));
       if (r.ok && r.passed) {
         setSaved((o) => ({ ...o, [ex.id]: "saved" }));
-        setSay(pre + "All checks passed, and saved. " + (r.left ? `Exercises left in this lesson: ${r.left}.` : "Every exercise in this lesson is done!"));
+        setSay(pre + tx("All checks passed, and saved. ") + (r.left ? tx("Exercises left in this lesson: {0}.", [r.left]) : tx("Every exercise in this lesson is done!")));
         learner.refresh();
       } else {
-        setSay(r.error || "All checks passed here, but the course server didn't confirm it. Press Check now again in a moment.");
+        setSay(tx(r.error) || tx("All checks passed here, but the course server didn't confirm it. Press Check now again in a moment."));
         turnOn.current = true; setChecking(true);
       }
     }
@@ -100,7 +101,7 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
     setResults({ rs: g.results, heard });
     if (g.ok) { passed(ex); return; }
     const good = g.results.filter((r) => r.ok).length;
-    setSay(!heard ? "Nothing has come from your FM-1 yet. Is it connected (top of the page)?" : `${good} of ${g.results.length} checks passed. ${g.results.find((r) => !r.ok).why}`);
+    setSay(!heard ? tx("Nothing has come from your FM-1 yet. Is it connected (top of the page)?") : tx("{0} of {1} checks passed. {2}", [good, g.results.length, g.results.find((r) => !r.ok).why]));
   }
 
   // while an exercise is on, grade twice a second (live ticks), and finish it the moment it is right
@@ -119,11 +120,10 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
 
   return (
     <section className="fm1p" aria-labelledby={`srp-${lessonId}`}>
-      <h2 id={`srp-${lessonId}`}>Exercises ({list.length})</h2>
-      <p className="fm1p-status" role="status" aria-live="polite">{say || (linkOk ? "Your FM-1 is connected. Press Start on an exercise." : "Connect your FM-1 (top of the page) to do the exercises.")}</p>
-      <p>{nCheck ? <>Press Start on an exercise, before or after you do it on your FM-1: what you did in the last 90 seconds counts, and we tell you the moment
-        it's right. To pass this lesson you need its quiz and the {nCheck} exercises we can check.{learner && learner.me ? ` ${nDone} of ${nCheck} done.` : ""}</> : "These exercises are self-checks: you judge them yourself."}</p>
-      <p className="fm1p-note">The page reads your FM-1 and ticks each line when it's right. It never changes your music. Stopped or playing, both work.</p>
+      <h2 id={`srp-${lessonId}`}>{rich("Exercises ({0})", [list.length])}</h2>
+      <p className="fm1p-status" role="status" aria-live="polite">{say || (linkOk ? tx("Your FM-1 is connected. Press Start on an exercise.") : tx("Connect your FM-1 (top of the page) to do the exercises."))}</p>
+      <p>{nCheck ? <>{rich("Press Start on an exercise, before or after you do it on your FM-1: what you did in the last 90 seconds counts, and we tell you the moment it's right. To pass this lesson you need its quiz and the {0} exercises we can check.{1}", [nCheck, learner && learner.me ? tx(" {0} of {1} done.", [nDone, nCheck]) : ""])}</> : tx("These exercises are self-checks: you judge them yourself.")}</p>
+      <p className="fm1p-note">{tx("The page reads your FM-1 and ticks each line when it's right. It never changes your music. Stopped or playing, both work.")}</p>
       <ol className="fm1p-exlist">
         {list.map((ex, i) => {
           const can = ex.checks && ex.checks.length;
@@ -132,22 +132,22 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
           return (
             <li key={ex.id} className={`fm1p-ex${cur === i ? " now" : ""}${done ? " done" : ""}`}>
               <div className="fm1p-ex-top">
-                <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {ex.level}</span> : null}
-                  {done ? <span className="fm1p-done"> · ✓ {done === "self" ? "you checked it" : done === "local" ? "passed (join to count it)" : "passed"}</span> : null}</p>
+                <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {tx(ex.level)}</span> : null}
+                  {done ? <span className="fm1p-done"> · ✓ {done === "self" ? tx("you checked it") : done === "local" ? tx("passed (join to count it)") : tx("passed")}</span> : null}</p>
                 {can && linkOk ? (
                   <span className="fm1p-ex-go">
-                    <button type="button" className="fm1p-big" onClick={() => startTurn(i)}>{cur === i ? "Start again" : done ? "Do it again" : "Start"}</button>
-                    {cur === i && <button type="button" className="fm1p-big ghost" onClick={() => check()}>Check now</button>}
-                    {cur === i && checking && <button type="button" className="fm1p-big ghost" onClick={stopCheck}>Stop</button>}
+                    <button type="button" className="fm1p-big" onClick={() => startTurn(i)}>{cur === i ? tx("Start again") : done ? tx("Do it again") : tx("Start")}</button>
+                    {cur === i && <button type="button" className="fm1p-big ghost" onClick={() => check()}>{tx("Check now")}</button>}
+                    {cur === i && checking && <button type="button" className="fm1p-big ghost" onClick={stopCheck}>{tx("Stop")}</button>}
                   </span>
                 ) : null}
               </div>
               <p className="fm1p-task">{ex.task}</p>
-              {ex.listen && <p className="fm1p-listen"><b>Listen:</b> {ex.listen}</p>}
-              {ex.hint && <details><summary>Hint</summary><p>{ex.hint}</p></details>}
+              {ex.listen && <p className="fm1p-listen"><b>{tx("Listen:")}</b> {ex.listen}</p>}
+              {ex.hint && <details><summary>{tx("Hint")}</summary><p>{ex.hint}</p></details>}
               {can ? (
                 <>
-                  <p className="fm1p-note"><b>We check:</b></p>
+                  <p className="fm1p-note"><b>{tx("We check:")}</b></p>
                   <ul className="fm1p-results">
                     {ex.checks.map((c, k) => {
                       const shown = live ? live.rs[k] : null;
@@ -155,7 +155,7 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
                       return (
                         <li key={k} className={shown ? (shown.ok ? "ok" : "no") : ""}>
                           <span aria-hidden="true">{shown ? (shown.ok ? "✓ " : "✗ ") : "○ "}</span>
-                          <span className="sr-only">{shown ? (shown.ok ? "Done: " : "Not yet: ") : ""}</span>
+                          <span className="sr-only">{shown ? (shown.ok ? tx("Done: ") : tx("Not yet: ")) : ""}</span>
                           {c.say}
                           {c.name && val !== null && !(shown && !shown.ok) ? <span className="srp-val"> · {c.name}: <b>{val}</b></span> : null}
                           {shown && !shown.ok ? `. ${shown.why}` : ""}
@@ -163,15 +163,15 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
                       );
                     })}
                   </ul>
-                  {ex.self && <p className="fm1p-note">You check: {ex.self}</p>}
-                  {!linkOk ? <p className="fm1p-note">Connect your FM-1 above to do this one.</p>
-                    : <p className="fm1p-note">Did it already? Press Start: the last 90 seconds count.</p>}
-                  {live && !results.heard && <p className="fm1p-note">Nothing came from your FM-1 yet. Is the cable in, and SLOOP on it?</p>}
+                  {ex.self && <p className="fm1p-note">{rich("You check: {0}", [ex.self])}</p>}
+                  {!linkOk ? <p className="fm1p-note">{tx("Connect your FM-1 above to do this one.")}</p>
+                    : <p className="fm1p-note">{tx("Did it already? Press Start: the last 90 seconds count.")}</p>}
+                  {live && !results.heard && <p className="fm1p-note">{tx("Nothing came from your FM-1 yet. Is the cable in, and SLOOP on it?")}</p>}
                 </>
               ) : (
                 <>
-                  <p><b>Self-check.</b> {ex.self || "Check each part of the task yourself."}</p>
-                  <button type="button" className="ghost" aria-pressed={!!local.self[ex.id]} onClick={() => setSelfCheck(COURSE, ex.id, !local.self[ex.id])}>{local.self[ex.id] ? "✓ I did it (press again to undo)" : "I did it"}</button>
+                  <p><b>{tx("Self-check.")}</b> {ex.self || tx("Check each part of the task yourself.")}</p>
+                  <button type="button" className="ghost" aria-pressed={!!local.self[ex.id]} onClick={() => setSelfCheck(COURSE, ex.id, !local.self[ex.id])}>{local.self[ex.id] ? tx("✓ I did it (press again to undo)") : tx("I did it")}</button>
                 </>
               )}
             </li>

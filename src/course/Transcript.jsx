@@ -3,6 +3,7 @@
 // the lessons as slices filled to their best score. A plain table with the same scores follows it (for screen readers
 // and for anyone who prefers numbers).
 import { useEffect, useRef, useState } from "react";
+import { tx } from "./i18n.js";
 
 const BASE = import.meta.env.BASE_URL + "vendor/aikes/";
 let loading = null;
@@ -36,7 +37,7 @@ export function chartData(course, scores) {
   }));
 }
 
-export default function Transcript({ course, scores, final, caption = "Transcript" }) {
+export default function Transcript({ course, scores, final, caption = tx("Transcript") }) {
   const el = useRef(null);
   const chart = useRef(null);
   const [failed, setFailed] = useState(false);
@@ -46,7 +47,7 @@ export default function Transcript({ course, scores, final, caption = "Transcrip
     let gone = false;
     loadChart().then(() => {
       if (gone || !el.current) return;
-      if (!chart.current) { el.current.innerHTML = ""; chart.current = new window.AIKES.SurveyChart({ el: el.current, labels: { noScore: "not taken yet" } }); }
+      if (!chart.current) { el.current.innerHTML = ""; chart.current = new window.AIKES.SurveyChart({ el: el.current, labels: { noScore: tx("not taken yet") } }); }
       chart.current.updateData(JSON.parse(key));
     }).catch(() => setFailed(true));
     return () => { gone = true; };
@@ -58,12 +59,12 @@ export default function Transcript({ course, scores, final, caption = "Transcrip
   return (
     <figure className="sc-transcript">
       <div className="sc-chart-card">
-        {failed ? <p className="status">The chart couldn't load; the table below has the same scores.</p> : <div ref={el} className="sc-chart" aria-hidden="true" />}
+        {failed ? <p className="status">{tx("The chart couldn't load; the table below has the same scores.")}</p> : <div ref={el} className="sc-chart" aria-hidden="true" />}
       </div>
-      <figcaption>Radial chart from AIKellogg Enhanced Surveys for LearnDash</figcaption>
+      <figcaption>{tx("Radial chart from AIKellogg Enhanced Surveys for LearnDash")}</figcaption>
       <table className="sc-lb sc-tx">
-        <caption>{caption}{final !== undefined && final !== null ? `: final exam ${final}%` : ""}</caption>
-        <thead><tr><th scope="col">Category</th><th scope="col">Lesson</th><th scope="col">Best score</th></tr></thead>
+        <caption>{caption}{final !== undefined && final !== null ? tx(": final exam {0}%", [final]) : ""}</caption>
+        <thead><tr><th scope="col">{tx("Category")}</th><th scope="col">{tx("Lesson")}</th><th scope="col">{tx("Best score")}</th></tr></thead>
         <tbody>
           {course.categories.flatMap((cat) => cat.lessons.map((id, i) => {
             const l = course.lessons.find((x) => x.id === id);
@@ -73,7 +74,7 @@ export default function Transcript({ course, scores, final, caption = "Transcrip
               <tr key={id}>
                 <td>{i === 0 ? <><span className="sc-swatch" style={{ background: cat.color }} aria-hidden="true" />{cat.name}</> : ""}</td>
                 <td>{short(l.title)}</td>
-                <td>{v === undefined || v === null ? "not taken yet" : `${v}%${v >= course.pass_mark ? " ✓" : ""}`}</td>
+                <td>{v === undefined || v === null ? tx("not taken yet") : `${v}%${v >= course.pass_mark ? " ✓" : ""}`}</td>
               </tr>
             );
           }))}

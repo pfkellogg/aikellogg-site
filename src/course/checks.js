@@ -5,6 +5,11 @@
 // The Serum 2 course adds "param" messages: a Serum 2 knob, read by name in FL Studio by the Serum Course Link script
 // ({name, v: 0..16383, text: what Serum shows}), and the check types param, param_text, swept and changed.
 
+// The page's language: src/main.jsx hands over the translator (i18n.js tx); the Worker keeps the English.
+let tx = (s, vals) => (vals ? s.replace(/\{(\d+)\}/g, (m, k) => vals[k]) : s);
+export const setWords = (f) => { tx = f; };
+const lb = (name) => tx(name);
+
 export const SHRUB_CC = {
   1: "MOD WHEEL", 5: "PORTA TIME", 16: "MACRO 1", 17: "MACRO 2", 18: "MACRO 3", 19: "MACRO 4", 20: "A WT POS", 21: "B WT POS",
   22: "A WARP", 23: "B WARP", 24: "A LEVEL", 25: "B LEVEL", 26: "SUB LEVEL", 27: "NOISE LEVEL", 28: "A DETUNE", 29: "B DETUNE",
@@ -84,100 +89,100 @@ export function cleanState(s) {
 export function runCheck(check, state, opts = {}) {
   if (opts.allowPlayed && state.played && (check.type === "notes" || check.type === "chord")) return { ok: true, say: check.say, self: true };
   const c = check.cc !== undefined ? state.cc[check.cc] : null;
-  const name = check.cc !== undefined ? (SHRUB_CC[check.cc] || `CC ${check.cc}`) : "";
+  const name = check.cc !== undefined ? (SHRUB_CC[check.cc] || tx("CC {0}", [check.cc])) : "";
   const pct = (v) => `${Math.round((v / 127) * 100)}%`;
   const yes = { ok: true, say: check.say };
   const no = (why) => ({ ok: false, say: check.say, why });
-  const notTurned = no(`We haven't seen ${name} move yet. Turn it on the FM-1.`);
+  const notTurned = no(tx("We haven't seen {0} move yet. Turn it on the FM-1.", [name]));
   const notes = state.notes || [];
   switch (check.type) {
     case "program":
       return (state.seen || []).includes(check.slot) ? yes
-        : no(state.program ? `We haven't seen preset ${check.slot} yet (your FM-1 is on ${state.program}). Turn PRESETS to ${check.slot}.` : `Turn PRESETS to preset ${check.slot}. (Already on it? Turn PRESETS one step away and back, so the FM-1 says it.)`);
+        : no(state.program ? tx("We haven't seen preset {0} yet (your FM-1 is on {1}). Turn PRESETS to {2}.", [check.slot, state.program, check.slot]) : tx("Turn PRESETS to preset {0}. (Already on it? Turn PRESETS one step away and back, so the FM-1 says it.)", [check.slot]));
     case "program-any":
-      return state.programs > 0 ? yes : no("We haven't seen a preset change yet. Turn PRESETS.");
+      return state.programs > 0 ? yes : no(tx("We haven't seen a preset change yet. Turn PRESETS."));
     case "cc-any":
       return c ? yes : notTurned;
     case "cc-max":
       if (!c) return notTurned;
-      return c.last <= check.max ? yes : no(`${name} is at ${pct(c.last)}. Bring it down to ${pct(check.max)} or less.`);
+      return c.last <= check.max ? yes : no(tx("{0} is at {1}. Bring it down to {2} or less.", [name, pct(c.last), pct(check.max)]));
     case "cc-min":
       if (!c) return notTurned;
-      return c.last >= check.min ? yes : no(`${name} is at ${pct(c.last)}. Bring it up to ${pct(check.min)} or more.`);
+      return c.last >= check.min ? yes : no(tx("{0} is at {1}. Bring it up to {2} or more.", [name, pct(c.last), pct(check.min)]));
     case "cc-between":
       if (!c) return notTurned;
-      return c.last >= check.min && c.last <= check.max ? yes : no(`${name} is at ${pct(c.last)}. Aim for ${pct(check.min)} to ${pct(check.max)}.`);
+      return c.last >= check.min && c.last <= check.max ? yes : no(tx("{0} is at {1}. Aim for {2} to {3}.", [name, pct(c.last), pct(check.min), pct(check.max)]));
     case "cc-span":
       if (!c) return notTurned;
-      return c.max - c.min >= check.span ? yes : no(`${name} moved ${pct(c.max - c.min)} of its range. Turn it further.`);
+      return c.max - c.min >= check.span ? yes : no(tx("{0} moved {1} of its range. Turn it further.", [name, pct(c.max - c.min)]));
     case "cc-dip-then":
       if (!c) return notTurned;
       return c.min <= check.low && c.last >= check.min ? yes
-        : no(c.min > check.low ? `Turn ${name} all the way down first.` : `Now turn ${name} up to ${pct(check.min)} or more.`);
+        : no(c.min > check.low ? tx("Turn {0} all the way down first.", [name]) : tx("Now turn {0} up to {1} or more.", [name, pct(check.min)]));
     case "notes":
-      return notes.length >= check.count ? yes : no(`We heard ${notes.length} different note${notes.length === 1 ? "" : "s"}. Play ${check.count} or more.`);
+      return notes.length >= check.count ? yes : no(tx("We heard {0} different note{1}. Play {2} or more.", [notes.length, notes.length === 1 ? "" : "s", check.count]));
     case "note-names": {
       const have = new Set(notes.map((n) => n % 12));
       const miss = check.names.filter((x) => !have.has(pc(x)));
-      return miss.length ? no(`Still to play: ${miss.join(", ")}.`) : yes;
+      return miss.length ? no(tx("Still to play: {0}.", [miss.join(", ")])) : yes;
     }
     case "chord": {
       const k = check.size || check.count;
-      return (state.chord || 0) >= k ? yes : no(`The most notes you held at once was ${state.chord || 0}. Hold ${k} keys down together.`);
+      return (state.chord || 0) >= k ? yes : no(tx("The most notes you held at once was {0}. Hold {1} keys down together.", [state.chord || 0, k]));
     }
     case "param": case "param_text": case "swept": case "changed": {
-      const p = (state.params || {})[check.name];
-      const unseen = no(`We can't see ${check.name} yet. Is the lesson connected? Look at the box at its top.`);
+      const p = (state.params || {})[lb(check.name)];
+      const unseen = no(tx("We can't see {0} yet. Is the lesson connected? Look at the box at its top.", [lb(check.name)]));
       if (!p) return unseen;
-      const v = p.last / 16383, lo = p.min / 16383, hi = p.max / 16383, now = p.text ? ` (it shows ${p.text})` : "";
+      const v = p.last / 16383, lo = p.min / 16383, hi = p.max / 16383, now = p.text ? tx(" (it shows {0})", [p.text]) : "";
       if (check.type === "param") {
-        if (check.below !== undefined && v >= check.below) return no(`${check.name} is too high${now}. Turn it down.`);
-        if (check.above !== undefined && v <= check.above) return no(`${check.name} is too low${now}. Turn it up.`);
-        if (check.between && (v < check.between[0] || v > check.between[1])) return no(`${check.name} is ${v < check.between[0] ? "too low" : "too high"}${now}. Aim for the middle of its range.`);
+        if (check.below !== undefined && v >= check.below) return no(tx("{0} is too high{1}. Turn it down.", [lb(check.name), now]));
+        if (check.above !== undefined && v <= check.above) return no(tx("{0} is too low{1}. Turn it up.", [lb(check.name), now]));
+        if (check.between && (v < check.between[0] || v > check.between[1])) return no(tx("{0} is {1}{2}. Aim for the middle of its range.", [lb(check.name), v < check.between[0] ? tx("too low") : tx("too high"), now]));
         return yes;
       }
       if (check.type === "param_text") {
         const t = p.text.toLowerCase(), want = String(check.is ?? check.contains).toLowerCase();
-        return (check.is !== undefined ? t === want : t.includes(want)) ? yes : no(`${check.name} shows ${p.text || "something else"}. Set it to ${check.is ?? check.contains}.`);
+        return (check.is !== undefined ? t === want : t.includes(want)) ? yes : no(tx("{0} shows {1}. Set it to {2}.", [lb(check.name), p.text || tx("something else"), check.is ?? check.contains]));
       }
       if (check.type === "swept")
-        return lo <= check.from_below && hi >= check.to_above ? yes : no(lo > check.from_below ? `Take ${check.name} lower first, then all the way up.` : `Now take ${check.name} higher.`);
-      return p.max > p.min ? yes : no(`We haven't seen ${check.name} move yet${now}.`);
+        return lo <= check.from_below && hi >= check.to_above ? yes : no(lo > check.from_below ? tx("Take {0} lower first, then all the way up.", [lb(check.name)]) : tx("Now take {0} higher.", [lb(check.name)]));
+      return p.max > p.min ? yes : no(tx("We haven't seen {0} move yet{1}.", [lb(check.name), now]));
     }
     // the SLOOP course (sloopLink.js): what the FM-1 itself reports, by name
     case "num": case "steps": case "back": case "not": {
-      const p = (state.params || {})[check.name];
-      if (!p) return no(`We can't read ${check.name} yet. Is the FM-1 connected, with SLOOP on it?`);
+      const p = (state.params || {})[lb(check.name)];
+      if (!p) return no(tx("We can't read {0} yet. Is the FM-1 connected, with SLOOP on it?", [lb(check.name)]));
       if (check.type === "num") {
         const n = Number.parseFloat(p.text);
-        if (Number.isNaN(n)) return no(`${check.name} shows ${p.text}.`);
-        if (check.min !== undefined && n < check.min) return no(`${check.name}: ${p.text}. You need ${check.min} or more.`);
-        if (check.max !== undefined && n > check.max) return no(`${check.name}: ${p.text}. Bring it to ${check.max} or less.`);
+        if (Number.isNaN(n)) return no(tx("{0} shows {1}.", [lb(check.name), p.text]));
+        if (check.min !== undefined && n < check.min) return no(tx("{0}: {1}. You need {2} or more.", [lb(check.name), p.text, check.min]));
+        if (check.max !== undefined && n > check.max) return no(tx("{0}: {1}. Bring it to {2} or less.", [lb(check.name), p.text, check.max]));
         return yes;
       }
       if (check.type === "steps") {
         const have = new Set(p.text.split(" ")), miss = check.has.filter((x) => !have.has(String(x)));
-        return miss.length ? no(`${check.name} now: ${p.text}. Still to add: ${miss.join(", ")}.`) : yes;
+        return miss.length ? no(tx("{0} now: {1}. Still to add: {2}.", [lb(check.name), p.text, miss.join(", ")])) : yes;
       }
-      if (check.type === "not") return p.text.toLowerCase() !== String(check.is).toLowerCase() ? yes : no(`${check.name} is still ${p.text}.`);
-      if (p.max === p.min) return no(`${check.name} hasn't changed yet. Change it first.`);
-      return p.last === p.first ? yes : no(`${check.name} changed. Now put it back as it was.`);
+      if (check.type === "not") return p.text.toLowerCase() !== String(check.is).toLowerCase() ? yes : no(tx("{0} is still {1}.", [lb(check.name), p.text]));
+      if (p.max === p.min) return no(tx("{0} hasn't changed yet. Change it first.", [lb(check.name)]));
+      return p.last === p.first ? yes : no(tx("{0} changed. Now put it back as it was.", [lb(check.name)]));
     }
     case "anychange": {   // any one of these named values changed (a sound went into any of the four slots)
-      return check.names.some((n) => { const p = (state.params || {})[n]; return p && p.max > p.min; }) ? yes : no("No slot has changed yet. Press Start first, then save a sound into a slot.");
+      return check.names.some((n) => { const p = (state.params || {})[n]; return p && p.max > p.min; }) ? yes : no(tx("No slot has changed yet. Press Start first, then save a sound into a slot."));
     }
     case "octaves": {
       const n = new Set(notes.map((x) => Math.floor(x / 12))).size;
-      return n >= check.count ? yes : no(`We heard notes in ${n} octave${n === 1 ? "" : "s"}. Use OCT- or OCT+ and play again.`);
+      return n >= check.count ? yes : no(tx("We heard notes in {0} octave{1}. Use OCT- or OCT+ and play again.", [n, n === 1 ? "" : "s"]));
     }
     case "bend":
-      return state.bend > 0 ? yes : no("We haven't seen the pitch bend move. Push it while a note plays.");
+      return state.bend > 0 ? yes : no(tx("We haven't seen the pitch bend move. Push it while a note plays."));
     case "modwheel":
-      return state.cc[1] ? yes : no("We haven't seen the mod wheel move yet.");
+      return state.cc[1] ? yes : no(tx("We haven't seen the mod wheel move yet."));
     case "sustain":
-      return state.cc[64] ? yes : no("We haven't seen the sustain pedal yet. Press it.");
+      return state.cc[64] ? yes : no(tx("We haven't seen the sustain pedal yet. Press it."));
     default:
-      return no("This part can't be checked.");
+      return no(tx("This part can't be checked."));
   }
 }
 

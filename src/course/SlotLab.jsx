@@ -3,18 +3,19 @@
 // a 7.4-second limit and one key that plays a slot. The sounds are made here by code (no recordings), and nothing is
 // sent to the FM-1: a safe place to try before doing it for real.
 import { useEffect, useRef, useState } from "react";
+import { rich, tx } from "./i18n.js";
 
 const R = 22050, MAX = 7.4;
 const SOUNDS = { Piano: 3.2, Birds: 2.4, Drums: 4.8, Bells: 3.6, "The whole band": 4.8 };
-const FX = { Echo: "repeats, softer each time", Cathedral: "a big stone room", "Taj Mahal": "a very long marble echo", Tube: "a warm, dirty amp", "Old radio": "thin, no lows", "Under water": "dark, no highs", Arena: "huge, with a slap from the back wall", Backwards: "from its end to its start" };
+const FX = { Echo: tx("repeats, softer each time"), Cathedral: tx("a big stone room"), "Taj Mahal": tx("a very long marble echo"), Tube: tx("a warm, dirty amp"), "Old radio": tx("thin, no lows"), "Under water": tx("dark, no highs"), Arena: tx("huge, with a slap from the back wall"), Backwards: tx("from its end to its start") };
 // Music: one key plays the sound in the style's rhythm. Each: seconds a step, steps in all, [step, pitch, steps long, loudness].
 const C = 1, F = 4 / 3, G = 1.5, LO = .5, m3 = 1.2;
 const MUSIC = {
-  Reggae: ["on the off-beats", .2, 16, [[2, C, 1, 1], [6, C, 1, 1], [10, F, 1, 1], [14, F, 1, 1], [0, LO, 2, .6], [8, LO * F, 2, .6]]],
-  Waltz: ["counts in three", .28, 12, [[0, LO, 1, 1], [1, C, 1, .6], [2, C, 1, .6], [3, LO * F, 1, 1], [4, F, 1, .6], [5, F, 1, .6], [6, LO * G, 1, 1], [7, G, 1, .6], [8, G, 1, .6], [9, C, 3, .9]]],
-  Salsa: ["a two-three clave", .15, 32, [2, 4, 8, 11, 14, 18, 20, 24, 27, 30].map((s, i) => [s, [C, m3, G, C, F][i % 5], 2, .9])],
-  Disco: ["low, high, low, high", .125, 32, [...Array(16)].map((_, i) => [i * 2, (i % 2 ? C : LO) * (i > 7 ? F : 1), 2, i % 2 ? .7 : 1])],
-  "Heavy metal": ["low and driving", .1, 32, [0, 1, 2, 4, 5, 6, 8, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 28].map((s) => [s, s < 24 ? LO : LO * (s < 28 ? m3 : F), s > 22 ? 4 : 1, 1])],
+  Reggae: [tx("on the off-beats"), .2, 16, [[2, C, 1, 1], [6, C, 1, 1], [10, F, 1, 1], [14, F, 1, 1], [0, LO, 2, .6], [8, LO * F, 2, .6]]],
+  Waltz: [tx("counts in three"), .28, 12, [[0, LO, 1, 1], [1, C, 1, .6], [2, C, 1, .6], [3, LO * F, 1, 1], [4, F, 1, .6], [5, F, 1, .6], [6, LO * G, 1, 1], [7, G, 1, .6], [8, G, 1, .6], [9, C, 3, .9]]],
+  Salsa: [tx("a two-three clave"), .15, 32, [2, 4, 8, 11, 14, 18, 20, 24, 27, 30].map((s, i) => [s, [C, m3, G, C, F][i % 5], 2, .9])],
+  Disco: [tx("low, high, low, high"), .125, 32, [...Array(16)].map((_, i) => [i * 2, (i % 2 ? C : LO) * (i > 7 ? F : 1), 2, i % 2 ? .7 : 1])],
+  "Heavy metal": [tx("low and driving"), .1, 32, [0, 1, 2, 4, 5, 6, 8, 10, 12, 13, 14, 16, 17, 18, 20, 21, 22, 24, 28].map((s) => [s, s < 24 ? LO : LO * (s < 28 ? m3 : F), s > 22 ? 4 : 1, 1])],
 };
 function rhythm(d, [, step, steps, hits]) {
   const o = new Float32Array(Math.floor(step * steps * R));
@@ -79,7 +80,7 @@ export default function SlotLab() {
   const [undo, setUndo] = useState(() => [undefined, undefined, undefined, undefined]);
   const [k, setK] = useState(null), [pick, setPick] = useState(null), [fx, setFx] = useState(() => new Set());
   const [raw, setRaw] = useState(null), [out, setOut] = useState(null), [after, setAfter] = useState(true);
-  const [say, setSay] = useState("Step 1: open a slot."), [on, setOn] = useState(false);
+  const [say, setSay] = useState(tx("Step 1: open a slot.")), [on, setOn] = useState(false);
   const [did, setDid] = useState(() => new Set());
   const src = useRef(null);
   const stop = () => { if (src.current) { try { src.current.stop(); } catch { /* ended */ } src.current = null; } setOn(false); };
@@ -87,41 +88,41 @@ export default function SlotLab() {
   useEffect(() => stop, []);
   const done = (x) => setDid((o) => new Set(o).add(x));
   async function change(r, f, then = true) { const o = await render(r, f); setOut(o); setAfter(true); if (then) play(o); }
-  function open(i) { stop(); setK(i); setFx(new Set()); const s = slots[i]; setPick(s ? s.name : null); setRaw(s ? s.data : null); setOut(s ? s.data : null); setSay(s ? `Slot ${i + 1} has ${s.name}. Change it, or pick another sound.` : `Slot ${i + 1} is empty. Step 2: pick a sound.`); done("open"); }
-  function choose(n) { const r = make(n); setPick(n); setRaw(r); setFx(new Set()); change(r, new Set()); setSay("Step 3: change it. Try one effect, then add another."); done("pick"); }
-  function toggle(n) { const f = new Set(fx); if (f.has(n)) f.delete(n); else f.add(n); setFx(f); change(raw, f); setSay(f.size ? `Now: ${[...f].join(" + ")}. Compare Before and After. Nothing is saved yet.` : "No effect: the plain sound again."); done("fx"); if (f.size > 1) done("two"); if (MUSIC[n] && f.has(n)) done("music"); }
-  function save() { setUndo((u) => u.map((x, i) => (i === k ? slots[k] : x))); setSlots((s) => s.map((x, i) => (i === k ? { name: pick, data: out, fx: [...fx] } : x))); setRaw(out); setFx(new Set()); setSay(`Step 4 done: saved in practice slot ${k + 1}. A slot is silent until a key plays it, so press a key below.`); done("save"); }
-  function back() { const o = undo[k]; setSlots((s) => s.map((x, i) => (i === k ? o : x))); setUndo((u) => u.map((x, i) => (i === k ? undefined : x))); setPick(o ? o.name : null); setRaw(o ? o.data : null); setOut(o ? o.data : null); setFx(new Set()); stop(); setSay(o ? "The sound from before is back." : "The slot is empty again."); done("undo"); }
+  function open(i) { stop(); setK(i); setFx(new Set()); const s = slots[i]; setPick(s ? s.name : null); setRaw(s ? s.data : null); setOut(s ? s.data : null); setSay(s ? tx("Slot {0} has {1}. Change it, or pick another sound.", [i + 1, tx(s.name)]) : tx("Slot {0} is empty. Step 2: pick a sound.", [i + 1])); done("open"); }
+  function choose(n) { const r = make(n); setPick(n); setRaw(r); setFx(new Set()); change(r, new Set()); setSay(tx("Step 3: change it. Try one effect, then add another.")); done("pick"); }
+  function toggle(n) { const f = new Set(fx); if (f.has(n)) f.delete(n); else f.add(n); setFx(f); change(raw, f); setSay(f.size ? tx("Now: {0}. Compare Before and After. Nothing is saved yet.", [[...f].map((x) => tx(x)).join(" + ")]) : tx("No effect: the plain sound again.")); done("fx"); if (f.size > 1) done("two"); if (MUSIC[n] && f.has(n)) done("music"); }
+  function save() { setUndo((u) => u.map((x, i) => (i === k ? slots[k] : x))); setSlots((s) => s.map((x, i) => (i === k ? { name: pick, data: out, fx: [...fx] } : x))); setRaw(out); setFx(new Set()); setSay(tx("Step 4 done: saved in practice slot {0}. A slot is silent until a key plays it, so press a key below.", [k + 1])); done("save"); }
+  function back() { const o = undo[k]; setSlots((s) => s.map((x, i) => (i === k ? o : x))); setUndo((u) => u.map((x, i) => (i === k ? undefined : x))); setPick(o ? o.name : null); setRaw(o ? o.data : null); setOut(o ? o.data : null); setFx(new Set()); stop(); setSay(o ? tx("The sound from before is back.") : tx("The slot is empty again.")); done("undo"); }
   const secs = out ? out.length / R : 0, saved = slots.filter(Boolean).length;
-  const GOALS = [["open", "Open a slot"], ["pick", "Pick a sound"], ["two", "Combine two effects"], ["music", "Give it a music style"], ["ba", "Compare Before and After"], ["save", "Save it"], ["key", "Play the slot with a key"], ["undo", "Undo a save"], ["four", "Fill all four slots"]];
+  const GOALS = [["open", tx("Open a slot")], ["pick", tx("Pick a sound")], ["two", tx("Combine two effects")], ["music", tx("Give it a music style")], ["ba", tx("Compare Before and After")], ["save", tx("Save it")], ["key", tx("Play the slot with a key")], ["undo", tx("Undo a save")], ["four", tx("Fill all four slots")]];
   if (saved === 4 && !did.has("four")) done("four");
   return (
     <section className="lab" aria-labelledby="lab-h">
-      <h2 id="lab-h">Practice desk: a slot editor to play with</h2>
-      <p>The same four steps as the real Slot Editor, safe to try: these are practice slots in this page, and your FM-1 isn't touched.</p>
+      <h2 id="lab-h">{tx("Practice desk: a slot editor to play with")}</h2>
+      <p>{tx("The same four steps as the real Slot Editor, safe to try: these are practice slots in this page, and your FM-1 isn't touched.")}</p>
       <p className="lab-say" role="status" aria-live="polite">{say}</p>
-      <div className="lab-row" role="group" aria-label="Practice slots">{slots.map((s, i) => <button key={i} type="button" className={`lab-slot${k === i ? " now" : ""}${s ? " full" : ""}`} aria-pressed={k === i} onClick={() => open(i)}><b>USR{i + 1}</b> {s ? `${s.name}${s.fx.length ? " + " + s.fx.join(" + ") : ""}` : "empty"}</button>)}</div>
+      <div className="lab-row" role="group" aria-label={tx("Practice slots")}>{slots.map((s, i) => <button key={i} type="button" className={`lab-slot${k === i ? " now" : ""}${s ? " full" : ""}`} aria-pressed={k === i} onClick={() => open(i)}><b>{rich("USR{0}", [i + 1])}</b> {s ? [s.name, ...s.fx].map((x) => tx(x)).join(" + ") : tx("empty")}</button>)}</div>
       {k !== null && <>
-        <p className="lab-l">Put a sound here</p>
-        <div className="lab-row">{Object.keys(SOUNDS).map((n) => <button key={n} type="button" className="btn ghost" aria-pressed={pick === n} onClick={() => choose(n)}>{n}</button>)}</div>
+        <p className="lab-l">{tx("Put a sound here")}</p>
+        <div className="lab-row">{Object.keys(SOUNDS).map((n) => <button key={n} type="button" className="btn ghost" aria-pressed={pick === n} onClick={() => choose(n)}>{tx(n)}</button>)}</div>
         {out && <>
           <Wave data={after ? out : raw} />
-          <p className="lab-meter">{secs.toFixed(1)} of {MAX} seconds used{secs >= MAX - .05 ? ". The slot is full: the end is cut off." : ""}</p>
+          <p className="lab-meter">{rich("{0} of {1} seconds used{2}", [secs.toFixed(1), MAX, secs >= MAX - .05 ? tx(". The slot is full: the end is cut off.") : ""])}</p>
           <div className="lab-row">
-            <button type="button" className="btn" onClick={() => (on ? stop() : play(after ? out : raw))}>{on ? "Pause" : "Play"}</button>
-            <button type="button" className="btn ghost" aria-pressed={!after} onClick={() => { setAfter(false); play(raw); if (fx.size) done("ba"); }}>Before</button>
-            <button type="button" className="btn ghost" aria-pressed={after} onClick={() => { setAfter(true); play(out); }}>After</button>
+            <button type="button" className="btn" onClick={() => (on ? stop() : play(after ? out : raw))}>{on ? tx("Pause") : tx("Play")}</button>
+            <button type="button" className="btn ghost" aria-pressed={!after} onClick={() => { setAfter(false); play(raw); if (fx.size) done("ba"); }}>{tx("Before")}</button>
+            <button type="button" className="btn ghost" aria-pressed={after} onClick={() => { setAfter(true); play(out); }}>{tx("After")}</button>
           </div>
-          <p className="lab-l">Try any, together too</p>
-          <div className="lab-row">{Object.entries(FX).map(([n, w]) => <button key={n} type="button" className="btn ghost lab-fx" aria-pressed={fx.has(n)} onClick={() => toggle(n)}>{n}<small>{w}</small></button>)}</div>
-          <p className="lab-l">Music: one key plays the style</p>
-          <div className="lab-row">{Object.entries(MUSIC).map(([n, [w]]) => <button key={n} type="button" className="btn ghost lab-fx" aria-pressed={fx.has(n)} onClick={() => toggle(n)}>{n}<small>{w}</small></button>)}</div>
-          <div className="lab-row"><button type="button" className="btn" onClick={save}>Save in USR{k + 1}</button><button type="button" className="btn ghost" disabled={undo[k] === undefined} onClick={back}>{undo[k] === null ? "Undo: empty again" : "Undo: the sound from before"}</button></div>
+          <p className="lab-l">{tx("Try any, together too")}</p>
+          <div className="lab-row">{Object.entries(FX).map(([n, w]) => <button key={n} type="button" className="btn ghost lab-fx" aria-pressed={fx.has(n)} onClick={() => toggle(n)}>{tx(n)}<small>{w}</small></button>)}</div>
+          <p className="lab-l">{tx("Music: one key plays the style")}</p>
+          <div className="lab-row">{Object.entries(MUSIC).map(([n, [w]]) => <button key={n} type="button" className="btn ghost lab-fx" aria-pressed={fx.has(n)} onClick={() => toggle(n)}>{tx(n)}<small>{w}</small></button>)}</div>
+          <div className="lab-row"><button type="button" className="btn" onClick={save}>{rich("Save in USR{0}", [k + 1])}</button><button type="button" className="btn ghost" disabled={undo[k] === undefined} onClick={back}>{undo[k] === null ? tx("Undo: empty again") : tx("Undo: the sound from before")}</button></div>
         </>}
-        <p className="lab-l">{slots[k] ? `Keys: play slot ${k + 1}` : "Keys: save a sound first, then play it here"}</p>
+        <p className="lab-l">{slots[k] ? tx("Keys: play slot {0}", [k + 1]) : tx("Keys: save a sound first, then play it here")}</p>
         <div className="lab-row">{[[-5, "G3, lower"], [0, "C4"], [4, "E4"], [7, "G4, higher"]].map(([n, l]) => <button key={n} type="button" className="lab-key" disabled={!slots[k]} onPointerDown={() => { play(slots[k].data, 2 ** (n / 12)); done("key"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { play(slots[k].data, 2 ** (n / 12)); done("key"); } }}>{l}</button>)}</div>
       </>}
-      <ul className="lab-goals" aria-label="Things to try">{GOALS.map(([id, l]) => <li key={id} className={did.has(id) ? "ok" : ""}>{did.has(id) ? "✓" : "○"} {l}</li>)}</ul>
+      <ul className="lab-goals" aria-label={tx("Things to try")}>{GOALS.map(([id, l]) => <li key={id} className={did.has(id) ? "ok" : ""}>{did.has(id) ? "✓" : "○"} {l}</li>)}</ul>
     </section>
   );
 }

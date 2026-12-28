@@ -4,11 +4,11 @@
 // with SHRUB V2.73: 100 sounds, 73 to 895 bytes each, 44 KB together. In the course's 8 languages.
 import { useEffect, useState } from "react";
 import "./slot-story.css";
-import { t } from "./i18n.js";
+import { t, tx } from "./i18n.js";
 
 const YOURS = 100;                                    // slots 101..128 start empty
-const WAY = [["Your key", "You press it. It sends a little message, called a note."], ["The recipe", "SHRUB reads the sound you picked with PRESETS."],
-  ["SHRUB cooks", "It makes the sound fresh, right now, from the recipe."], ["7 effect boxes", "The sound goes through them in order: echo, room, and more."], ["Speaker", "You hear it."]];
+const WAY = [[tx("Your key"), tx("You press it. It sends a little message, called a note.")], [tx("The recipe"), tx("SHRUB reads the sound you picked with PRESETS.")],
+  [tx("SHRUB cooks"), tx("It makes the sound fresh, right now, from the recipe.")], [tx("7 effect boxes"), tx("The sound goes through them in order: echo, room, and more.")], [tx("Speaker"), tx("You hear it.")]];
 
 export default function ShrubStory() {
   const [after, setAfter] = useState(false);
@@ -50,7 +50,7 @@ export default function ShrubStory() {
       <h3>{t("What do the app and the FM-1 say?")}</h3>
       <dl className="ss-talk">
         <dt>{t("App")}</dt><dd>{t("Please open slot 41.")}<code>C0 28</code></dd>
-        <dt className="fm">FM-1</dt><dd>{t("Done. Here is the name of the sound.")}<code>F0 7D 46 53 02 … F7</code></dd>
+        <dt className="fm">{tx("FM-1")}</dt><dd>{t("Done. Here is the name of the sound.")}<code>F0 7D 46 53 02 … F7</code></dd>
       </dl>
       <p>{t("Computers count from 0, so slot 41 is sent as 40, and 40 is written 28 in the computer's way of counting.")}</p>
     </section>

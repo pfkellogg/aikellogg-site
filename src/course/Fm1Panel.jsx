@@ -6,7 +6,7 @@
 // What the learner just did counts: the page keeps listening and remembers the last 90 seconds of what the FM-1 sent,
 // so Start first grades that (and passes at once if it's already right), then keeps watching. The screen can be
 // pinned in a corner, small or big, so it stays in view while the learner scrolls to the exercises.
-import { t, LANG } from "./i18n.js";
+import { t, LANG, rich, tx } from "./i18n.js";
 import { useEffect, useRef, useState } from "react";
 import { coursePost } from "./api.js";
 import { connectFm1, connected, disconnectFm1, listen, onConn, midiSupported, Fm1Driver, Stopped, NeedHand, HELLO, HELLO_ALL, SIZE, sharedScreen, newTurnState, noteTurn, gradeExercise } from "./fm1.js";
@@ -15,7 +15,7 @@ import { playable, runDemo, TELL_ONLY } from "./shrubDemos.js";
 import FilterScope from "./FilterScope.jsx";
 import { setSelfCheck, useLocalProgress } from "./localProgress.js";
 
-export const NEED = "An FM-1 running SHRUB (free from shrub.audio), Chrome or Edge on a computer, and a USB cable.";
+export const NEED = tx("An FM-1 running SHRUB (free from shrub.audio), Chrome or Edge on a computer, and a USB cable.");
 
 let running = null;           // the demo playing now (one per tab): its Fm1Driver
 const RECENT_MS = 90000;      // what the FM-1 sent this long ago still counts when Start is pressed
@@ -115,7 +115,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
     setBusy(true); setResults(null);
     setSay(upto === null ? t("Show me: starting. Your FM-1 is going to its starting preset…") : t("Getting your FM-1 to the right page…"));
     try {
-      await runDemo(d, lessonId, demo, { upto, onLine: (i, line) => { setLineAt(i); setSay(`${TELL_ONLY.has(line.act) ? "(Only telling, nothing changes.) " : ""}${line.text}`); } });
+      await runDemo(d, lessonId, demo, { upto, onLine: (i, line) => { setLineAt(i); setSay(`${TELL_ONLY.has(line.act) ? tx("(Only telling, nothing changes.) ") : ""}${line.text}`); } });
       setSay(d.leftOn ? t("Show me is done.") + " " + d.leftOn : t("Show me is done. Your turn!"));
     } catch (e) {
       if (e instanceof Stopped) setSay(t("Stopped. All notes are off.") + (d.leftOn ? " " + d.leftOn : ""));
@@ -190,7 +190,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
         setSay(pre + t("All checks passed, and saved.") + " " + (r.left ? t("Exercises left in this lesson: {n}.", { n: r.left }) : t("Every exercise in this lesson is done!")));
         learner.refresh();
       } else {
-        setSay(r.error || t("All checks passed here, but the course server didn't confirm it. Press Check again in a moment."));
+        setSay(tx(r.error) || t("All checks passed here, but the course server didn't confirm it. Press Check again in a moment."));
         turnOn.current = true; beginCheck();
       }
     }
@@ -207,8 +207,8 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
     setResults({ rs: g.results, heard });
     const good = g.results.filter((r) => r.ok).length;
     if (g.ok) { passed(ex); return; }
-    setSay(!heard ? "We haven't heard anything from your FM-1 yet. See the note under the results."
-      : `${good} of ${g.results.length} checks passed. ${g.results.find((r) => !r.ok).why}`);
+    setSay(!heard ? tx("We haven't heard anything from your FM-1 yet. See the note under the results.")
+      : tx("{0} of {1} checks passed. {2}", [good, g.results.length, g.results.find((r) => !r.ok).why]));
   }
 
   // watch: while an exercise is on, grade what the FM-1 sent twice a second, and finish it the moment it is right
@@ -230,13 +230,13 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
       <p className="fm1p-status" role="status" aria-live="polite">{say || (link ? t("Connected to {name}.", { name: link.name }) : t("Not connected yet."))}</p>
 
       {!midiSupported() ? (
-        <p className="fm1p-note">This browser can't talk to an FM-1. Open this page in Chrome or Edge on a computer. You need: {NEED}</p>
+        <p className="fm1p-note">{rich("This browser can't talk to an FM-1. Open this page in Chrome or Edge on a computer. You need: {0}", [NEED])}</p>
       ) : !link ? (
         <div className="fm1p-connect">
-          <p>You need: {NEED} Close the SHRUB editor and FM-1 Big Screen first: only one program at a time can use the FM-1.</p>
+          <p>{rich("You need: {0} Close the SHRUB editor and FM-1 Big Screen first: only one program at a time can use the FM-1.", [NEED])}</p>
           {choices ? (
             <div className="row" role="group" aria-label={t("Choose your FM-1")}>
-              {choices.map((n) => <button key={n} type="button" className="fm1p-big" onClick={() => connect(n)}>Use {n}</button>)}
+              {choices.map((n) => <button key={n} type="button" className="fm1p-big" onClick={() => connect(n)}>{rich("Use {0}", [n])}</button>)}
             </div>
           ) : <button type="button" className="fm1p-big" onClick={() => connect()}>{t("Connect my FM-1")}</button>}
           <details className="fm1p-help">
@@ -266,12 +266,11 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
           {screenOn && (
             <figure className={`fm1p-screen${pin !== "off" ? ` fm1p-pinned fm1p-pin-${pin}` : ""}${paused ? " fm1p-paused" : ""}`}>
               <div className="fm1p-canvas-wrap">
-                <canvas ref={canvas} width={SIZE} height={SIZE} role="img" aria-label={`Your FM-1's screen${sound ? `, playing ${sound}` : ""}`} />
+                <canvas ref={canvas} width={SIZE} height={SIZE} role="img" aria-label={tx("Your FM-1's screen{0}", [sound ? tx(", playing {0}", [sound]) : ""])} />
                 {paused && <p className="fm1p-paused-note" role="status">{t("Screen paused while we check your moves: SHRUB can't do both at once.")}</p>}
               </div>
               {pin === "off" ? (
-                <figcaption>Your FM-1's screen, live{sound ? `: ${sound}` : ""}. SHRUB repaints it slowly, about every 5 seconds.{" "}
-                  <button type="button" className="ghost" onClick={() => setPin("small")}>{t("Pin it in the corner")}</button></figcaption>
+                <figcaption>{rich("Your FM-1's screen, live{0}. SHRUB repaints it slowly, about every 5 seconds. <0/>", [sound ? `: ${sound}` : ""], [<button type="button" className="ghost" onClick={() => setPin("small")}>{t("Pin it in the corner")}</button>])}</figcaption>
               ) : (
                 <figcaption className="fm1p-pinbar">
                   <button type="button" onClick={() => setPin(pin === "big" ? "small" : "big")} aria-label={pin === "big" ? t("Smaller") : t("Bigger")}>{pin === "big" ? "−" : "+"}</button>
@@ -290,7 +289,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
           <p className="fm1p-note">{t("This changes the preset and page on your FM-1; it does not save anything.")}</p>
           <div className="row">
             <button type="button" className="fm1p-big" onClick={() => show()} disabled={busy}>{t("Show me")}</button>
-            <button type="button" className="fm1p-big fm1p-stop" onClick={stop}>Stop</button>
+            <button type="button" className="fm1p-big fm1p-stop" onClick={stop}>{tx("Stop")}</button>
           </div>
           {hand && (
             <div className="fm1p-hand" role="alert">
@@ -301,8 +300,8 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
           <ol className="fm1p-lines">
             {demo.map((l, i) => (
               <li key={i} aria-current={lineAt === i ? "step" : undefined} className={lineAt === i ? "now" : ""}>
-                <span>{l.text}{TELL_ONLY.has(l.act) ? " (Show me only tells this one: it never saves or marks favorites.)" : ""}</span>
-                {l.act && !TELL_ONLY.has(l.act) && <button type="button" className="ghost" disabled={busy} onClick={() => show(i)} aria-label={`Show me part ${i + 1}: ${l.text}`}>{t("Show me this part")}</button>}
+                <span>{l.text}{TELL_ONLY.has(l.act) ? tx(" (Show me only tells this one: it never saves or marks favorites.)") : ""}</span>
+                {l.act && !TELL_ONLY.has(l.act) && <button type="button" className="ghost" disabled={busy} onClick={() => show(i)} aria-label={tx("Show me part {0}: {1}", [i + 1, l.text])}>{t("Show me this part")}</button>}
               </li>
             ))}
           </ol>
@@ -317,7 +316,7 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
       )}
       {list.length > 0 && (
         <div className="fm1p-turn">
-          <H3>Exercises ({list.length})</H3>
+          <H3>{rich("Exercises ({0})", [list.length])}</H3>
           <p>{nCheck ? <>{t("Connect your FM-1 and press Start on an exercise, before or after you do it: what you did in the last 90 seconds counts, and we tell you the moment it's right.")} {t("To pass this lesson you need its quiz and the {n} exercises we can check.", { n: nCheck })}{learner && learner.me ? " " + t("{a} of {b} done", { a: nDone, b: nCheck }) + "." : ""}</> : t("These exercises are self-checks: your FM-1 doesn't send what they need, so you judge them yourself.")}</p>
           {nCheck > 0 && <p className="fm1p-note">{t("Checks need SHRUB's MIDI out on, once: press GLO three times (VOICING, MAIN OUT, then GLOBAL), turn SELECT to MIDI OUT, set CC ON and PROGRAM ON. Close FM-1 Big Screen and the SHRUB editor. While the screen is shown here SHRUB can't send, so starting an exercise hides it.")}</p>}
           <ol className="fm1p-exlist">
@@ -327,8 +326,8 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
               return (
                 <li key={ex.id} className={`fm1p-ex${cur === i ? " now" : ""}${done ? " done" : ""}`}>
                   <div className="fm1p-ex-top">
-                    <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {ex.level}</span> : null}
-                      {done ? <span className="fm1p-done"> · ✓ {done === "self" ? "you checked it" : done === "local" ? "passed (join to count it)" : "passed"}</span> : null}</p>
+                    <p className="fm1p-ex-head"><b>{i + 1}. {ex.title}</b>{ex.level ? <span className={`fm1p-lvl ${ex.level}`}> · {tx(ex.level)}</span> : null}
+                      {done ? <span className="fm1p-done"> · ✓ {done === "self" ? tx("you checked it") : done === "local" ? tx("passed (join to count it)") : tx("passed")}</span> : null}</p>
                     {can && link && hear ? (
                       <span className="fm1p-ex-go">
                         <button type="button" className="fm1p-big" onClick={() => startTurn(i)} disabled={busy}>{cur === i ? t("Start again") : done ? t("Do it again") : t("Start")}</button>
@@ -339,13 +338,13 @@ export default function Fm1Panel({ lessonId, demo = [], challenge = null, exerci
                   </div>
                   <p className="fm1p-task">{ex.task}</p>
                   {ex.listen && <p className="fm1p-listen"><b>{t("Listen:")}</b> {ex.listen}</p>}
-                  {ex.hint && <details><summary>Hint</summary><p>{ex.hint}</p></details>}
+                  {ex.hint && <details><summary>{tx("Hint")}</summary><p>{ex.hint}</p></details>}
                   {can ? (
                     !link ? <p className="fm1p-note">{t("Connect your FM-1 above to do this one.")}</p>
                       : !hear ? <p className="fm1p-note">{t("We can send to your FM-1 but can't hear it, so this can't be checked yet.")}</p>
                         : (
                           <>
-                            <p className="fm1p-note">We check: {ex.checks.map((c) => c.say).join("; ")}.{ex.self ? ` You check: ${ex.self}` : ""} {t("Did it already? Press Start: the last 90 seconds count.")}</p>
+                            <p className="fm1p-note">{rich("We check: {0}.{1} {2}", [ex.checks.map((c) => c.say).join("; "), ex.self ? tx(" You check: {0}", [ex.self]) : "", t("Did it already? Press Start: the last 90 seconds count.")])}</p>
                             {cur === i && results && (
                               <ul className="fm1p-results">
                                 {results.rs.map((r, k) => <li key={k} className={r.ok ? "ok" : "no"}><span aria-hidden="true">{r.ok ? "✓ " : "✗ "}</span><span className="sr-only">{r.ok ? t("Done:") + " " : t("Not yet:") + " "}</span>{r.say}{r.ok ? "" : `. ${r.why}`}</li>)}

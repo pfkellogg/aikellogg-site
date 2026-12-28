@@ -1,3 +1,4 @@
+import { tx } from "./i18n.js";
 // fm1.js: talk to an M-VAVE FM-1 running SHRUB from a lesson page (Web MIDI: Chrome and Edge).
 //
 // To the FM-1 (SHRUB V2.70 takes the FM-1 Big Screen remote):
@@ -275,7 +276,7 @@ export class Fm1Driver {
   /** Go to `page` with `button`, checking the screen: no press if it's there already; else press and look, up to
    *  `tries` times (once: ARP and SEL, whose second press switches something). Can't tell: the learner is asked. */
   async goto(button, page, { tries = 7, once = false } = {}) {
-    const say = `Please press ${button} until the screen says ${page}, then press "I'm there".`;
+    const say = tx("Please press {0} until the screen says {1}, then press \"I'm there\".", [button, page]);
     if (!this.screen || !hasPage(this.pages, page)) {   // (not recorded on a real FM-1 yet)
       return this.askHand(say);
     }
@@ -291,7 +292,7 @@ export class Fm1Driver {
   async confirm(page, button) {
     if (!this.screen || !hasPage(this.pages, page)) return;
     const where = await this.whereNow(this.screen.now() - 0.01);
-    if (where !== page) await this.askHand(`Please press ${button} until the screen says ${page}, then press "I'm there".`);
+    if (where !== page) await this.askHand(tx("Please press {0} until the screen says {1}, then press \"I'm there\".", [button, page]));
   }
   /** Stop: let every note go and undo what a demo left switched on (latch, transport, arp). Never throws. */
   async finish() {
@@ -314,7 +315,7 @@ export class Fm1Driver {
         try { onArp = (await this.whereNow(this.screen.now() - 0.01)) === "ARP"; } catch { onArp = false; }
       }
       if (onArp) { await tap("ARP"); this.arpOn = false; }
-      else this.leftOn = "The arp may still be on: press ARP until the ARP page shows, then press ARP once more to switch it off.";
+      else this.leftOn = tx("The arp may still be on: press ARP until the ARP page shows, then press ARP once more to switch it off.");
       raw(ALL_NOTES_OFF);
     }
     this.stopped = was;
@@ -334,14 +335,14 @@ const looksLikeFm1 = (p) => /fm-?1/i.test(p.name || "") || !!(alsoNames && alsoN
 /** Ask the browser for MIDI (only ever from a button press) and find the FM-1. Returns {ok, error?, choices?}. */
 export async function connectFm1(chosenName, also) {
   if (also) alsoNames = also;
-  if (!midiSupported()) return { ok: false, error: "This browser can't talk to an FM-1. Please open this page in Chrome or Edge on a computer." };
+  if (!midiSupported()) return { ok: false, error: tx("This browser can't talk to an FM-1. Please open this page in Chrome or Edge on a computer.") };
   let access;
   try { access = await navigator.requestMIDIAccess({ sysex: true }); }
-  catch { return { ok: false, error: "The browser wasn't allowed to use MIDI. Press Connect again and choose Allow." }; }
+  catch { return { ok: false, error: tx("The browser wasn't allowed to use MIDI. Press Connect again and choose Allow.") }; }
   const outs = [...access.outputs.values()].filter(looksLikeFm1);
   const ins = [...access.inputs.values()].filter(looksLikeFm1);
   watchAccess(access);
-  if (!outs.length) return { ok: false, error: "No FM-1 found. Plug it in with a USB cable, turn it on, close other FM-1 apps (the SHRUB editor, FM-1 Big Screen), then press Connect again." };
+  if (!outs.length) return { ok: false, error: tx("No FM-1 found. Plug it in with a USB cable, turn it on, close other FM-1 apps (the SHRUB editor, FM-1 Big Screen), then press Connect again.") };
   const want = chosenName || sessionStorage.getItem(PORT_KEY);
   if (outs.length > 1 && !outs.some((o) => o.name === want)) return { ok: false, choices: outs.map((o) => o.name) };
   const output = outs.find((o) => o.name === want) || outs[0];
