@@ -7373,78 +7373,6 @@
 "via": "Charles Vestal's fm1-base mirror, turned on"
 },
 {
-"id": "infekt",
-"name": "InfeKt-FM1",
-"author": "J0KERPACK",
-"repo": "j0kerpack/InfeKt-FM1",
-"version": "1.32.2",
-"lic": "GPL-3.0",
-"kind": "synth",
-"what": "Beta version. A virtual analog synthesizer: three oscillators per voice, two multimode filters, three LFOs, a modulation matrix, up to 16 voices and two parts. With effects, an arpeggiator, a sequencer and a drum machine. The factory sounds and wavetables are installed by its own installer page.",
-"state": "built",
-"why": "",
-"hub_pkg": "https://thefirmwarehub.com/fw/infekt-1.32.2.fwsc",
-"hub_sha256": "d7ace16418c3e66a7d310bce2e17b91bb8f0265881f5c1b32cc79fac6418da01",
-"card": "https://thefirmwarehub.com/fw/cards/infekt-5999960f.w640.webp",
-"installs": 0,
-"chip": "new",
-"kinds": [
-"synth"
-],
-"parent": "fm1-base",
-"date": "2026-12-24T09:26:01Z",
-"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.fwsc",
-"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.patch",
-"sha256": "77bd523979e329e36361aee31d055f915930904bb2c207f88a4d7e6e9d230b90",
-"size": 612125,
-"built_version": "1.19.8",
-"commit": "59faccf8da638added839c959cde0bd3ea1e256f",
-"master": true,
-"redraw": true,
-"squeezed": [
-"nothing switched off: Bluetooth's heap 22 KB (from 24), the menus and screen code compiled for size (-Oz), the mirror's buffers at their smallest, paced"
-],
-"via": "Charles Vestal's fm1-base mirror, turned on",
-"preview": "bigscreen/previews/infekt.png"
-},
-{
-"id": "infekt",
-"name": "InfeKt-FM1",
-"author": "J0KERPACK",
-"repo": "j0kerpack/InfeKt-FM1",
-"version": "1.19.8",
-"lic": "GPL-3.0-only",
-"kind": "synth",
-"what": "A virtual analog synthesizer: three oscillators per voice with sub, noise and ring modulator, two multimode filters, three LFOs, a modulation matrix, up to 16 voices with unison and two parts as layer or split; effects, an arpeggiator, a sequencer and an 11-instrument drum machine. Install its factory banks with its own installer.",
-"state": "built",
-"why": "",
-"hub_pkg": null,
-"hub_sha256": null,
-"card": null,
-"installs": 0,
-"chip": null,
-"kinds": [
-"synth"
-],
-"parent": "fm1-base",
-"date": "2026-11-22",
-"install": "https://j0kerpack.github.io/InfeKt-FM1/install.html",
-"home": null,
-"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.fwsc",
-"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/infekt-1.19.8-bigscreen.patch",
-"sha256": "77bd523979e329e36361aee31d055f915930904bb2c207f88a4d7e6e9d230b90",
-"size": 612125,
-"built_version": "1.19.8",
-"commit": "59faccf8da638added839c959cde0bd3ea1e256f",
-"master": true,
-"redraw": true,
-"squeezed": [
-"nothing switched off: Bluetooth's heap 22 KB (from 24), the menus and screen code compiled for size (-Oz), the mirror's buffers at their smallest, paced"
-],
-"via": "Charles Vestal's fm1-base mirror, turned on",
-"preview": "bigscreen/previews/infekt.png"
-},
-{
 "id": "jalsa",
 "name": "JALSA",
 "author": "Budzah",
@@ -10494,6 +10422,30 @@
 ],
 "parent": "fm1-base",
 "date": "2026-12-23T18:17:56Z"
+},
+{
+"id": "infekt",
+"name": "InfeKt-FM1",
+"author": "J0KERPACK",
+"repo": "j0kerpack/InfeKt-FM1",
+"version": "1.32.2",
+"lic": "GPL-3.0",
+"kind": "synth",
+"what": "Beta version. A virtual analog synthesizer: three oscillators per voice, two multimode filters, three LFOs, a modulation matrix, up to 16 voices and two parts. With effects, an arpeggiator, a sequencer and a drum machine. The factory sounds and wavetables are installed by its own installer page.",
+"state": "already",
+"why": "Already big, with Charles Vestal's fm1-base mirror on",
+"hub_pkg": null,
+"hub_sha256": "d7ace16418c3e66a7d310bce2e17b91bb8f0265881f5c1b32cc79fac6418da01",
+"card": "https://thefirmwarehub.com/fw/cards/infekt-5999960f.w640.webp",
+"installs": 0,
+"chip": "new",
+"kinds": [
+"synth"
+],
+"parent": "fm1-base",
+"date": "2026-12-24T09:26:01Z",
+"install": "https://j0kerpack.github.io/InfeKt-FM1/install.html",
+"home": null
 },
 {
 "id": "khoomei",
@@ -16921,9 +16873,9 @@
 }
 ],
 "counts": {
-"built": 254,
+"built": 252,
 "squeeze": 25,
-"already": 71,
+"already": 72,
 "unavailable": 285
 }
 }
