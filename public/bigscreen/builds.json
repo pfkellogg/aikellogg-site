@@ -592,38 +592,6 @@
 "fast_screen": true
 },
 {
-"id": "s1vave",
-"name": "S1Vave",
-"author": "Andrew GG",
-"repo": "AndrewGG88/S1Vave",
-"version": "3.0.1",
-"lic": "GPL-3.0",
-"kind": "synth",
-"what": "An 8-voice dual-oscillator virtual analog tweak synth: SH-101 & 4-pole resonant filters, OSC 2 morph/sync/FM/ring, dual LFOs, phaser, ping-pong delay, BLE MIDI, USB audio IN+OUT, and 64-step sequencer.",
-"state": "built",
-"why": "",
-"hub_pkg": "https://thefirmwarehub.com/fw/s1vave-3.0.1.fwsc",
-"hub_sha256": "f5639797a62b59d44ea6d78f9f8aedbf66bdeb602ccad8c2b5f301674006986f",
-"card": null,
-"installs": 885,
-"chip": "new",
-"kinds": [
-"synth"
-],
-"parent": "Dinghy",
-"date": "2026-12-29T02:02:23Z",
-"fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/s1vave-3.0.1-bigscreen.fwsc",
-"patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/s1vave-3.0.1-bigscreen.patch",
-"sha256": "f5300ecf7f72a1e31339f4176ac477ef0831b9c578f4707b03e4df49760b6f5c",
-"size": 610301,
-"built_version": "3.0.1",
-"commit": "bce88a922338bb95c2eeb64d26a26bab15a9987a",
-"master": true,
-"redraw": false,
-"squeezed": [],
-"via": "our Big Screen code"
-},
-{
 "id": "arctic",
 "name": "Arctic Scream",
 "author": "PolarPatch",
@@ -16953,7 +16921,7 @@
 }
 ],
 "counts": {
-"built": 255,
+"built": 254,
 "squeeze": 25,
 "already": 71,
 "unavailable": 285

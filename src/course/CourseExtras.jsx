@@ -82,7 +82,7 @@ export function InstallFirmware({ course }) {
 
 // Where the course's firmware is on the Big Screen Firmwares page (its id in public/bigscreen/builds.json). SHRUB has no
 // Big Screen build (it fills the FM-1's memory); the other courses open the whole list.
-const BIG = { sloop: ["sloop", "SLOOP"], s1vave: ["s1vave", "S1Vave"] };
+const BIG = { sloop: ["sloop", "SLOOP"] };
 export function BigScreenLink({ course }) {
   const [id, name] = BIG[course.id] || [];
   return (

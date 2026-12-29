@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { SCALE, SIDE, draw, fromImageData, smooth } from "../lab/bigscreen.js";
 import { rich, tx } from "./i18n.js";
 
-// SHRUB and Serum 2 have no Big Screen build of their own: they show SLOOP's screen, and say so.
-const PICTURE = { firmware: ["felucca", "Felucca"], s1vave: ["s1vave", "S1Vave"] };
+// SHRUB, S1Vave and Serum 2 have no Big Screen build of their own: they show SLOOP's screen, and say so.
+const PICTURE = { firmware: ["felucca", "Felucca"] };
 
 export default function BeforeAfter({ course }) {
   const [id, name] = PICTURE[course.id] || ["sloop", "SLOOP"];
