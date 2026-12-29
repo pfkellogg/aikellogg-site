@@ -70,7 +70,7 @@
     {
       "id": "s1vave",
       "group": "firmware",
-      "status": "live",
+      "status": "hidden",
       "title": "S1Vave track",
       "one_line": "AndrewGG88's free analog-style synth for the FM-1, hands on: waves, filter, envelopes, LFOs, effects, the arpeggiator and the two-track sequencer. Your own FM-1 is on the page.",
       "price_usd": null,

@@ -16,7 +16,7 @@ export default function Academy() {
     document.title = `${CATALOG.academy} · AIKellogg`;
     return () => { document.title = "AIKellogg"; };
   }, []);
-  const coming = CATALOG.tracks.filter((t) => !OPEN.includes(t));
+  const coming = CATALOG.tracks.filter((t) => !OPEN.includes(t) && t.status !== "hidden")   // "hidden": not offered for now, its pages still open;
   return (
     <div className="detail acad">
       <p className="kicker">aikellogg.com · eLearning</p>

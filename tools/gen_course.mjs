@@ -22,7 +22,7 @@ const demos = existsSync(demoFile) ? JSON.parse(readFileSync(demoFile, "utf8")) 
 const exFile = resolve(dirname(src), "exercises.json");   // the FM-1 drills + "In plain words" per lesson
 const exs = existsSync(exFile) ? JSON.parse(readFileSync(exFile, "utf8")).lessons || {} : {};
 const catalog = JSON.parse(readFileSync(resolve(here, "../src/course/catalog.json"), "utf8"));
-const track = catalog.tracks.find((t) => t.course === c.id && t.status === "live") || {};
+const track = catalog.tracks.find((t) => t.course === c.id && (t.status === "live" || t.status === "hidden")) || {};
 const price = track.price_usd || 0;
 const free = price ? (track.free_lessons || [c.lessons[0].id]) : c.lessons.map((l) => l.id);
 
@@ -156,7 +156,7 @@ page({
 });
 
 // The Academy: every track in the catalog (live ones with their counts from src/course/<id>.json).
-const items = catalog.tracks.map((t) => {
+const items = catalog.tracks.filter((t) => t.status !== "hidden").map((t) => {
   const f = t.course && resolve(here, `../src/course/${t.course}.json`);
   const cj = t.status === "live" && f && existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : null;
   return { t, cj };
