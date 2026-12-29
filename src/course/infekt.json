@@ -1129,7 +1129,7 @@
     "SHAPE is the way the hand moves: SINE and TRI go smoothly up and down, SAW falls and jumps, SQUARE switches between two places, S&H jumps at random, and S&G glides between random places. After those come the wavetable's waves.",
     "DEST is a long list. O1 PITCH moves the pitch, CUTOFF 1 gives a wah, O1 PW a moving pulse, PAN moves left and right.",
     "The block LFO 1 SET has CLOCK. OFF means RATE counts. A note length such as 1/8 makes the LFO follow the tempo.",
-    "The block LFO 1 MOD has four fixed ways in, such as >RESO. So one LFO can do several things at once.",
+    "The block LFO 1 MOD has four fixed destinations, such as >RESO, each with its own amount. So one LFO can do several things at once.",
     "There are three LFOs. LFO 2 works like LFO 1. LFO 3 is simple: it moves the pitch, and it can fade in, which is just right for a natural vibrato."
    ],
    "steps": [
@@ -1271,7 +1271,7 @@
     "Destinations are the same long list as for the LFOs: cutoff, pitch, volume, pan, effects and many more.",
     "AMOUNT goes from minus to plus. Minus turns the knob the other way.",
     "Slot 1 has one destination. Slot 2 has two, 2A and 2B, and slot 3 has three, 3A to 3C. They share one SOURCE. So one hand can turn three knobs. Slots 4, 5 and 6 have one each.",
-    "Any connection to a sound you like is worth a look: press EDIT on a factory sound and read how it was made."
+    "When you like a factory sound, press EDIT and read its connections. You'll see how it was made."
    ],
    "steps": [
     "Go to INIT, set CUTOFF of FILTER 1 to 40, and press EDIT.",
@@ -1936,7 +1936,7 @@
    "id": "play",
    "title": "15. Play it: hold, octaves and Play mode",
    "category": "Playing",
-   "goal": "Keep notes sounding, reach every octave, and put eight sounds of your hands on eight controls.",
+   "goal": "Keep notes sounding, reach every octave, and shape the sound with eight controls at once.",
    "video": "",
    "free": true,
    "learn": [
@@ -2178,7 +2178,7 @@
    "free": true,
    "learn": [
     "Press SEQ to open SEQ A. The 16 white keys are 16 steps, one bar of sixteenth notes. A new pattern has four steps on: 1, 5, 9 and 13.",
-    "With no key held, KNOB 1 is the pattern's LENGTH (16, 32 or 64), KNOB 2 the BASE note, KNOB 3 the PATTERN number, and KNOB 4 clears: turn it right and confirm with REC. Turn it left to undo.",
+    "With no key held, KNOB 1 is the pattern's LENGTH (16, 32 or 64), KNOB 2 the BASE note, KNOB 3 the PATTERN number, and KNOB 4 clears: turn it right and confirm with REC. Turn it left and press REC to undo.",
     "Hold a step for a moment and the controls belong to it. SELECT is OFFSET: the note, counted from the base note. KNOB 2 is LENGTH, KNOB 3 is ALIGN (a little early or late) and KNOB 4 is VEL, how loud.",
     "KNOB 1 is EVENT, the special thing about this sequencer. A step can be a NOTE, a CHORD, or a finger: FING 2 plays the second note you hold on the keys, FING 3 the third, and F POLY all of them. The pattern follows your hand.",
     "PLAY starts and stops. EDIT opens the pattern's list: save, duplicate, speed (DIV), swing, metronome and more.",
@@ -2246,7 +2246,7 @@
     },
     {
      "title": "A melody",
-     "task": "Give at least two steps another note: hold a step and turn SELECT.",
+     "task": "Give two steps two different new notes: hold a step and turn SELECT.",
      "listen": "It's a tune now.",
      "checks": [
       {
@@ -2440,7 +2440,7 @@
     "The drum machine has 11 instruments, on the 11 black keys: BD bass drum, CP clap, SD snare, CH closed hi-hat, OH open hi-hat, LT, MT and HT toms, RS rim shot, CY cymbal and CB cowbell.",
     "Tap a black key to choose one. The white keys then show its 16 steps. Tap to switch a step on or off. Hold and turn to edit it.",
     "The first pattern already has a beat with BD, SD and CH. KNOB 4 right and REC clears it.",
-    "SEL opens the kit. SOUND has LEVEL, TUNE, DECAY and one more. VOICE has MODEL: the bass drum can be 808, 909 or SKT, and the snare has four models too.",
+    "SEL opens the kit. SOUND has LEVEL, TUNE, DECAY and one more. VOICE has MODEL: the bass drum can be 808, 909 or SKT, and the snare has four models.",
     "FX on the drum page opens BUS: the drive for the whole kit. SEQ goes back to the steps.",
     "Mute an instrument with OCT- and its black key. SHIFT and ALGORITHM set the level of all drums."
    ],
