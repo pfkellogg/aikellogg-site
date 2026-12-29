@@ -79,6 +79,17 @@
       "short": "Make your own synth sounds from nothing, on your own FM-1."
     },
     {
+      "id": "infekt",
+      "group": "firmware",
+      "status": "live",
+      "title": "InfeKt track",
+      "one_line": "J0KERPACK's free virtual analog synth for the FM-1, hands on: oscillators, two filters, LFOs, the matrix, effects, the Hybrid Sequencer and the drum machine. Your own FM-1 is on the page, and its screen can be read aloud.",
+      "price_usd": null,
+      "course": "infekt",
+      "path": "/infekt-course",
+      "short": "A big virtual analog synth on your own FM-1, from the first wave to a finished piece."
+    },
+    {
       "id": "erik37",
       "group": "firmware",
       "status": "soon",

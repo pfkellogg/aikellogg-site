@@ -60,6 +60,7 @@ const INSTALL = {
   shrub: { name: "SHRUB", url: "https://shrub.audio/editor/install", press: "Use the SHRUB on this site → Install" },
   sloop: { name: "SLOOP", url: "https://isod89.github.io/sloop-fm1/", press: "INSTALL" },
   s1vave: { name: "S1Vave", url: "https://andrewgg.one/s1vave/", press: "CONNECT HARDWARE DEVICE → FLASH S1VAVE TO DEVICE" },
+  infekt: { name: "InfeKt-FM1", url: "https://j0kerpack.github.io/InfeKt-FM1/install.html", press: "Connect → Install → Infect it" },
 };
 export function InstallFirmware({ course }) {
   const f = INSTALL[course.id];
@@ -84,6 +85,7 @@ export function InstallFirmware({ course }) {
 // Big Screen build (it fills the FM-1's memory); the other courses open the whole list.
 const BIG = { sloop: ["sloop", "SLOOP"], s1vave: ["s1vave", "S1Vave"] };
 export function BigScreenLink({ course }) {
+  const built = course.id === "infekt";                  // (InfeKt-FM1 has Big Screen built in since 1.19.38: nothing to download but the app)
   const [id, name] = BIG[course.id] || [];
   return (
     <section className="sc-bigscreen no-print" aria-labelledby="sc-big">
@@ -91,22 +93,23 @@ export function BigScreenLink({ course }) {
       <BeforeAfter course={course} />
       <p>{course.id === "shrub"
         ? rich("SHRUB has no Big Screen firmware: it has its own full screen, in its editor at <0>shrub.audio</0>. Many other FM-1 firmwares do have one, free to download.", [], [<a href="https://shrub.audio" target="_blank" rel="noopener noreferrer" />])
+        : built ? tx("InfeKt-FM1 has Big Screen built in. Plug in your FM-1, open the free FM-1 Big Screen app, and you see its small screen large on your computer.")
         : tx("A Big Screen firmware shows the FM-1's small screen large on your computer, in the free FM-1 Big Screen app.")}</p>
-      <p><Link className="btn" to={id ? `/make-big-screen?fw=${id}` : "/make-big-screen"}>{name ? tx("Download {0} with Big Screen", [name]) : tx("Download Big Screen firmwares")}</Link>{" "}
+      {built ? <p><Link className="btn" to="/fm1-big-screen">{tx("Get the free FM-1 Big Screen app")}</Link></p> : <><p><Link className="btn" to={id ? `/make-big-screen?fw=${id}` : "/make-big-screen"}>{name ? tx("Download {0} with Big Screen", [name]) : tx("Download Big Screen firmwares")}</Link>{" "}
         <Link to="/fm1-big-screen">{tx("Get the free FM-1 Big Screen app")}</Link></p>
-      <p className="sc-note">{tx("These are unofficial builds. Back up your FM-1 before you install one.")}</p>
+      <p className="sc-note">{tx("These are unofficial builds. Back up your FM-1 before you install one.")}</p></>}
     </section>
   );
 }
 
 // The message at the top of every course. Checked against other FM-1 courses on 2026-12-28: THEORY-1 and FM-1 Keyboard Academy
 // (firmwares) and LearnFM1 (a web page that sees the keys) follow a real FM-1 too, so never "the only" or "the first" without
-// the whole sentence. It names SHRUB, SLOOP and S1Vave because Serum 2 is checked in FL Studio and The Firmware Files has no live checks.
+// the whole sentence. It names SHRUB, SLOOP, S1Vave and InfeKt because Serum 2 is checked in FL Studio and The Firmware Files has no live checks.
 export function FirstNote() {
   return (
     <aside className="sc-first no-print" aria-labelledby="sc-first-h">
       <p id="sc-first-h"><b>{tx("🏆 As far as we know, a first for the FM-1")}</b></p>
-      <p>{tx("Our SHRUB, SLOOP and S1Vave courses are, as far as we know, the first M-VAVE FM-1 courses that check your work live on your own FM-1, right from a web page, and end with a graded final exam and a certificate anyone can verify.")}</p>
+      <p>{tx("Our SHRUB, SLOOP, S1Vave and InfeKt courses are, as far as we know, the first M-VAVE FM-1 courses that check your work live on your own FM-1, right from a web page, and end with a graded final exam and a certificate anyone can verify.")}</p>
     </aside>
   );
 }

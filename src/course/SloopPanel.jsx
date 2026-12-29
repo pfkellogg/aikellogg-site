@@ -167,7 +167,7 @@ export default function SloopPanel({ lessonId, exercises = [], learner = null, l
                   {ex.self && <p className="fm1p-note">{rich("You check: {0}", [ex.self])}</p>}
                   {!linkOk ? <p className="fm1p-note">{tx("Connect your FM-1 above to do this one.")}</p>
                     : <p className="fm1p-note">{tx("Did it already? Press Start: the last 90 seconds count.")}</p>}
-                  {live && !results.heard && <p className="fm1p-note">{COURSE === "sloop" ? tx("Nothing came from your FM-1 yet. Is the cable in, and SLOOP on it?") : tx("Nothing came from your FM-1 yet. Is the cable in, and S1Vave on it?")}</p>}
+                  {live && !results.heard && <p className="fm1p-note">{COURSE === "sloop" ? tx("Nothing came from your FM-1 yet. Is the cable in, and SLOOP on it?") : COURSE === "infekt" ? tx("Nothing came from your FM-1 yet. Is the cable in, and InfeKt on it?") : tx("Nothing came from your FM-1 yet. Is the cable in, and S1Vave on it?")}</p>}
                 </>
               ) : (
                 <>

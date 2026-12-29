@@ -7,7 +7,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const LANGS = ["en", "es", "pt", "fr", "de", "it", "ja", "ru"];
-const COURSES = ["shrub", "sloop", "s1vave", "serum", "firmware"];
+const COURSES = ["shrub", "sloop", "s1vave", "infekt", "serum", "firmware"];
 const json = (p) => JSON.parse(readFileSync(resolve(root, p), "utf8"));
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const image = "https://aikellogg.com/shrub-course/certificate-background.jpg";

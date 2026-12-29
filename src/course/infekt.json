@@ -1,0 +1,2940 @@
+{
+ "id": "infekt",
+ "title": "InfeKt Certified: The Hands-On InfeKt-FM1 Course for the M-VAVE FM-1",
+ "subtitle": "Learn a big virtual analog synthesizer from the first wave to a finished piece: oscillators, two filters, LFOs, the matrix, effects, the arpeggiator, the Hybrid Sequencer, the drum machine and two parts. Your own FM-1 is on the page, checked while you work and read aloud if you like, with a quiz after each lesson, a timed final exam and a verifiable certificate.",
+ "version": "InfeKt-FM1 1.32.2 (December 2026)",
+ "author": "Patrick Kellogg",
+ "credit": "InfeKt-FM1 is made by J0KERPACK, and is free and open source (GPL-3.0). This course is an independent guide by Patrick Kellogg, not affiliated with J0KERPACK, Access Music or M-VAVE. Get InfeKt-FM1 at j0kerpack.github.io/InfeKt-FM1.",
+ "pass_mark": 80,
+ "shrub_version": "",
+ "shrub_checked": "",
+ "shrub_changes": [],
+ "infekt_version": "1.32.2",
+ "infekt_checked": "2026-12-29",
+ "academy": "FM-1 Academy",
+ "track": "InfeKt track",
+ "price_usd": 0,
+ "gift": false,
+ "exercises_total": 114,
+ "exercises_checked": 107,
+ "try_lesson": "",
+ "kofi_url": "https://ko-fi.com/aikellogg/shop",
+ "certificate_title": "InfeKt Certified Sound Designer",
+ "certificate_note": "FM-1 Academy is not affiliated with InfeKt-FM1, J0KERPACK, Access Music or M-VAVE. This certificate is proof of completing the course, an independent course by Patrick Kellogg.",
+ "final_exam": {
+  "questions": 40,
+  "minutes": 40,
+  "pass_mark": 80,
+  "attempts_per_day": 3
+ },
+ "categories": [
+  {
+   "name": "First steps",
+   "color": "#6ea8ff",
+   "lessons": [
+    "start",
+    "panel",
+    "sounds"
+   ]
+  },
+  {
+   "name": "Sound",
+   "color": "#ff5a4d",
+   "lessons": [
+    "osc",
+    "mix",
+    "filter",
+    "filters2",
+    "env",
+    "fm"
+   ]
+  },
+  {
+   "name": "Movement",
+   "color": "#c792ff",
+   "lessons": [
+    "lfo",
+    "matrix"
+   ]
+  },
+  {
+   "name": "Effects",
+   "color": "#4fd6e8",
+   "lessons": [
+    "fx",
+    "shimmer"
+   ]
+  },
+  {
+   "name": "Playing",
+   "color": "#58d98a",
+   "lessons": [
+    "voice",
+    "play",
+    "arp"
+   ]
+  },
+  {
+   "name": "Sequencer and drums",
+   "color": "#f2c04c",
+   "lessons": [
+    "seq",
+    "rec",
+    "drums",
+    "launcher"
+   ]
+  },
+  {
+   "name": "Your own music",
+   "color": "#ff9b45",
+   "lessons": [
+    "parts",
+    "save"
+   ]
+  }
+ ],
+ "questions": 136,
+ "lessons": [
+  {
+   "id": "start",
+   "title": "1. Get InfeKt, make a backup, connect",
+   "category": "First steps",
+   "goal": "Get InfeKt-FM1 on your FM-1 safely, and see and hear your own FM-1 live on this page.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Firmware is the program inside the FM-1. InfeKt-FM1 is a firmware by J0KERPACK. It's free and open source (GPL-3.0), and still a beta: it's young, and small errors are possible.",
+    "It makes its sound from scratch, like the big virtual analog synths of the late 1990s: three oscillators, two filters, three LFOs, a modulation matrix, effects, an arpeggiator, a sequencer and a drum machine. It can also load patches made for the Access Virus.",
+    "The factory sounds are not inside the firmware file. The author's own Install page puts them on your FM-1, into banks A and B. So please install from that page.",
+    "Installing another firmware can replace the sounds and songs you have now. Make a backup of your FM-1 first, and keep the file where you can find it.",
+    "Big Screen is built into InfeKt. You don't need a special version to see the FM-1's screen large on your computer: open the FM-1 Big Screen app, and there it is."
+   ],
+   "steps": [
+    "Make a full backup of your FM-1 with the firmware you have now, and keep the file safe.",
+    "Plug the FM-1 into your computer with a USB data cable.",
+    "Open the Install page of InfeKt-FM1 (j0kerpack.github.io/InfeKt-FM1) in Chrome or Edge.",
+    "Click Connect and allow MIDI when the browser asks.",
+    "Leave the two boxes ticked: the factory banks, and the wavetables.",
+    "Click Install, tick that you have a backup, and confirm with Infect it.",
+    "Leave the cable in until the page says it's done. The banks are copied after the FM-1 has started again.",
+    "Close that page, come back here, and click Connect my FM-1.",
+    "Turn KNOB 1 on the FM-1 and read what this page says."
+   ],
+   "tips": [
+    "A short animation with alarming messages runs when you switch on. It's only a show. You can turn it off: GLO, LOOK & FEEL, BOOT ANIM.",
+    "Banks A and B are empty? Open the installer's Patches tab. A button there installs the factory banks.",
+    "The box Your FM-1 right now has a Read it aloud button. It speaks what the FM-1's screen says."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "InfeKt-FM1 turns the FM-1 into a big virtual analog synthesizer.",
+    "This page listens to your FM-1 over its USB cable and ticks each exercise when you get it right.",
+    "It only asks questions. It never saves or changes your sounds."
+   ],
+   "exercises": [
+    {
+     "title": "Say hello",
+     "task": "Press HOME, then turn KNOB 1 a little to the left and to the right.",
+     "listen": "The sound of a note gets darker and brighter.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF moved"
+      }
+     ],
+     "hint": "On HOME, the four knobs work on the page USER 1. KNOB 1 is CUTOFF there.",
+     "id": "start-1",
+     "level": "easy"
+    },
+    {
+     "title": "Play the keys",
+     "task": "Play five different white keys.",
+     "listen": "Each key is another note.",
+     "checks": [
+      {
+       "type": "notes",
+       "count": 5,
+       "say": "you played 5 different notes"
+      }
+     ],
+     "id": "start-2",
+     "level": "easy"
+    },
+    {
+     "title": "The tempo",
+     "task": "Turn ALGORITHM until the tempo is 100.",
+     "listen": "Nothing yet. The arpeggiator, the sequencer and the drums will follow it later.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "Tempo",
+       "say": "the tempo is 100",
+       "min": 99,
+       "max": 101
+      }
+     ],
+     "hint": "ALGORITHM is the big knob for the tempo. The screen shows BPM.",
+     "id": "start-3",
+     "level": "medium"
+    },
+    {
+     "title": "Read a page",
+     "task": "Press SEL. The FM-1 shows FILTER 1.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "FILTERS, FILTER 1",
+       "say": "FILTER 1 is open"
+      }
+     ],
+     "hint": "Another page of FILTERS? Turn SELECT to the left.",
+     "id": "start-4",
+     "level": "medium",
+     "listen": ""
+    },
+    {
+     "title": "Your safety net",
+     "task": "Find your backup file on the computer.",
+     "self": "you know where it is, and its date is right.",
+     "checks": [],
+     "level": "you judge",
+     "id": "start-5",
+     "listen": ""
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "panel",
+   "title": "2. Find your way: three controls",
+   "category": "First steps",
+   "goal": "Reach any page, and always find the way back.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Menus need only three controls. Turn SELECT to move to the next block or the next line. Press REC to open or confirm. Press HOME to go back or cancel.",
+    "Seven buttons open the menus: FX, SEL, ENV, LFO, EDIT, ARP and GLO. Each menu has several blocks. A block has up to four settings, and KNOB 1 to KNOB 4 change them, from left to right.",
+    "The tabs below the block show the menu's other blocks. SELECT steps through them. Pressing FX, ENV or LFO again does the same.",
+    "SEL has two menus. Press it once for the filters, and again for the oscillators.",
+    "Turn SELECT past the last block and you come to the menu's EDIT list, with more settings. REC opens a line.",
+    "SHIFT is OCT-, held for a moment. SHIFT and HOME together undo the last change of a sound. OCT- and OCT+ together are PANIC: every note stops."
+   ],
+   "steps": [
+    "Press HOME until you see your sound's name.",
+    "Press ENV: AMP ENV. Turn SELECT one click: FILT ENV. One more: SLOPES.",
+    "Press LFO and step through its eight blocks with SELECT.",
+    "Press SEL: FILTER 1. Press SEL again: the oscillators.",
+    "Turn SELECT to the right until you see EDIT and a list. Press HOME twice.",
+    "Press GLO, turn SELECT to ABOUT and press REC. The version is on the first line.",
+    "Press HOME until you are back."
+   ],
+   "tips": [
+    "A menu remembers the block you used last.",
+    "On the HOME screen REC has another job: it is HOLD. On the sequencer pages it records.",
+    "A note hangs? Hold OCT- and OCT+ together for a moment."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "SELECT moves. REC opens. HOME goes back.",
+    "Each page belongs to the four knobs.",
+    "Lost? Press HOME until you see your sound's name."
+   ],
+   "exercises": [
+    {
+     "title": "The filter envelope",
+     "task": "Open the block FILT ENV.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "ENV, FILT ENV",
+       "say": "FILT ENV is open"
+      }
+     ],
+     "hint": "Press ENV, then turn SELECT one click.",
+     "id": "panel-1",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "The second LFO",
+     "task": "Open the block LFO 2.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "LFO, LFO 2",
+       "say": "LFO 2 is open"
+      }
+     ],
+     "hint": "Press LFO. LFO 2 is the fourth block.",
+     "id": "panel-2",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "The mixer",
+     "task": "Open the block MIX.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "OSCS, MIX",
+       "say": "MIX is open"
+      }
+     ],
+     "hint": "Press SEL twice. MIX is the fourth block of the oscillators.",
+     "id": "panel-3",
+     "level": "medium",
+     "listen": ""
+    },
+    {
+     "title": "Which version?",
+     "task": "Open ABOUT in the GLO menu.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "ABOUT",
+       "say": "ABOUT is open"
+      }
+     ],
+     "hint": "Press GLO, turn SELECT to ABOUT, press REC.",
+     "id": "panel-4",
+     "level": "medium",
+     "listen": ""
+    },
+    {
+     "title": "And home",
+     "task": "Go back to the HOME screen.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "HOME",
+       "say": "you are on HOME"
+      }
+     ],
+     "hint": "Press HOME until you see your sound's name.",
+     "id": "panel-5",
+     "level": "challenge",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "sounds",
+   "title": "3. Choose sounds, and let the dice roll",
+   "category": "First steps",
+   "goal": "Find sounds, start from a plain one, and make surprises you can take back.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Turn PRESETS on any page. The first click opens the list. More clicks choose, and you hear the sound at once.",
+    "There are six banks, A to F, with 128 places each. A012 means bank A, place 12. While the list is open, OCT- and OCT+ jump to the next bank.",
+    "Turn back past A001 and you find INIT, a simple saw sound. Most exercises of this course start there, so you hear exactly what a knob does.",
+    "One step before INIT is RANDOMIZE. Each press of REC rolls a new variation of the sound you came from. Don't like it? Press REC again, or undo it with SHIFT and HOME.",
+    "At the very top is EDIT FAVORITES: your own short list, up to 16 sounds. The FM-1 starts with favourite 1.",
+    "Choosing another sound drops changes you haven't saved. SHIFT and HOME bring them back once."
+   ],
+   "steps": [
+    "Turn PRESETS slowly to the right and play a note after each click.",
+    "Press OCT+ while the list is open: bank B.",
+    "Press OCT- to come back to bank A.",
+    "Turn PRESETS to the left, past A001, to INIT. Play it.",
+    "One more click to the left: RANDOMIZE. Press REC and play. Do it three times.",
+    "Hold OCT-, press HOME: undone.",
+    "Press HOME to leave the list."
+   ],
+   "tips": [
+    "A small sign ~ before the name means: changed, not saved.",
+    "A sound crackles on big chords? It's too loud inside. Hold OCT- and turn ALGORITHM down a little, then turn MASTER up."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Turn PRESETS to choose a sound.",
+    "INIT is a plain sound: the best place to learn.",
+    "RANDOMIZE makes a new variation each time you press REC."
+   ],
+   "exercises": [
+    {
+     "title": "Start plain",
+     "task": "Go to INIT with PRESETS.",
+     "listen": "A bright, plain saw sound.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sound name",
+       "is": "Init Saw",
+       "say": "INIT is chosen"
+      }
+     ],
+     "hint": "Turn PRESETS to the left, past A001.",
+     "id": "sounds-1",
+     "level": "easy"
+    },
+    {
+     "title": "Roll the dice",
+     "task": "On RANDOMIZE, press REC.",
+     "listen": "A surprise. Play it.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Sound",
+       "say": "a new variation was rolled"
+      }
+     ],
+     "hint": "RANDOMIZE is one click before INIT.",
+     "id": "sounds-2",
+     "level": "easy"
+    },
+    {
+     "title": "Take it back",
+     "task": "Undo it: hold OCT-, press HOME, let go.",
+     "listen": "The earlier sound is back.",
+     "checks": [
+      {
+       "type": "changed",
+       "name": "Undo",
+       "say": "you used undo"
+      }
+     ],
+     "hint": "Hold OCT- for a moment before you press HOME.",
+     "id": "sounds-3",
+     "level": "medium"
+    },
+    {
+     "title": "Bend it a little",
+     "task": "Go to INIT, open FILTER 1 and set CUTOFF to about 60.",
+     "listen": "Darker, and rounder.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF is about 60",
+       "min": 50,
+       "max": 70
+      }
+     ],
+     "id": "sounds-4",
+     "level": "medium"
+    },
+    {
+     "title": "Your three",
+     "task": "Find three sounds in the factory banks that you like, and write down their numbers.",
+     "self": "you can find each one again in a few seconds.",
+     "checks": [],
+     "level": "you judge",
+     "id": "sounds-5",
+     "listen": ""
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "osc",
+   "title": "4. Oscillators: where the sound begins",
+   "category": "Sound",
+   "goal": "Shape the raw wave, tune it, and make two of them beat.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEL twice for the oscillators. OSC 1 has SHAPE, WAVE or PW, SEMI and KEYFLW.",
+    "SHAPE is one long road. At 0 you hear the wave you chose, a sine for example. At 64 it's a saw: bright and full. At 127 it's a square: hollow. Everything in between is a mix.",
+    "KNOB 2 has two jobs. While SHAPE is below 64, it chooses the WAVE. From 64 on, it's PW, the pulse width, which makes the square thinner.",
+    "SEMI tunes the oscillator in half steps. 12 is one octave.",
+    "OSC 2 has the same knobs, but its fourth is DETUNE: a tiny bit out of tune. The two waves then drift against each other, and the sound seems to move.",
+    "How much you hear of each is on the block MIX: BALANCE. 0 is the middle."
+   ],
+   "steps": [
+    "Go to INIT. Press SEL twice: OSC 1.",
+    "Hold a key and turn KNOB 1 (SHAPE) slowly from one end to the other.",
+    "Set SHAPE to SQUARE and turn KNOB 2 (PW).",
+    "Set SHAPE to 0. Now KNOB 2 chooses the WAVE.",
+    "Turn SELECT to OSC 2 and turn KNOB 4 (DETUNE).",
+    "Turn KNOB 3 (SEMI) to +12: an octave higher."
+   ],
+   "tips": [
+    "KEYFLW at +32 means the note follows the keys as normal. Leave it there.",
+    "SEMI at +7 is a fifth: strong and open.",
+    "INIT has both oscillators on, in the same tune."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "An oscillator makes the raw wave.",
+    "SHAPE goes from a soft sine to a bright saw to a hollow square.",
+    "Two waves, a little out of tune, sound big."
+   ],
+   "exercises": [
+    {
+     "title": "All the way",
+     "task": "On OSC 1, turn SHAPE to SQUARE.",
+     "listen": "From buzzing to hollow.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "OSC 1 SHAPE",
+       "is": "SQUARE",
+       "say": "OSC 1 is a square"
+      }
+     ],
+     "id": "osc-1",
+     "level": "easy"
+    },
+    {
+     "title": "Thinner",
+     "task": "Keep the square, and set PW between 40 and 90.",
+     "listen": "Thin and nasal.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "OSC 1 PW",
+       "say": "PW is between 40 and 90",
+       "min": 40,
+       "max": 90
+      }
+     ],
+     "id": "osc-2",
+     "level": "easy"
+    },
+    {
+     "title": "A soft start",
+     "task": "Bring SHAPE of OSC 1 all the way down to SINE.",
+     "listen": "Smooth, almost like a flute.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "OSC 1 SHAPE",
+       "is": "SINE",
+       "say": "OSC 1 is a sine"
+      }
+     ],
+     "hint": "Is it another wave? Then turn KNOB 2 (WAVE) to the left.",
+     "id": "osc-3",
+     "level": "medium"
+    },
+    {
+     "title": "One octave up",
+     "task": "On OSC 2, set SEMI to +12.",
+     "listen": "A second voice, one octave higher.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "OSC 2 SEMI",
+       "is": "+12",
+       "say": "OSC 2 is one octave up"
+      }
+     ],
+     "id": "osc-4",
+     "level": "medium"
+    },
+    {
+     "title": "Two that drift",
+     "task": "Set SEMI of OSC 2 back to 0, and DETUNE between 20 and 45.",
+     "listen": "It moves, as if two people sing.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "OSC 2 SEMI",
+       "is": "0",
+       "say": "SEMI is back at 0"
+      },
+      {
+       "type": "num",
+       "name": "OSC 2 DETUNE",
+       "say": "DETUNE is between 20 and 45",
+       "min": 20,
+       "max": 45
+      }
+     ],
+     "id": "osc-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Only the second",
+     "task": "On MIX, turn BALANCE to 50 or more.",
+     "listen": "You hear mostly OSC 2.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "MIX BALANCE",
+       "say": "mostly OSC 2",
+       "min": 100
+      }
+     ],
+     "id": "osc-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "mix",
+   "title": "5. Mix: the sub, noise and a third oscillator",
+   "category": "Sound",
+   "goal": "Add weight at the bottom, air at the top and a third wave.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEL twice and turn SELECT to MIX. BALANCE goes from oscillator 1 to oscillator 2. SUB is the volume of the sub oscillator, which plays below oscillator 1.",
+    "OSC VOL is the level into the filter. Up to 64 it gets louder. Above 64 it pushes the sound into the saturation, if one is chosen.",
+    "The next block is MIX 2. NOISE and N COLOR make wind or hiss. RING multiplies the two oscillators, for bells and metal.",
+    "SATUR is a kind of dirt between the filters: LIGHT, SOFT, MIDDLE, HARD and more. OFF is clean.",
+    "OSC 3 is off in INIT. Turn its MODE to SAW, SQUARE, SINE, TRI or a wave, and it plays too, with its own VOLUME, SEMI and DETUNE.",
+    "More layers cost more of the FM-1's power. HOME shows the CPU load."
+   ],
+   "steps": [
+    "Go to INIT, open MIX and turn KNOB 2 (SUB) up while you play a low key.",
+    "Turn SELECT to MIX 2. Turn KNOB 2 (NOISE) up a little.",
+    "Turn KNOB 4 (N COLOR) left, then right.",
+    "Set NOISE to 0. On OSC 2 set SEMI to +7, go back to MIX 2 and turn KNOB 3 (RING) up.",
+    "Set RING to 0. Turn SELECT to OSC 3 and set MODE to SAW.",
+    "Set SEMI of OSC 3 to -12."
+   ],
+   "tips": [
+    "A bass needs only a little sub. Your headphones may hide it, a big speaker won't.",
+    "RING sounds best when the two oscillators are tuned apart.",
+    "A tiny bit of noise at the start of a sound makes it feel played."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "SUB adds a deep wave below your note.",
+    "NOISE adds air, like wind.",
+    "OSC 3 is one more wave when you need it."
+   ],
+   "exercises": [
+    {
+     "title": "Weight",
+     "task": "On INIT, set SUB between 60 and 110.",
+     "listen": "A low note gets a floor under it.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "MIX SUB",
+       "say": "SUB is between 60 and 110",
+       "min": 60,
+       "max": 110
+      }
+     ],
+     "id": "mix-1",
+     "level": "easy"
+    },
+    {
+     "title": "Wind",
+     "task": "On MIX 2, set NOISE to 40 or more.",
+     "listen": "Air over the note.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "MIX 2 NOISE",
+       "say": "NOISE is 40 or more",
+       "min": 40
+      }
+     ],
+     "id": "mix-2",
+     "level": "easy"
+    },
+    {
+     "title": "Dark wind",
+     "task": "Turn N COLOR to -30 or lower.",
+     "listen": "The hiss gets dull, like far-away surf.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "MIX 2 N COLOR",
+       "say": "N COLOR is -30 or lower",
+       "max": -30
+      }
+     ],
+     "id": "mix-3",
+     "level": "medium"
+    },
+    {
+     "title": "Clean up",
+     "task": "Set NOISE back to 0.",
+     "listen": "Only the waves again.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "MIX 2 NOISE",
+       "is": "0",
+       "say": "NOISE is 0"
+      }
+     ],
+     "id": "mix-4",
+     "level": "medium"
+    },
+    {
+     "title": "Number three",
+     "task": "Set MODE of OSC 3 to SAW and its SEMI to -12.",
+     "listen": "A third, deep saw.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "OSC 3 MODE",
+       "is": "SAW",
+       "say": "OSC 3 is a saw"
+      },
+      {
+       "type": "param_text",
+       "name": "OSC 3 SEMI",
+       "is": "-12",
+       "say": "one octave down"
+      }
+     ],
+     "id": "mix-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Bells",
+     "task": "Set RING to 60 or more, with OSC 2 at SEMI +7.",
+     "listen": "Metal, like a cheap bell.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "MIX 2 RING",
+       "say": "RING is 60 or more",
+       "min": 60
+      },
+      {
+       "type": "param_text",
+       "name": "OSC 2 SEMI",
+       "is": "+7",
+       "say": "OSC 2 is 7 half steps up"
+      }
+     ],
+     "id": "mix-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "filter",
+   "title": "6. The filter: dark and bright",
+   "category": "Sound",
+   "goal": "Use CUTOFF and RESO, and meet the filter modes.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEL: FILTER 1. CUTOFF at 127 lets everything through. Turn it down and the sound gets darker, because the high part is cut away.",
+    "RESO, resonance, lifts the sound right at the cutoff. A little gives it character. A lot makes it whistle.",
+    "ENV AMT lets the filter envelope open the filter on every note. You will use it in the lesson about envelopes.",
+    "KEYFLW lets the filter follow the keys: with a plus value, high notes are brighter.",
+    "The block FLT MODES chooses the kind of filter. LP, low pass, keeps the low part. HP, high pass, keeps the high part. BP keeps only the middle. BS cuts a hole into the middle.",
+    "FILT 1 also has ANALOG 1 to 4: low pass filters with a warmer, analog behaviour, from gentle to steep."
+   ],
+   "steps": [
+    "Go to INIT and press SEL: FILTER 1.",
+    "Hold a key and turn KNOB 1 (CUTOFF) down to 40.",
+    "Turn KNOB 2 (RESO) up to 70 and sweep CUTOFF.",
+    "Turn SELECT to FLT MODES. Turn KNOB 1 (FILT 1) to HP and sweep CUTOFF again.",
+    "Try BP and BS.",
+    "Set FILT 1 to ANALOG 4 and sweep once more."
+   ],
+   "tips": [
+    "Watch your ears: turn MASTER down before you turn RESO far up.",
+    "With HP, a low CUTOFF does almost nothing, and a high one makes the sound thin. It's the other way round from LP."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "A filter takes part of the sound away.",
+    "CUTOFF says where it starts to cut.",
+    "RESO makes that spot whistle."
+   ],
+   "exercises": [
+    {
+     "title": "Darker",
+     "task": "On INIT, bring CUTOFF down between 30 and 60.",
+     "listen": "As if you closed a door.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF is between 30 and 60",
+       "min": 30,
+       "max": 60
+      }
+     ],
+     "id": "filter-1",
+     "level": "easy"
+    },
+    {
+     "title": "Whistle",
+     "task": "Set RESO between 60 and 100.",
+     "listen": "A sharp edge at the cutoff.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILTER 1 RESO",
+       "say": "RESO is between 60 and 100",
+       "min": 60,
+       "max": 100
+      }
+     ],
+     "id": "filter-2",
+     "level": "easy"
+    },
+    {
+     "title": "The sweep",
+     "task": "Take CUTOFF all the way down, then up over 100.",
+     "listen": "The famous synth sweep.",
+     "checks": [
+      {
+       "type": "swept",
+       "name": "FILTER 1 CUTOFF",
+       "from_below": 0.15,
+       "to_above": 0.78,
+       "say": "you swept from low to high"
+      }
+     ],
+     "id": "filter-3",
+     "level": "medium"
+    },
+    {
+     "title": "The other half",
+     "task": "On FLT MODES, set FILT 1 to HP.",
+     "listen": "Thin: the low part is gone.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FLT MODES FILT 1",
+       "is": "HP",
+       "say": "FILT 1 is a high pass"
+      }
+     ],
+     "id": "filter-4",
+     "level": "medium"
+    },
+    {
+     "title": "Analog",
+     "task": "Set FILT 1 to ANALOG 4.",
+     "listen": "Round and smooth again.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FLT MODES FILT 1",
+       "is": "ANALOG 4",
+       "say": "FILT 1 is ANALOG 4"
+      }
+     ],
+     "id": "filter-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "filters2",
+   "title": "7. Two filters at work",
+   "category": "Sound",
+   "goal": "Use both filters, and choose how the sound runs through them.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "FILTER 2 has the same four knobs as FILTER 1. In INIT its CUTOFF shows 0. That is on purpose: the two are linked, and 0 means the same place as filter 1.",
+    "With the link on, CUTOFF of FILTER 2 is a distance: +20 is a little higher than filter 1, -20 a little lower. When you turn CUTOFF 1, both move. You find the switch after the last block: EDIT, CUTOFF LINK.",
+    "ROUTING on FLT MODES: SER 4 and SER 6 send the sound through one filter after the other. SER 6 cuts more steeply. PARALLEL sends it through both side by side. SPLIT gives each filter its own oscillators.",
+    "BALANCE moves between filter 1 and filter 2.",
+    "A saturation sits between the filters. SATUR on the block MIX 2 chooses it. That is where the dirt comes from in many lead and bass sounds."
+   ],
+   "steps": [
+    "Go to INIT, press SEL and set CUTOFF of FILTER 1 to 50 and RESO to 60.",
+    "Turn SELECT to FILTER 2. Set its RESO to 60.",
+    "Hold a key and turn CUTOFF of FILTER 2 to +30. You hear two peaks.",
+    "Go back to FILTER 1 and sweep CUTOFF. Both peaks move together.",
+    "On FLT MODES, turn KNOB 3 (ROUTING) through its four positions.",
+    "On MIX 2, turn SATUR to MIDDLE and turn OSC VOL on MIX above 64."
+   ],
+   "tips": [
+    "Two peaks close together sound like a vowel: a, o, u.",
+    "SPLIT is good with a panned stereo sound.",
+    "Too harsh? Turn SATUR back to OFF first."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "InfeKt has two filters.",
+    "ROUTING says in which order the sound goes through them.",
+    "Together they can sing, talk and growl."
+   ],
+   "exercises": [
+    {
+     "title": "A second peak",
+     "task": "On INIT with CUTOFF at 50, set CUTOFF of FILTER 2 to +20 or more and both RESO to 40 or more.",
+     "listen": "Two peaks: it starts to talk.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF is about 50",
+       "min": 45,
+       "max": 55
+      },
+      {
+       "type": "num",
+       "name": "FILTER 2 CUTOFF",
+       "say": "FILTER 2 is higher",
+       "min": 20
+      },
+      {
+       "type": "num",
+       "name": "FILTER 1 RESO",
+       "say": "RESO 1 is up",
+       "min": 40
+      },
+      {
+       "type": "num",
+       "name": "FILTER 2 RESO",
+       "say": "RESO 2 is up",
+       "min": 40
+      }
+     ],
+     "id": "filters2-1",
+     "level": "easy"
+    },
+    {
+     "title": "Side by side",
+     "task": "Set ROUTING to PARALLEL.",
+     "listen": "Fuller, both filters at once.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FLT MODES ROUTING",
+       "is": "PARALLEL",
+       "say": "ROUTING is PARALLEL"
+      }
+     ],
+     "id": "filters2-2",
+     "level": "easy"
+    },
+    {
+     "title": "Low and high",
+     "task": "Set FILT 1 to LP and FILT 2 to HP, still in PARALLEL.",
+     "listen": "A hole in the middle.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FLT MODES FILT 1",
+       "is": "LP",
+       "say": "FILT 1 is LP"
+      },
+      {
+       "type": "param_text",
+       "name": "FLT MODES FILT 2",
+       "is": "HP",
+       "say": "FILT 2 is HP"
+      }
+     ],
+     "id": "filters2-3",
+     "level": "medium"
+    },
+    {
+     "title": "One after the other",
+     "task": "Set ROUTING back to SER 4 and FILT 2 to LP.",
+     "listen": "Dark and smooth.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FLT MODES ROUTING",
+       "is": "SER 4",
+       "say": "ROUTING is SER 4"
+      },
+      {
+       "type": "param_text",
+       "name": "FLT MODES FILT 2",
+       "is": "LP",
+       "say": "FILT 2 is LP"
+      }
+     ],
+     "id": "filters2-4",
+     "level": "medium"
+    },
+    {
+     "title": "Dirt",
+     "task": "On MIX 2, set SATUR to HARD.",
+     "listen": "Rough and loud. Compare with OFF.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "MIX 2 SATUR",
+       "is": "HARD",
+       "say": "SATUR is HARD"
+      }
+     ],
+     "id": "filters2-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "env",
+   "title": "8. Envelopes: the shape in time",
+   "category": "Sound",
+   "goal": "Make a pluck, a pad and a bass that opens with a snap.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press ENV: AMP ENV. ATTACK is how slowly the note starts. DECAY is how fast it falls to SUSTAIN. SUSTAIN is the level while you hold the key. RELEASE is how long it lasts after you let go.",
+    "ATTACK, DECAY and RELEASE are times. SUSTAIN is a level. That is the one people mix up.",
+    "The next block, FILT ENV, has the same four knobs, but it moves the filter. You only hear it when ENV AMT on FILTER 1 is above 0 and CUTOFF is not already open.",
+    "The third block is SLOPES. It lets the sustain rise or fall slowly while you hold the key. 0 keeps it still.",
+    "A short decay and no sustain gives a pluck. A slow attack and a long release give a pad."
+   ],
+   "steps": [
+    "Go to INIT and press ENV: AMP ENV.",
+    "Turn KNOB 1 (ATTACK) up to 60 and hold a key. The note swells in.",
+    "Set ATTACK back to 0. Turn SUSTAIN to 0 and DECAY to 50: a pluck.",
+    "Turn RELEASE up to 60 and let go of a key.",
+    "Now the filter: on FILTER 1 set CUTOFF to 20 and ENV AMT to 80.",
+    "On FILT ENV, turn DECAY and listen to the snap."
+   ],
+   "tips": [
+    "RELEASE at 0 can click. 4 or 5 is a safe short end.",
+    "A bass: AMP ENV with full SUSTAIN, FILT ENV with a DECAY around 40 and no SUSTAIN."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "An envelope says how a note starts, holds and ends.",
+    "AMP ENV shapes the volume.",
+    "FILT ENV shapes the brightness."
+   ],
+   "exercises": [
+    {
+     "title": "Swell",
+     "task": "On INIT, set ATTACK of AMP ENV between 50 and 80.",
+     "listen": "The note comes in like a wave.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "AMP ENV ATTACK",
+       "say": "ATTACK is between 50 and 80",
+       "min": 50,
+       "max": 80
+      }
+     ],
+     "id": "env-1",
+     "level": "easy"
+    },
+    {
+     "title": "Pluck",
+     "task": "ATTACK 0, SUSTAIN 0, DECAY between 35 and 65.",
+     "listen": "Short, like a string you pull.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "AMP ENV ATTACK",
+       "is": "0",
+       "say": "ATTACK is 0"
+      },
+      {
+       "type": "param_text",
+       "name": "AMP ENV SUSTAIN",
+       "is": "0",
+       "say": "SUSTAIN is 0"
+      },
+      {
+       "type": "num",
+       "name": "AMP ENV DECAY",
+       "say": "DECAY is between 35 and 65",
+       "min": 35,
+       "max": 65
+      }
+     ],
+     "id": "env-2",
+     "level": "easy"
+    },
+    {
+     "title": "Let it ring",
+     "task": "Set RELEASE between 50 and 80.",
+     "listen": "It rings after you let go.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "AMP ENV RELEASE",
+       "say": "RELEASE is between 50 and 80",
+       "min": 50,
+       "max": 80
+      }
+     ],
+     "id": "env-3",
+     "level": "medium"
+    },
+    {
+     "title": "The snap",
+     "task": "On FILTER 1, set CUTOFF to 30 or less and ENV AMT to 60 or more.",
+     "listen": "Every note opens and closes.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF is 30 or less",
+       "max": 30
+      },
+      {
+       "type": "num",
+       "name": "FILTER 1 ENV AMT",
+       "say": "ENV AMT is 60 or more",
+       "min": 60
+      }
+     ],
+     "id": "env-4",
+     "level": "medium"
+    },
+    {
+     "title": "Shorter snap",
+     "task": "On FILT ENV, set DECAY between 20 and 45, and SUSTAIN 0.",
+     "listen": "A small, quick 'dow'.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILT ENV DECAY",
+       "say": "DECAY is between 20 and 45",
+       "min": 20,
+       "max": 45
+      },
+      {
+       "type": "param_text",
+       "name": "FILT ENV SUSTAIN",
+       "is": "0",
+       "say": "SUSTAIN is 0"
+      }
+     ],
+     "id": "env-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "lfo",
+   "title": "9. LFOs: movement by itself",
+   "category": "Movement",
+   "goal": "Make vibrato, a wah and a pulse that follows the tempo.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press LFO. LFO 1 has RATE, SHAPE, AMOUNT and DEST. With AMOUNT at 0 or DEST OFF, nothing happens.",
+    "SHAPE is the way the hand moves: SINE and TRI go smoothly up and down, SAW falls and jumps, SQUARE switches between two places, S&H jumps at random, and S&G glides between random places. After those come the wavetable's waves.",
+    "DEST is a long list. O1 PITCH moves the pitch, CUTOFF 1 gives a wah, O1 PW a moving pulse, PAN moves left and right.",
+    "The block LFO 1 SET has CLOCK. OFF means RATE counts. A note length such as 1/8 makes the LFO follow the tempo.",
+    "The block LFO 1 MOD has four fixed ways in, such as >RESO. So one LFO can do several things at once.",
+    "There are three LFOs. LFO 2 works like LFO 1. LFO 3 is simple: it moves the pitch, and it can fade in, which is just right for a natural vibrato."
+   ],
+   "steps": [
+    "Go to INIT, set CUTOFF of FILTER 1 to 60, and press LFO.",
+    "Turn KNOB 4 (DEST) to CUTOFF 1.",
+    "Turn KNOB 3 (AMOUNT) to +30 and hold a key. Turn RATE.",
+    "Try the shapes with KNOB 2.",
+    "Turn SELECT to LFO 1 SET and turn KNOB 3 (CLOCK) to 1/8. Turn ALGORITHM and listen.",
+    "Go to LFO 3: turn AMOUNT up to about 50 for vibrato. On LFO 3 SET, turn FADE IN up."
+   ],
+   "tips": [
+    "For vibrato, use LFO 3. Its AMOUNT is very fine: up to 30 you hardly hear it, and 50 to 60 is a normal vibrato.",
+    "A minus AMOUNT turns the movement upside down.",
+    "MODE on LFO 1 SET: with POLY each note has its own LFO, with MONO all notes share one."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "An LFO is a slow, invisible hand on a knob.",
+    "RATE is its speed, AMOUNT how far it moves.",
+    "DEST says which knob it turns."
+   ],
+   "exercises": [
+    {
+     "title": "Wah",
+     "task": "On INIT with CUTOFF at 60, let LFO 1 move CUTOFF 1 with an AMOUNT of +20 or more.",
+     "listen": "The sound opens and closes by itself.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 DEST",
+       "is": "CUTOFF 1",
+       "say": "it moves CUTOFF 1"
+      },
+      {
+       "type": "num",
+       "name": "LFO 1 AMOUNT",
+       "say": "AMOUNT is +20 or more",
+       "min": 20
+      },
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF is about 60",
+       "min": 50,
+       "max": 70
+      }
+     ],
+     "id": "lfo-1",
+     "level": "easy"
+    },
+    {
+     "title": "Faster",
+     "task": "Set RATE between 70 and 100.",
+     "listen": "It wobbles.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "LFO 1 RATE",
+       "say": "RATE is between 70 and 100",
+       "min": 70,
+       "max": 100
+      }
+     ],
+     "id": "lfo-2",
+     "level": "easy"
+    },
+    {
+     "title": "Random",
+     "task": "Set SHAPE to S&H.",
+     "listen": "Like an old computer thinking.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 SHAPE",
+       "is": "S&H",
+       "say": "SHAPE is S&H"
+      }
+     ],
+     "id": "lfo-3",
+     "level": "medium"
+    },
+    {
+     "title": "In time",
+     "task": "On LFO 1 SET, set CLOCK to 1/8.",
+     "listen": "It follows the tempo now.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 SET CLOCK",
+       "is": "1/8",
+       "say": "CLOCK is 1/8"
+      }
+     ],
+     "id": "lfo-4",
+     "level": "medium"
+    },
+    {
+     "title": "A singer's vibrato",
+     "task": "Turn AMOUNT of LFO 1 back to 0. On LFO 3 set AMOUNT between 35 and 65, and on LFO 3 SET turn FADE IN to 40 or more.",
+     "listen": "The note starts straight, then begins to swing.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 AMOUNT",
+       "is": "0",
+       "say": "LFO 1 is quiet"
+      },
+      {
+       "type": "num",
+       "name": "LFO 3 AMOUNT",
+       "say": "LFO 3 swings",
+       "min": 35,
+       "max": 65
+      },
+      {
+       "type": "num",
+       "name": "LFO 3 SET FADE IN",
+       "say": "FADE IN is 40 or more",
+       "min": 40
+      }
+     ],
+     "id": "lfo-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "matrix",
+   "title": "10. The matrix: connect anything",
+   "category": "Movement",
+   "goal": "Let the mod wheel, velocity or an envelope turn any knob for you.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press EDIT for the matrix. REC opens a slot. It has three knobs: SOURCE, DEST and AMOUNT.",
+    "Sources are things that move: VELOCITY is how hard you play, CC 1 is the mod wheel, AMP ENV and FILT ENV are the envelopes, LFO 1 to 3, KEYFLW is where you play on the keys, BEND and PRESSURE come from a keyboard.",
+    "Destinations are the same long list as for the LFOs: cutoff, pitch, volume, pan, effects and many more.",
+    "AMOUNT goes from minus to plus. Minus turns the knob the other way.",
+    "Slot 1 has one destination. Slot 2 has two, 2A and 2B, and slot 3 has three, 3A to 3C. They share one SOURCE. So one hand can turn three knobs. Slots 4, 5 and 6 have one each.",
+    "Any connection to a sound you like is worth a look: press EDIT on a factory sound and read how it was made."
+   ],
+   "steps": [
+    "Go to INIT, set CUTOFF of FILTER 1 to 40, and press EDIT.",
+    "SLOT 1 is chosen. Press REC to open it.",
+    "Turn KNOB 1 (SOURCE) to VELOCITY.",
+    "Turn KNOB 2 (DEST) to CUTOFF 1.",
+    "Turn KNOB 3 (AMOUNT) to +40.",
+    "Play softly, then hard. Hard notes are brighter."
+   ],
+   "tips": [
+    "No mod wheel? Hold PLAY for half a second: in Play mode, SELECT is the mod wheel.",
+    "A slot with SOURCE OFF costs nothing."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "The matrix is a small switchboard.",
+    "SOURCE is who turns. DEST is which knob. AMOUNT is how far.",
+    "There are six slots."
+   ],
+   "exercises": [
+    {
+     "title": "Hard is bright",
+     "task": "On INIT with CUTOFF at 40, let VELOCITY move CUTOFF 1 with +20 or more in slot 1.",
+     "listen": "Soft notes are dark, hard notes bright.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "SLOT 1 SOURCE",
+       "is": "VELOCITY",
+       "say": "the source is VELOCITY"
+      },
+      {
+       "type": "param_text",
+       "name": "SLOT 1 DEST",
+       "is": "CUTOFF 1",
+       "say": "it moves CUTOFF 1"
+      },
+      {
+       "type": "num",
+       "name": "SLOT 1 AMOUNT",
+       "say": "AMOUNT is +20 or more",
+       "min": 20
+      }
+     ],
+     "id": "matrix-1",
+     "level": "easy"
+    },
+    {
+     "title": "The other way",
+     "task": "Turn AMOUNT to -20 or lower.",
+     "listen": "Now hard notes are darker.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SLOT 1 AMOUNT",
+       "say": "AMOUNT is -20 or lower",
+       "max": -20
+      }
+     ],
+     "id": "matrix-2",
+     "level": "easy"
+    },
+    {
+     "title": "The mod wheel",
+     "task": "Set SOURCE of slot 1 to CC 1 and AMOUNT back to +20 or more.",
+     "listen": "The wheel opens the filter.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "SLOT 1 SOURCE",
+       "is": "CC 1",
+       "say": "the source is CC 1"
+      },
+      {
+       "type": "num",
+       "name": "SLOT 1 AMOUNT",
+       "say": "AMOUNT is +20 or more",
+       "min": 20
+      }
+     ],
+     "id": "matrix-3",
+     "level": "medium"
+    },
+    {
+     "title": "Two at once",
+     "task": "In slot 2A choose LFO 1 as SOURCE and PAN as DEST, with +20 or more.",
+     "listen": "The sound walks from left to right.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "SLOT 2A SOURCE",
+       "is": "LFO 1",
+       "say": "the source is LFO 1"
+      },
+      {
+       "type": "param_text",
+       "name": "SLOT 2A DEST",
+       "is": "PAN",
+       "say": "it moves PAN"
+      },
+      {
+       "type": "num",
+       "name": "SLOT 2A AMOUNT",
+       "say": "AMOUNT is +20 or more",
+       "min": 20
+      }
+     ],
+     "id": "matrix-4",
+     "level": "medium"
+    },
+    {
+     "title": "Clear a slot",
+     "task": "Set SOURCE of slot 1 to OFF.",
+     "listen": "The wheel does nothing again.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "SLOT 1 SOURCE",
+       "is": "OFF",
+       "say": "slot 1 is off"
+      }
+     ],
+     "id": "matrix-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "fm",
+   "title": "11. FM, sync and wavetables",
+   "category": "Sound",
+   "goal": "Get bells, growls and glassy waves out of the oscillators.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEL twice and turn SELECT to FM/SYNC. FM AMT is how much one oscillator shakes the pitch of the other. A little adds an edge. A lot sounds like a bell or like broken metal.",
+    "FM MODE has several flavours. With NOISE, noise does the shaking.",
+    "SYNC makes oscillator 2 start again each time oscillator 1 does. Then turn SEMI of OSC 2: the note stays, but the colour screams.",
+    "Below SAW 64, KNOB 2 on an oscillator chooses the WAVE. After SINE and TRI come WAVE 2 to WAVE 64, one after the other. The installer can put other wavetables there.",
+    "SHAPE then fades from that wave to the saw. So SHAPE at 0 is the pure wave, and 40 is a mix.",
+    "To move through the waves by itself, use O1 WAVE as a destination for an LFO or the matrix."
+   ],
+   "steps": [
+    "Go to INIT, open FM/SYNC and turn KNOB 3 (FM AMT) slowly up.",
+    "Go to OSC 2 and change SEMI. The bell changes its tone.",
+    "Set FM AMT back to 0 and turn SYNC to ON.",
+    "On OSC 2, turn SEMI slowly from 0 to +24.",
+    "Set SYNC to OFF. On OSC 1, set SHAPE to 0 and turn KNOB 2 (WAVE).",
+    "Set LFO 1's DEST to O1 WAVE, AMOUNT +30, and hold a key."
+   ],
+   "tips": [
+    "Sync loves an envelope: in the matrix, let FILT ENV move O2 PITCH.",
+    "FM with the oscillators at SEMI 0 and +12 stays in tune."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "FM: one oscillator shakes the other, very fast.",
+    "SYNC: one oscillator restarts the other.",
+    "Wavetables are more waves to choose from."
+   ],
+   "exercises": [
+    {
+     "title": "The bell",
+     "task": "On INIT, set FM AMT between 40 and 90.",
+     "listen": "A clang on every note.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FM/SYNC FM AMT",
+       "say": "FM AMT is between 40 and 90",
+       "min": 40,
+       "max": 90
+      }
+     ],
+     "id": "fm-1",
+     "level": "easy"
+    },
+    {
+     "title": "In sync",
+     "task": "Set FM AMT back to 0 and SYNC to ON.",
+     "listen": "Clean again, ready to scream.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FM/SYNC FM AMT",
+       "is": "0",
+       "say": "FM AMT is 0"
+      },
+      {
+       "type": "param_text",
+       "name": "FM/SYNC SYNC",
+       "is": "ON",
+       "say": "SYNC is ON"
+      }
+     ],
+     "id": "fm-2",
+     "level": "easy"
+    },
+    {
+     "title": "The scream",
+     "task": "With SYNC on, set SEMI of OSC 2 to +15 or more.",
+     "listen": "Same note, a much sharper colour.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "OSC 2 SEMI",
+       "say": "OSC 2 is +15 or more",
+       "min": 15
+      },
+      {
+       "type": "param_text",
+       "name": "FM/SYNC SYNC",
+       "is": "ON",
+       "say": "SYNC is ON"
+      }
+     ],
+     "id": "fm-3",
+     "level": "medium"
+    },
+    {
+     "title": "Another wave",
+     "task": "SYNC to OFF. On OSC 1, SHAPE 0 and any wave from WAVE 2 on.",
+     "listen": "Glass, organ or voice: each wave is different.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "FM/SYNC SYNC",
+       "is": "OFF",
+       "say": "SYNC is OFF"
+      },
+      {
+       "type": "param_text",
+       "name": "OSC 1 SHAPE",
+       "contains": "WAVE",
+       "say": "SHAPE is at 0, on a wave"
+      },
+      {
+       "type": "param_text",
+       "name": "OSC 1 WAVE",
+       "contains": "WAVE",
+       "say": "a wave is chosen"
+      }
+     ],
+     "hint": "Turn KNOB 1 all the way down first. Then KNOB 2 chooses the wave.",
+     "id": "fm-4",
+     "level": "medium"
+    },
+    {
+     "title": "Waves that wander",
+     "task": "Let LFO 1 move O1 WAVE with +20 or more.",
+     "listen": "The colour changes while you hold the key.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "LFO 1 DEST",
+       "is": "O1 WAVE",
+       "say": "it moves O1 WAVE"
+      },
+      {
+       "type": "num",
+       "name": "LFO 1 AMOUNT",
+       "say": "AMOUNT is +20 or more",
+       "min": 20
+      }
+     ],
+     "id": "fm-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "fx",
+   "title": "12. Delay, reverb and the other effects",
+   "category": "Effects",
+   "goal": "Give the sound echoes, a room, width and dirt.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press FX. The first block is DLY/REV. MODE chooses what it is: OFF, DELAY, REVERB, a reverb with feedback, or a delay with a rhythm between left and right. SEND is how much of your sound goes in.",
+    "It's one or the other: delay and reverb share one place. After you choose, the blocks of that effect appear next to it.",
+    "For DELAY: TIME, FEEDBK (how many echoes), CLOCK (a note length, in time with the tempo) and COLOUR (dark or bright).",
+    "For REVERB: DECAY is how long the room rings, PREDLY is a short wait before it, and ROOM chooses one of four rooms.",
+    "PHASER and CHORUS both have MIX, RATE, DEPTH and FEEDBK. The phaser swooshes. The chorus makes one sound seem like several.",
+    "DIST is distortion: choose a TYPE and turn up INTENS. LEVEL has the volume and the place between left and right (PAN) of the sound."
+   ],
+   "steps": [
+    "Go to INIT, make a pluck (AMP ENV: SUSTAIN 0, DECAY 50), and press FX.",
+    "Turn MODE to DELAY and SEND to 60. Play one short note.",
+    "Turn SELECT to DELAY and turn FEEDBK up to 60.",
+    "Turn CLOCK to 1/8 and change the tempo with ALGORITHM.",
+    "Go back to DLY/REV and set MODE to REVERB. On REVERB, turn DECAY.",
+    "Set MODE to OFF. Try PHASER, CHORUS and DIST, one at a time."
+   ],
+   "tips": [
+    "Use headphones for chorus and delay: they live between left and right.",
+    "More SEND isn't better. If your melody gets lost, take half of it away.",
+    "Shared effects: with two parts, delay and reverb belong to part A."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Delay is an echo.",
+    "Reverb is a room.",
+    "Phaser and chorus make the sound move and widen."
+   ],
+   "exercises": [
+    {
+     "title": "Echo",
+     "task": "On INIT, set MODE to DELAY and SEND to 40 or more.",
+     "listen": "The note comes back.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DLY/REV MODE",
+       "is": "DELAY",
+       "say": "MODE is DELAY"
+      },
+      {
+       "type": "num",
+       "name": "DLY/REV SEND",
+       "say": "SEND is 40 or more",
+       "min": 40
+      }
+     ],
+     "id": "fx-1",
+     "level": "easy"
+    },
+    {
+     "title": "In time",
+     "task": "On the block DELAY, set CLOCK to 1/8 and FEEDBK between 30 and 80.",
+     "listen": "The echoes sit on the beat.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DELAY CLOCK",
+       "is": "1/8",
+       "say": "CLOCK is 1/8"
+      },
+      {
+       "type": "num",
+       "name": "DELAY FEEDBK",
+       "say": "FEEDBK is between 30 and 80",
+       "min": 30,
+       "max": 80
+      }
+     ],
+     "id": "fx-2",
+     "level": "easy"
+    },
+    {
+     "title": "A big room",
+     "task": "Set MODE to REVERB, and DECAY to 80 or more.",
+     "listen": "A church.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DLY/REV MODE",
+       "is": "REVERB",
+       "say": "MODE is REVERB"
+      },
+      {
+       "type": "num",
+       "name": "REVERB DECAY",
+       "say": "DECAY is 80 or more",
+       "min": 80
+      }
+     ],
+     "id": "fx-3",
+     "level": "medium"
+    },
+    {
+     "title": "Many voices",
+     "task": "Set MIX of the chorus to 40 or more.",
+     "listen": "Wide and soft.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "CHORUS MIX",
+       "say": "the chorus is on",
+       "min": 40
+      }
+     ],
+     "id": "fx-4",
+     "level": "medium"
+    },
+    {
+     "title": "Dirt",
+     "task": "Set TYPE of DIST to SOFT and INTENS to 40 or more.",
+     "listen": "Warm, then rough.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DIST TYPE",
+       "is": "SOFT",
+       "say": "TYPE is SOFT"
+      },
+      {
+       "type": "num",
+       "name": "DIST INTENS",
+       "say": "INTENS is 40 or more",
+       "min": 40
+      }
+     ],
+     "id": "fx-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "shimmer",
+   "title": "13. Particles Shimmer: a reverb that rises",
+   "category": "Effects",
+   "goal": "Switch Bluetooth off, and turn one note into a choir.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Particles Shimmer is InfeKt's special reverb. The echo of the room comes back an octave higher, again and again, like light on water.",
+    "The FM-1 has little memory. Shimmer and Bluetooth need the same piece of it. With Bluetooth on, the screen says SHIMMER: BT OFF.",
+    "To switch Bluetooth off, open GLO, BLUETOOTH, and set it to OFF. Then switch the FM-1 off and on again.",
+    "The block SHIMMER appears in FX as soon as MODE is a reverb. AMOUNT is how much of it you hear. LAYERS chooses which notes are added: OCT, OCT+5TH, 2 OCT, OCT+SUB or 5TH.",
+    "MOD DPTH is a gentle movement of the pitch, which keeps it alive. TONE is dark or bright.",
+    "In the EDIT list of FX, under SHIMMER, are TAIL, SWELL, GRAIN and WIDTH for fine work."
+   ],
+   "steps": [
+    "Press GLO, turn SELECT to BLUETOOTH and press REC. Set BLUETOOTH to OFF.",
+    "Switch the FM-1 off, wait a moment, and switch it on again.",
+    "Connect this page again.",
+    "Go to INIT, press FX, set MODE to REVERB and SEND to 80.",
+    "Turn SELECT to SHIMMER and turn AMOUNT up to 80.",
+    "Play one long note, let go, and listen for ten seconds."
+   ],
+   "tips": [
+    "One or two notes are enough. Chords get thick quickly.",
+    "Slow attack, long release, shimmer: that's a film score.",
+    "Want Bluetooth back? The same line in GLO, and one restart."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Shimmer adds higher octaves to the reverb's tail.",
+    "It needs memory that Bluetooth uses.",
+    "So: Bluetooth off, restart, and choose a reverb."
+   ],
+   "exercises": [
+    {
+     "title": "The room",
+     "task": "On INIT, set MODE to REVERB and SEND to 60 or more.",
+     "listen": "A room around the note.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "DLY/REV MODE",
+       "is": "REVERB",
+       "say": "MODE is REVERB"
+      },
+      {
+       "type": "num",
+       "name": "DLY/REV SEND",
+       "say": "SEND is 60 or more",
+       "min": 60
+      }
+     ],
+     "id": "shimmer-1",
+     "level": "easy"
+    },
+    {
+     "title": "The light",
+     "task": "Set AMOUNT of SHIMMER to 60 or more.",
+     "listen": "The tail rises.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SHIMMER AMOUNT",
+       "say": "AMOUNT is 60 or more",
+       "min": 60
+      }
+     ],
+     "hint": "The block isn't there, or says BT OFF? Switch Bluetooth off and restart.",
+     "id": "shimmer-2",
+     "level": "easy"
+    },
+    {
+     "title": "A fifth",
+     "task": "Set LAYERS to OCT+5TH.",
+     "listen": "Like an organ in the sky.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "SHIMMER LAYERS",
+       "is": "OCT+5TH",
+       "say": "LAYERS is OCT+5TH"
+      }
+     ],
+     "id": "shimmer-3",
+     "level": "medium"
+    },
+    {
+     "title": "Alive",
+     "task": "Set MOD DPTH to 40 or more.",
+     "listen": "It breathes.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SHIMMER MOD DPTH",
+       "say": "MOD DPTH is 40 or more",
+       "min": 40
+      }
+     ],
+     "id": "shimmer-4",
+     "level": "medium"
+    },
+    {
+     "title": "Ten seconds",
+     "task": "Play one low note, let go, and don't touch anything.",
+     "self": "you heard notes you didn't play.",
+     "checks": [],
+     "level": "you judge",
+     "id": "shimmer-5",
+     "listen": ""
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "voice",
+   "title": "14. Mono, glide and unison",
+   "category": "Playing",
+   "goal": "Make a lead that slides, and one note as wide as a wall.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEL twice and turn SELECT to VOICE. KEYMODE is POLY for chords. MONO 1 to 4 play one note at a time, for basses and leads. They differ in how they treat notes that overlap.",
+    "PORTA is the time of the slide from one note to the next. 0 is no slide.",
+    "The block BEND sets how far a pitch bend wheel goes, up and down. 2 half steps is normal.",
+    "UNISON is in the EDIT list of the oscillators. VOICES says how many play each note, DETUNE pulls them apart, and SPREAD puts them left and right.",
+    "Unison costs voices. InfeKt can play up to 16 voices, and a note with 4 of them uses 4. So the FM-1 sets a limit: GLO, AUDIO, VOICES.",
+    "UNISON AUTO, on as standard, gives chords fewer voices per note, so no note goes missing."
+   ],
+   "steps": [
+    "Go to INIT. Press SEL twice and turn SELECT to VOICE.",
+    "Turn KNOB 1 (KEYMODE) to MONO 1 and play a chord. You hear one note.",
+    "Turn KNOB 2 (PORTA) to 50 and play two notes far apart.",
+    "Set PORTA to 0 and KEYMODE to POLY.",
+    "Turn SELECT past BEND to the EDIT list, go to UNISON and press REC.",
+    "Turn VOICES to 4, DETUNE to 40 and SPREAD up."
+   ],
+   "tips": [
+    "A lead: MONO, a little PORTA, unison 4 and some delay.",
+    "A bass: MONO, no unison, and a bit of SUB."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "POLY plays chords. MONO plays one note at a time.",
+    "PORTA slides from note to note.",
+    "UNISON puts several voices on one note."
+   ],
+   "exercises": [
+    {
+     "title": "One at a time",
+     "task": "On INIT, set KEYMODE to MONO 1.",
+     "listen": "A chord gives only one note.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "VOICE KEYMODE",
+       "is": "MONO 1",
+       "say": "KEYMODE is MONO 1"
+      }
+     ],
+     "id": "voice-1",
+     "level": "easy"
+    },
+    {
+     "title": "Slide",
+     "task": "Set PORTA between 30 and 70.",
+     "listen": "Notes slide into each other.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "VOICE PORTA",
+       "say": "PORTA is between 30 and 70",
+       "min": 30,
+       "max": 70
+      }
+     ],
+     "id": "voice-2",
+     "level": "easy"
+    },
+    {
+     "title": "Back to chords",
+     "task": "KEYMODE to POLY, PORTA to 0, and hold a chord of three notes.",
+     "listen": "Three notes together.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "VOICE KEYMODE",
+       "is": "POLY",
+       "say": "KEYMODE is POLY"
+      },
+      {
+       "type": "param_text",
+       "name": "VOICE PORTA",
+       "is": "0",
+       "say": "PORTA is 0"
+      },
+      {
+       "type": "chord",
+       "size": 3,
+       "say": "you held three notes"
+      }
+     ],
+     "id": "voice-3",
+     "level": "medium"
+    },
+    {
+     "title": "The wall",
+     "task": "In UNISON, set VOICES to 4 and DETUNE to 30 or more.",
+     "listen": "One note, as wide as a street.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "UNISON VOICES",
+       "is": "4",
+       "say": "VOICES is 4"
+      },
+      {
+       "type": "num",
+       "name": "UNISON DETUNE",
+       "say": "DETUNE is 30 or more",
+       "min": 30
+      }
+     ],
+     "hint": "Turn SELECT past BEND. UNISON is the last line of the list.",
+     "id": "voice-4",
+     "level": "medium"
+    },
+    {
+     "title": "Whole octave bend",
+     "task": "On BEND, set BEND UP to +12.",
+     "listen": "Only a pitch wheel shows it.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "BEND BEND UP",
+       "is": "+12",
+       "say": "BEND UP is +12"
+      }
+     ],
+     "id": "voice-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "play",
+   "title": "15. Play it: hold, octaves and Play mode",
+   "category": "Playing",
+   "goal": "Keep notes sounding, reach every octave, and put eight sounds of your hands on eight controls.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "On HOME, press REC: HOLD is on. Play a chord and let go. It keeps sounding. The next chord takes its place. Press REC again to stop.",
+    "HOLD MODE in GLO, LOOK & FEEL, can be LATCH, as described, or SUSTAIN: then every new note is added.",
+    "The 27 keys feel how hard you play. OCT- and OCT+ move them by one octave, up to two each way.",
+    "On HOME, turn SELECT to walk through the USER pages and a few blocks. USER 1 to 4 are pages you can fill with the four knobs you like best: EDIT USER, at the end of the list.",
+    "Hold PLAY for half a second for Play mode. Now all eight controls play the sound: the four knobs, SELECT, PRESETS, ALGORITHM and MASTER. The screen shows what each one does. SELECT is the mod wheel.",
+    "Press EDIT in Play mode to choose another setting for a control. Hold PLAY again to leave."
+   ],
+   "steps": [
+    "Go to INIT and press HOME.",
+    "Press REC: HOLD ON. Play a chord and let go.",
+    "Turn KNOB 1 (CUTOFF) while it sounds. Both hands are free now.",
+    "Press OCT- and play a low note. Press OCT+ to come back.",
+    "Press REC: silence.",
+    "Hold PLAY for half a second. Read the eight names on the screen, and turn each control."
+   ],
+   "tips": [
+    "HOLD is the easiest way to work on a sound: one hand for the coffee.",
+    "HOLD and the arpeggiator are good friends.",
+    "A short press on PLAY starts the sequencers. Only a long one opens Play mode."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "REC on HOME is HOLD: notes keep sounding.",
+    "OCT- and OCT+ move the keys.",
+    "Hold PLAY for half a second for Play mode."
+   ],
+   "exercises": [
+    {
+     "title": "Hands free",
+     "task": "On HOME, switch HOLD on.",
+     "listen": "Play a chord and let go: it stays.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "HOLD",
+       "is": "ON",
+       "say": "HOLD is ON"
+      }
+     ],
+     "id": "play-1",
+     "level": "easy"
+    },
+    {
+     "title": "And stop",
+     "task": "Switch HOLD off again.",
+     "listen": "Silence.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "HOLD",
+       "is": "OFF",
+       "say": "HOLD is OFF"
+      }
+     ],
+     "id": "play-2",
+     "level": "easy"
+    },
+    {
+     "title": "Down below",
+     "task": "Play a note, press OCT-, and play a note in the lower octave.",
+     "listen": "Deep.",
+     "checks": [
+      {
+       "type": "octaves",
+       "count": 2,
+       "say": "notes from two octaves"
+      }
+     ],
+     "id": "play-3",
+     "level": "medium"
+    },
+    {
+     "title": "Play mode",
+     "task": "Open Play mode.",
+     "listen": "Eight controls, one sound.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Play mode",
+       "is": "ON",
+       "say": "Play mode is ON"
+      }
+     ],
+     "id": "play-4",
+     "level": "medium"
+    },
+    {
+     "title": "The wheel",
+     "task": "In Play mode, hold a key and turn SELECT. Then leave Play mode.",
+     "listen": "Many factory sounds answer to it. INIT does not.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Play mode",
+       "is": "OFF",
+       "say": "you left Play mode"
+      }
+     ],
+     "id": "play-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "arp",
+   "title": "16. The arpeggiator",
+   "category": "Playing",
+   "goal": "Hold a chord and let the FM-1 play it note by note.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press ARP. MODE is the order: UP, DOWN, UP/DOWN, PLAYED (as you pressed them), RANDOM, or CHORD, which repeats all notes together.",
+    "PATTERN chooses a rhythm. Pattern 0 is plain. OCTAVES spreads your notes over up to four octaves.",
+    "CLOCK is the length of a step, 1/16 for example. The tempo comes from ALGORITHM.",
+    "The next block, GROOVE, has LENGTH (short or long notes), SWING (every second note comes a little late), HOLD and TEMPO.",
+    "The arpeggiator belongs to the sound. SAVE keeps it, and many factory sounds bring their own."
+   ],
+   "steps": [
+    "Go to INIT and press ARP.",
+    "Turn CLOCK to 1/16 and MODE to UP.",
+    "Hold a chord of three notes.",
+    "Turn OCTAVES to 2, then 3.",
+    "Try the other modes, then turn PATTERN.",
+    "Turn SELECT to GROOVE. Make the notes short with LENGTH and turn HOLD to ON."
+   ],
+   "tips": [
+    "Short notes and a little delay: instant trance.",
+    "Four notes against a rhythm of three never sound the same twice in a row."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "The arpeggiator plays your chord one note at a time.",
+    "MODE is the order. CLOCK is the speed.",
+    "With HOLD it plays on by itself."
+   ],
+   "exercises": [
+    {
+     "title": "Up we go",
+     "task": "On INIT, set MODE to UP and CLOCK to 1/16.",
+     "listen": "Hold a chord: it runs.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP MODE",
+       "is": "UP",
+       "say": "MODE is UP"
+      },
+      {
+       "type": "param_text",
+       "name": "ARP CLOCK",
+       "is": "1/16",
+       "say": "CLOCK is 1/16"
+      }
+     ],
+     "id": "arp-1",
+     "level": "easy"
+    },
+    {
+     "title": "Higher",
+     "task": "Set OCTAVES to 3.",
+     "listen": "It climbs three times as far.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP OCTAVES",
+       "is": "3",
+       "say": "OCTAVES is 3"
+      }
+     ],
+     "id": "arp-2",
+     "level": "easy"
+    },
+    {
+     "title": "Throw them",
+     "task": "Set MODE to RANDOM.",
+     "listen": "No two bars are the same.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "ARP MODE",
+       "is": "RANDOM",
+       "say": "MODE is RANDOM"
+      }
+     ],
+     "id": "arp-3",
+     "level": "medium"
+    },
+    {
+     "title": "Short and swinging",
+     "task": "On GROOVE, set LENGTH to 40 or less and SWING to 20 or more.",
+     "listen": "It bounces.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "GROOVE LENGTH",
+       "say": "the notes are short",
+       "max": 40
+      },
+      {
+       "type": "num",
+       "name": "GROOVE SWING",
+       "say": "SWING is 20 or more",
+       "min": 20
+      }
+     ],
+     "id": "arp-4",
+     "level": "medium"
+    },
+    {
+     "title": "On its own",
+     "task": "Set HOLD on GROOVE to ON.",
+     "listen": "Let go: it keeps running.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "GROOVE HOLD",
+       "is": "ON",
+       "say": "the arpeggiator holds"
+      }
+     ],
+     "id": "arp-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "seq",
+   "title": "17. The Hybrid Sequencer",
+   "category": "Sequencer and drums",
+   "goal": "Build a pattern on the white keys, step by step.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SEQ to open SEQ A. The 16 white keys are 16 steps, one bar of sixteenth notes. A new pattern has four steps on: 1, 5, 9 and 13.",
+    "With no key held, KNOB 1 is the pattern's LENGTH (16, 32 or 64), KNOB 2 the BASE note, KNOB 3 the PATTERN number, and KNOB 4 clears: turn it right and confirm with REC. Turn it left to undo.",
+    "Hold a step for a moment and the controls belong to it. SELECT is OFFSET: the note, counted from the base note. KNOB 2 is LENGTH, KNOB 3 is ALIGN (a little early or late) and KNOB 4 is VEL, how loud.",
+    "KNOB 1 is EVENT, the special thing about this sequencer. A step can be a NOTE, a CHORD, or a finger: FING 2 plays the second note you hold on the keys, FING 3 the third, and F POLY all of them. The pattern follows your hand.",
+    "PLAY starts and stops. EDIT opens the pattern's list: save, duplicate, speed (DIV), swing, metronome and more.",
+    "SAVE on this page saves the pattern, not the sound."
+   ],
+   "steps": [
+    "Go to INIT. Press SEQ and read the title: SEQ A.",
+    "Turn KNOB 4 one click to the right and press REC. The pattern is empty.",
+    "Tap white keys 1, 4, 7, 11 and 15.",
+    "Press PLAY.",
+    "Hold step 4 and turn SELECT to +7. Let go.",
+    "Hold step 7 and turn SELECT to +12. Give another step a longer LENGTH.",
+    "Press PLAY to stop."
+   ],
+   "tips": [
+    "While the pattern plays, press HOME and work on the sound.",
+    "The pattern plays the sound you hear on the keys. Another sound? Turn PRESETS.",
+    "OCT+ shows steps 17 to 32, when the pattern is that long."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Press SEQ: the white keys are now steps.",
+    "Tap a key: the step is on. Tap again: off.",
+    "Hold a key and turn a knob to change that step."
+   ],
+   "exercises": [
+    {
+     "title": "An empty page",
+     "task": "Open SEQ A and clear the pattern.",
+     "listen": "Silence when you press PLAY.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "SEQ A steps",
+       "is": "none",
+       "say": "SEQ A is empty"
+      }
+     ],
+     "hint": "KNOB 4 one click to the right, then REC.",
+     "id": "seq-1",
+     "level": "easy"
+    },
+    {
+     "title": "Five steps",
+     "task": "Switch on steps 1, 4, 7, 11 and 15.",
+     "listen": "A rhythm that limps in a nice way.",
+     "checks": [
+      {
+       "type": "steps",
+       "name": "SEQ A steps",
+       "has": [
+        1,
+        4,
+        7,
+        11,
+        15
+       ],
+       "say": "steps 1, 4, 7, 11 and 15 are on"
+      }
+     ],
+     "hint": "The white keys count from the left, from 1 to 16.",
+     "id": "seq-2",
+     "level": "easy"
+    },
+    {
+     "title": "A melody",
+     "task": "Give at least two steps another note: hold a step and turn SELECT.",
+     "listen": "It's a tune now.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SEQ A pitches",
+       "say": "three different notes",
+       "min": 3
+      }
+     ],
+     "id": "seq-3",
+     "level": "medium"
+    },
+    {
+     "title": "Long and loud",
+     "task": "Make one step longer (KNOB 2) and one step louder or softer (KNOB 4).",
+     "listen": "It gets an accent.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SEQ A long steps",
+       "say": "a step has another length",
+       "min": 1
+      },
+      {
+       "type": "num",
+       "name": "SEQ A loudness steps",
+       "say": "a step has another VEL",
+       "min": 1
+      }
+     ],
+     "id": "seq-4",
+     "level": "medium"
+    },
+    {
+     "title": "Follow my hand",
+     "task": "Make one step FING 2 with KNOB 1.",
+     "listen": "Hold a chord while it plays: that step takes your second note.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SEQ A finger steps",
+       "say": "a step follows a finger",
+       "min": 1
+      }
+     ],
+     "id": "seq-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Let it run",
+     "task": "Press PLAY.",
+     "listen": "Your pattern.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sequencer",
+       "is": "PLAY",
+       "say": "the sequencer plays"
+      }
+     ],
+     "id": "seq-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 7
+  },
+  {
+   "id": "rec",
+   "title": "18. Record: live, and step by step",
+   "category": "Sequencer and drums",
+   "goal": "Play a pattern in, instead of building it.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "On SEQ A, press REC. The page says LIVE REC. Press PLAY: you hear a count-in of two bars, and then everything you play goes into the pattern.",
+    "REC QUANT, in the EDIT list, puts your notes on the grid. With OFF, your own timing is kept.",
+    "SHIFT and REC (hold OCT-, press REC) switches between LIVE REC and STEP REC. REC alone uses the one you had last.",
+    "In STEP REC nothing runs. Play a key: it's written on the step, and the cursor moves on. Turn SELECT to leave a step empty. KNOB 1 chooses a single note or a chord, KNOB 2 the length and KNOB 3 how loud.",
+    "In STEP REC, SHIFT and HOME take back the last step.",
+    "Too fast? Turn the tempo down with ALGORITHM, record, and turn it up again. The pitch stays the same."
+   ],
+   "steps": [
+    "Press SEQ until you see SEQ A, and clear it: KNOB 4 right, REC.",
+    "Hold OCT-, press REC: STEP REC.",
+    "Play eight keys, one after the other.",
+    "Press REC to stop and PLAY to listen.",
+    "Now clear it, press SHIFT and REC again: LIVE REC. Press PLAY, wait for the two bars, and play along with the click.",
+    "Press PLAY to stop."
+   ],
+   "tips": [
+    "The count-in can be off, 1 or 2 bars: GLO, SEQ, PRECOUNT.",
+    "Made a mess? KNOB 4 to the left and REC undoes the recording.",
+    "HOME and REC held for a second: PLAY OVER. The keys play over the running pattern without changing it."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "REC on the sequencer page records what you play.",
+    "LIVE REC records along with a click.",
+    "STEP REC waits for you: one key, one step."
+   ],
+   "exercises": [
+    {
+     "title": "Ready",
+     "task": "On an empty SEQ A, switch STEP REC on.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Step REC",
+       "is": "ON",
+       "say": "STEP REC is on"
+      }
+     ],
+     "hint": "Hold OCT- for a moment, then press REC.",
+     "id": "rec-1",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "Eight keys",
+     "task": "Play eight keys in STEP REC.",
+     "listen": "Each one takes a step.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SEQ A step count",
+       "say": "eight steps are on",
+       "min": 8
+      }
+     ],
+     "id": "rec-2",
+     "level": "easy"
+    },
+    {
+     "title": "Done",
+     "task": "Switch the recording off with REC, and press PLAY.",
+     "listen": "Your eight notes.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Step REC",
+       "is": "OFF",
+       "say": "STEP REC is off"
+      },
+      {
+       "type": "param_text",
+       "name": "Sequencer",
+       "is": "PLAY",
+       "say": "the sequencer plays"
+      }
+     ],
+     "id": "rec-3",
+     "level": "medium"
+    },
+    {
+     "title": "Live",
+     "task": "Stop and clear SEQ A. Choose LIVE REC, press PLAY, wait for two bars, and play four notes.",
+     "listen": "The click helps you.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "SEQ A step count",
+       "say": "your notes are in the pattern",
+       "min": 3
+      }
+     ],
+     "hint": "Clear with KNOB 4 right and REC. The count-in is two bars long.",
+     "id": "rec-4",
+     "level": "medium"
+    },
+    {
+     "title": "Your tune",
+     "task": "Record a tune you know, in STEP REC or live.",
+     "self": "somebody else can name it.",
+     "checks": [],
+     "level": "you judge",
+     "id": "rec-5",
+     "listen": ""
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "drums",
+   "title": "19. The drum machine",
+   "category": "Sequencer and drums",
+   "goal": "Build a beat, and shape the kick.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "The drum machine has 11 instruments, on the 11 black keys: BD bass drum, CP clap, SD snare, CH closed hi-hat, OH open hi-hat, LT, MT and HT toms, RS rim shot, CY cymbal and CB cowbell.",
+    "Tap a black key to choose one. The white keys then show its 16 steps. Tap to switch a step on or off. Hold and turn to edit it.",
+    "The first pattern already has a beat with BD, SD and CH. KNOB 4 right and REC clears it.",
+    "SEL opens the kit. SOUND has LEVEL, TUNE, DECAY and one more. VOICE has MODEL: the bass drum can be 808, 909 or SKT, and the snare has four models too.",
+    "FX on the drum page opens BUS: the drive for the whole kit. SEQ goes back to the steps.",
+    "Mute an instrument with OCT- and its black key. SHIFT and ALGORITHM set the level of all drums."
+   ],
+   "steps": [
+    "Hold SEQ for half a second. The title says DRUMS.",
+    "Turn KNOB 4 one click to the right and press REC: empty.",
+    "Tap the first black key (BD), then white keys 1, 5, 9 and 13.",
+    "Tap the third black key (SD), then 5 and 13.",
+    "Tap the fourth black key (CH), then 3, 7, 11 and 15.",
+    "Press PLAY.",
+    "Tap BD, press SEL and turn TUNE and DECAY."
+   ],
+   "tips": [
+    "The classic house beat: BD on 1, 5, 9, 13, CP on 5 and 13, OH on 3, 7, 11, 15.",
+    "The drums don't follow your keys, and they don't use up a sound place.",
+    "Snares and claps are loud. If they distort, turn the drums down with SHIFT and ALGORITHM."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "Hold SEQ for half a second: the drums.",
+    "Black keys choose the instrument, white keys are its steps.",
+    "SEL opens the sound of that instrument."
+   ],
+   "exercises": [
+    {
+     "title": "Four on the floor",
+     "task": "On DRUMS, clear the pattern and put BD on 1, 5, 9 and 13.",
+     "listen": "The heartbeat of dance music.",
+     "checks": [
+      {
+       "type": "steps",
+       "name": "BD steps",
+       "has": [
+        1,
+        5,
+        9,
+        13
+       ],
+       "say": "BD is on 1, 5, 9 and 13"
+      }
+     ],
+     "id": "drums-1",
+     "level": "easy"
+    },
+    {
+     "title": "The answer",
+     "task": "Put SD on 5 and 13.",
+     "listen": "Boom, chack.",
+     "checks": [
+      {
+       "type": "steps",
+       "name": "SD steps",
+       "has": [
+        5,
+        13
+       ],
+       "say": "SD is on 5 and 13"
+      }
+     ],
+     "hint": "SD is the third black key.",
+     "id": "drums-2",
+     "level": "easy"
+    },
+    {
+     "title": "Between the beats",
+     "task": "Put CH on 3, 7, 11 and 15.",
+     "listen": "Now it moves.",
+     "checks": [
+      {
+       "type": "steps",
+       "name": "CH steps",
+       "has": [
+        3,
+        7,
+        11,
+        15
+       ],
+       "say": "CH is on 3, 7, 11 and 15"
+      }
+     ],
+     "id": "drums-3",
+     "level": "medium"
+    },
+    {
+     "title": "A deeper kick",
+     "task": "Choose BD, press SEL and set TUNE to -5 or lower.",
+     "listen": "It goes down to your stomach.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "BD TUNE",
+       "say": "TUNE is -5 or lower",
+       "max": -5
+      }
+     ],
+     "id": "drums-4",
+     "level": "medium"
+    },
+    {
+     "title": "Another kick",
+     "task": "Turn SELECT to VOICE and set MODEL to 808.",
+     "listen": "Long and round.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "BD MODEL",
+       "is": "808",
+       "say": "MODEL is 808"
+      }
+     ],
+     "id": "drums-5",
+     "level": "challenge"
+    },
+    {
+     "title": "Play",
+     "task": "Go back with SEQ and press PLAY.",
+     "listen": "Your beat.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sequencer",
+       "is": "PLAY",
+       "say": "the drums play"
+      }
+     ],
+     "id": "drums-6",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "launcher",
+   "title": "20. The launcher: from patterns to a song",
+   "category": "Sequencer and drums",
+   "goal": "Put patterns in rows and let them follow each other.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "On the drum page, press LFO: the LAUNCHER opens. Each of its 16 rows holds a pattern for SEQ A, for SEQ B and for the DRUMS.",
+    "SELECT chooses the row. KNOB 1 is the pattern of SEQ A, KNOB 2 of SEQ B, KNOB 3 of the drums, and KNOB 4 is the mode.",
+    "REP repeats the row until you say otherwise. 1x to 8x play it that many times and go on to the next one. NO skips it.",
+    "Choose a pattern in the first row and you hear it at once. That is only a preview. PLAY starts the song itself, from the row you chose. While it plays, choose another row and press PLAY: it follows at the next bar.",
+    "Tap one of the three lowest white keys to mute a player at once. Hold it and turn a knob for its volume.",
+    "The rows are gone when you switch off. SAVE keeps them as a set."
+   ],
+   "steps": [
+    "Hold SEQ for the drums, then press LFO: LAUNCHER.",
+    "Row 1: KNOB 1 to pattern 1, and KNOB 4 to 2x.",
+    "Turn SELECT to row 2. KNOB 1 to 1, KNOB 3 to 1, and KNOB 4 to 4x.",
+    "Turn SELECT to row 3 and give it another pattern.",
+    "Turn SELECT back to row 1 and press PLAY.",
+    "Watch the rows change by themselves.",
+    "Tap the first white key: SEQ A is silent. Tap it again."
+   ],
+   "tips": [
+    "A song in four rows: only drums, then the bass, then everything, then only the melody.",
+    "SEQ takes you from the launcher back to the drums.",
+    "DUPLICATE in the pattern's EDIT list makes a copy to change. That's how a second part is born."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "The launcher has 16 rows.",
+    "A row holds one pattern for each player.",
+    "The mode says how often a row repeats."
+   ],
+   "exercises": [
+    {
+     "title": "Open it",
+     "task": "Open the LAUNCHER.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Page",
+       "is": "LAUNCHER",
+       "say": "the launcher is open"
+      }
+     ],
+     "id": "launcher-1",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "The first row",
+     "task": "Row 1: pattern 1 for SEQ A, two times (2x).",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Row 1 A",
+       "is": "1",
+       "say": "SEQ A plays pattern 1"
+      },
+      {
+       "type": "param_text",
+       "name": "Row 1",
+       "is": "2x",
+       "say": "two times"
+      }
+     ],
+     "id": "launcher-2",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "The second row",
+     "task": "Row 2: add the drums. Pattern 1 for SEQ A and pattern 1 for DRUMS.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Row 2 A",
+       "is": "1",
+       "say": "SEQ A plays pattern 1"
+      },
+      {
+       "type": "param_text",
+       "name": "Row 2 drums",
+       "is": "1",
+       "say": "the drums play pattern 1"
+      }
+     ],
+     "id": "launcher-3",
+     "level": "medium",
+     "listen": ""
+    },
+    {
+     "title": "Play the song",
+     "task": "Choose row 1 and press PLAY.",
+     "listen": "First alone, then with the drums.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sequencer",
+       "is": "PLAY",
+       "say": "the launcher plays"
+      }
+     ],
+     "id": "launcher-4",
+     "level": "medium"
+    },
+    {
+     "title": "Three rows",
+     "task": "Make a third row with other patterns and listen to all three.",
+     "self": "you can hear where each row begins.",
+     "checks": [],
+     "level": "you judge",
+     "id": "launcher-5",
+     "listen": ""
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "parts",
+   "title": "21. Two parts: layer and split",
+   "category": "Your own music",
+   "goal": "Play two sounds at once, or one with each hand.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press GLO, open MULTI, open MODE. SINGLE is one sound, with the best quality. LAYER puts two sounds on every key. SPLIT gives the low keys to part B and the high keys to part A. CHANNELS lets part B listen to its own MIDI channel.",
+    "On HOME, tap HOME to switch between part A and part B. The name begins with A: or B:, and part B is green. PRESETS, the menus and SAVE work on the part you see.",
+    "The two parts share the FM-1's voices, so each one gets fewer.",
+    "Delay and reverb are shared too. You set them in part A.",
+    "Each part has its own HOLD and its own sequencer: SEQ A plays part A, SEQ B plays part B.",
+    "SHIFT and ALGORITHM set the volume of the part you see."
+   ],
+   "steps": [
+    "Press GLO, turn SELECT to MULTI and press REC.",
+    "Press REC on MODE, choose LAYER and press REC.",
+    "Press HOME until you see A: and a name. Choose a sound with PRESETS.",
+    "Tap HOME: B:. Choose another sound.",
+    "Play. You hear both.",
+    "Go back to MODE and choose SPLIT. A bass on the left, a lead on the right."
+   ],
+   "tips": [
+    "A good layer: one sound with a hard start, one that swells in slowly.",
+    "SPLIT in the MULTI list moves the border between the hands.",
+    "The sound gets thin with two parts? Look for unison in both sounds and use less of it."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "InfeKt can play two sounds: part A and part B.",
+    "LAYER: both on every key.",
+    "SPLIT: one for the left hand, one for the right."
+   ],
+   "exercises": [
+    {
+     "title": "Both at once",
+     "task": "Set MODE to LAYER.",
+     "listen": "Every key plays two sounds.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "MULTI",
+       "contains": "LAYER",
+       "say": "MULTI is LAYER"
+      }
+     ],
+     "hint": "GLO, MULTI, MODE. REC opens each line.",
+     "id": "parts-1",
+     "level": "easy"
+    },
+    {
+     "title": "The other part",
+     "task": "Go to HOME and switch to part B.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Part",
+       "is": "B",
+       "say": "you see part B"
+      }
+     ],
+     "hint": "Tap HOME once more when you are on HOME.",
+     "id": "parts-2",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "Its own sound",
+     "task": "On part B, set CUTOFF of FILTER 1 to 60 or less.",
+     "listen": "Only one of the two sounds gets darker.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "part B is darker",
+       "max": 60
+      },
+      {
+       "type": "param_text",
+       "name": "Part",
+       "is": "B",
+       "say": "you are on part B"
+      }
+     ],
+     "id": "parts-3",
+     "level": "medium"
+    },
+    {
+     "title": "Left and right",
+     "task": "Set MODE to SPLIT.",
+     "listen": "Two instruments, side by side.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "MULTI",
+       "contains": "SPLIT",
+       "say": "MULTI is SPLIT"
+      }
+     ],
+     "id": "parts-4",
+     "level": "medium"
+    },
+    {
+     "title": "One again",
+     "task": "Set MODE back to SINGLE.",
+     "listen": "One sound, best quality.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "MULTI",
+       "contains": "SINGLE",
+       "say": "MULTI is SINGLE"
+      }
+     ],
+     "id": "parts-5",
+     "level": "challenge"
+    }
+   ],
+   "questions": 6
+  },
+  {
+   "id": "save",
+   "title": "22. Save, back up, and make it yours",
+   "category": "Your own music",
+   "goal": "Keep your sounds and patterns, bring in others, and finish your first own sound.",
+   "video": "",
+   "free": true,
+   "learn": [
+    "Press SAVE on a sound page. Choose a place with SELECT. OCT- and OCT+ jump to another bank. Press REC and give it a name: SELECT picks the letter, KNOB 1 moves, and KNOB 2 changes between large and small letters. Press REC again.",
+    "If the place is taken, the FM-1 asks. REC once more replaces what was there.",
+    "Banks A and B hold the factory sounds. So start your own in bank C.",
+    "The author's Install page has a Patches tab: back up all banks to your computer, load bank files (.syx or .mid), listen first, and move or rename patches. The Editor tab shows the sound on the computer while you play.",
+    "Patches for the Access Virus are ordinary bank files for InfeKt. Many are free on the web. Not every one sounds exactly the same.",
+    "SAVE on a sequencer page saves the pattern. SAVE in the drum kit saves the kit. Settings in GLO are kept at once, without SAVE."
+   ],
+   "steps": [
+    "Make a sound you like, or roll one with RANDOMIZE.",
+    "Press SAVE and press OCT+ until you are in bank C.",
+    "Turn SELECT to an empty place and press REC.",
+    "Give it a name and press REC.",
+    "Turn PRESETS away and back again: it's still there.",
+    "Open the author's Install page, connect, and click Patches, Back up all banks. Keep the file."
+   ],
+   "tips": [
+    "Only one program at a time can talk to the FM-1 on Windows. Close this page before you use the installer.",
+    "Save early, save often, and give good names. 'Bass 7' helps nobody.",
+    "What next? Take a factory sound, press EDIT, and find out how it's made. It's the best teacher."
+   ],
+   "challenge": null,
+   "demo": [],
+   "simple": [
+    "SAVE keeps a sound in one of 768 places.",
+    "The installer page makes a backup of all your banks.",
+    "InfeKt can load patches made for the Virus."
+   ],
+   "exercises": [
+    {
+     "title": "From zero",
+     "task": "From INIT, make a bass: SUB 40 or more, CUTOFF 60 or less, ENV AMT 40 or more.",
+     "listen": "Deep, with a snap.",
+     "checks": [
+      {
+       "type": "num",
+       "name": "MIX SUB",
+       "say": "SUB is up",
+       "min": 40
+      },
+      {
+       "type": "num",
+       "name": "FILTER 1 CUTOFF",
+       "say": "CUTOFF is down",
+       "max": 60
+      },
+      {
+       "type": "num",
+       "name": "FILTER 1 ENV AMT",
+       "say": "the envelope opens the filter",
+       "min": 40
+      }
+     ],
+     "id": "save-1",
+     "level": "easy"
+    },
+    {
+     "title": "Give it a home",
+     "task": "Save it into bank C.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Preset",
+       "contains": "C",
+       "say": "it lives in bank C"
+      },
+      {
+       "type": "changed",
+       "name": "Saved",
+       "say": "the FM-1 said: Saved"
+      }
+     ],
+     "hint": "SAVE, OCT+ to bank C, choose a place, REC, name, REC.",
+     "id": "save-2",
+     "level": "easy",
+     "listen": ""
+    },
+    {
+     "title": "Clean",
+     "task": "Check that the sound isn't marked as changed any more.",
+     "listen": "The ~ before the name is gone.",
+     "checks": [
+      {
+       "type": "param_text",
+       "name": "Sound changed",
+       "is": "NO",
+       "say": "nothing is unsaved"
+      }
+     ],
+     "id": "save-3",
+     "level": "medium"
+    },
+    {
+     "title": "The backup",
+     "task": "Make a backup of all banks with the author's Install page.",
+     "self": "the file is on your computer, with today's date.",
+     "checks": [],
+     "level": "you judge",
+     "id": "save-4",
+     "listen": ""
+    },
+    {
+     "title": "Your first piece",
+     "task": "Make a piece with your own sound, a pattern, a beat and at least two rows in the launcher.",
+     "self": "you want to play it to somebody.",
+     "checks": [],
+     "level": "you judge",
+     "id": "save-5",
+     "listen": ""
+    }
+   ],
+   "questions": 6
+  }
+ ]
+}

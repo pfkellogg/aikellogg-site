@@ -1,0 +1,11 @@
+/* infekt-theme.css: the InfeKt course's colours (InfeKt's own red and amber on black) and its page finder, on top of sloop-theme.css */
+body.infekt-theme { --bg: #0b0707; --panel: #181010; --line: #46302d; --gold: #ff8a70; --on: #ff8a70; --teal: #ff8a70; --bloom: #f2c04c; }
+.infekt-theme .sc .btn:not(.ghost):hover { background: #ffb3a1; }
+.infekt-theme .sc .btn.ghost:hover { background: rgba(255, 138, 112, .16); }
+.infekt-theme .sc-note, .infekt-theme .sc-simple { background: rgba(255, 138, 112, .09); }
+.infekt-theme .sc .ld { border-color: #ff8a70 !important; }
+.ik-hero { display: block; width: 100%; background: #0d0606; border: 2px solid var(--line); border-radius: 20px; margin: 14px 0; } .ik-hero path { fill: none; stroke: #ff5a4d; stroke-width: 7; stroke-linejoin: round; } .ik-hero path.b { stroke: #f2c04c; opacity: .8; }
+.ik-say { background: #000; border: 2px solid var(--line); border-radius: 14px; padding: 14px 18px; margin: 12px 0; } .ik-words { font-size: 1.35em; line-height: 1.5; color: #fff; margin: 0 0 12px; overflow-wrap: anywhere; min-height: 3em; }
+.s1-now { font-size: 1.2em; } .s1-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 16px; } .sc .s1-btns button { min-width: 92px; min-height: 52px; font-size: 1.05em; }
+.s1-page { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; } .s1-page img { width: 360px; max-width: 100%; height: auto; image-rendering: pixelated; border: 3px solid #7a4b45; border-radius: 12px; background: #000; } .s1-page > div { flex: 1 1 280px; } .s1-page h3 { margin: 0 0 8px; font-size: 1.5em; } .s1-page h3 small { color: var(--dim); font-size: .7em; }
+.ld ol.s1-knobs li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 1.15em; } .s1-knobs span { color: var(--dim); display: inline-block; min-width: 96px; } .s1-knobs em { font-style: normal; color: var(--bloom); font-weight: 700; margin-left: 14px; }
