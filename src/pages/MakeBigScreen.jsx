@@ -503,7 +503,9 @@ export default function MakeBigScreen() {
         <h2>Installing it</h2>
         <ol>
           <li><b>Back up your FM-1 first</b> with <a href={MFLASHER}>M-Flasher</a> (free, Mac, Windows, Linux): it saves everything, and puts it all back.</li>
-          <li>In M-Flasher, install the <code>.fwsc</code> file you downloaded.</li>
+          {fw?.state === "already" && !fw.hub_pkg && fw.install
+            ? <li>Close M-Flasher. In Chrome or Edge, open <a href={fw.install} target="_blank" rel="noopener">{fw.author}'s own page</a> and follow its steps to install {fw.name}.</li>
+            : <li>In M-Flasher, install the <code>.fwsc</code> file you downloaded.</li>}
           <li>Open the free <a href={APP}>FM-1 Big Screen</a> app (Mac, Windows, Linux) or <a href={ANDROID}>FM-1 Big Screen + Spyglass</a> (Android, Fire TV) and plug the FM-1 in with USB. The screen shows by itself; the <b>Knobs</b> and <b>Lights</b> buttons on the app's bar show the big knobs and the key lights. On an iPhone or iPad, use Steve Nilsen's free <a href={FM1LIVE}>FM-1 Live</a> (also for Mac and Android).</li>
         </ol>
         <p className="status">
