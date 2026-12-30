@@ -3,6 +3,7 @@
 // Big Screen, captured in Joakim Eriksson's FM-1 emulator (fm1-emu), public/dashboard/{list.json,screens/<id>.png}.
 import { useEffect, useMemo, useState } from "react";
 import Video from "../components/Video.jsx";
+import { Ver } from "../components/AppVersion.jsx";
 
 const MAC = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
 const ANDROID = "https://github.com/pfkellogg/fm1-big-screen-android/releases/latest";
@@ -45,7 +46,7 @@ export default function Dashboard() {
       <p className="lead">
         Plug in several M-VAVE FM-1s and see them all on one screen: <b>side by side</b>, or <b>one at a time</b> with a tab for each,
         and a <b>lock</b> so one knob in the app turns them all. Each one can run its own firmware: {list.length || 199} firmwares
-        have Big Screen. In <a href={MAC}>FM-1 Big Screen 1.3.41</a> (Mac, Windows, Linux) and <a href={ANDROID}>Android 1.6.23</a>, free.
+        have Big Screen. In <a href={MAC}>FM-1 Big Screen <Ver app="desktop" /></a> (Mac, Windows, Linux) and <a href={ANDROID}>Android <Ver app="android" /></a>, free.
       </p>
       <p className="note dash-warn">
         Now in the main release, but <b>tried with one FM-1 only</b>: I have only one, so the others in the video and below are virtual
@@ -96,8 +97,8 @@ export default function Dashboard() {
 
       <h2>Turn the knobs with a dial: the ShuttleXpress</h2>
       <p>
-        A Contour ShuttleXpress (or ShuttlePRO) works as a knob remote in <a href={MAC34}>FM-1 Big Screen 1.3.41</a> and{" "}
-        <a href={ANDROID21}>Android 1.6.23</a>: plug it in and the app finds it, no Contour software needed.
+        A Contour ShuttleXpress (or ShuttlePRO) works as a knob remote in <a href={MAC34}>FM-1 Big Screen <Ver app="desktop" /></a> and{" "}
+        <a href={ANDROID21}>Android <Ver app="android" /></a>: plug it in and the app finds it, no Contour software needed.
         Tested on a Mac; Windows, Linux and Android are built but not yet tried.
       </p>
       <ul>

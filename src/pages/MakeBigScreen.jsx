@@ -2,6 +2,7 @@
 // will look like in FM-1 Big Screen (Smooth and the looks: src/lab/bigscreen.js, the app's own code ported).
 // The builds are made ahead of time from each author's source (github.com/pfkellogg/fm1-big-screen-builds); the
 // button checks the author's original at the Hub, then fetches and checks the Big Screen build.
+import { NewestVersions } from "../components/AppVersion.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { RatingLine } from "./Ratings.jsx";
@@ -260,6 +261,7 @@ export default function MakeBigScreen() {
         <b>Big Knobs</b> (the FM-1's eight knobs, big, turned from the app) and <b>Key Lights</b> (the FM-1's lit
         keys and buttons, big, where your fingers don't hide them).
       </p>
+      <NewestVersions />
       <p className="note">
         <b>New: the Juno Chorus</b> (Dec 24, 2026). In <a href={APP}>FM-1 Big Screen 1.4.4</a> (Mac, Windows, Linux) and{" "}
         <a href={ANDROID}>1.7.6</a> (Android tablet, Fire Stick, onn TV stick), the famous stereo chorus of the Roland Juno-60

@@ -1,4 +1,6 @@
 // WifiHere.jsx: FM-1 Big Screen over Wi-Fi is released (#/wifi): Mac, Windows, Linux 1.4.19 and Android 1.7.13.
+import { Ver } from "../components/AppVersion.jsx";
+
 const DESK = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
 const ANDROID = "https://github.com/pfkellogg/fm1-big-screen-android/releases/latest";
 const FW = "https://github.com/pfkellogg/fm1-base-wifi/releases/tag/classical-wifi-1.2";
@@ -6,7 +8,7 @@ const FW = "https://github.com/pfkellogg/fm1-base-wifi/releases/tag/classical-wi
 export default function WifiHere() {
   return (
     <div className="detail sa">
-      <p className="kicker">FM-1 Big Screen 1.4.19 · Android 1.7.13</p>
+      <p className="kicker">FM-1 Big Screen <Ver app="desktop" /> · Android <Ver app="android" /></p>
       <h1>
         Wi-Fi is <span className="sa-green">here</span>
       </h1>
@@ -15,8 +17,8 @@ export default function WifiHere() {
         FM-1 makes its own little network, so there's no router to set up. Walk around, sit on the couch, and make beats.
       </p>
       <p>
-        <a className="btn" href={DESK}>Get FM-1 Big Screen 1.4.19 (Mac, Windows, Linux)</a>{" "}
-        <a className="btn" href={ANDROID}>Android 1.7.13</a>
+        <a className="btn" href={DESK}>Get FM-1 Big Screen <Ver app="desktop" /> (Mac, Windows, Linux)</a>{" "}
+        <a className="btn" href={ANDROID}>Android <Ver app="android" /></a>
       </p>
 
       <h2>How to connect</h2>

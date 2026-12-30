@@ -1,5 +1,6 @@
 // NewLook.jsx: FM-1 Big Screen 1.4, the new look (#/new-look): the app now looks like the wooden FM-1 Big Screen.
 import { Link } from "react-router-dom";
+import { Ver } from "../components/AppVersion.jsx";
 
 const LATEST = "https://github.com/pfkellogg/fm1-big-screen/releases/latest";
 const OLD = "https://github.com/pfkellogg/fm1-big-screen/releases/tag/v1.3.75";
@@ -18,10 +19,10 @@ export default function NewLook() {
       </p>
 
       <p>
-        <a className="btn" href={LATEST}>Get FM-1 Big Screen 1.4 (Mac, Windows, Linux)</a>
+        <a className="btn" href={LATEST}>Get FM-1 Big Screen <Ver app="desktop" /> (Mac, Windows, Linux)</a>
       </p>
       <p>
-        <b>Android:</b> the new look is in <a href="https://github.com/pfkellogg/fm1-big-screen-android/releases/latest">FM-1 Big Screen + Spyglass 1.7</a> for tablets, Fire TV Stick and onn TV stick, with fewer, bigger buttons and the rest under More…
+        <b>Android:</b> the new look is in <a href="https://github.com/pfkellogg/fm1-big-screen-android/releases/latest">FM-1 Big Screen + Spyglass <Ver app="android" /></a> for tablets, Fire TV Stick and onn TV stick, with fewer, bigger buttons and the rest under More…
       </p>
 
       <img src="img/new-look-app.jpg" alt="FM-1 Big Screen 1.4: faders and buttons at the sides of the FM-1's screen, the FM-1's keys and knobs, and four groups of buttons below" style={{ width: "100%", borderRadius: 12 }} />

@@ -5,6 +5,7 @@
 // ~/claude-apps/smk37-port/reports.sh lists them.
 import { useEffect, useState } from "react";
 import { API, Stars, Picker } from "./Ratings.jsx";
+import { AndroidVersion, Ver } from "../components/AppVersion.jsx";
 
 const FWS = [["shrub", "SHRUB"], ["sloop", "SLOOP + Big Screen"]];
 const ITEM = (fw) => `fw:${fw}-smk37`, CONTEST = (fw) => `smk37-${fw}`;
@@ -149,12 +150,12 @@ export default function Smk37() {
           have now, so back up first and keep M-VAVE's official firmware for your model.<br />
           <a style={{ ...BTN, marginTop: 10 }} href={SHRUB}>Get SHRUB from shrub.audio</a></li>
         <li>On your Android tablet or phone, download our app, <b>version 1.7.18 or newer</b>. Older ones do not know the SMK-37.<br />
-          <a style={{ ...BTN, marginTop: 10 }} href={APK}>Download the Android app</a></li>
+          <a style={{ ...BTN, marginTop: 10 }} href={APK}>Download the Android app</a><AndroidVersion /></li>
         <li>Open the file. If Android asks, allow your browser to install apps, then press <b>Install</b>.</li>
         <li>Plug the keyboard into the tablet with a USB cable, open <b>FM-1 Big Screen</b>, and press <b>Allow</b> if it asks.</li>
         <li>The SHRUB screen should come up large.</li>
       </ol>
-      <p>On a computer: <a href="#/fm1-big-screen">FM-1 Big Screen for Mac, Windows and Linux</a>, version 1.4.31 or newer.</p>
+      <p>On a computer: <a href="#/fm1-big-screen">FM-1 Big Screen for Mac, Windows and Linux</a>, version 1.4.31 or newer (the newest is <Ver app="desktop" />).</p>
       <p className="note">SHRUB is by Steve Duda, Xfer. It is his firmware, not ours, and it comes only from his site.</p>
 
       <h2 id="sloop" style={HEAD}>SLOOP + Big Screen on the SMK-37</h2>
@@ -202,14 +203,14 @@ export default function Smk37() {
       </p>
 
       <h3>3. Get FM-1 Big Screen for Android</h3>
-      <p><a style={{ ...BIG, background: "#ffd21f", color: "#000", pointerEvents: "auto" }} href={APK}>Download the Android app</a></p>
+      <p><a style={{ ...BIG, background: "#ffd21f", color: "#000", pointerEvents: "auto" }} href={APK}>Download the Android app</a><AndroidVersion /></p>
       <ol>
         <li>Open this page on your Android tablet or phone, and press <b>Download the Android app</b>.</li>
         <li>Open the file. If Android asks, allow your browser to install apps, then press <b>Install</b>.</li>
         <li>Open FM-1 Big Screen. Plug the keyboard into the tablet with a USB cable, and press <b>Allow</b> if it asks.</li>
         <li>The keyboard's screen should come up large.</li>
       </ol>
-      <p>The app is made for the FM-1, and has not been tried with a real SMK-37 either. You need version 1.7.18 or newer. On a computer: <a href="#/fm1-big-screen">FM-1 Big Screen for Mac, Windows and Linux</a>, version 1.4.31 or newer.</p>
+      <p>The app is made for the FM-1, and has not been tried with a real SMK-37 either. You need version 1.7.18 or newer. On a computer: <a href="#/fm1-big-screen">FM-1 Big Screen for Mac, Windows and Linux</a>, version 1.4.31 or newer (the newest is <Ver app="desktop" />).</p>
 
       <h3>If it does not start</h3>
       <ul>

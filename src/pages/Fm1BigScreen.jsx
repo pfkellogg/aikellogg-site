@@ -1,5 +1,6 @@
 // Fm1BigScreen.jsx: everything for the M-VAVE FM-1 in one place (the home page's "FM-1 Big Screen" door).
 import Fm1Cards from "../components/Fm1Cards.jsx";
+import { NewestVersions } from "../components/AppVersion.jsx";
 import Video from "../components/Video.jsx";
 import { ROADEE_VIDEO } from "../components/Fm1Cards.jsx";
 import { useEffect, useState } from "react";
@@ -22,6 +23,7 @@ export default function Fm1BigScreen() {
       <p className="kicker">M-VAVE FM-1</p>
       <h1>FM-1 Big Screen</h1>
       <p className="lead">FM-1 Big Screen shows the M-VAVE FM-1's tiny screen big, live, on your computer, tablet or TV. Every menu, setting and note is easy to read from across the room. Big Knobs shows the FM-1's eight knobs, and you can turn them right from the screen. Key Lights shows the FM-1's lit keys and buttons, big, where your fingers don't hide them. It's free, for Mac, Windows, Linux, Android, iPad and iPhone, and {working} FM-1 firmwares work with it.</p>
+      <NewestVersions />
       <h2 className="section">New: Wi-Fi is here (Mac, Windows, Linux and Android)</h2>
       <p>No more cable: the FM-1's screen comes over Wi-Fi, from the FM-1's own little network. Hold PLAY on the FM-1 for 2 seconds to see its network and password, join it, and hold PLAY again to let your computer in. A light under the bug button always says <b>USB</b> or <b>Wi-Fi</b>. In <a href="https://github.com/pfkellogg/fm1-big-screen/releases/latest">FM-1 Big Screen 1.4.19</a> and <a href="https://github.com/pfkellogg/fm1-big-screen-android/releases/latest">Android 1.7.13</a>, with the firmware <a href="https://github.com/pfkellogg/fm1-base-wifi/releases/tag/classical-wifi-1.2">Big Screen Classical Wi-Fi 1.2</a>. A team effort with Charles Vestal and Henri David. <a href="#/wifi">How to connect</a></p>
       <h2 className="section">New: the Juno Chorus</h2>
