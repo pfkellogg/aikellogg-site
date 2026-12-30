@@ -45,8 +45,9 @@ export default function Fm1Knobs() {
         <li>An M-VAVE FM-1 connected by USB.</li>
         <li>Ableton Live 12.2 or newer: Live Suite, or Live Standard with Max for Live. Tested on a Mac; Windows should work but is not tested yet.</li>
         <li>
-          A <Link to="/make-big-screen">Big Screen firmware</Link> on the FM-1: SLOOP, the fm1-base firmwares, SHRUB and the
+          A <Link to="/make-big-screen">Big Screen firmware</Link> on the FM-1: SLOOP, the fm1-base firmwares and the
           others on the Big Screen FWs page (free). The device speaks both Big Screen languages and picks the right one.
+          SHRUB is no longer supported.
         </li>
         <li>
           Watch the FM-1's screen at full size with the free <Link to="/fm1-big-screen">FM-1 Big Screen</Link> app while you

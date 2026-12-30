@@ -1,5 +1,5 @@
-// Smk37.jsx: Big Screen on the SMK-37 (#/smk37), two ways: Steve Duda's SHRUB (Big Screen built in, nothing of ours to
-// flash) and our SLOOP Pro 2.8.5 + Big Screen test build. Neither tried on a real keyboard yet.
+// Smk37.jsx: Big Screen on the SMK-37 (#/smk37): our SLOOP Pro 2.8.5 + Big Screen test build, not tried on a real keyboard yet.
+// SHRUB is no longer supported since 2026-12-30 (the user's decision): the page sends people to Steve Duda's editor and plug-in.
 // "It worked / It did not work" + stars, per firmware: the tally in the Worker's votes (contest smk37-shrub or smk37-sloop,
 // choice worked-<model> or failed-<model>), the stars and words in its reviews (fw:shrub-smk37, fw:sloop-smk37).
 // ~/claude-apps/smk37-port/reports.sh lists them.
@@ -9,7 +9,6 @@ import { AndroidVersion, Ver } from "../components/AppVersion.jsx";
 
 const FWS = [["shrub", "SHRUB"], ["sloop", "SLOOP + Big Screen"]];
 const ITEM = (fw) => `fw:${fw}-smk37`, CONTEST = (fw) => `smk37-${fw}`;
-const SHRUB = "https://shrub.audio/editor/installSMK";
 const FW = "/smk37-sloop/firmware/";
 const APK = "https://github.com/pfkellogg/fm1-big-screen-android/releases/latest/download/FM-1-Mirror-Spyglass-android.apk";
 const SOURCE = "https://github.com/pfkellogg/sloop-fm1/tree/smk37-big-screen";
@@ -74,7 +73,7 @@ function Report() {
           <label>Which firmware did you try?
             <select value={f.fw} onChange={(e) => setF({ ...f, fw: e.target.value })}>
               <option value="">Choose…</option>
-              {FWS.map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              {FWS.filter(([k]) => k !== "shrub").map(([k, v]) => <option key={k} value={k}>{v}</option>)}
             </select>
           </label>
           <label>Your keyboard
@@ -126,38 +125,22 @@ export default function Smk37() {
       <h1>Big Screen for the <span className="y">SMK-37</span></h1>
       <p className="lead">
         See your keyboard's little screen large on your Android tablet, phone or TV, and turn its knobs from there.
-        There are two ways. Pick one: <b>the keyboard holds one firmware at a time.</b>
+        You need our SLOOP test build on the keyboard, and our app.
       </p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: 16, margin: "16px 0" }}>
-        <button type="button" onClick={() => go("shrub")} style={{ ...WAY, borderColor: "#3ddc84" }}>
-          <b style={{ fontSize: "1.5rem", color: "#3ddc84" }}>SHRUB: start here</b><br />
-          By Steve Duda, with Big Screen already built in. If you have SHRUB V2.84, there is nothing to flash: you only need our app.
-        </button>
-        <button type="button" onClick={() => go("sloop")} style={{ ...WAY, borderColor: "#ffd21f" }}>
-          <b style={{ fontSize: "1.5rem", color: "#ffd21f" }}>SLOOP + Big Screen</b><br />
-          Our own test build, if you want SLOOP. You flash it on the keyboard, at your own risk.
-        </button>
+      <div role="note" style={{ border: "4px solid #ffd21f", background: "#2a2200", borderRadius: 14, padding: "16px 20px", margin: "16px 0", fontSize: "1.2rem" }}>
+        <b>SHRUB is no longer supported here</b> (December 30, 2026). SHRUB is a wonderful synth, but it is not built to share its screen in an
+        optimized way, so its picture arrives slowly. It may still show in our app, but we do not fix or improve it any more.
+        For SHRUB, please use Steve Duda's own tools:<br />
+        <a style={{ ...BTN, marginTop: 14 }} href="https://shrub.audio/editor/" target="_blank" rel="noreferrer">Steve's online editor</a>
+        <a style={{ ...BTN, marginTop: 14 }} href="https://shrub.audio/plugin/" target="_blank" rel="noreferrer">Steve's plug-in for your DAW</a>
       </div>
-      <p><b>Neither has been tested on a real SMK-37 yet.</b> Both work in an emulator, a pretend keyboard inside a computer.
-        If you try one, please <a href="#report" onClick={(e) => { e.preventDefault(); go("report"); }}>tell us if it worked</a>.</p>
-      <p>Have SHRUB on an FM-1 too? <a href="#move" onClick={(e) => { e.preventDefault(); go("move"); }}>Move your SHRUB sounds from the FM-1 to the SMK-37</a>.</p>
-
-      <h2 id="shrub" style={HEAD}>SHRUB on the SMK-37</h2>
-      <p className="lead">For the SMK-37 Pro and SMK-37 Elite. We tested the Pro file, V2.84, in the emulator.</p>
-      <ol>
-        <li>Check that your SHRUB is <b>V2.84</b>. If it is, go to step 3.</li>
-        <li>If you do not have it, or it is older: on a computer, in Chrome or Edge, open Steve Duda's own page. Choose <b>Pro</b> or
-          <b> Elite</b>, press <b>Use the build on this site</b>, then <b>Install</b>. New to SHRUB? It replaces the firmware you
-          have now, so back up first and keep M-VAVE's official firmware for your model.<br />
-          <a style={{ ...BTN, marginTop: 10 }} href={SHRUB}>Get SHRUB from shrub.audio</a></li>
-        <li>On your Android tablet or phone, download our app, <b>version 1.7.18 or newer</b>. Older ones do not know the SMK-37.<br />
-          <a style={{ ...BTN, marginTop: 10 }} href={APK}>Download the Android app</a><AndroidVersion /></li>
-        <li>Open the file. If Android asks, allow your browser to install apps, then press <b>Install</b>.</li>
-        <li>Plug the keyboard into the tablet with a USB cable, open <b>FM-1 Big Screen</b>, and press <b>Allow</b> if it asks.</li>
-        <li>The SHRUB screen should come up large.</li>
-      </ol>
-      <p>On a computer: <a href="#/fm1-big-screen">FM-1 Big Screen for Mac, Windows and Linux</a>, version 1.4.31 or newer (the newest is <Ver app="desktop" />).</p>
-      <p className="note">SHRUB is by Steve Duda, Xfer. It is his firmware, not ours, and it comes only from his site.</p>
+      <button type="button" onClick={() => go("sloop")} style={{ ...WAY, borderColor: "#3ddc84", margin: "16px 0" }}>
+        <b style={{ fontSize: "1.5rem", color: "#3ddc84" }}>SLOOP + Big Screen: start here</b><br />
+        Our own test build. You flash it on the keyboard, at your own risk.
+      </button>
+      <p><b>It has not been tested on a real SMK-37 yet.</b> It works in an emulator, a pretend keyboard inside a computer.
+        If you try it, please <a href="#report" onClick={(e) => { e.preventDefault(); go("report"); }}>tell us if it worked</a>.</p>
+      <p>Have SHRUB on an FM-1 too? <a href="#move" onClick={(e) => { e.preventDefault(); go("move"); }}>Move your SHRUB sounds from the FM-1 to the SMK-37</a>, with Steve's editor.</p>
 
       <h2 id="move" style={HEAD}>Move your SHRUB sounds from the FM-1 to the SMK-37</h2>
       <p className="lead">You do it in SHRUB's own editor, on a computer. It copies all 128 sounds, with their wavetables and drum patterns, into one file.</p>

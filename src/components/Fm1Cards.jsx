@@ -20,11 +20,11 @@ export default function Fm1Cards() {
         </Link>
         <Link to="/smk37" className="card card-new">
           <h2>🎹 NEW: Big Screen for the SMK-37</h2>
-          <p>See your SMK-37's screen large. Two ways: Steve Duda's SHRUB, which has Big Screen built in, or our SLOOP test build. Not tested on a real SMK-37 yet: try it and tell us if it worked.</p>
+          <p>See your SMK-37's screen large. With our SLOOP test build. SHRUB is no longer supported. Not tested on a real SMK-37 yet: try it and tell us if it worked.</p>
         </Link>
         <Link to="/academy" className="card card-new">
           <h2>🎓 NEW: FM-1 Academy</h2>
-          <p>Graded courses for the FM-1 and its custom firmwares. Open now: the SHRUB track (every page of SHRUB, wavetable history, Serum), with quizzes, a timed final exam, a leaderboard and a certificate anyone can verify. More tracks coming.</p>
+          <p>Graded courses for the FM-1 and its custom firmwares. Open now: SLOOP, InfeKt, Serum 2 and The Firmware Files, with quizzes, a timed final exam, a leaderboard and a certificate anyone can verify. More tracks coming.</p>
         </Link>
         <a className="card card-new" href={`https://youtu.be/${SAMPLER_VIDEO}`}>
           <h2>🥁 NEW VIDEO: a Sampler inside FM-1 Big Screen</h2>

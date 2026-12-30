@@ -19,7 +19,7 @@ const FIXED = [
   {
     group: "FM-1 sounds and pages",
     items: [
-      ["fw:shrub-smk37", "SHRUB on the SMK-37, with Big Screen"],
+      ["fw:shrub-smk37", "SHRUB on the SMK-37 (no longer supported)"],
       ["fw:sloop-smk37", "SLOOP + Big Screen for the SMK-37 (test build)"],
       ["tool:aik-grand", "AIK GRAND piano"],
       ["tool:gobble", "GOBBLE (Thanksgiving firmware)"],

@@ -372,9 +372,10 @@ export default function MakeBigScreen() {
           </p>
           <p className="bs-dl-total"><b>{dl.total.toLocaleString()}</b> Big Screen download{dl.total === 1 ? "" : "s"} from this page so far</p>
           <p className="status bs-own-screen">
-            <b>SHRUB</b> by Steve Duda (Xfer Records, the maker of Serum) has Big Screen built in, so you don't need a
-            build from here: get SHRUB at <a href="https://shrub.audio">shrub.audio</a> and open the FM-1 Big Screen app.
-            It also has its own full screen in its editor there, and speaks its screen out loud with Charles
+            <b>SHRUB</b> by Steve Duda (Xfer Records, the maker of Serum) is <b>no longer supported</b> in FM-1 Big Screen.
+            It is a wonderful synth, but it is not built to share its screen in an optimized way, so its picture arrives slowly.
+            Please use Steve's own <a href="https://shrub.audio/editor/">online editor</a>, or
+            his <a href="https://shrub.audio/plugin/">plug-in</a> in your favorite DAW. SHRUB also speaks its screen out loud with Charles
             Vestal's <a href="https://charlesvestal.github.io/fm1-reader/">FM-1 Screen Reader</a>.
           </p>
           <div className="row">
