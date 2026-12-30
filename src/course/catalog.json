@@ -35,7 +35,7 @@
       "id": "shrub",
       "short": "Steve Duda's free wavetable synth for the FM-1, every page of it.",
       "group": "firmware",
-      "status": "live",
+      "status": "hidden",
       "course": "shrub",
       "path": "/shrub-course",
       "title": "SHRUB track",

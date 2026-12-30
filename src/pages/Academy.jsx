@@ -31,7 +31,7 @@ export default function Academy() {
         <h2 id="acad-test">Test yourself</h2>
         <p><Link className="btn acad-test-btn" to="/academy/test">⏱ {TEASER.title}</Link></p>
         <p>{TEASER.questions} questions, {Math.round(TEASER.time_limit_s / 60)} minutes, free. No sign-up to play.</p>
-        {SHOW_ME && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link> <span className="status">No account needed.</span></p>}
+        {SHOW_ME && OPEN.some((t) => t.id === "shrub") && <p><Link className="btn fm1p-try" to="/academy/try">🎹 Try a free lesson with your FM-1</Link> <span className="status">No account needed.</span></p>}
       </section>
       <section aria-labelledby="acad-coming">
         <h2 id="acad-coming">Coming later</h2>
