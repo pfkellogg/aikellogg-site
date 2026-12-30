@@ -30,6 +30,7 @@ import Shrink from "./pages/Shrink.jsx";
 import Debugger from "./pages/Debugger.jsx";
 import LendFm1 from "./pages/LendFm1.jsx";
 import Fm1Rescue from "./pages/Fm1Rescue.jsx";
+import Smk37 from "./pages/Smk37.jsx";
 import Play from "./pages/Play.jsx";
 import SimplyTheBest from "./pages/SimplyTheBest.jsx";
 import Fmmy from "./pages/Fmmy.jsx";
@@ -69,6 +70,7 @@ export default function App() {
           <NavLink to="/guide/1">Guide</NavLink>
           <NavLink to="/fix-your-firmware">Fix your firmware</NavLink>
           <NavLink to="/fm1-rescue">FM-1 Rescue</NavLink>
+          <NavLink to="/smk37">SMK-37</NavLink>
           <NavLink to="/screen-protocols">3 Ways Out</NavLink>
           <NavLink to="/squeeze">FM-1 Squeeze</NavLink>
           <NavLink to="/fm1-debugger">FM-1 Debugger</NavLink>
@@ -97,6 +99,7 @@ export default function App() {
           <Route path="/shrink" element={<Shrink />} />
           <Route path="/lend-fm1" element={<LendFm1 />} />
           <Route path="/fm1-rescue" element={<Fm1Rescue />} />
+          <Route path="/smk37" element={<Smk37 />} />
           <Route path="/fm1-shrink" element={<Shrink />} />
           <Route path="/fm1-v16-guide" element={<GoTo href="/fm1-v16-guide/" />} />
           <Route path="/gobble" element={<GoTo href="/gobble/" />} />

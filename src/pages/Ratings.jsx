@@ -19,6 +19,7 @@ const FIXED = [
   {
     group: "FM-1 sounds and pages",
     items: [
+      ["fw:sloop-smk37", "SLOOP + Big Screen for the SMK-37 (test build)"],
       ["tool:aik-grand", "AIK GRAND piano"],
       ["tool:gobble", "GOBBLE (Thanksgiving firmware)"],
       ["tool:play", "Play"],
@@ -64,7 +65,7 @@ export function RatingLine({ item, label }) {
   );
 }
 
-function Picker({ value, onChange }) {
+export function Picker({ value, onChange }) {
   const words = ["", "Poor", "Fair", "Good", "Very good", "Excellent"];
   return (
     <div className="rt-pick" role="radiogroup" aria-label="Your rating">
