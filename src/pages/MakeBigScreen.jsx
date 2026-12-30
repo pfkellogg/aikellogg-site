@@ -370,6 +370,11 @@ export default function MakeBigScreen() {
             {data.counts.already} already Big Screen in their own release (not our builds, but they show big in the app just the same) ·{" "}
             {data.counts.unavailable} not available yet
           </p>
+          <p className="status">
+            🔇 <b>New (December 30, 2026): {data.firmwares.filter((x) => x.mute).length} of our builds can be muted.</b> Press <b>Mute</b> in the FM-1 Big Screen app: the
+            FM-1's speaker and headphones go silent, and its USB sound keeps going. We tested each one on a pretend FM-1 in a computer.
+            Mute was also heard working on one real FM-1, with OFFWORLD. A very busy firmware can take a few seconds to react.
+          </p>
           <p className="bs-dl-total"><b>{dl.total.toLocaleString()}</b> Big Screen download{dl.total === 1 ? "" : "s"} from this page so far</p>
           <p className="status bs-own-screen">
             <b>SHRUB</b> by Steve Duda (Xfer Records, the maker of Serum) is <b>no longer supported</b> in FM-1 Big Screen.
@@ -455,6 +460,7 @@ export default function MakeBigScreen() {
           {(fw.state === "built" || fw.state === "squeeze") && (
             <>
               {fw.state === "squeeze" ? <Squeeze fw={fw} onDownload={counted} /> : <Maker fw={fw} onDownload={counted} />}
+              {fw.mute && <p className="status">🔇 <b>Mute works</b> from the FM-1 Big Screen app (tested on a pretend FM-1, not on a real one).</p>}
               {!fw.master && <p className="status">Big Knobs: the seven turning knobs (MASTER stays on the FM-1 itself).</p>}
               {!fw.redraw && (
                 <p className="status">

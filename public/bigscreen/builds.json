@@ -160,14 +160,15 @@
 "date": "2026-11-29T16:31:33Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/amb-1.3.3-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/amb-1.3.3-bigscreen.patch",
-"sha256": "c5b5ddb6ed2dac683591289cd6884fe4c3730832e0e4b9488ba92ca1adc5c227",
+"sha256": "21d2b6a3b5b0ffb8fb83d08bc4c49ca695098b634e59d9062c8ba508457f94f2",
 "size": 616816,
 "built_version": "1.3.3",
 "commit": "b552bd0b62843894b737e43c90c63b323fb409ca",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "h1",
@@ -902,14 +903,15 @@
 "date": "2026-12-26T07:34:49Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/strangersynth-1.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/strangersynth-1.1-bigscreen.patch",
-"sha256": "e3785f240f63b340a7e62b5d68cf2b8d9905f3efc513ae2ec72688cecdc9a3ca",
+"sha256": "829aceaf45dbfa3fffac2a41b759e7fca15aa7c8d8ca6ee74e90e06640ec4adb",
 "size": 616059,
 "built_version": "1.1",
 "commit": "950ae722f0d1ea7dc29cbe29ef3d8ae85518f184",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "chipbox",
@@ -1288,14 +1290,15 @@
 "date": "2026-12-17T05:34:38Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/grainpiano-1.7.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/grainpiano-1.7.0-bigscreen.patch",
-"sha256": "1a462b04bfbc5d0a89816ab649b39bfd18ca23bf1b07511a4f709d99ab1f2598",
+"sha256": "df16a9b07258e8e8d148aeb0876e07dbf60eb156c2b473a384e22722ee6153e1",
 "size": 616059,
 "built_version": "1.7.0",
 "commit": "899bb76d42b74c7130d8834a14113dc773711aa2",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "mvsynth2",
@@ -1903,14 +1906,15 @@
 "date": "2026-12-12T07:40:18Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fikhs-0.5.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fikhs-0.5.0-bigscreen.patch",
-"sha256": "5e08fd453ffe3fb445b549bb9ebed56503e146bee5954c43e6dd08b09350b6af",
+"sha256": "cdffc65e7807ab8baec1f9311f866e36733a8903acb5d19a4013f6b35142fe7d",
 "size": 616231,
 "built_version": "0.5.0",
 "commit": "91289405bd6b26873dba4f75cf773d54924d0eb2",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "drift",
@@ -1968,14 +1972,15 @@
 "date": "2026-12-27T07:58:24Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/submerged-1.0.7-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/submerged-1.0.7-bigscreen.patch",
-"sha256": "53136930d3677b0f40223f1c5b0008704a210df478f7679ed9f28e02dfd9ed55",
+"sha256": "526bea41b430a351bf57676f93f1578e387490e12e03d498b6b7451148739d43",
 "size": 616895,
 "built_version": "1.0.7",
 "commit": "80b85a59ab1e08bb03fcb1031efbca2240a8fa17",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "ambpond",
@@ -2674,14 +2679,15 @@
 "date": "2026-12-22T13:10:45Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/matrix6000-1.0.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/matrix6000-1.0.0-bigscreen.patch",
-"sha256": "1888ef0ba57965a6f9fa9d69064a977f3867ba95b329e5441217778ca5e4e96a",
+"sha256": "62b581e5748561162652b63a7fea9e1d5129c22acd40721c829454ad94e8ed96",
 "size": 616895,
 "built_version": "1.0.0",
 "commit": "c135fb687fa27941163afa231151b45f4a0bdf82",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "dimma",
@@ -2706,14 +2712,15 @@
 "date": "2026-12-21T22:32:46Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dimma-1.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dimma-1.0-bigscreen.patch",
-"sha256": "d20b79f0859a29bc58f02191507373ca63f2724efda283c27fbfd9c5e1176067",
+"sha256": "3755e38133fc7547fdb7befcd40a9b9594e4a241dc175f21c4fd80838f41e897",
 "size": 616816,
 "built_version": "1.0",
 "commit": "16e91fd26781974e946ef5db38d4e722ff2d4263",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "ombak",
@@ -2802,14 +2809,15 @@
 "date": "2026-12-12T07:40:32Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/gargoyle-0.2.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/gargoyle-0.2.0-bigscreen.patch",
-"sha256": "6495310b302b5c84e1b020c672a51b9bf3caa5f05d811ac2df54d1646ec16062",
+"sha256": "56081576fff810315bb844475b3d8fa1fc59aadafaac71ebd5fbe64f7571e5ad",
 "size": 616231,
 "built_version": "0.2.0",
 "commit": "0dba7fa59e52a9d4ac1df0ce14baeac0262c8adf",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "salt",
@@ -3058,14 +3066,15 @@
 "date": "2026-12-12T23:26:19Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/bloom-0.7-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/bloom-0.7-bigscreen.patch",
-"sha256": "6707e5d4f0caf795405b29cffbfaf19a672aa7507250e02d071f3245376aabb5",
+"sha256": "92e8f6abc2ce3fde8e8e2f68f77b1f73cea77782618a39da0ec26df0afbdcd30",
 "size": 616895,
 "built_version": "0.7",
 "commit": "0813684132c8b689087fc237f93fae14bf64fbbb",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "rand",
@@ -3090,14 +3099,15 @@
 "date": "2026-12-17T05:33:49Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/rand-1.3.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/rand-1.3.0-bigscreen.patch",
-"sha256": "bfbb7956c49bd6e1d5c8cb6fabddbbbc77d422895a5f85b33a1eec34808b95d5",
+"sha256": "84c20c8ca208890563aa8879c7041730a6526ac7602c39dd44cff637ef24102e",
 "size": 616231,
 "built_version": "1.3.0",
 "commit": "f3eb271377f25d5fe89ffa4632c9125c9c047b9f",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "sid1",
@@ -3282,14 +3292,15 @@
 "date": "2026-12-01T17:03:44Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sebastian-0.4.5-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sebastian-0.4.5-bigscreen.patch",
-"sha256": "e47616f69c0f3e023e4f70a3183185a4d791a53a4f5def8211884af8111d9d30",
+"sha256": "eea1d9741504a7649954ad873e331b406bf4a2ba285e559fcc9eaf206058a250",
 "size": 616816,
 "built_version": "0.4.5",
 "commit": "e0df81a46d9368e3768b3bd5d8c7d0c5d7081a96",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "dwgs8000",
@@ -3314,14 +3325,15 @@
 "date": "2026-12-18T15:23:35Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dwgs8000-1.2.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dwgs8000-1.2.0-bigscreen.patch",
-"sha256": "c16acfebe3a262412a043cbb07c2c661c60563e525d5d40be56927a58e1d384f",
+"sha256": "e0649fc6bd4b6828bca9727d748b263ac682bc9c4b2f8eb89694ba94beb0549e",
 "size": 616895,
 "built_version": "1.2.0",
 "commit": "52f0e8e31bd1d7289bdcc7789a24ac1fec48f4c0",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "wirfahrn",
@@ -3410,14 +3422,15 @@
 "date": "2026-12-02T00:06:58Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/shorelines-1.0.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/shorelines-1.0.1-bigscreen.patch",
-"sha256": "c3b42d5cc2e14fa8405d7949c582b454341b071d82eb069fe7fcde02f0808dac",
+"sha256": "32d7762d0d9b65314a5dfa2e3fdcb17bcff683dd2f7d458fbecf795625f7f68d",
 "size": 616816,
 "built_version": "1.0.1",
 "commit": "3acece16dee5ea59726dc744212b8d659d3aa9cd",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "kriechstrom",
@@ -3506,14 +3519,15 @@
 "date": "2026-12-27T14:18:46Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/aspenbreeze-0.9.12-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/aspenbreeze-0.9.12-bigscreen.patch",
-"sha256": "c69e9d72b33c4f45f52828ace5ed52a3b03b54a39950d935a2a0787315bebed2",
+"sha256": "3d39f54b6b42721dbccc41529ece83f598f07e4acb019f180d8a33728bf57aef",
 "size": 616816,
 "built_version": "0.9.12",
 "commit": "ee07de726d8ed1187b7cd3b726fbc1fbd2c3aa4d",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "samsara",
@@ -3989,14 +4003,15 @@
 "date": "2026-12-12T07:40:04Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/collapse-0.6.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/collapse-0.6.0-bigscreen.patch",
-"sha256": "d2b897c1bc78a671d74689f971e1081bd6b2869ecb94615af2cbbd6fb1250a6d",
+"sha256": "e611aa43a603a864afdfbff1d1071f9397d36a8c08600bb6ae903ed193e1518e",
 "size": 616059,
 "built_version": "0.6.0",
 "commit": "2a11ea69bf536a2beb462a54919c43e9b6db8acb",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "vavehero",
@@ -4053,14 +4068,15 @@
 "date": "2026-12-12T07:40:18Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/insertcoin-0.10.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/insertcoin-0.10.0-bigscreen.patch",
-"sha256": "d9617aeb9f64f77ed3faeee4ea5807fd79df5eea2ec80868a1e379b5156ed0cc",
+"sha256": "8614c701c86bffb4714d6d124d430c17b9c4777fd7b8a5b48c2880315f3d62e5",
 "size": 616059,
 "built_version": "0.10.0",
 "commit": "7b82b4de2ebd391c8df8cdd11ae41196e0932789",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "miniju08",
@@ -4118,14 +4134,15 @@
 "date": "2026-12-12T07:41:13Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sixmachines-0.2.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/sixmachines-0.2.0-bigscreen.patch",
-"sha256": "19be5c8dda9c1a59a4cd1da7f26f49da61330dcdc77362a2aa310699f9a87cb0",
+"sha256": "d7c5275ace5906f7b3b68bcc1a5c8efbb834b125e93fdba535ac2cf02aec7edc",
 "size": 616059,
 "built_version": "0.2.0",
 "commit": "7635c8c008a4079d4d7fe28f9042bc0804ccd15f",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "quartet",
@@ -4471,14 +4488,15 @@
 "date": "2026-12-29T19:32:27Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/lofm1-0.6.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/lofm1-0.6.0-bigscreen.patch",
-"sha256": "a20b38d588b17cbb29b6b43ea0f1c3515b76a5cb987e82e3699eea0a3bab2c44",
+"sha256": "4b0ba41a72560c4782a67fd6571291f9ac475c6895948caae4b19fa313203abe",
 "size": 616816,
 "built_version": "0.6.0",
 "commit": "515ab0721213ee2edfd99dca5f25a8f0009c7db1",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "makohai",
@@ -4631,14 +4649,15 @@
 "date": "2026-12-26T17:56:42Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dco2-1.1.2-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/dco2-1.1.2-bigscreen.patch",
-"sha256": "a8878eddfc1b5c93760554af3f991f98275481d2cdfbc808f85ebf979b719d66",
+"sha256": "b95a37ceb070376a9cc4288c98bd3ef80ab61cd4e6c77a079a9f5bf2c4f768f9",
 "size": 616895,
 "built_version": "1.1.2",
 "commit": "da10765e43a2e89831e39b7a5ffa6ed325ccc207",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "prophet67",
@@ -4663,14 +4682,15 @@
 "date": "2026-12-12T07:40:54Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/prophet67-1.8.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/prophet67-1.8.0-bigscreen.patch",
-"sha256": "fe9bd593d538edcdf57ff6b76fcff4ee5fe9ce2df36a3a0e370908abf222f7b1",
+"sha256": "9055c748872e990fd8efbf304464a38aeb64a65b2128c95201616754d9d00747",
 "size": 616059,
 "built_version": "1.8.0",
 "commit": "f2594ba9e7f69a7a6214d51008715df13af25325",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "hungrytravis",
@@ -4792,14 +4812,15 @@
 "date": "2026-12-12T07:40:35Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/monsun-0.3.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/monsun-0.3.0-bigscreen.patch",
-"sha256": "8372d62672f03bfac916f4bb074162643b7e4c1818efc20fda1154ceed2fe165",
+"sha256": "92682ae40b3e5301edca6f562edb49cf53e9e6ae86f9e68b2e8417dd48f615b1",
 "size": 616231,
 "built_version": "0.3.0",
 "commit": "bdb64a83178be9c2a665993051af05bc8975bd41",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "rambeaver",
@@ -4952,14 +4973,15 @@
 "date": "2026-12-27T23:32:28Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/bodhifm1-0.5.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/bodhifm1-0.5.1-bigscreen.patch",
-"sha256": "892c25ad1154e5b80d922d08d49065bdd0be010836374fa98fa39357fce27f12",
+"sha256": "3cd1db9639ea8f44e8d87237305dae96582282619e00cf31f9590dc3ebc01911",
 "size": 616816,
 "built_version": "0.5.1",
 "commit": "841ff0d07aeb7f63ba0d353023fc16e24a1969c4",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "composer",
@@ -5178,14 +5200,15 @@
 "date": "2026-11-27T21:50:02Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fm1gtamultiplayer-0.2.2-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fm1gtamultiplayer-0.2.2-bigscreen.patch",
-"sha256": "d04430dcb4ad86046d13a806e181849769055bbf76a1f7a84ede974f2f11b214",
+"sha256": "7083b440352c14900168025438d1aeb6d0f876ff2bd2a242961e051c078e47c4",
 "size": 616816,
 "built_version": "0.2.2",
 "commit": "7a4282ef7b1d19f8ca9ba4391116294421062311",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "loopheads",
@@ -5338,14 +5361,15 @@
 "date": "2026-12-14T05:24:51Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/anthem-0.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/anthem-0.1-bigscreen.patch",
-"sha256": "d16ed31a694096c0384c991d4ab475d551bb3c436f2ecb6870dd4ea96b4e00ae",
+"sha256": "b0693e0556f2752aa013b6e99b09b1e47528d1c9bfb678ab4530a193ba6aec15",
 "size": 616895,
 "built_version": "0.1",
 "commit": "d23d770f4c2bb75012a247df056d6fa9fc2ea5b7",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "fntsmg1",
@@ -5402,14 +5426,15 @@
 "date": "2026-12-11T00:46:11Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/klpdarkvave-0.15-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/klpdarkvave-0.15-bigscreen.patch",
-"sha256": "838f77d60eea352b0bfae1d3a249c68dd09639a612d7781fcb767bbf337cfd8e",
+"sha256": "3a66a866b1148ba0b2a649541adcdaf94c3ffbaa5db44ee8f0d49a00cf2fbeba",
 "size": 616816,
 "built_version": "0.15",
 "commit": "5006c4f5322c1a3e146e3ec05aaa11728caeac9e",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "mightyarp",
@@ -5531,14 +5556,15 @@
 "date": "2026-12-24T20:15:26Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/wonder-1.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/wonder-1.1-bigscreen.patch",
-"sha256": "ecf8950aa35589e0f19723694044a71363ffcbf499d19a29e5cf684fcf937bb1",
+"sha256": "8d38c88e2865b71a36cca549cb5a1ae942bd29e78e3c66e72afdfa4642e1589b",
 "size": 616895,
 "built_version": "1.1",
 "commit": "e7098c196266e83e3e752518906ff0b80058d9ba",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "dg5",
@@ -5595,14 +5621,15 @@
 "date": "2026-12-15T09:44:50Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/gener8-0.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/gener8-0.1-bigscreen.patch",
-"sha256": "6332b34e2bd4dbe7dc17c21dd7a03807934c6ff96cad25119c57197b0f9a12bd",
+"sha256": "e700e4591ef6a4ebc7a70760ac27ddcbe724442c62eabd1f84b4481b31ac00a1",
 "size": 616816,
 "built_version": "0.1",
 "commit": "bfc4b5de00c9b5e53ce13cac7e042e436bb8d7da",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "kurzhaar",
@@ -5659,14 +5686,15 @@
 "date": "2026-12-25T14:21:18Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/scan8-1.3.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/scan8-1.3.1-bigscreen.patch",
-"sha256": "098c3c51c8b762e047bcbef5fa3a20b0b1d50d8ea62dbcd51919777e2ebeb93b",
+"sha256": "97da86a6383d47af433493739cd8a1f8c5ab2d612c5ca3633b476570a009ca29",
 "size": 618632,
 "built_version": "1.3.1",
 "commit": "41828cc17d9624a46ce0cffec562a66598b08d23",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "mbv1",
@@ -5917,14 +5945,15 @@
 "date": "2026-12-22T10:03:19Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/ba55-1.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/ba55-1.0-bigscreen.patch",
-"sha256": "e757c3e4562f27199a654008e88ee97b4a1da636ff45291bede1e3b78a27a50d",
+"sha256": "805dcbc39f2701c600c4d30056c6702fc3234760aca37f5bbd33eed9bfd4a5a6",
 "size": 616231,
 "built_version": "1.0",
 "commit": "d722f745032383429babe23fe289e4ee9d0e8365",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "fmmo",
@@ -5949,14 +5978,15 @@
 "date": "2026-12-10T18:40:56Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fmmo-0.1.8-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/fmmo-0.1.8-bigscreen.patch",
-"sha256": "50a3509083ce0d9ff1dfd07c5a70d52960a9ff603326bd3be0ac5d0800c3bad6",
+"sha256": "af3792be2052f0f242e5d4f80c7c41fa1d549cd49d1cb48b045613758b93f7e1",
 "size": 616231,
 "built_version": "0.1.8",
 "commit": "d0ff3f09fdbac4ccf13248cfa951a3a5c1ce9217",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "lovemore",
@@ -6207,14 +6237,15 @@
 "date": "2026-12-07T11:31:09Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/ison-1.2-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/ison-1.2-bigscreen.patch",
-"sha256": "979ae74213432a7b189d4153be51985678e55b6fc69527fe8d61be0fb2ac8232",
+"sha256": "075394fcf89800bf9164fc1ceb0638388ea217e35524e78cfa67649d19474ac9",
 "size": 616816,
 "built_version": "1.2",
 "commit": "7eafe9e02bfd41f6110bd67e8706f09f24d3540d",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "sunsetdriver",
@@ -6368,14 +6399,15 @@
 "date": "2026-12-05T22:52:23Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/klpmusicbank-1.2.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/klpmusicbank-1.2.1-bigscreen.patch",
-"sha256": "d8a3d304d2a2db2f02618a206c810355df83e440d201e29ea6bcec00ac54cf1a",
+"sha256": "223ca69c24b81074620240e37360baa182df54346fc1afccdb1450e0a1546e79",
 "size": 616816,
 "built_version": "1.2.1",
 "commit": "40b915b7d70019d2050c4fae98fdb21922e42bcd",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "noeulim",
@@ -6528,14 +6560,15 @@
 "date": "2026-12-14T05:20:52Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/floor-0.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/floor-0.1-bigscreen.patch",
-"sha256": "5db92f338a8ff53242ea02cf435f11a99865cb02509f30988e9f85cd83d1d3f6",
+"sha256": "b9117200780e2b06a82852792c53954d2f11cdb4534336c2d4a21ecd1e6704e6",
 "size": 616895,
 "built_version": "0.1",
 "commit": "956b8781fe7de2c072e2789e153ee3fdf5dc51d0",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "gabare",
@@ -6753,14 +6786,15 @@
 "date": "2026-12-21T21:25:58Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/tranquilitybass-0.9-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/tranquilitybass-0.9-bigscreen.patch",
-"sha256": "c142d55992a0559a964fb92c5c17c2f348299b840bbd71d9f96d5890ce0f0a0c",
+"sha256": "a2596d5119d3c02225303bfcf7f767e73b2c1ba90d47a502c5efaf177551a18b",
 "size": 616895,
 "built_version": "0.9",
 "commit": "944d8391cbebbbac32fe0897547ff0de041fc95e",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "xchord",
@@ -6978,14 +7012,15 @@
 "date": "2026-12-27T08:04:14Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/babel-1.0.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/babel-1.0.1-bigscreen.patch",
-"sha256": "d46701fe9c217eed831fd50eef5970687006d64bc85b7081488dfff0ba4c7c8e",
+"sha256": "d7b7b1cefbc14d25e7742c5f0e372d6ae27a8af1a3acfb20c7dfb6b91a5fb662",
 "size": 616895,
 "built_version": "1.0.1",
 "commit": "ed5dc4cdbfd6e5c14ea17b7befc63e3d15c200bb",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "brainvavefmcobodhi",
@@ -7010,14 +7045,15 @@
 "date": "2026-12-27T17:23:31Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/brainvavefmcobodhi-0.1-beta-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/brainvavefmcobodhi-0.1-beta-bigscreen.patch",
-"sha256": "d772d4dd07fe51fd2618d17cfa5136be310a3e8f8289eeee4569b9531105b01e",
+"sha256": "f8046cc8298f4ae0d17b566a8bbc9cd0730efb0586f52b282806e07d417e9a12",
 "size": 616816,
 "built_version": "0.1-beta",
 "commit": "46988725984063fd8813d1e34571b507281ebd5c",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "clavioline",
@@ -7106,14 +7142,15 @@
 "date": "2026-12-14T04:39:01Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/deviant-0.6-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/deviant-0.6-bigscreen.patch",
-"sha256": "7b5987c73f61fdf56d3bd726055bc90fb671e87c35a52e46a4fe0c16a6b62cef",
+"sha256": "01a7b75a4c904eed8d4dc297d151154074950266ccb0d027337cb975b6227510",
 "size": 616895,
 "built_version": "0.6",
 "commit": "c438e3068000a0df361e6049860983f66afe1f53",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "dream",
@@ -7427,14 +7464,15 @@
 "date": "2026-12-25T03:05:22Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/hivegrindfm1-0.27.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/hivegrindfm1-0.27.1-bigscreen.patch",
-"sha256": "6e89cf9b0a7e4d83ee8f11fd558c508b1371e215f50f4bc019b271aa33d5e0f3",
+"sha256": "15b65e601ce22e9a00d1583fc8eadbb4eda58c966a749d4084786e3e09de6485",
 "size": 616701,
 "built_version": "0.27.1",
 "commit": "18423e79174d289178a4bd94de81c4f5449010d4",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "hue1",
@@ -7459,14 +7497,15 @@
 "date": "2026-12-22T22:58:30Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/hue1-0.2.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/hue1-0.2.1-bigscreen.patch",
-"sha256": "6089d0899778216bbe333baf0be3061e36aa29770a8f18626ca8b8a8863906a3",
+"sha256": "ee721fff4e3e5a890165cc7589a31097f78595d4fde469403ecdf379fdd0f0ba",
 "size": 616895,
 "built_version": "0.2.1",
 "commit": "660b2d58cd189e8ff2156f3919a895a3a732e0d9",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "jalsa",
@@ -7491,14 +7530,15 @@
 "date": "2026-12-25T20:58:55Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/jalsa-0.9-beta-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/jalsa-0.9-beta-bigscreen.patch",
-"sha256": "d42efcc9202ba3765ebfe93d35505c31856c48fb304b639068275a38cb9c73fa",
+"sha256": "f40268ecb8a1d173e0eca627035bf1b1e6a2733f827772f59d0b027d364b811c",
 "size": 616895,
 "built_version": "0.9-beta",
 "commit": "be574cad3f71446672f9deeaa73c5b773fe106ac",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "kiframe",
@@ -7523,14 +7563,15 @@
 "date": "2026-12-17T14:56:37Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/kiframe-2.2-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/kiframe-2.2-bigscreen.patch",
-"sha256": "1bfd1f3be956f065d235418c0039a53c0e629b20145c318fd859915fc26d6541",
+"sha256": "f9ee34e778f4a70b6b8642e7e4cadaecd8768bc3159f41cddbeb133d49dea2fc",
 "size": 616895,
 "built_version": "2.2",
 "commit": "24014bd709dd571b422243a8c7ff35636d1925f5",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "lezvie",
@@ -7587,14 +7628,15 @@
 "date": "2026-12-29T01:21:39Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/littlekeys-2.1-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/littlekeys-2.1-bigscreen.patch",
-"sha256": "6cd28ac586f3098ea98bbc98dd3d429b0b5190aa21f091a0115bbf910f901a87",
+"sha256": "8d7bf5458a5997e28bd877a47d98a22c5b22016e5f03ba402d391408cb383d40",
 "size": 616895,
 "built_version": "2.1",
 "commit": "9f539557a7a87b5f4d65b1baabfd4d4bbe288135",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "modularkoi",
@@ -7716,14 +7758,15 @@
 "date": "2026-12-24T15:38:35Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/musefm-1.0-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/musefm-1.0-bigscreen.patch",
-"sha256": "44acd852f31664952f92b03323dfbe72a01470d4be75ea203c9f4fd9a9d79e57",
+"sha256": "0b5157da10d04c451088e981ab1fc969665eca9fc1e2bfba9547609865dc5dba",
 "size": 616584,
 "built_version": "1.0",
 "commit": "388973c2f7e8ed953b0afc049572630cc2c9afca",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "mvaneyard",
@@ -7748,14 +7791,15 @@
 "date": "2026-12-04T03:23:29Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/mvaneyard-0.20-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/mvaneyard-0.20-bigscreen.patch",
-"sha256": "9a9d6a9446995b3c01a61deb27511502440d1a0e94d113c62cc2d8f0c87246ce",
+"sha256": "a051f6d41e779858c844827832fede8110b3b2ab8509f75a49943f7271dac54f",
 "size": 616059,
 "built_version": "0.20",
 "commit": "eb388497a5a38c4664db4daf6557744b70651e5d",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "orgigs",
@@ -7844,14 +7888,15 @@
 "date": "2026-12-25T20:53:41Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/reel6-0.7-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/reel6-0.7-bigscreen.patch",
-"sha256": "b45d5755abfc0e6dbd886d9198870ea9eb6ddc6b9d53521d12d21e65d2583f65",
+"sha256": "ab782b760b10421cac0f7c004608efb644a5e246b0fcdb10e6bcee43b42bc198",
 "size": 616816,
 "built_version": "0.7",
 "commit": "be4a200c414b3d69af2b5ad821c266a24a2332c5",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "roboseq",
@@ -8036,14 +8081,15 @@
 "date": "2026-12-26T18:22:50Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/spiraled-1.0.3-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/spiraled-1.0.3-bigscreen.patch",
-"sha256": "7f64282da6ddb236966f7fde7cdbe2ff8cda073f41cc58bc52cece04a5102fee",
+"sha256": "48d6f98f68ed14938d5ab7311d8637b282d3cf6948c81296df6d1f58648d46a8",
 "size": 616231,
 "built_version": "1.0.3",
 "commit": "6765d75334bd2d9fee531ce504891e954254f445",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "subtract101",
@@ -8068,14 +8114,15 @@
 "date": "2026-12-12T06:28:50Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/subtract101-0.1-beta7-bigscreen.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/subtract101-0.1-beta7-bigscreen.patch",
-"sha256": "fae90d66075b75b275c2dca5dd9f362ab22ffbb86ff1d48d9a5560692f6a5b4d",
+"sha256": "dfebc92d3f0e62e9709c684b7d807c5bb1e83e3fe83d4bbd8e108d0449c545a1",
 "size": 616895,
 "built_version": "0.1-beta7",
 "commit": "5b322df473bf7f2162837762e5a054e6f0e7943c",
 "master": true,
 "redraw": true,
 "squeezed": [],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "tether",
@@ -9051,7 +9098,7 @@
 "date": "2026-12-01T07:44:58Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/nullwavefm1-1.0.0-bigscreen-squeezed.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/nullwavefm1-1.0.0-bigscreen-squeezed.patch",
-"sha256": "d1ebc98ab2d060e17ee776be8aef403f533a45286a67d5a3c5f04bb595e48892",
+"sha256": "ba71fa9e363ac6c2f76994f1b999957e96add3faf65f2cba9dd6913b91e3e72d",
 "size": 616231,
 "built_version": "1.0.0",
 "commit": "3506c32ced591acda0823dead48686cba4a58aa4",
@@ -9062,7 +9109,8 @@
 "the crash records kept across power-offs",
 "a computer playing its sound through the FM-1 over USB"
 ],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "blueberry",
@@ -9234,7 +9282,7 @@
 "date": "2026-12-16T16:52:45Z",
 "fwsc": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/warehouseplanet-0.2.3-bigscreen-squeezed.fwsc",
 "patch": "https://pfkellogg.github.io/fm1-big-screen-builds/fw/warehouseplanet-0.2.3-bigscreen-squeezed.patch",
-"sha256": "87735648ef022bf8fb951750628637d8b5da2c1321cc29e8365fd5dd30dc0805",
+"sha256": "1703471abb916f7c9924e077ca0fd8ff64296fc2b24bfaa5d4fd8f9f65f3e65c",
 "size": 666042,
 "built_version": "0.2.3",
 "commit": "4065e98a1f90227b7619f64930388d703291d395",
@@ -9244,7 +9292,8 @@
 "the USB serial console (a developer's tool)",
 "the multitrack USB recording (the master stays recordable)"
 ],
-"via": "Charles Vestal's fm1-base mirror, turned on"
+"via": "Charles Vestal's fm1-base mirror, turned on",
+"mute": true
 },
 {
 "id": "obervave",
