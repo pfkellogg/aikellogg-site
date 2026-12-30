@@ -140,6 +140,7 @@ export default function Smk37() {
       </div>
       <p><b>Neither has been tested on a real SMK-37 yet.</b> Both work in an emulator, a pretend keyboard inside a computer.
         If you try one, please <a href="#report" onClick={(e) => { e.preventDefault(); go("report"); }}>tell us if it worked</a>.</p>
+      <p>Have SHRUB on an FM-1 too? <a href="#move" onClick={(e) => { e.preventDefault(); go("move"); }}>Move your SHRUB sounds from the FM-1 to the SMK-37</a>.</p>
 
       <h2 id="shrub" style={HEAD}>SHRUB on the SMK-37</h2>
       <p className="lead">For the SMK-37 Pro and SMK-37 Elite. We tested the Pro file, V2.84, in the emulator.</p>
@@ -157,6 +158,61 @@ export default function Smk37() {
       </ol>
       <p>On a computer: <a href="#/fm1-big-screen">FM-1 Big Screen for Mac, Windows and Linux</a>, version 1.4.31 or newer (the newest is <Ver app="desktop" />).</p>
       <p className="note">SHRUB is by Steve Duda, Xfer. It is his firmware, not ours, and it comes only from his site.</p>
+
+      <h2 id="move" style={HEAD}>Move your SHRUB sounds from the FM-1 to the SMK-37</h2>
+      <p className="lead">You do it in SHRUB's own editor, on a computer. It copies all 128 sounds, with their wavetables and drum patterns, into one file.</p>
+      <div role="note" style={{ border: "4px solid #ffd21f", background: "#2a2200", borderRadius: 14, padding: "16px 20px", margin: "16px 0", fontSize: "1.2rem" }}>
+        <b>Not tested on a real SMK-37 yet.</b> We read these steps from Steve Duda's editor and guide. The last part replaces the
+        sounds on the SMK-37, so <b>do not skip part 2</b>: it saves them first.
+      </div>
+      <p>You need Chrome or Edge, a USB data cable, and the same SHRUB version on both keyboards. Close FM-1 Big Screen and every other music app.</p>
+
+      <h3>1. Save the FM-1's sounds in a file</h3>
+      <ol>
+        <li>Plug the FM-1 into the computer, and switch it on. Leave the SMK-37 unplugged.</li>
+        <li>Open the editor.<br />
+          <a style={{ ...BTN, marginTop: 10 }} href="https://shrub.audio/editor/" target="_blank" rel="noreferrer">Open SHRUB's editor</a></li>
+        <li>Press <b>Connect FM-1/SMK</b>, at the top right. If the browser asks to use MIDI, press <b>Allow</b>.</li>
+        <li>Press <b>LIBRARY</b>, at the top.</li>
+        <li>Press <b>Get from FM-1</b>. If it asks to replace this bank, press <b>Replace</b>: that is only the list in the editor. Wait until the line at the bottom says <b>The FM-1's bank</b>.</li>
+        <li>Press <b>Bank</b>, then <b>Save Bank As…</b></li>
+        <li>Name it <b>FM-1 sounds</b>, choose a folder you will find again, and press <b>Save</b>.</li>
+      </ol>
+
+      <h3>2. Save the SMK-37's own sounds too</h3>
+      <ol>
+        <li>Unplug the FM-1. Plug in the SMK-37, and switch it on.</li>
+        <li>Press <b>Connect FM-1/SMK</b> again, if it is not connected by itself.</li>
+        <li>Check that the button now says <b>Get from SMK</b>. If it still says FM-1, load the page again and press Connect again.</li>
+        <li>Press <b>Get from SMK</b>. If it asks to replace this bank, press <b>Replace</b>.</li>
+        <li>Press <b>Bank</b>, then <b>Save Bank As…</b></li>
+        <li>Name it <b>SMK-37 before</b>, and press <b>Save</b>. This file is your way back.</li>
+      </ol>
+
+      <h3>3. Put the FM-1's sounds on the SMK-37</h3>
+      <ol>
+        <li>Press <b>Bank</b>, then <b>Load Bank…</b></li>
+        <li>Choose <b>FM-1 sounds</b>, and press <b>Open</b>. If it asks to replace this bank, press <b>Replace</b>.</li>
+        <li>Press <b>Send to SMK</b>.</li>
+        <li>It may ask what to do with sounds already on the keyboard. (The question can say FM-1 even when it means your SMK-37.)
+          <ul>
+            <li>To keep the SMK-37's sounds where the FM-1 has an empty place, press <b>Keep FM-1 presets in blank slots</b>.</li>
+            <li>To make it the same as the FM-1, press <b>Overwrite FM-1 as shown</b>. You have the file from part 2.</li>
+          </ul></li>
+        <li>It may also ask about favorites. <b>Keep Favorites</b> leaves the marks as they are.</li>
+        <li>Do not unplug until the line at the bottom says <b>Sent</b>.</li>
+        <li>Play a few of your sounds on the SMK-37.</li>
+      </ol>
+      <p><b>To go back:</b> do part 3 again, and choose <b>SMK-37 before</b>.</p>
+
+      <h3>Only one sound?</h3>
+      <ol>
+        <li>With the FM-1 connected, choose the sound. Press <b>File</b>, then <b>Save Patch to Disk (.shrub)…</b></li>
+        <li>Unplug the FM-1, plug in the SMK-37, and press <b>Connect FM-1/SMK</b>.</li>
+        <li>Press <b>File</b>, then <b>Open Patch…</b>, and choose that file.</li>
+        <li>Press <b>File</b>, then <b>Save to FM-1 User Presets…</b>, and pick a free place. (It saves on the keyboard that is connected.)</li>
+      </ol>
+      <p>Did it work? Please <a href="#report" onClick={(e) => { e.preventDefault(); go("report"); }}>tell us</a>, so the next person knows.</p>
 
       <h2 id="sloop" style={HEAD}>SLOOP + Big Screen on the SMK-37</h2>
       <div role="note" style={{ border: "4px solid #ff4040", background: "#300", borderRadius: 14, padding: "16px 20px", margin: "16px 0", fontSize: "1.2rem" }}>
