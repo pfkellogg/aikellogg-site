@@ -115,7 +115,7 @@ function Needs() {
   );
 }
 
-function Rules({ cooldownMin = 10 }) {
+function Rules({ cooldownMin = 5 }) {
   return (
     <section className="sc-rules" aria-labelledby="sc-rules-h">
       <h2 id="sc-rules-h">{t("This is a real challenge")}</h2>
@@ -453,7 +453,7 @@ function Overview({ learner }) {
 
       <Needs />
 
-      <Rules cooldownMin={me ? Math.max(1, Math.round(me.cooldown / 60)) : 10} />
+      <Rules cooldownMin={me ? Math.max(1, Math.round(me.cooldown / 60)) : 5} />
 
       <section className="contest">
         {token && me ? <YouBox learner={learner} /> : token ? <p className="status">{tx("Loading your progress…")}</p> : <JoinBox learner={learner} />}
