@@ -173,10 +173,13 @@
    "tips": [
     "SHRUB has ONE filter for all notes (paraphonic). A single note sounds like Serum; a chord shares the filter and its envelope.",
     "CUTOFF and RES are also on HOME, so you can reach them from the start page.",
-    "Turn S off to keep the sub completely unfiltered."
+    "Turn S off to keep the sub completely unfiltered.",
+    "FAT is the filter type's second knob in Serum, so its job changes with each type.",
+    "In MPE mode, CC 74 belongs to each note (MPE Y) and leaves the cutoff alone, because all notes share one filter.",
+    "A4 TUNING moves the notes, not the filter's cutoff."
    ],
    "challenge": {
-    "task": "Turn PRESETS to preset 84. Press EDIT four times for FILTER. Hold a chord and turn CUTOFF (KNOB 1) down to the bottom quarter, then turn RES (KNOB 2) up past the middle. Hear it get darker and sharper.",
+    "task": "Turn PRESETS to preset 84. Press EDIT until you see FILTER. Turn SELECT to page 1. Hold a chord and turn CUTOFF (KNOB 1) down to the bottom quarter, then turn RES (KNOB 2) up past the middle. Hear it get darker and sharper.",
     "checks": [
      {
       "type": "program",
@@ -227,7 +230,7 @@
      "id": "filter-1",
      "level": "easy",
      "title": "Darker and sharper",
-     "task": "Turn PRESETS to preset 84. Press EDIT four times for FILTER. Hold a chord. Turn KNOB 1 (CUTOFF) down to the bottom quarter. Turn KNOB 2 (RES) up past the middle.",
+     "task": "Turn PRESETS to preset 84. Press EDIT until you see FILTER. Turn SELECT to page 1. Hold a chord. Turn KNOB 1 (CUTOFF) down to the bottom quarter. Turn KNOB 2 (RES) up past the middle.",
      "listen": "Low CUTOFF makes it darker. High RES adds a sharp, singing edge at the cutoff.",
      "hint": "FILTER page 1 is CUTOFF, RES, DRIVE, MIX.",
      "checks": [
@@ -254,7 +257,7 @@
      "id": "filter-2",
      "level": "easy",
      "title": "Open and close",
-     "task": "Stay on FILTER. Hold a note. Turn KNOB 1 (CUTOFF) all the way down. Turn it all the way up again.",
+     "task": "Stay on FILTER. Hold a note. Turn KNOB 1 (CUTOFF) left until it says 8 Hz. Then turn it right until it says 22094 Hz.",
      "listen": "The sound goes from muffled to fully bright. That is subtractive synthesis: start bright, then carve.",
      "hint": "Keep holding the note the whole time.",
      "checks": [
@@ -263,7 +266,7 @@
        "cc": 74,
        "low": 10,
        "min": 117,
-       "say": "CUTOFF went all the way down, then all the way up"
+       "say": "CUTOFF went to its lowest, then to its highest"
       }
      ]
     },
@@ -295,7 +298,7 @@
      "id": "filter-4",
      "level": "medium",
      "title": "The wah sweep",
-     "task": "Press EDIT four times for FILTER. Turn KNOB 2 (RES) to about three quarters. Hold a note. Sweep KNOB 1 (CUTOFF) slowly up and down a few times.",
+     "task": "Press EDIT until you see FILTER. Turn SELECT to page 1. Turn KNOB 2 (RES) to about three quarters. Hold a note. Sweep KNOB 1 (CUTOFF) slowly up and down a few times.",
      "listen": "With high RES, moving CUTOFF makes a vowel-like wah, because the boosted peak slides through the harmonics.",
      "hint": "Very high RES can whistle on its own: back it off if it gets too sharp.",
      "checks": [
@@ -373,7 +376,7 @@
      "id": "filter-8",
      "level": "hard",
      "title": "Pick a type and tune it",
-     "task": "Turn PRESETS to preset 84. Press EDIT four times for FILTER. Turn ALGORITHM a few steps to try a new filter type. Turn KNOB 1 (CUTOFF) to about a quarter. Turn KNOB 2 (RES) to about half. Turn KNOB 3 (DRIVE) to about half. Turn SELECT to page 2. Hold a chord of three keys. Sweep KNOB 1 (FAT) across its range.",
+     "task": "Turn PRESETS to preset 84. Press EDIT until you see FILTER. Turn SELECT to page 1. Turn ALGORITHM a few steps to try a new filter type. Turn KNOB 1 (CUTOFF) to about a quarter. Turn KNOB 2 (RES) to about half. Turn KNOB 3 (DRIVE) to about half. Turn SELECT to page 2. Hold a chord of three keys. Sweep KNOB 1 (FAT) across its range.",
      "listen": "You chose a type, set it, then explored its special knob. The whole chord shares the one filter, so it breathes together.",
      "hint": "There are 76 filter types: low, high, band, notch, ladders, combs, flangers, phasers and dual filters.",
      "checks": [
