@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const APPS = {
-  desktop: { repo: "fm1-big-screen", n: "1.4.31", at: "2026-12-30T03:31:38Z" },
+  desktop: { repo: "fm1-big-screen", n: "1.4.33", at: "2027-01-01T20:50:00Z" },
   android: { repo: "fm1-big-screen-android", n: "1.7.19", at: "2026-12-30T12:05:27Z" },
   ios: { repo: "fm1-mirror-ios", n: "1.4.0", at: "2026-12-27T19:33:40Z" },
 };
